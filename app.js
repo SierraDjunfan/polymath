@@ -78,7 +78,10 @@ function renderCard() {
     return;
   }
   isFlipped = false;
-  $('flashcard').classList.remove('flipped');
+  const flashcard = $('flashcard');
+  flashcard.classList.remove('flipped');
+  // Ensure the browser commits the front face before a first user-triggered flip.
+  void flashcard.offsetWidth;
   $('answer-controls').classList.add('hidden');
   renderFront(currentCard);
   renderBack(currentCard);
@@ -96,6 +99,7 @@ function startSession(cards = deck, revision = false, keepPiles = false) {
   revisionMode = revision;
   reviewingPile = false;
   heldDeckCard = null;
+  isAnimating = false;
   if (!keepPiles) {
     knownCards = [];
     needsWork = [];
