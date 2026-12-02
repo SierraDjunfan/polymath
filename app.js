@@ -188,6 +188,30 @@ const curatedFacts = {
   }
 };
 
+const majorHistoricalEmpires = {
+  'Australia':'British Empire (colonial rule)',
+  'Brazil':'Portuguese Empire; Empire of Brazil',
+  'Canada':'French colonial empire; British Empire',
+  'China':'Qin Empire; Han Empire; Tang Empire; Yuan dynasty; Ming dynasty; Qing dynasty',
+  'Egypt':'Achaemenid Persian; Roman; Byzantine; Ottoman; British Empire protectorate',
+  'France':'Roman Empire; Carolingian Empire; First French Empire; Second French Empire',
+  'Germany':'Roman Empire (western and southern regions); Holy Roman Empire; German Empire',
+  'India':'Maurya Empire; Gupta Empire; Mughal Empire; British Empire',
+  'Indonesia':'Srivijaya Empire; Majapahit Empire; Dutch Empire; Empire of Japan occupation',
+  'Japan':'Empire of Japan',
+  'Kenya':'Omani Empire (coastal areas); British Empire',
+  'Mexico':'Spanish Empire; First Mexican Empire; Second Mexican Empire',
+  'New Zealand':'British Empire',
+  'Nigeria':'British Empire',
+  'Norway':'Danish Empire (Denmark-Norway)',
+  'South Africa':'Dutch Empire; British Empire',
+  'South Korea':'Korean Empire; Empire of Japan annexation',
+  'Spain':'Roman Empire; Umayyad Caliphate (parts); Spanish Empire',
+  'Thailand':'Khmer Empire (parts of present-day northeast); Ayutthaya Kingdom',
+  'United Kingdom':'Roman Empire (Britannia); British Empire',
+  'United States':'British Empire; Spanish Empire; French colonial empire; Russian Empire (Alaska)'
+};
+
 function displayCountryName(name) {
   const commonName = commonCountryNames[name];
   return commonName && commonName !== name ? `${name} (${commonName})` : name;
@@ -199,6 +223,10 @@ function commonLanguage(card) {
 
 function factsFor(card) {
   return curatedFacts[commonCountryNames[card.name] || card.name];
+}
+
+function majorEmpires(card) {
+  return majorHistoricalEmpires[commonCountryNames[card.name] || card.name] || 'Not available';
 }
 
 function randomFact(card, type) {
@@ -277,7 +305,7 @@ function renderFront(card) {
 
 function renderBack(card) {
   const band = populationBand(card.population);
-  $('flashcard').classList.toggle('fact-heavy', selectedFacts.includes('history') || selectedFacts.includes('fun'));
+  $('flashcard').classList.toggle('fact-heavy', selectedFacts.includes('history') || selectedFacts.includes('empires') || selectedFacts.includes('fun'));
   $('fact-list').innerHTML = selectedFacts.map(fact => {
     if (fact === 'capital') return `<div class="fact-${fact}"><span>Capital City</span><strong>${card.capital}</strong></div>`;
     if (fact === 'population') return `<div class="fact-${fact}"><span>Population</span><strong>${number(card.population)}<b class="population-band population-band-${band.code.toLowerCase()}" aria-label="${band.name} population band: ${band.range}">${band.code}</b></strong></div>`;
@@ -288,6 +316,7 @@ function renderBack(card) {
     if (fact === 'largestCity') return `<div class="fact-${fact}"><span>Largest urban area</span><strong>${largestUrbanArea(card)}</strong></div>`;
     if (fact === 'currency') return `<div class="fact-${fact}"><span>Currency</span><strong>${referenceFact(card, 'currency')}</strong></div>`;
     if (fact === 'history') return `<div class="fact-${fact}"><span>Historical fact</span><strong>${randomFact(card, 'history')}</strong></div>`;
+    if (fact === 'empires') return `<div class="fact-${fact}"><span>Major historical empires</span><strong>${majorEmpires(card)}</strong></div>`;
     if (fact === 'fun') return `<div class="fact-${fact}"><span>Fun fact</span><strong>${randomFact(card, 'fun')}</strong></div>`;
     return `<div class="fact-${fact}"><span>Government type</span><strong>${referenceFact(card, 'government')}</strong></div>`;
   }).join('');
@@ -435,7 +464,7 @@ $('setup-form').addEventListener('submit', event => {
   event.preventDefault();
   selectedFacts = [...new FormData(event.currentTarget).keys()];
   $('selection-warning').classList.toggle('hidden', selectedFacts.length > 0);
-  const usesCuratedFacts = selectedFacts.includes('history') || selectedFacts.includes('fun');
+  const usesCuratedFacts = selectedFacts.includes('history') || selectedFacts.includes('empires') || selectedFacts.includes('fun');
   const sessionDeck = usesCuratedFacts ? deck.filter(factsFor) : deck;
   if (selectedFacts.length && sessionDeck.length) startSession(sessionDeck);
 });

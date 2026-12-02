@@ -141,8 +141,8 @@ h1, h2 {
 .fact-list div { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding-bottom: 12px; border-bottom: 1px solid #b5c3cf; }
 .fact-list span { color: var(--accent); font-size: .875rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
 .fact-list strong { font-size: 1.35rem; text-align: right; }
-.fact-list .fact-history, .fact-list .fact-fun { display: block; }
-.fact-list .fact-history strong, .fact-list .fact-fun strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.35; text-align: left; }
+.fact-list .fact-history, .fact-list .fact-empires, .fact-list .fact-fun { display: block; }
+.fact-list .fact-history strong, .fact-list .fact-empires strong, .fact-list .fact-fun strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.35; text-align: left; }
 .population-band { display: inline-grid; min-width: 2.35em; margin-left: .4rem; padding: .15em .36em; place-items: center; border-radius: 4px; color: #081017; font-size: .72em; font-weight: 700; letter-spacing: .04em; line-height: 1.1; vertical-align: middle; }
 .population-band-xs { background: #c8b8ff; }
 .population-band-s { background: #70e4cc; }
