@@ -673,7 +673,8 @@ function randomFact(card, type) {
 }
 
 function largestUrbanArea(card) {
-  return card.largestUrbanArea || largestUrbanAreas[urbanAreaAliases[card.name] || card.name] || 'Not available';
+  const displayName = commonCountryNames[card.name] || card.name;
+  return card.largestUrbanArea || largestUrbanAreas[urbanAreaAliases[card.name] || urbanAreaAliases[displayName] || displayName] || 'Not available';
 }
 
 function referenceFact(card, field) {
@@ -888,13 +889,16 @@ async function loadDeck() {
     const populations = new Map(populationData[1].filter(row => row.countryiso3code && row.value).map(row => [row.countryiso3code, { value: row.value, year: row.date }]));
     const freshDeck = countriesData[1].filter(country => country.region?.id !== 'NA' && country.capitalCity && populations.has(country.id)).map(country => ({ id: country.id, name: country.name, capital: country.capitalCity, population: populations.get(country.id).value, year: populations.get(country.id).year, region: country.region.value }));
     if (freshDeck.length > 100) deck = freshDeck;
-    void Promise.allSettled([
+    const [areaResult, densityResult] = await Promise.allSettled([
       fetch('https://api.worldbank.org/v2/country/all/indicator/AG.LND.TOTL.K2?format=json&per_page=400&MRV=1').then(response => response.json()),
       fetch('https://api.worldbank.org/v2/country/all/indicator/EN.POP.DNST?format=json&per_page=400&MRV=1').then(response => response.json())
-    ]).then(([areaResult, densityResult]) => {
-      const areas = areaResult.status === 'fulfilled' && Array.isArray(areaResult.value) ? new Map(areaResult.value[1].filter(row => row.countryiso3code && row.value).map(row => [row.countryiso3code, row.value])) : new Map();
-      const densities = densityResult.status === 'fulfilled' && Array.isArray(densityResult.value) ? new Map(densityResult.value[1].filter(row => row.countryiso3code && row.value).map(row => [row.countryiso3code, row.value])) : new Map();
-      deck = deck.map(card => ({ ...card, area: areas.get(card.id) || card.area, density: densities.get(card.id) || card.density }));
+    ]);
+    const areas = areaResult.status === 'fulfilled' && Array.isArray(areaResult.value) ? new Map(areaResult.value[1].filter(row => row.countryiso3code && row.value).map(row => [row.countryiso3code, row.value])) : new Map();
+    const densities = densityResult.status === 'fulfilled' && Array.isArray(densityResult.value) ? new Map(densityResult.value[1].filter(row => row.countryiso3code && row.value).map(row => [row.countryiso3code, row.value])) : new Map();
+    deck = deck.map(card => {
+      const area = areas.get(card.id) || card.area;
+      const density = densities.get(card.id) || card.density || (area ? card.population / area : null);
+      return { ...card, area, density };
     });
   } catch (_) { /* The offline starter deck remains available. */ }
   try {
