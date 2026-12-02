@@ -46,7 +46,11 @@ const governmentDeck = [
   ['Military regime',['Military leaders exercise decisive political authority.','Civilian institutions are suspended or subordinated.','Power may be described as temporary, though duration varies.']],
   ['Federal parliamentary republic',['Power is shared between national and regional governments.','A prime minister leads a government responsible to parliament.','A president is usually a separate head of state.']],
   ['Direct democracy',['Citizens vote directly on some laws or constitutional questions.','Referendums and initiatives supplement representation.','Elected representatives still commonly handle daily governance.']]
-].map(([name, characteristics]) => ({ name, characteristics, deckName: 'Systems of Government' }));
+].map(([name, characteristics]) => ({
+  name,
+  characteristics: characteristics.map((fact, index) => ['Who is in charge: ', 'How it works: ', 'What this means: '][index] + fact),
+  deckName: 'Systems of Government'
+}));
 
 const fallbackReferenceFacts = {
   'Australia': { currency: 'Australian dollar', government: 'Federal parliamentary constitutional monarchy' },
@@ -116,6 +120,16 @@ const commonLanguages = {
 };
 
 const curatedFacts = {
+  'Cote d\'Ivoire': { history: ['The region included Akan and other West African societies before French rule.', 'France colonised Côte d’Ivoire in the late 19th century.', 'It became independent in 1960.'], fun: ['Côte d’Ivoire is the world’s leading cocoa producer.', 'Its official capital is Yamoussoukro.', 'Abidjan is its largest city and economic centre.'] },
+  'Djibouti': { history: ['Djibouti’s location made it important to Red Sea trade routes.', 'France established a colony there in the 19th century.', 'Djibouti became independent in 1977.'], fun: ['It sits near one of the world’s busiest shipping routes.', 'Lake Assal is one of Africa’s lowest points.', 'Whale sharks visit its waters seasonally.'] },
+  'Eritrea': { history: ['Eritrea was linked to the ancient kingdom of Aksum.', 'Italy colonised Eritrea in the late 19th century.', 'Eritrea became independent from Ethiopia in 1993.'], fun: ['Eritrea has a long Red Sea coastline.', 'Asmara is known for Italian colonial-era modernist architecture.', 'The Dahlak Islands are a Red Sea archipelago.'] },
+  'Eswatini': { history: ['The Swazi kingdom formed in the 18th and 19th centuries.', 'Britain administered Swaziland as a protectorate.', 'The country became independent in 1968 and renamed itself Eswatini in 2018.'], fun: ['Eswatini is one of Africa’s smallest countries.', 'It is one of the world’s few remaining absolute monarchies.', 'Its name means “land of the Swazi.”'] },
+  'Gambia': { history: ['The Gambia River linked the region to West African trade and empires.', 'Britain colonised the narrow territory around the river.', 'The Gambia became independent in 1965.'], fun: ['The country follows the course of the Gambia River.', 'It is mainland Africa’s smallest country by area.', 'Birdwatching is popular in its wetlands and forests.'] },
+  'Lesotho': { history: ['The Basotho kingdom was founded under King Moshoeshoe I.', 'Britain protected Basutoland from neighbouring expansion.', 'Lesotho became independent in 1966.'], fun: ['Lesotho is completely surrounded by South Africa.', 'It is the only independent country entirely above 1,000 metres elevation.', 'Its highlands are known for pony trekking.'] },
+  'Liberia': { history: ['Liberia was founded in the 19th century by formerly enslaved people from the United States.', 'It declared independence in 1847.', 'Civil wars in the late 20th century caused major disruption.'], fun: ['Liberia is Africa’s oldest republic.', 'Its capital Monrovia is named after US President James Monroe.', 'The country has extensive rainforest.'] },
+  'Libya': { history: ['Libya was part of Roman and later Ottoman territories.', 'Italy colonised Libya in the early 20th century.', 'Libya became independent in 1951.'], fun: ['Most of Libya lies within the Sahara Desert.', 'It has one of Africa’s longest Mediterranean coastlines.', 'Leptis Magna is a remarkably preserved Roman city.'] },
+  'Sierra Leone': { history: ['The modern colony of Freetown was founded for formerly enslaved people.', 'Britain ruled Sierra Leone as a colony and protectorate.', 'Sierra Leone became independent in 1961.'], fun: ['The name Sierra Leone means “Lion Mountains.”', 'The country is known for diamonds.', 'Its coast has beaches and nearby islands.'] },
+  'Togo': { history: ['Togo was a German colony before France took control after World War I.', 'French Togoland became independent as Togo in 1960.', 'The country lies on the Gulf of Guinea.'], fun: ['Togo is a narrow country stretching from coast to savanna.', 'Lomé is a major port city.', 'The country is known for colourful markets and fabrics.'] },
   'Mali': { history: ['The Mali Empire became a major West African power in the 13th century.', 'Timbuktu was an important centre of learning and trade.', 'Mali gained independence from France in 1960.'], fun: ['The Niger River runs through much of Mali.', 'Timbuktu is a UNESCO World Heritage Site.', 'The country spans Sahara, Sahel, and savanna zones.'] },
   'Mauritania': { history: ['The region was influenced by Berber and Arab trading networks.', 'France colonised Mauritania in the early 20th century.', 'Mauritania became independent in 1960.'], fun: ['Most of Mauritania lies within the Sahara.', 'The Eye of the Sahara is a striking circular geological formation.', 'The Atlantic coast supports major fishing grounds.'] },
   'Mozambique': { history: ['Swahili trading towns linked the coast to Indian Ocean commerce.', 'Portugal controlled Mozambique for centuries.', 'Mozambique gained independence in 1975.'], fun: ['Mozambique has a long Indian Ocean coastline.', 'The Bazaruto Archipelago is known for marine life.', 'Its flag includes a book, hoe, and rifle.'] },
@@ -341,6 +355,16 @@ const curatedFacts = {
 };
 
 const majorHistoricalEmpires = {
+  'Cote d\'Ivoire':'Mali Empire influence; French colonial empire',
+  'Djibouti':'Aksumite Empire influence; Ottoman Empire influence; French colonial empire',
+  'Eritrea':'Aksumite Empire; Ottoman Empire; Italian colonial empire',
+  'Eswatini':'Swazi Kingdom; British Empire protectorate',
+  'Gambia, The':'Mali Empire influence; Songhai Empire influence; British Empire',
+  'Lesotho':'Basotho Kingdom; British Empire protectorate',
+  'Liberia':'Americo-Liberian republic; no formal colonial empire',
+  'Libya':'Roman Empire; Byzantine Empire; Ottoman Empire; Italian colonial empire',
+  'Sierra Leone':'British Empire',
+  'Togo':'German colonial empire; French colonial empire',
   'Mali':'Ghana Empire; Mali Empire; Songhai Empire; French colonial empire',
   'Mauritania':'Ghana Empire influence; Almoravid Empire; French colonial empire',
   'Mozambique':'Swahili city-states; Portuguese Empire',
@@ -482,11 +506,15 @@ function commonLanguage(card) {
 }
 
 function factsFor(card) {
-  return curatedFacts[commonCountryNames[card.name] || card.name];
+  const displayName = commonCountryNames[card.name] || card.name;
+  const factAliases = { 'The Gambia': 'Gambia' };
+  return curatedFacts[displayName] || curatedFacts[factAliases[displayName]];
 }
 
 function majorEmpires(card) {
-  return majorHistoricalEmpires[commonCountryNames[card.name] || card.name] || 'Not available';
+  const displayName = commonCountryNames[card.name] || card.name;
+  const empireAliases = { 'The Gambia': 'Gambia, The' };
+  return majorHistoricalEmpires[displayName] || majorHistoricalEmpires[empireAliases[displayName]] || 'Not available';
 }
 
 function randomFact(card, type) {
