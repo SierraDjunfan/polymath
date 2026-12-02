@@ -62,6 +62,16 @@ function updateStudyStatus() {
   $('resume-deck').classList.toggle('hidden', !reviewingPile);
 }
 
+function renderFront(card) {
+  $('country-name').textContent = card.name;
+}
+
+function renderBack(card) {
+  $('fact-list').innerHTML = selectedFacts.map(fact => fact === 'capital'
+    ? `<div><span>Capital City</span><strong>${card.capital}</strong></div>`
+    : `<div><span>Population</span><strong>${number(card.population)} <small>(${card.year})</small></strong></div>`).join('');
+}
+
 function renderCard() {
   if (!currentCard) {
     renderResults();
@@ -70,10 +80,8 @@ function renderCard() {
   isFlipped = false;
   $('flashcard').classList.remove('flipped');
   $('answer-controls').classList.add('hidden');
-  $('country-name').textContent = currentCard.name;
-  $('fact-list').innerHTML = selectedFacts.map(fact => fact === 'capital'
-    ? `<div><span>Capital City</span><strong>${currentCard.capital}</strong></div>`
-    : `<div><span>Population</span><strong>${number(currentCard.population)} <small>(${currentCard.year})</small></strong></div>`).join('');
+  renderFront(currentCard);
+  renderBack(currentCard);
   updateStudyStatus();
 }
 
@@ -103,13 +111,24 @@ function finishCurrentCard(outcome) {
   if (!isFlipped || isAnimating) return;
   isAnimating = true;
   $('answer-controls').classList.add('hidden');
+  const nextCard = reviewingPile ? heldDeckCard : remaining.shift() || null;
+  if (nextCard) renderFront(nextCard);
   $('flashcard').classList.remove('flipped');
 
   window.setTimeout(() => {
     moveToPile(currentCard, outcome === 'needs' ? needsWork : knownCards);
     renderPiles();
-    if (reviewingPile) resumeDeck();
-    else drawNextCard();
+    if (reviewingPile) {
+      reviewingPile = false;
+      heldDeckCard = null;
+    }
+    currentCard = nextCard;
+    if (currentCard) {
+      renderBack(currentCard);
+      updateStudyStatus();
+    } else {
+      renderResults();
+    }
     isAnimating = false;
   }, 460);
 }
