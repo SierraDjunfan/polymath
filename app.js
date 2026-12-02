@@ -120,6 +120,16 @@ const commonLanguages = {
 };
 
 const curatedFacts = {
+  'Bermuda': { history: ['England settled Bermuda after a shipwreck in 1609.', 'It became a British overseas territory.', 'Bermuda has governed itself internally for centuries.'], fun: ['Bermuda is famous for pink-sand beaches.', 'It lies in the North Atlantic, not the Caribbean.', 'Bermuda shorts became a local formal style.'] },
+  'Cayman Islands': { history: ['The islands were claimed by Britain in the 17th century.', 'They were administered from Jamaica until 1959.', 'They remain a British overseas territory.'], fun: ['The Cayman Islands are known for diving.', 'Grand Cayman is the largest island.', 'Seven Mile Beach is a famous shoreline.'] },
+  'Faroe Islands': { history: ['Norse settlers arrived in the early medieval period.', 'The islands became part of the Danish realm.', 'They have extensive self-government within Denmark.'], fun: ['The Faroes lie between Iceland and Norway.', 'Their landscape is steep, green, and treeless.', 'Faroese is closely related to Old Norse.'] },
+  'Greenland': { history: ['Inuit peoples have lived in Greenland for millennia.', 'Norse settlers established colonies in the south around 1000 CE.', 'Greenland has self-government within the Kingdom of Denmark.'], fun: ['Greenland is the world’s largest island.', 'Most of its land is covered by an ice sheet.', 'Its name in Greenlandic is Kalaallit Nunaanni.'] },
+  'Isle of Man': { history: ['The island was part of the Norse Kingdom of the Isles.', 'It became linked to the English Crown in the 14th century.', 'It is a self-governing Crown Dependency.'], fun: ['The Isle of Man has its own parliament, Tynwald.', 'Tynwald claims to be the world’s oldest continuous parliament.', 'The island is famous for the TT motorcycle races.'] },
+  'St. Martin (French part)': { history: ['France and the Netherlands divided Saint Martin in 1648.', 'The French part is an overseas collectivity of France.', 'It has long been shaped by Caribbean trade and migration.'], fun: ['The island is shared by two countries.', 'Aircraft fly very low over Maho Beach near the airport.', 'French and Dutch influences mix with Caribbean culture.'] },
+  'Northern Mariana Islands': { history: ['Chamorro people lived in the islands before European contact.', 'Spain, Germany, and Japan controlled them at different times.', 'They became a US commonwealth in 1978.'], fun: ['The islands lie in the western Pacific.', 'Saipan is the largest island.', 'The Mariana Trench is nearby.'] },
+  'New Caledonia': { history: ['Kanak peoples lived in New Caledonia before French colonisation.', 'France annexed the islands in 1853.', 'New Caledonia has special autonomous status within France.'], fun: ['The islands contain a vast lagoon and barrier reef.', 'They have major nickel deposits.', 'Kanak culture remains central to the territory.'] },
+  'Puerto Rico (US)': { history: ['Taíno peoples lived in Puerto Rico before Spanish colonisation.', 'Spain ruled it until the Spanish-American War in 1898.', 'Puerto Rico became a US territory after that war.'], fun: ['Puerto Rico is a Caribbean island territory.', 'El Yunque is the only tropical rainforest in the US National Forest System.', 'Salsa music has deep Puerto Rican roots.'] },
+  'French Polynesia': { history: ['Polynesian navigators settled the islands long before European arrival.', 'France established a protectorate in the 19th century.', 'It is now an overseas collectivity of France.'], fun: ['French Polynesia spreads across a vast area of the Pacific.', 'Tahiti is its largest and best-known island.', 'Bora Bora is famous for its lagoon.'] },
   'Kosovo': { history: ['Kosovo was part of the Ottoman Empire for centuries.', 'It was part of Yugoslavia in the 20th century.', 'Kosovo declared independence in 2008.'], fun: ['Kosovo is a landlocked Balkan territory.', 'Pristina is its capital and largest city.', 'The country has a notably young population.'] },
   'Kuwait': { history: ['Kuwait grew as a Gulf port and pearling centre.', 'Britain protected Kuwait from 1899 to 1961.', 'Iraq invaded Kuwait in 1990 and was expelled in 1991.'], fun: ['Kuwait lies at the northern end of the Persian Gulf.', 'Oil transformed its economy in the 20th century.', 'The Kuwait Towers are a national landmark.'] },
   'Russia': { history: ['The Russian Empire became one of history’s largest states.', 'The 1917 Revolution led to the Soviet Union.', 'Russia became independent after the Soviet Union dissolved in 1991.'], fun: ['Russia is the world’s largest country by area.', 'It spans 11 time zones.', 'Lake Baikal is the world’s deepest freshwater lake.'] },
@@ -415,6 +425,16 @@ const curatedFacts = {
 };
 
 const majorHistoricalEmpires = {
+  'Bermuda':'British Empire',
+  'Cayman Islands':'Spanish Empire claim; British Empire',
+  'Faroe Islands':'Norwegian Kingdom; Danish Empire',
+  'Greenland':'Norse settlements; Danish Empire',
+  'Isle of Man':'Norse Kingdom of the Isles; English Crown',
+  'St. Martin (French part)':'French colonial empire; Dutch colonial empire',
+  'Northern Mariana Islands':'Spanish Empire; German colonial empire; Japanese Empire; United States trusteeship',
+  'New Caledonia':'Kanak chiefdoms; French colonial empire',
+  'Puerto Rico (US)':'Taíno chiefdoms; Spanish Empire; United States territory',
+  'French Polynesia':'Polynesian chiefdoms; French colonial empire',
   'Kosovo':'Roman Empire; Byzantine Empire; Ottoman Empire; Yugoslavia',
   'Kuwait':'Arab Caliphates; Ottoman Empire influence; British protectorate',
   'Russia':'Kievan Rus; Mongol Empire; Russian Empire; Soviet Union',
