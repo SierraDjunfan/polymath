@@ -120,6 +120,16 @@ const commonLanguages = {
 };
 
 const curatedFacts = {
+  'Antigua and Barbuda': { history: ['Britain colonised the islands in the 17th century.', 'Antigua and Barbuda became independent in 1981.', 'It remains a Commonwealth realm.'], fun: ['The country consists of two main islands and many smaller ones.', 'It is known for beaches and sailing.', 'English is the official language.'] },
+  'The Bahamas': { history: ['The Lucayan people lived in the islands before European colonisation.', 'Britain made the Bahamas a crown colony in 1718.', 'The Bahamas became independent in 1973.'], fun: ['The Bahamas is an archipelago of more than 700 islands and cays.', 'It has some of the world’s clearest blue water.', 'The capital Nassau is on New Providence Island.'] },
+  'Barbados': { history: ['Britain settled Barbados in 1627.', 'Sugar plantations shaped its colonial economy.', 'Barbados became independent in 1966 and a republic in 2021.'], fun: ['Barbados is the easternmost island in the Caribbean.', 'Rihanna was born in Barbados.', 'Flying fish is a traditional national dish.'] },
+  'Grenada': { history: ['France and Britain competed for control of Grenada.', 'Britain gained control in the 18th century.', 'Grenada became independent in 1974.'], fun: ['Grenada is called the Spice Isle.', 'Nutmeg is an important crop.', 'The island is volcanic and mountainous.'] },
+  'Jamaica': { history: ['Spain colonised Jamaica before Britain captured it in 1655.', 'Jamaica became independent from Britain in 1962.', 'The island has a strong history of resistance by enslaved people and Maroon communities.'], fun: ['Reggae music developed in Jamaica.', 'Blue Mountain coffee is grown in its highlands.', 'Usain Bolt was born in Jamaica.'] },
+  'St. Kitts and Nevis': { history: ['Britain and France both established early Caribbean colonies there.', 'Britain gained control in the 18th century.', 'The federation became independent in 1983.'], fun: ['It is the smallest sovereign state in the Americas by area and population.', 'The two islands are volcanic.', 'Brimstone Hill Fortress is a UNESCO World Heritage Site.'] },
+  'St. Lucia': { history: ['France and Britain repeatedly fought over Saint Lucia.', 'Britain took final control in 1814.', 'Saint Lucia became independent in 1979.'], fun: ['The Pitons are twin volcanic peaks and a national symbol.', 'Saint Lucia has produced two Nobel laureates.', 'Its national flower is the rose.'] },
+  'St. Vincent and the Grenadines': { history: ['The islands were inhabited by Indigenous Caribbean peoples before colonisation.', 'Britain gained control in the 18th century.', 'The country became independent in 1979.'], fun: ['The country includes the main island of Saint Vincent and many Grenadine islands.', 'La Soufrière is an active volcano.', 'Tobago Cays are known for reefs and sailing.'] },
+  'Suriname': { history: ['Suriname was a Dutch colony built around plantation agriculture.', 'It became independent from the Netherlands in 1975.', 'Its population reflects Indigenous, African, Asian, and European heritage.'], fun: ['Suriname is the smallest country in South America.', 'Dutch is its official language.', 'Most of the country is covered by rainforest.'] },
+  'Trinidad and Tobago': { history: ['Spain colonised Trinidad before British rule; Tobago changed hands several times.', 'The two islands were joined administratively in 1889.', 'Trinidad and Tobago became independent in 1962.'], fun: ['Carnival is a major national celebration.', 'Steelpan music originated in Trinidad.', 'Trinidad lies close to the South American mainland.'] },
   'Pakistan': { history: ['Pakistan was created in 1947 during the partition of British India.', 'East Pakistan became Bangladesh after war in 1971.', 'Pakistan has alternated between civilian and military rule.'], fun: ['Pakistan contains K2, the world’s second-highest mountain.', 'The Indus River runs the length of the country.', 'The Indus Valley civilisation flourished there over 4,000 years ago.'] },
   'Philippines': { history: ['The Philippines was colonised by Spain for more than three centuries.', 'The United States took control after the Spanish-American War.', 'The Philippines gained full independence in 1946.'], fun: ['The Philippines is an archipelago of more than 7,000 islands.', 'It has one of the world’s longest coastlines.', 'Jeepneys are a distinctive form of public transport.'] },
   'Singapore': { history: ['Singapore was a British trading port from the 19th century.', 'It joined Malaysia in 1963 but became independent in 1965.', 'Its location helped it become a major global trading hub.'], fun: ['Singapore is a city-state.', 'It has four official languages.', 'The country is known for hawker-centre food culture.'] },
@@ -375,6 +385,16 @@ const curatedFacts = {
 };
 
 const majorHistoricalEmpires = {
+  'Antigua and Barbuda':'British Empire; French colonial influence',
+  'The Bahamas':'Lucayan societies; British Empire',
+  'Barbados':'British Empire',
+  'Grenada':'French colonial empire; British Empire',
+  'Jamaica':'Spanish Empire; British Empire',
+  'St. Kitts and Nevis':'French colonial empire; British Empire',
+  'St. Lucia':'French colonial empire; British Empire',
+  'St. Vincent and the Grenadines':'French colonial empire; British Empire',
+  'Suriname':'Dutch Empire',
+  'Trinidad and Tobago':'Spanish Empire; British Empire',
   'Pakistan':'Maurya Empire; Gupta Empire; Delhi Sultanate; Mughal Empire; British Empire',
   'Philippines':'Bruneian Empire influence; Spanish Empire; United States colonial empire; Japanese Empire occupation',
   'Singapore':'Srivijaya Empire influence; Malacca Sultanate; British Empire; Japanese Empire occupation',
