@@ -28,6 +28,7 @@ let heldDeckCard = null;
 let reviewingPile = false;
 let selectedFacts = ['capital', 'population'];
 let sessionTotal = 0;
+let sessionDeck = deck;
 let revisionMode = false;
 let isFlipped = false;
 let isAnimating = false;
@@ -100,6 +101,93 @@ const commonLanguages = {
   'Afghanistan':'Dari','Albania':'Albanian','Algeria':'Arabic','Andorra':'Catalan','Angola':'Portuguese','Antigua and Barbuda':'English','Argentina':'Spanish','Armenia':'Armenian','Australia':'English','Austria':'German','Azerbaijan':'Azerbaijani','Bahamas, The':'English','Bahrain':'Arabic','Bangladesh':'Bangla','Barbados':'English','Belarus':'Russian','Belgium':'Dutch','Belize':'English','Benin':'Fon','Bhutan':'Sharchopkha','Bolivia':'Spanish','Bosnia and Herzegovina':'Bosnian','Botswana':'Setswana','Brazil':'Portuguese','Brunei Darussalam':'Malay','Bulgaria':'Bulgarian','Burkina Faso':'Mossi','Burundi':'Kirundi','Cabo Verde':'Portuguese','Cambodia':'Khmer','Cameroon':'Cameroonian Pidgin English','Canada':'English','Central African Republic':'Sango','Chad':'Arabic','Chile':'Spanish','China':'Mandarin Chinese','Colombia':'Spanish','Comoros':'Comorian','Congo, Dem. Rep.':'French','Congo, Rep.':'French','Costa Rica':'Spanish','Cote d\'Ivoire':'Dioula','Croatia':'Croatian','Cuba':'Spanish','Cyprus':'Greek','Czechia':'Czech','Denmark':'Danish','Djibouti':'Somali','Dominican Republic':'Spanish','Ecuador':'Spanish','Egypt, Arab Rep.':'Arabic','El Salvador':'Spanish','Equatorial Guinea':'Spanish','Eritrea':'Tigrinya','Estonia':'Estonian','Eswatini':'siSwati','Ethiopia':'Oromo','Fiji':'Fijian','Finland':'Finnish','France':'French','Gabon':'French','Gambia, The':'Mandinka','Georgia':'Georgian','Germany':'German','Ghana':'Asante Twi','Greece':'Greek','Grenada':'English','Guatemala':'Spanish','Guinea':'Pular','Guinea-Bissau':'Guinea-Bissau Creole','Guyana':'English','Haiti':'Haitian Creole','Honduras':'Spanish','Hong Kong SAR, China':'Cantonese','Hungary':'Hungarian','Iceland':'Icelandic','India':'Hindi','Indonesia':'Indonesian','Iran, Islamic Rep.':'Persian','Iraq':'Arabic','Ireland':'English','Israel':'Hebrew','Italy':'Italian','Jamaica':'English','Japan':'Japanese','Jordan':'Arabic','Kazakhstan':'Kazakh','Kenya':'Swahili','Kiribati':'Gilbertese','Korea, Dem. People\'s Rep.':'Korean','Korea, Rep.':'Korean','Kosovo':'Albanian','Kuwait':'Arabic','Kyrgyz Republic':'Kyrgyz','Lao PDR':'Lao','Latvia':'Latvian','Lebanon':'Arabic','Lesotho':'Sesotho','Liberia':'English','Libya':'Arabic','Liechtenstein':'German','Lithuania':'Lithuanian','Luxembourg':'Luxembourgish','Macao SAR, China':'Cantonese','Madagascar':'Malagasy','Malawi':'Chichewa','Malaysia':'Malay','Maldives':'Dhivehi','Mali':'Bambara','Malta':'Maltese','Marshall Islands':'Marshallese','Mauritania':'Arabic','Mauritius':'Mauritian Creole','Mexico':'Spanish','Micronesia, Fed. Sts.':'English','Moldova':'Romanian','Monaco':'French','Mongolia':'Mongolian','Montenegro':'Serbian','Morocco':'Arabic','Mozambique':'Makhuwa','Myanmar':'Burmese','Namibia':'Oshiwambo','Nauru':'Nauruan','Nepal':'Nepali','Netherlands':'Dutch','New Zealand':'English','Nicaragua':'Spanish','Niger':'Hausa','Nigeria':'English','North Macedonia':'Macedonian','Norway':'Norwegian','Oman':'Arabic','Pakistan':'Punjabi','Palau':'Palauan','Panama':'Spanish','Papua New Guinea':'Tok Pisin','Paraguay':'Spanish','Peru':'Spanish','Philippines':'Tagalog','Poland':'Polish','Portugal':'Portuguese','Qatar':'Arabic','Romania':'Romanian','Russian Federation':'Russian','Rwanda':'Kinyarwanda','Samoa':'Samoan','San Marino':'Italian','Sao Tome and Principe':'Portuguese','Saudi Arabia':'Arabic','Senegal':'Wolof','Serbia':'Serbian','Seychelles':'Seychellois Creole','Sierra Leone':'Krio','Singapore':'English','Slovak Republic':'Slovak','Slovenia':'Slovene','Solomon Islands':'Pijin','Somalia':'Somali','South Africa':'Zulu','South Sudan':'Arabic','Spain':'Spanish','Sri Lanka':'Sinhala','St. Kitts and Nevis':'English','St. Lucia':'English','St. Vincent and the Grenadines':'English','Sudan':'Arabic','Suriname':'Dutch','Sweden':'Swedish','Switzerland':'German','Syrian Arab Republic':'Arabic','Taiwan, China':'Mandarin Chinese','Tajikistan':'Tajik','Tanzania':'Swahili','Thailand':'Thai','Timor-Leste':'Tetum','Togo':'Ewe','Tonga':'Tongan','Trinidad and Tobago':'English','Tunisia':'Arabic','Turkiye':'Turkish','T\u00fcrkiye':'Turkish','Turkmenistan':'Turkmen','Tuvalu':'Tuvaluan','Uganda':'English','Ukraine':'Ukrainian','United Arab Emirates':'Arabic','United Kingdom':'English','United States':'English','Uruguay':'Spanish','Uzbekistan':'Uzbek','Vanuatu':'Bislama','Venezuela, RB':'Spanish','Viet Nam':'Vietnamese','West Bank and Gaza':'Arabic','Yemen, Rep.':'Arabic','Zambia':'Bemba','Zimbabwe':'Shona'
 };
 
+const curatedFacts = {
+  'Australia': {
+    history: ['Aboriginal and Torres Strait Islander peoples have cared for the continent for tens of thousands of years, making their cultures among the world’s oldest continuing cultures.', 'Six self-governing British colonies federated on 1 January 1901 to form the Commonwealth of Australia.', 'The 1967 referendum enabled the federal government to make laws relating to Aboriginal and Torres Strait Islander peoples and include them in the census.'],
+    fun: ['Australia is the only country that is also an entire continent.', 'The Great Barrier Reef is the world’s largest coral-reef system and can be seen from space under suitable conditions.', 'Australia has more than 10,000 beaches—enough to visit a different one every day for more than 27 years.']
+  },
+  'Brazil': {
+    history: ['Portugal claimed the area of present-day Brazil in 1500, beginning more than three centuries of colonial rule.', 'Brazil declared independence from Portugal in 1822 and initially became an empire.', 'The country became a republic in 1889 after the monarchy was overthrown.'],
+    fun: ['Brazil contains most of the Amazon rainforest, the largest tropical rainforest on Earth.', 'The Amazon River basin holds the largest volume of flowing water of any river system.', 'Brazil is the only Portuguese-speaking country in the Americas.']
+  },
+  'Canada': {
+    history: ['First Nations, Inuit, and Métis peoples have diverse histories and cultures that long predate European settlement.', 'Canada was created by Confederation in 1867, initially uniting four provinces within the British Empire.', 'The Constitution Act of 1982 brought Canada’s constitution fully under Canadian control and included the Charter of Rights and Freedoms.'],
+    fun: ['Canada has the world’s longest coastline.', 'It has more lakes than any other country and contains a large share of the world’s freshwater lakes.', 'Canada spans six primary time zones.']
+  },
+  'China': {
+    history: ['The Qin dynasty first unified much of China in 221 BCE, establishing a model of centralized imperial rule.', 'The last imperial dynasty, the Qing, fell in 1911, leading to the Republic of China.', 'The People’s Republic of China was established in 1949; market-oriented reforms began in 1978.'],
+    fun: ['China is one of the world’s two most populous countries.', 'The Great Wall is a network of fortifications built and rebuilt over many centuries, not one continuous wall.', 'Giant pandas are native to China’s mountain forests.']
+  },
+  'Egypt': {
+    history: ['Ancient Egyptian civilization developed along the Nile, whose annual flooding supported agriculture for millennia.', 'Modern Egypt became formally independent from British protection in 1922, although British influence continued for decades.', 'The 1952 revolution ended the monarchy and led to the republic declared in 1953.'],
+    fun: ['The pyramids at Giza are the only surviving wonder of the ancient world.', 'The Suez Canal links the Mediterranean Sea and the Red Sea, creating a vital shipping route between Europe and Asia.', 'Most Egyptians live near the Nile even though much of the country is desert.']
+  },
+  'France': {
+    history: ['The French Revolution began in 1789 and transformed France from an absolute monarchy into a republic.', 'Napoleon Bonaparte became emperor in 1804 and his conquests reshaped much of Europe.', 'France was a founding member of the European Coal and Steel Community, a predecessor of today’s European Union.'],
+    fun: ['France is the most visited country in the world by international tourist arrivals.', 'The Louvre in Paris is the world’s most visited art museum.', 'France has 12 time zones when its overseas territories are included.']
+  },
+  'Germany': {
+    history: ['A unified German Empire was proclaimed in 1871 after Prussia defeated France.', 'After World War II, Germany was divided into West Germany and East Germany until reunification in 1990.', 'Germany helped found the European Coal and Steel Community, an early step toward European integration.'],
+    fun: ['Germany has more than 1,500 kinds of sausage traditionally associated with its regional cuisines.', 'The modern Christmas-tree tradition became widely popular from German-speaking lands.', 'The Autobahn network includes some sections without a general federal speed limit.']
+  },
+  'India': {
+    history: ['The Indus Valley Civilization was one of the world’s earliest urban civilizations, flourishing more than 4,000 years ago.', 'India gained independence from British rule in 1947 after a long movement that included mass nonviolent resistance.', 'Its constitution took effect in 1950, creating a sovereign democratic republic.'],
+    fun: ['India is the world’s most populous country.', 'It has more than 20 constitutionally recognised scheduled languages.', 'The Indian Railways network is among the largest railway systems in the world.']
+  },
+  'Indonesia': {
+    history: ['The archipelago was home to influential maritime states, including Srivijaya and Majapahit, before European colonization.', 'Indonesia declared independence from the Netherlands in 1945; Dutch recognition followed in 1949.', 'The country’s national motto, Bhinneka Tunggal Ika, means “Unity in Diversity.”'],
+    fun: ['Indonesia is the world’s largest archipelagic country, with thousands of islands.', 'Komodo dragons, the largest living lizards, are native to several Indonesian islands.', 'Indonesia lies on the Pacific Ring of Fire and has more active volcanoes than any other country.']
+  },
+  'Japan': {
+    history: ['Japan’s imperial institution is the world’s oldest continuing hereditary monarchy.', 'The Meiji Restoration of 1868 rapidly modernised Japan and ended the Tokugawa shogunate.', 'After World War II, Japan adopted a constitution in 1947 that renounced war as a sovereign right.'],
+    fun: ['Japan has one of the world’s fastest and most punctual high-speed rail networks.', 'More than two-thirds of Japan is mountainous.', 'Japan has over 6,000 islands, though four main islands hold most of its population.']
+  },
+  'Kenya': {
+    history: ['Kenya’s coast was part of Indian Ocean trading networks for centuries before British colonial rule.', 'Kenya gained independence from Britain in 1963 and became a republic in 1964.', 'The Mau Mau uprising was a major anti-colonial movement during the 1950s.'],
+    fun: ['The Great Rift Valley runs through Kenya and has helped shape its landscapes and lakes.', 'Kenya is famous for long-distance runners, especially from high-altitude regions such as the Rift Valley.', 'Nairobi National Park sits beside the capital city, with wildlife visible against the city skyline.']
+  },
+  'Mexico': {
+    history: ['Mesoamerican civilizations including the Maya and Aztec built major cities and complex societies before Spanish conquest.', 'Mexico won independence from Spain in 1821.', 'The Mexican Revolution began in 1910 and led to the Constitution of 1917.'],
+    fun: ['Mexico is home to a remarkable variety of ecosystems, from deserts to tropical forests.', 'The ancient city of Chichen Itza contains El Castillo, one of the best-known Maya monuments.', 'Chocolate’s early history is closely connected to Mesoamerica, where cacao was prepared as a drink.']
+  },
+  'New Zealand': {
+    history: ['Māori were the first people to settle Aotearoa New Zealand, arriving from Polynesia centuries before Europeans.', 'The Treaty of Waitangi was signed in 1840 between many Māori leaders and the British Crown, though its English and Māori texts differ.', 'New Zealand became the first self-governing country to grant women the vote in national elections, in 1893.'],
+    fun: ['New Zealand was one of the last major landmasses settled by humans.', 'There are no native land snakes in New Zealand.', 'The country’s national symbol, the kiwi, is a flightless bird with nostrils at the end of its long beak.']
+  },
+  'Nigeria': {
+    history: ['The area now called Nigeria included major pre-colonial states such as the Hausa city-states, the Oyo Empire, and the Benin Kingdom.', 'Britain combined the Northern and Southern Nigeria protectorates in 1914.', 'Nigeria gained independence in 1960 and became a republic in 1963.'],
+    fun: ['Nigeria is Africa’s most populous country.', 'Nollywood, Nigeria’s film industry, is one of the world’s largest by number of films produced.', 'More than 500 languages are spoken in Nigeria.']
+  },
+  'Norway': {
+    history: ['Vikings from Norway were part of the wider Norse seafaring world from roughly the eighth to eleventh centuries.', 'Norway entered a union with Sweden in 1814 and peacefully dissolved it in 1905.', 'Norway remained neutral in World War I but was occupied by Nazi Germany during World War II.'],
+    fun: ['Norway’s coastline is deeply indented by fjords carved by glaciers.', 'The midnight sun can be seen in northern Norway during part of the summer.', 'The Nobel Peace Prize is awarded in Oslo, while the other Nobel Prizes are awarded in Stockholm.']
+  },
+  'South Africa': {
+    history: ['South Africa has a deep human history, including some of the world’s oldest evidence of early human ancestors.', 'Apartheid, a system of racial segregation, was formally instituted in 1948 and dismantled in the early 1990s.', 'In 1994, South Africa held its first democratic election open to citizens of all races, making Nelson Mandela president.'],
+    fun: ['South Africa has three capital cities: Pretoria, Cape Town, and Bloemfontein.', 'It is one of only a few countries with a floral kingdom entirely within its borders—the Cape Floristic Region.', 'The country has 11 official languages.']
+  },
+  'South Korea': {
+    history: ['The Korean Peninsula was divided after World War II, with separate states established in the north and south in 1948.', 'The Korean War began in 1950 and ended with an armistice in 1953, not a peace treaty.', 'South Korea transitioned from military rule to a democratic system during the late 1980s.'],
+    fun: ['Hangul, the Korean writing system, was created in the 15th century and is designed around the shapes made by the mouth and tongue.', 'South Korea has some of the world’s fastest average internet connections.', 'Jeju Island is home to a volcanic landscape and a distinctive local culture.']
+  },
+  'Spain': {
+    history: ['Spain was shaped by Roman rule and by several centuries of Muslim-ruled Al-Andalus on much of the peninsula.', 'The union of the crowns of Castile and Aragon in the late 15th century helped form modern Spain.', 'After the death of dictator Francisco Franco in 1975, Spain transitioned to a parliamentary democracy.'],
+    fun: ['Spain has one of the world’s largest numbers of UNESCO World Heritage Sites.', 'The running of the bulls in Pamplona is part of the annual San Fermín festival.', 'Spanish is one of the world’s most widely spoken languages.']
+  },
+  'Thailand': {
+    history: ['Thailand, formerly known as Siam, is the only Southeast Asian country never formally colonised by a European power.', 'The absolute monarchy ended in 1932, when a constitutional monarchy was established.', 'Thailand’s modern capital, Bangkok, became the seat of government in the late 18th century.'],
+    fun: ['Thailand is home to the world’s largest solid-gold Buddha image, housed in Bangkok.', 'Its traditional New Year festival, Songkran, is celebrated with water splashing.', 'Thailand has hundreds of islands in both the Andaman Sea and the Gulf of Thailand.']
+  },
+  'United Kingdom': {
+    history: ['The Acts of Union of 1707 joined England and Scotland to create Great Britain; Ireland joined in 1801, forming the United Kingdom.', 'The Industrial Revolution began in Britain in the late 18th century and transformed manufacturing, transport, and urban life.', 'The British Empire once governed territories across much of the world, with decolonisation accelerating after World War II.'],
+    fun: ['The United Kingdom contains four constituent countries: England, Scotland, Wales, and Northern Ireland.', 'London’s Underground was the world’s first underground railway, opening in 1863.', 'The UK has no single written constitutional document; its constitution is formed from laws, conventions, and court judgments.']
+  },
+  'United States': {
+    history: ['The United States declared independence from Britain in 1776 and secured it after the American Revolutionary War.', 'Its Constitution was adopted in 1787 and established a federal system with separate executive, legislative, and judicial branches.', 'The Civil War of 1861–65 ended with the defeat of the Confederacy and the abolition of slavery.'],
+    fun: ['The United States has 63 national parks, ranging from Arctic Alaska to tropical Florida.', 'It spans multiple climate zones, from tropical to Arctic.', 'The Library of Congress is the largest library in the world.']
+  }
+};
+
 function displayCountryName(name) {
   const commonName = commonCountryNames[name];
   return commonName && commonName !== name ? `${name} (${commonName})` : name;
@@ -107,6 +195,15 @@ function displayCountryName(name) {
 
 function commonLanguage(card) {
   return card.language || commonLanguages[card.name] || 'No single language listed';
+}
+
+function factsFor(card) {
+  return curatedFacts[commonCountryNames[card.name] || card.name];
+}
+
+function randomFact(card, type) {
+  const facts = factsFor(card)?.[type];
+  return facts?.[Math.floor(Math.random() * facts.length)] || 'Not available';
 }
 
 function largestUrbanArea(card) {
@@ -180,16 +277,19 @@ function renderFront(card) {
 
 function renderBack(card) {
   const band = populationBand(card.population);
+  $('flashcard').classList.toggle('fact-heavy', selectedFacts.includes('history') || selectedFacts.includes('fun'));
   $('fact-list').innerHTML = selectedFacts.map(fact => {
-    if (fact === 'capital') return `<div><span>Capital City</span><strong>${card.capital}</strong></div>`;
-    if (fact === 'population') return `<div><span>Population</span><strong>${number(card.population)}<b class="population-band population-band-${band.code.toLowerCase()}" aria-label="${band.name} population band: ${band.range}">${band.code}</b></strong></div>`;
-    if (fact === 'language') return `<div><span>Common language</span><strong>${commonLanguage(card)}</strong></div>`;
-    if (fact === 'region') return `<div><span>Region</span><strong>${card.region || 'Not available'}</strong></div>`;
-    if (fact === 'area') return `<div><span>Land area</span><strong>${card.area ? `${number(card.area)} km²` : 'Not available'}</strong></div>`;
-    if (fact === 'density') return `<div><span>Population density</span><strong>${card.density ? `${decimal(card.density)} people / km²` : 'Not available'}</strong></div>`;
-    if (fact === 'largestCity') return `<div><span>Largest urban area</span><strong>${largestUrbanArea(card)}</strong></div>`;
-    if (fact === 'currency') return `<div><span>Currency</span><strong>${referenceFact(card, 'currency')}</strong></div>`;
-    return `<div><span>Government type</span><strong>${referenceFact(card, 'government')}</strong></div>`;
+    if (fact === 'capital') return `<div class="fact-${fact}"><span>Capital City</span><strong>${card.capital}</strong></div>`;
+    if (fact === 'population') return `<div class="fact-${fact}"><span>Population</span><strong>${number(card.population)}<b class="population-band population-band-${band.code.toLowerCase()}" aria-label="${band.name} population band: ${band.range}">${band.code}</b></strong></div>`;
+    if (fact === 'language') return `<div class="fact-${fact}"><span>Common language</span><strong>${commonLanguage(card)}</strong></div>`;
+    if (fact === 'region') return `<div class="fact-${fact}"><span>Region</span><strong>${card.region || 'Not available'}</strong></div>`;
+    if (fact === 'area') return `<div class="fact-${fact}"><span>Land area</span><strong>${card.area ? `${number(card.area)} km²` : 'Not available'}</strong></div>`;
+    if (fact === 'density') return `<div class="fact-${fact}"><span>Population density</span><strong>${card.density ? `${decimal(card.density)} people / km²` : 'Not available'}</strong></div>`;
+    if (fact === 'largestCity') return `<div class="fact-${fact}"><span>Largest urban area</span><strong>${largestUrbanArea(card)}</strong></div>`;
+    if (fact === 'currency') return `<div class="fact-${fact}"><span>Currency</span><strong>${referenceFact(card, 'currency')}</strong></div>`;
+    if (fact === 'history') return `<div class="fact-${fact}"><span>Historical fact</span><strong>${randomFact(card, 'history')}</strong></div>`;
+    if (fact === 'fun') return `<div class="fact-${fact}"><span>Fun fact</span><strong>${randomFact(card, 'fun')}</strong></div>`;
+    return `<div class="fact-${fact}"><span>Government type</span><strong>${referenceFact(card, 'government')}</strong></div>`;
   }).join('');
 }
 
@@ -215,6 +315,7 @@ function drawNextCard() {
 }
 
 function startSession(cards = deck, revision = false, keepPiles = false) {
+  sessionDeck = cards;
   remaining = shuffle(cards);
   sessionTotal = remaining.length;
   revisionMode = revision;
@@ -334,7 +435,9 @@ $('setup-form').addEventListener('submit', event => {
   event.preventDefault();
   selectedFacts = [...new FormData(event.currentTarget).keys()];
   $('selection-warning').classList.toggle('hidden', selectedFacts.length > 0);
-  if (selectedFacts.length) startSession();
+  const usesCuratedFacts = selectedFacts.includes('history') || selectedFacts.includes('fun');
+  const sessionDeck = usesCuratedFacts ? deck.filter(factsFor) : deck;
+  if (selectedFacts.length && sessionDeck.length) startSession(sessionDeck);
 });
 $('flashcard').addEventListener('click', () => {
   if (isAnimating) return;
@@ -353,8 +456,8 @@ $('known-list').addEventListener('click', event => {
   const button = event.target.closest('.pile-card');
   if (button) openPileCard('known', button.dataset.card);
 });
-$('restart-button').addEventListener('click', () => startSession(revisionMode ? [...remaining, currentCard].filter(Boolean) : deck, revisionMode));
+$('restart-button').addEventListener('click', () => startSession(revisionMode ? [...remaining, currentCard].filter(Boolean) : sessionDeck, revisionMode));
 $('revise-button').addEventListener('click', () => startSession(needsWork, true, true));
-$('new-session-button').addEventListener('click', () => startSession());
+$('new-session-button').addEventListener('click', () => startSession(sessionDeck));
 
 loadDeck();

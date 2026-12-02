@@ -128,6 +128,7 @@ h1, h2 {
 
 .card-stage { min-height: 350px; perspective: 1100px; }
 .flashcard { width: 100%; height: 350px; position: relative; padding: 0; border: 0; background: transparent; cursor: pointer; outline-offset: 6px; transform-style: preserve-3d; transition: transform .45s ease; }
+.flashcard.fact-heavy { height: 460px; }
 .flashcard.flipped { transform: rotateY(180deg); }
 .card-face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px; border-radius: var(--radius); backface-visibility: hidden; }
 .card-front { background: var(--panel); border: 2px solid var(--text); color: var(--text); }
@@ -140,6 +141,8 @@ h1, h2 {
 .fact-list div { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding-bottom: 12px; border-bottom: 1px solid #b5c3cf; }
 .fact-list span { color: var(--accent); font-size: .875rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
 .fact-list strong { font-size: 1.35rem; text-align: right; }
+.fact-list .fact-history, .fact-list .fact-fun { display: block; }
+.fact-list .fact-history strong, .fact-list .fact-fun strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.35; text-align: left; }
 .population-band { display: inline-grid; min-width: 2.35em; margin-left: .4rem; padding: .15em .36em; place-items: center; border-radius: 4px; color: #081017; font-size: .72em; font-weight: 700; letter-spacing: .04em; line-height: 1.1; vertical-align: middle; }
 .population-band-xs { background: #c8b8ff; }
 .population-band-s { background: #70e4cc; }
@@ -185,6 +188,7 @@ h1, h2 {
   .coming-soon { min-height: 108px; }
   .study-screen { padding-top: 36px; }
   .card-stage, .flashcard { height: 320px; min-height: 320px; }
+  .card-stage:has(.fact-heavy), .flashcard.fact-heavy { height: 440px; min-height: 440px; }
   .card-face { padding: 24px; }
   .fact-list strong { font-size: 1.18rem; }
   .answer-controls > div { display: grid; grid-template-columns: 1fr 1fr; }
