@@ -494,19 +494,23 @@ function renderResults() {
 
 async function loadDeck() {
   try {
-    const [countriesResponse, populationResponse, areaResponse, densityResponse] = await Promise.all([
+    const [countriesResponse, populationResponse] = await Promise.all([
       fetch('https://api.worldbank.org/v2/country?format=json&per_page=400'),
-      fetch('https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=400&MRV=1'),
-      fetch('https://api.worldbank.org/v2/country/all/indicator/AG.LND.TOTL.K2?format=json&per_page=400&MRV=1'),
-      fetch('https://api.worldbank.org/v2/country/all/indicator/EN.POP.DNST?format=json&per_page=400&MRV=1')
+      fetch('https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=400&MRV=1')
     ]);
-    const [countriesData, populationData, areaData, densityData] = await Promise.all([countriesResponse.json(), populationResponse.json(), areaResponse.json(), densityResponse.json()]);
-    if (!Array.isArray(countriesData) || !Array.isArray(populationData) || !Array.isArray(areaData) || !Array.isArray(densityData)) throw new Error('Invalid API response');
+    const [countriesData, populationData] = await Promise.all([countriesResponse.json(), populationResponse.json()]);
+    if (!Array.isArray(countriesData) || !Array.isArray(populationData)) throw new Error('Invalid API response');
     const populations = new Map(populationData[1].filter(row => row.countryiso3code && row.value).map(row => [row.countryiso3code, { value: row.value, year: row.date }]));
-    const areas = new Map(areaData[1].filter(row => row.countryiso3code && row.value).map(row => [row.countryiso3code, row.value]));
-    const densities = new Map(densityData[1].filter(row => row.countryiso3code && row.value).map(row => [row.countryiso3code, row.value]));
-    const freshDeck = countriesData[1].filter(country => country.region?.id !== 'NA' && country.capitalCity && populations.has(country.id)).map(country => ({ id: country.id, name: country.name, capital: country.capitalCity, population: populations.get(country.id).value, year: populations.get(country.id).year, region: country.region.value, area: areas.get(country.id), density: densities.get(country.id) }));
+    const freshDeck = countriesData[1].filter(country => country.region?.id !== 'NA' && country.capitalCity && populations.has(country.id)).map(country => ({ id: country.id, name: country.name, capital: country.capitalCity, population: populations.get(country.id).value, year: populations.get(country.id).year, region: country.region.value }));
     if (freshDeck.length > 100) deck = freshDeck;
+    void Promise.allSettled([
+      fetch('https://api.worldbank.org/v2/country/all/indicator/AG.LND.TOTL.K2?format=json&per_page=400&MRV=1').then(response => response.json()),
+      fetch('https://api.worldbank.org/v2/country/all/indicator/EN.POP.DNST?format=json&per_page=400&MRV=1').then(response => response.json())
+    ]).then(([areaResult, densityResult]) => {
+      const areas = areaResult.status === 'fulfilled' && Array.isArray(areaResult.value) ? new Map(areaResult.value[1].filter(row => row.countryiso3code && row.value).map(row => [row.countryiso3code, row.value])) : new Map();
+      const densities = densityResult.status === 'fulfilled' && Array.isArray(densityResult.value) ? new Map(densityResult.value[1].filter(row => row.countryiso3code && row.value).map(row => [row.countryiso3code, row.value])) : new Map();
+      deck = deck.map(card => ({ ...card, area: areas.get(card.id) || card.area, density: densities.get(card.id) || card.density }));
+    });
   } catch (_) { /* The offline starter deck remains available. */ }
   try {
     const query = `SELECT ?iso3 ?currencyLabel ?governmentLabel WHERE {
