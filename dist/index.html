@@ -37,11 +37,13 @@
             <div class="eyebrow">Countries deck</div>
             <h1 id="setup-title">Customise</h1>
           </div>
-          <form id="setup-form" class="fact-picker">
-            <label class="fact-option"><input type="checkbox" name="capital" checked /><span class="checkbox"></span><span><strong>Capital City</strong></span></label>
-            <label class="fact-option"><input type="checkbox" name="population" checked /><span class="checkbox"></span><span><strong>Population</strong></span></label>
+          <form id="setup-form" class="setup-form">
+            <div class="fact-picker">
+              <label class="fact-option"><input type="checkbox" name="capital" checked /><span class="checkbox"></span><span><strong>Capital City</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="population" checked /><span class="checkbox"></span><span><strong>Population</strong></span></label>
+            </div>
             <p id="selection-warning" class="warning hidden">Choose at least one fact to begin.</p>
-            <button class="primary-button" type="submit">Start studying <span id="setup-total">countries</span></button>
+            <button class="primary-button" type="submit">BEGIN STUDYING</button>
           </form>
         </div>
       </section>
@@ -49,15 +51,26 @@
       <section id="study-screen" class="screen study-screen hidden" aria-live="polite">
         <div class="study-topbar"><button class="exit-button" data-go="setup" type="button">Exit session</button><span id="progress-label">1 / 1</span><button id="restart-button" class="text-button" type="button">Restart</button></div>
         <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
-        <div class="study-heading"><div><span id="study-mode" class="eyebrow">Countries</span><h2 id="study-title">Name the facts</h2></div><span id="revision-badge" class="revision-badge hidden">Revision round</span></div>
+        <div class="study-heading"><span id="study-mode" class="eyebrow">Countries</span><span id="revision-badge" class="revision-badge hidden">Revision round</span></div>
         <div class="card-stage">
           <button id="flashcard" class="flashcard" type="button" aria-label="Flip flashcard">
             <span class="card-face card-front"><span class="card-kicker">Country</span><strong id="country-name">Australia</strong><span class="flip-hint">Tap to reveal</span></span>
             <span class="card-face card-back"><span class="card-kicker">Answer</span><span id="fact-list" class="fact-list"></span><span class="flip-hint">Tap to see question</span></span>
           </button>
         </div>
-        <div id="answer-controls" class="answer-controls hidden"><p>How did that feel?</p><div><button id="needs-work" class="secondary-button" type="button">Needs work</button><button id="correct" class="correct-button" type="button">✓ I knew it</button></div></div>
-        <p id="flip-instruction" class="flip-instruction">Think of the answer, then flip the card.</p>
+        <div id="answer-controls" class="answer-controls hidden"><div><button id="needs-work" class="secondary-button" type="button">Needs work</button><button id="correct" class="correct-button" type="button">✓ I knew it</button></div></div>
+        <section class="session-piles" aria-label="Study piles">
+          <div class="study-pile">
+            <div class="pile-heading"><span>Needs work</span><strong id="needs-work-count">0</strong></div>
+            <ul id="needs-work-list" class="pile-list"><li>Cards you mark for review appear here.</li></ul>
+            <button id="review-needs-work" class="pile-button" type="button" disabled>Review this pile next</button>
+          </div>
+          <div class="study-pile">
+            <div class="pile-heading"><span>I knew it</span><strong id="known-count-live">0</strong></div>
+            <ul id="known-list" class="pile-list"><li>Cards you know appear here.</li></ul>
+            <button id="review-known" class="pile-button" type="button" disabled>Review this pile next</button>
+          </div>
+        </section>
       </section>
 
       <section id="results-screen" class="screen results-screen hidden">
