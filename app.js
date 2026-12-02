@@ -33,6 +33,20 @@ let revisionMode = false;
 let isFlipped = false;
 let isAnimating = false;
 let medianPopulation = 11_000_000;
+const governmentDeck = [
+  ['Absolute monarchy',['A monarch holds most governing authority.','Political power is not primarily derived from elections.','Royal decree can be a major source of law.']],
+  ['Constitutional monarchy',['A monarch is head of state within constitutional limits.','Elected institutions exercise most day-to-day political power.','The monarch’s role is usually ceremonial or reserve-based.']],
+  ['Parliamentary republic',['A president is head of state and a prime minister leads government.','The government depends on parliament’s confidence.','Executive and legislature are closely connected.']],
+  ['Presidential republic',['A separately elected president is head of state and government.','The executive has a fixed electoral mandate.','Legislative and executive branches are institutionally separate.']],
+  ['Semi-presidential republic',['A president and prime minister share executive responsibilities.','The prime minister normally needs parliamentary support.','The balance of power varies with election results.']],
+  ['Federal republic',['Power is shared between national and regional governments.','Regional units have protected authority.','A constitution defines the division of powers.']],
+  ['Parliamentary constitutional monarchy',['A monarch is head of state under a constitution.','A prime minister governs with parliamentary confidence.','Parliament is the central elected law-making body.']],
+  ['Single-party state',['One party has a legally dominant role.','Political competition is restricted or tightly managed.','State institutions and the ruling party are closely linked.']],
+  ['Theocratic republic',['Religious principles strongly shape state law.','Religious authorities may hold formal political powers.','Elected institutions can operate alongside religious oversight.']],
+  ['Military regime',['Military leaders exercise decisive political authority.','Civilian institutions are suspended or subordinated.','Power may be described as temporary, though duration varies.']],
+  ['Federal parliamentary republic',['Power is shared between national and regional governments.','A prime minister leads a government responsible to parliament.','A president is usually a separate head of state.']],
+  ['Direct democracy',['Citizens vote directly on some laws or constitutional questions.','Referendums and initiatives supplement representation.','Elected representatives still commonly handle daily governance.']]
+].map(([name, characteristics]) => ({ name, characteristics, deckName: 'Systems of Government' }));
 
 const fallbackReferenceFacts = {
   'Australia': { currency: 'Australian dollar', government: 'Federal parliamentary constitutional monarchy' },
@@ -374,10 +388,17 @@ function updateStudyStatus() {
 }
 
 function renderFront(card) {
-  $('country-name').textContent = displayCountryName(card.name);
+  $('card-kicker').textContent = card.characteristics ? 'Government system' : 'Country';
+  $('country-name').textContent = card.characteristics ? card.name : displayCountryName(card.name);
 }
 
 function renderBack(card) {
+  if (card.characteristics) {
+    $('flashcard').classList.add('fact-heavy');
+    $('fact-list').innerHTML = '<div class="fact-government"><span>Main characteristics</span><strong>' + card.characteristics.join('<br>') + '</strong></div>';
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
+    return;
+  }
   const band = populationBand(card.population);
   $('flashcard').classList.toggle('fact-heavy', selectedFacts.includes('history') || selectedFacts.includes('empires') || selectedFacts.includes('fun'));
   $('fact-list').innerHTML = selectedFacts.map(fact => {
@@ -444,7 +465,7 @@ function startSession(cards = deck, revision = false, keepPiles = false) {
     needsWork = [];
   }
   $('revision-badge').classList.toggle('hidden', !revision);
-  $('study-mode').textContent = revision ? 'Revision round' : 'Countries';
+  $('study-mode').textContent = revision ? 'Revision round' : (cards[0]?.deckName || 'Countries');
   renderPiles();
   show('study');
   drawNextCard();
@@ -551,6 +572,10 @@ async function loadDeck() {
 }
 
 $('countries-deck').addEventListener('click', () => show('setup'));
+$('governments-deck').addEventListener('click', () => {
+  selectedFacts = [];
+  startSession(governmentDeck);
+});
 document.querySelectorAll('[data-go]').forEach(element => element.addEventListener('click', () => show(element.dataset.go)));
 $('setup-form').addEventListener('submit', async event => {
   event.preventDefault();
