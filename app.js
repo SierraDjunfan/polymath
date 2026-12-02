@@ -891,6 +891,13 @@ async function loadDeck() {
     const populations = new Map(populationData[1].filter(row => row.countryiso3code && row.value).map(row => [row.countryiso3code, { value: row.value, year: row.date }]));
     const freshDeck = countriesData[1].filter(country => country.region?.id !== 'NA' && country.capitalCity && populations.has(country.id)).map(country => ({ id: country.id, name: country.name, capital: country.capitalCity, population: populations.get(country.id).value, year: populations.get(country.id).year, region: country.region.value }));
     if (freshDeck.length > 100) deck = freshDeck;
+    try {
+      const geographyResponse = await fetch('https://restcountries.com/v3.1/all?fields=cca3,subregion,region');
+      if (!geographyResponse.ok) throw new Error('Geographic region request failed');
+      const geographyData = await geographyResponse.json();
+      const regionsByCode = new Map(geographyData.filter(country => country.cca3).map(country => [country.cca3, country.subregion || country.region]));
+      deck = deck.map(card => ({ ...card, region: regionsByCode.get(card.id) || card.region }));
+    } catch (_) { /* The broad World Bank region remains as a fallback. */ }
     const [areaResult, densityResult] = await Promise.allSettled([
       fetch('https://api.worldbank.org/v2/country/all/indicator/AG.LND.TOTL.K2?format=json&per_page=400&MRV=1').then(response => response.json()),
       fetch('https://api.worldbank.org/v2/country/all/indicator/EN.POP.DNST?format=json&per_page=400&MRV=1').then(response => response.json())
