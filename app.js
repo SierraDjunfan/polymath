@@ -116,6 +116,16 @@ const commonLanguages = {
 };
 
 const curatedFacts = {
+  'Benin': { history: ['The Kingdom of Dahomey was a powerful state in the region.', 'France colonised the territory in the 19th century.', 'Benin gained independence in 1960.'], fun: ['Benin is widely associated with the origins of Vodun traditions.', 'Its coast faces the Gulf of Guinea.', 'The Royal Palaces of Abomey are a UNESCO World Heritage Site.'] },
+  'Burkina Faso': { history: ['Mossi kingdoms shaped the region for centuries.', 'France ruled the territory as Upper Volta.', 'Burkina Faso gained independence in 1960.'], fun: ['Its name means “Land of Upright People.”', 'Ouagadougou hosts a major African film festival.', 'The country lies in the Sahel region.'] },
+  'Cameroon': { history: ['Cameroon was a German colony before being divided between France and Britain after World War I.', 'French Cameroon became independent in 1960.', 'British Southern Cameroons joined the new state in 1961.'], fun: ['Cameroon is often called “Africa in miniature” for its varied landscapes.', 'It has rainforest, savanna, mountains, and coastline.', 'Mount Cameroon is one of Africa’s highest volcanoes.'] },
+  'Chad': { history: ['The Kanem-Bornu Empire was a major regional power around Lake Chad.', 'France colonised Chad in the early 20th century.', 'Chad became independent in 1960.'], fun: ['Lake Chad has supported communities for centuries.', 'The Sahara covers much of northern Chad.', 'The Ennedi Plateau has striking sandstone formations.'] },
+  'Democratic Republic of the Congo': { history: ['The Kongo Kingdom and other states flourished before European colonisation.', 'King Leopold II controlled the Congo Free State as his personal possession.', 'The country gained independence from Belgium in 1960.'], fun: ['The Congo River is one of the world’s deepest rivers.', 'The country contains much of the Congo Basin rainforest.', 'It is home to bonobos, one of humanity’s closest living relatives.'] },
+  'Republic of the Congo': { history: ['The region was linked to the Kongo Kingdom before French colonisation.', 'It became independent from France in 1960.', 'The country was known as Congo-Brazzaville after its capital.'], fun: ['Much of the country is covered by tropical rainforest.', 'Brazzaville sits opposite Kinshasa across the Congo River.', 'The two capitals are among the world’s closest capital-city pairs.'] },
+  'Gabon': { history: ['Gabon was colonised by France in the 19th century.', 'It became independent in 1960.', 'Oil has been central to its modern economy.'], fun: ['Gabon protects large areas of rainforest in national parks.', 'It lies on the equator.', 'Loango National Park is known for coastal wildlife.'] },
+  'Guinea': { history: ['Guinea included parts of the Mali Empire and later regional states.', 'France colonised Guinea in the 19th century.', 'Guinea voted for immediate independence from France in 1958.'], fun: ['The Niger, Senegal, and Gambia rivers rise in Guinea’s highlands.', 'Mount Nimba is a biodiversity hotspot.', 'Guinea has major bauxite reserves.'] },
+  'Madagascar': { history: ['The Kingdom of Madagascar unified much of the island in the 19th century.', 'France annexed Madagascar in 1896.', 'Madagascar gained independence in 1960.'], fun: ['Most of Madagascar’s wildlife is found nowhere else.', 'Lemurs are native only to Madagascar.', 'The island is the world’s fourth largest.'] },
+  'Malawi': { history: ['The Maravi Empire gave Malawi its name.', 'Britain ruled the territory as Nyasaland.', 'Malawi became independent in 1964.'], fun: ['Lake Malawi contains an extraordinary diversity of fish.', 'The country is called the “Warm Heart of Africa.”', 'It is a long, narrow country centred on a great lake.'] },
   'Afghanistan': { history: ['Afghanistan sat on routes linking Central, South, and West Asia.', 'It was contested by British and Russian imperial interests in the 19th century.', 'Decades of conflict followed the Soviet invasion of 1979.'], fun: ['The Hindu Kush mountains cross much of the country.', 'Lapis lazuli has been mined there for thousands of years.', 'The ancient city of Herat was a major Silk Road centre.'] },
   'Bangladesh': { history: ['Bengal was a major cultural and commercial region under several empires.', 'East Pakistan became independent as Bangladesh in 1971.', 'Language activism was central to the Bengali nationalist movement.'], fun: ['Bangladesh lies on the vast Ganges-Brahmaputra delta.', 'The Sundarbans mangrove forest is home to Bengal tigers.', 'It has one of the world’s largest river networks.'] },
   'Bhutan': { history: ['Bhutan developed as a Himalayan Buddhist kingdom in the 17th century.', 'It maintained independence while neighbouring powers expanded.', 'Bhutan transitioned to constitutional monarchy in 2008.'], fun: ['Bhutan measures Gross National Happiness alongside economic indicators.', 'Much of the country is mountainous and forested.', 'The takin is Bhutan’s unusual national animal.'] },
@@ -321,6 +331,16 @@ const curatedFacts = {
 };
 
 const majorHistoricalEmpires = {
+  'Benin':'Kingdom of Dahomey; Oyo Empire influence; French colonial empire',
+  'Burkina Faso':'Mossi kingdoms; Mali Empire influence; French colonial empire',
+  'Cameroon':'German colonial empire; French colonial empire; British Empire mandate',
+  'Chad':'Kanem-Bornu Empire; Wadai Empire; French colonial empire',
+  'Democratic Republic of the Congo':'Kingdom of Kongo; Luba Empire; Belgian colonial empire',
+  'Republic of the Congo':'Kingdom of Kongo; French colonial empire',
+  'Gabon':'French colonial empire',
+  'Guinea':'Mali Empire; Songhai Empire; French colonial empire',
+  'Madagascar':'Merina Kingdom; French colonial empire',
+  'Malawi':'Maravi Empire; British Empire protectorate',
   'Afghanistan':'Achaemenid Persian Empire; Macedonian Empire; Kushan Empire; Mongol Empire; British Empire influence',
   'Bangladesh':'Maurya Empire; Gupta Empire; Mughal Empire; British Empire; Pakistan',
   'Bhutan':'Tibetan Empire influence; Bhutanese Kingdom; British Empire influence',
