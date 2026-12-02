@@ -116,6 +116,16 @@ const commonLanguages = {
 };
 
 const curatedFacts = {
+  'Belize': { history: ['Maya civilisation flourished in the region before European colonisation.', 'Britain ruled the territory as British Honduras.', 'Belize became independent in 1981.'], fun: ['Belize has the world’s second-largest barrier reef system.', 'English is its official language.', 'The Great Blue Hole is a famous marine sinkhole.'] },
+  'Costa Rica': { history: ['Costa Rica was part of the Spanish colonial Captaincy General of Guatemala.', 'It became independent from Spain in 1821.', 'Costa Rica abolished its army in 1948.'], fun: ['Costa Rica protects a large share of its land for conservation.', 'It has coastlines on both the Pacific and Caribbean.', 'The phrase pura vida is a well-known national expression.'] },
+  'Cuba': { history: ['Cuba was a Spanish colony until the end of the Spanish-American War in 1898.', 'The Cuban Revolution brought Fidel Castro to power in 1959.', 'Cuba became a one-party socialist state after the revolution.'], fun: ['Cuba is the Caribbean’s largest island nation.', 'Classic American cars are a familiar sight in Havana.', 'Cuban music has influenced styles around the world.'] },
+  'Dominican Republic': { history: ['The island of Hispaniola was home to Taíno peoples before European colonisation.', 'Santo Domingo was the first permanent European settlement in the Americas.', 'The Dominican Republic became independent from Haiti in 1844.'], fun: ['It shares Hispaniola with Haiti.', 'The country has Caribbean beaches and high mountain ranges.', 'Baseball is its most popular sport.'] },
+  'El Salvador': { history: ['The region was home to Maya and Pipil peoples before Spanish conquest.', 'El Salvador became independent from Spain in 1821.', 'A civil war lasted from 1979 to 1992.'], fun: ['El Salvador is Central America’s smallest country by area.', 'It is known as the Land of Volcanoes.', 'Pupusas are a signature national food.'] },
+  'Guatemala': { history: ['Guatemala was a major centre of Maya civilisation.', 'It became independent from Spain in 1821.', 'A long civil war ended with peace accords in 1996.'], fun: ['Tikal is one of the largest Maya archaeological sites.', 'Guatemala has more than 30 volcanoes.', 'Its national bird is the resplendent quetzal.'] },
+  'Haiti': { history: ['Haiti was the French colony of Saint-Domingue, built on enslaved labour.', 'The Haitian Revolution led to independence in 1804.', 'Haiti became the world’s first independent Black republic.'], fun: ['Haiti shares Hispaniola with the Dominican Republic.', 'Haitian Creole is one of its official languages.', 'Its art and music have distinctive global influence.'] },
+  'Honduras': { history: ['Maya civilisation flourished in western Honduras, including Copán.', 'Honduras became independent from Spain in 1821.', 'It was part of the Federal Republic of Central America.'], fun: ['The Copán ruins are a major Maya site.', 'Honduras has Caribbean coast and Bay Islands.', 'The scarlet macaw is its national bird.'] },
+  'Nicaragua': { history: ['Indigenous peoples lived around Nicaragua’s lakes and Pacific coast before Spanish rule.', 'Nicaragua became independent from Spain in 1821.', 'The Sandinista Revolution overthrew the Somoza dictatorship in 1979.'], fun: ['Lake Nicaragua contains freshwater sharks.', 'The country has many volcanoes and large lakes.', 'Granada is one of the Americas’ oldest colonial cities.'] },
+  'Panama': { history: ['Panama was part of the Spanish Empire and later Gran Colombia.', 'Panama separated from Colombia in 1903.', 'Control of the Panama Canal transferred to Panama in 1999.'], fun: ['The Panama Canal connects the Atlantic and Pacific oceans.', 'Panama has coastlines on both oceans.', 'The country is a major bridge for wildlife between North and South America.'] },
   'Argentina': { history: ['Argentina declared independence from Spain in 1816.', 'It experienced major immigration from Europe in the late 19th and early 20th centuries.', 'Military rule ended and democracy returned in 1983.'], fun: ['Argentina is home to both the Andes and the Pampas grasslands.', 'Tango developed in the Río de la Plata region.', 'Aconcagua is the highest mountain outside Asia.'] },
   'Bolivia': { history: ['Bolivia was part of the Inca Empire before Spanish rule.', 'It gained independence from Spain in 1825.', 'It became a plurinational state under its 2009 constitution.'], fun: ['Bolivia has two capitals: Sucre and La Paz.', 'Salar de Uyuni is the world’s largest salt flat.', 'Lake Titicaca is among the world’s highest navigable lakes.'] },
   'Chile': { history: ['Chile declared independence from Spain in 1818.', 'A military dictatorship ruled from 1973 to 1990.', 'Chile returned to elected civilian government in 1990.'], fun: ['Chile is one of the world’s longest north-to-south countries.', 'The Atacama is among the driest places on Earth.', 'Easter Island is part of Chile.'] },
@@ -301,6 +311,16 @@ const curatedFacts = {
 };
 
 const majorHistoricalEmpires = {
+  'Belize':'Maya city-states; Spanish Empire claim; British Empire',
+  'Costa Rica':'Spanish Empire; Federal Republic of Central America',
+  'Cuba':'Spanish Empire; United States occupation',
+  'Dominican Republic':'Taíno chiefdoms; Spanish Empire; Haitian rule',
+  'El Salvador':'Maya civilisation; Spanish Empire; Federal Republic of Central America',
+  'Guatemala':'Maya city-states; Spanish Empire; Federal Republic of Central America',
+  'Haiti':'Taíno chiefdoms; Spanish Empire; French colonial empire',
+  'Honduras':'Maya city-states; Spanish Empire; Federal Republic of Central America',
+  'Nicaragua':'Spanish Empire; Federal Republic of Central America',
+  'Panama':'Spanish Empire; Gran Colombia; United States Canal Zone',
   'Argentina':'Inca Empire (northwest); Spanish Empire; Viceroyalty of the Río de la Plata',
   'Bolivia':'Tiwanaku state; Inca Empire; Spanish Empire',
   'Chile':'Inca Empire (north); Spanish Empire',
