@@ -534,10 +534,11 @@ async function loadDeck() {
 
 $('countries-deck').addEventListener('click', () => show('setup'));
 document.querySelectorAll('[data-go]').forEach(element => element.addEventListener('click', () => show(element.dataset.go)));
-$('setup-form').addEventListener('submit', event => {
+$('setup-form').addEventListener('submit', async event => {
   event.preventDefault();
   selectedFacts = [...new FormData(event.currentTarget).keys()];
   $('selection-warning').classList.toggle('hidden', selectedFacts.length > 0);
+  await deckLoaded;
   const usesCuratedFacts = selectedFacts.includes('history') || selectedFacts.includes('empires') || selectedFacts.includes('fun');
   const sessionDeck = usesCuratedFacts ? deck.filter(factsFor) : deck;
   if (selectedFacts.length && sessionDeck.length) startSession(sessionDeck);
@@ -563,4 +564,4 @@ $('restart-button').addEventListener('click', () => startSession(revisionMode ? 
 $('revise-button').addEventListener('click', () => startSession(needsWork, true, true));
 $('new-session-button').addEventListener('click', () => startSession(sessionDeck));
 
-loadDeck();
+const deckLoaded = loadDeck();
