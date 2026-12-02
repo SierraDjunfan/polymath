@@ -1,0 +1,5 @@
+# Local configuration for the separate private Site preview
+.openai/
+
+# Packaging output
+*.tar.gz
