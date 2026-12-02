@@ -3,3 +3,10 @@
 
 # Packaging output
 *.tar.gz
+
+# Editor and operating-system metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
