@@ -3,20 +3,23 @@ const fallbackDeck = [
 ].map(([name, capital, population, year]) => ({ name, capital, population, year }));
 
 let deck = fallbackDeck;
-let queue = [];
-let index = 0;
-let selectedFacts = ['capital', 'population'];
-let needsWork = [];
+let remaining = [];
 let knownCards = [];
-let reviewQueued = new Set();
-let isFlipped = false;
+let needsWork = [];
+let currentCard = null;
+let heldDeckCard = null;
+let reviewingPile = false;
+let selectedFacts = ['capital', 'population'];
+let sessionTotal = 0;
 let revisionMode = false;
+let isFlipped = false;
+let isAnimating = false;
 
 const $ = id => document.getElementById(id);
 const screens = ['library', 'setup', 'study', 'results'];
 const shuffle = items => [...items].sort(() => Math.random() - .5);
 const number = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(value);
-const sameCard = (a, b) => a.name === b.name;
+const sameCard = (first, second) => first.name === second.name;
 
 function show(name) {
   screens.forEach(screen => $(`${screen}-screen`).classList.toggle('hidden', screen !== name));
@@ -28,11 +31,10 @@ function removeCard(list, card) {
   if (cardIndex !== -1) list.splice(cardIndex, 1);
 }
 
-function recordOutcome(card, outcome) {
-  removeCard(needsWork, card);
+function moveToPile(card, pile) {
   removeCard(knownCards, card);
-  if (outcome === 'needs') needsWork.push(card);
-  else knownCards.push(card);
+  removeCard(needsWork, card);
+  pile.push(card);
 }
 
 function renderPile(kind) {
@@ -40,14 +42,11 @@ function renderPile(kind) {
   const cards = isNeeds ? needsWork : knownCards;
   const list = $(`${isNeeds ? 'needs-work' : 'known'}-list`);
   const count = $(`${isNeeds ? 'needs-work-count' : 'known-count-live'}`);
-  const button = $(`review-${isNeeds ? 'needs-work' : 'known'}`);
-  const available = cards.filter(card => !reviewQueued.has(card.name));
+  const emptyMessage = isNeeds ? 'Cards you mark for review appear here.' : 'Cards you know appear here.';
   count.textContent = cards.length;
   list.innerHTML = cards.length
-    ? cards.map(card => `<li>${card.name}</li>`).join('')
-    : `<li>${isNeeds ? 'Cards you mark for review appear here.' : 'Cards you know appear here.'}</li>`;
-  button.disabled = available.length === 0;
-  button.textContent = available.length ? `Review ${available.length} card${available.length === 1 ? '' : 's'} next` : 'Review this pile next';
+    ? cards.map(card => `<li><button type="button" class="pile-card" data-pile="${kind}" data-card="${card.name}">${card.name}</button></li>`).join('')
+    : `<li>${emptyMessage}</li>`;
 }
 
 function renderPiles() {
@@ -55,73 +54,81 @@ function renderPiles() {
   renderPile('known');
 }
 
-function queuePileReview(kind) {
-  const cards = (kind === 'needs' ? needsWork : knownCards)
-    .filter(card => !reviewQueued.has(card.name) && !sameCard(card, queue[index]));
-  if (!cards.length) return;
-  const reviewCards = shuffle(cards);
-  reviewCards.forEach(card => reviewQueued.add(card.name));
-  queue.splice(index + 1, 0, ...reviewCards);
-  renderPiles();
-}
-
-async function loadDeck() {
-  try {
-    const [countriesResponse, populationResponse] = await Promise.all([
-      fetch('https://api.worldbank.org/v2/country?format=json&per_page=400'),
-      fetch('https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=400&MRV=1')
-    ]);
-    const [countriesData, populationData] = await Promise.all([countriesResponse.json(), populationResponse.json()]);
-    if (!Array.isArray(countriesData) || !Array.isArray(populationData)) throw new Error('Invalid API response');
-    const populations = new Map(populationData[1].filter(row => row.countryiso3code && row.value).map(row => [row.countryiso3code, { value: row.value, year: row.date }]));
-    const freshDeck = countriesData[1]
-      .filter(country => country.region?.id !== 'NA' && country.capitalCity && populations.has(country.id))
-      .map(country => ({ name: country.name, capital: country.capitalCity, population: populations.get(country.id).value, year: populations.get(country.id).year }));
-    if (freshDeck.length > 100) deck = freshDeck;
-  } catch (_) { /* The offline starter deck remains available. */ }
-  $('country-count').textContent = `${deck.length} countries`;
-}
-
-function startSession(cards = deck, revision = false, keepPiles = false) {
-  queue = shuffle(cards);
-  index = 0;
-  reviewQueued = new Set();
-  revisionMode = revision;
-  if (!keepPiles) {
-    needsWork = [];
-    knownCards = [];
-  }
-  $('revision-badge').classList.toggle('hidden', !revision);
-  $('study-mode').textContent = revision ? 'Revision round' : 'Countries';
-  renderPiles();
-  show('study');
-  renderCard();
+function updateStudyStatus() {
+  const viewed = sessionTotal - remaining.length;
+  $('progress-label').textContent = `${Math.max(viewed, 1)} / ${sessionTotal}`;
+  $('progress-bar').style.width = `${sessionTotal ? (viewed / sessionTotal) * 100 : 0}%`;
+  $('reviewing-badge').classList.toggle('hidden', !reviewingPile);
+  $('resume-deck').classList.toggle('hidden', !reviewingPile);
 }
 
 function renderCard() {
-  if (index >= queue.length) {
+  if (!currentCard) {
     renderResults();
     return;
   }
   isFlipped = false;
   $('flashcard').classList.remove('flipped');
   $('answer-controls').classList.add('hidden');
-  const card = queue[index];
-  $('country-name').textContent = card.name;
+  $('country-name').textContent = currentCard.name;
   $('fact-list').innerHTML = selectedFacts.map(fact => fact === 'capital'
-    ? `<div><span>Capital City</span><strong>${card.capital}</strong></div>`
-    : `<div><span>Population</span><strong>${number(card.population)} <small>(${card.year})</small></strong></div>`).join('');
-  $('progress-label').textContent = `${index + 1} / ${queue.length}`;
-  $('progress-bar').style.width = `${(index / queue.length) * 100}%`;
+    ? `<div><span>Capital City</span><strong>${currentCard.capital}</strong></div>`
+    : `<div><span>Population</span><strong>${number(currentCard.population)} <small>(${currentCard.year})</small></strong></div>`).join('');
+  updateStudyStatus();
 }
 
-function mark(outcome) {
-  if (!isFlipped) return;
-  const card = queue[index];
-  recordOutcome(card, outcome);
-  reviewQueued.delete(card.name);
-  index += 1;
+function drawNextCard() {
+  currentCard = remaining.shift() || null;
+  renderCard();
+}
+
+function startSession(cards = deck, revision = false, keepPiles = false) {
+  remaining = shuffle(cards);
+  sessionTotal = remaining.length;
+  revisionMode = revision;
+  reviewingPile = false;
+  heldDeckCard = null;
+  if (!keepPiles) {
+    knownCards = [];
+    needsWork = [];
+  }
+  $('revision-badge').classList.toggle('hidden', !revision);
+  $('study-mode').textContent = revision ? 'Revision round' : 'Countries';
   renderPiles();
+  show('study');
+  drawNextCard();
+}
+
+function finishCurrentCard(outcome) {
+  if (!isFlipped || isAnimating) return;
+  isAnimating = true;
+  $('answer-controls').classList.add('hidden');
+  $('flashcard').classList.remove('flipped');
+
+  window.setTimeout(() => {
+    moveToPile(currentCard, outcome === 'needs' ? needsWork : knownCards);
+    renderPiles();
+    if (reviewingPile) resumeDeck();
+    else drawNextCard();
+    isAnimating = false;
+  }, 460);
+}
+
+function openPileCard(kind, name) {
+  if (isAnimating) return;
+  const pile = kind === 'needs' ? needsWork : knownCards;
+  const card = pile.find(item => item.name === name);
+  if (!card) return;
+  if (!reviewingPile) heldDeckCard = currentCard;
+  currentCard = card;
+  reviewingPile = true;
+  renderCard();
+}
+
+function resumeDeck() {
+  reviewingPile = false;
+  currentCard = heldDeckCard;
+  heldDeckCard = null;
   renderCard();
 }
 
@@ -136,6 +143,21 @@ function renderResults() {
   show('results');
 }
 
+async function loadDeck() {
+  try {
+    const [countriesResponse, populationResponse] = await Promise.all([
+      fetch('https://api.worldbank.org/v2/country?format=json&per_page=400'),
+      fetch('https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=400&MRV=1')
+    ]);
+    const [countriesData, populationData] = await Promise.all([countriesResponse.json(), populationResponse.json()]);
+    if (!Array.isArray(countriesData) || !Array.isArray(populationData)) throw new Error('Invalid API response');
+    const populations = new Map(populationData[1].filter(row => row.countryiso3code && row.value).map(row => [row.countryiso3code, { value: row.value, year: row.date }]));
+    const freshDeck = countriesData[1].filter(country => country.region?.id !== 'NA' && country.capitalCity && populations.has(country.id)).map(country => ({ name: country.name, capital: country.capitalCity, population: populations.get(country.id).value, year: populations.get(country.id).year }));
+    if (freshDeck.length > 100) deck = freshDeck;
+  } catch (_) { /* The offline starter deck remains available. */ }
+  $('country-count').textContent = `${deck.length} countries`;
+}
+
 $('countries-deck').addEventListener('click', () => show('setup'));
 document.querySelectorAll('[data-go]').forEach(element => element.addEventListener('click', () => show(element.dataset.go)));
 $('setup-form').addEventListener('submit', event => {
@@ -145,15 +167,23 @@ $('setup-form').addEventListener('submit', event => {
   if (selectedFacts.length) startSession();
 });
 $('flashcard').addEventListener('click', () => {
+  if (isAnimating) return;
   isFlipped = !isFlipped;
   $('flashcard').classList.toggle('flipped', isFlipped);
   $('answer-controls').classList.toggle('hidden', !isFlipped);
 });
-$('correct').addEventListener('click', () => mark('correct'));
-$('needs-work').addEventListener('click', () => mark('needs'));
-$('review-needs-work').addEventListener('click', () => queuePileReview('needs'));
-$('review-known').addEventListener('click', () => queuePileReview('known'));
-$('restart-button').addEventListener('click', () => startSession(revisionMode ? queue : deck, revisionMode));
+$('correct').addEventListener('click', () => finishCurrentCard('known'));
+$('needs-work').addEventListener('click', () => finishCurrentCard('needs'));
+$('resume-deck').addEventListener('click', resumeDeck);
+$('needs-work-list').addEventListener('click', event => {
+  const button = event.target.closest('.pile-card');
+  if (button) openPileCard('needs', button.dataset.card);
+});
+$('known-list').addEventListener('click', event => {
+  const button = event.target.closest('.pile-card');
+  if (button) openPileCard('known', button.dataset.card);
+});
+$('restart-button').addEventListener('click', () => startSession(revisionMode ? [...remaining, currentCard].filter(Boolean) : deck, revisionMode));
 $('revise-button').addEventListener('click', () => startSession(needsWork, true, true));
 $('new-session-button').addEventListener('click', () => startSession());
 

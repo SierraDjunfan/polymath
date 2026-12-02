@@ -51,7 +51,7 @@
       <section id="study-screen" class="screen study-screen hidden" aria-live="polite">
         <div class="study-topbar"><button class="exit-button" data-go="setup" type="button">Exit session</button><span id="progress-label">1 / 1</span><button id="restart-button" class="text-button" type="button">Restart</button></div>
         <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
-        <div class="study-heading"><span id="study-mode" class="eyebrow">Countries</span><span id="revision-badge" class="revision-badge hidden">Revision round</span></div>
+        <div class="study-heading"><span id="study-mode" class="eyebrow">Countries</span><div><span id="reviewing-badge" class="revision-badge hidden">Reviewing a pile</span><span id="revision-badge" class="revision-badge hidden">Revision round</span></div></div>
         <div class="card-stage">
           <button id="flashcard" class="flashcard" type="button" aria-label="Flip flashcard">
             <span class="card-face card-front"><span class="card-kicker">Country</span><strong id="country-name">Australia</strong><span class="flip-hint">Tap to reveal</span></span>
@@ -63,14 +63,13 @@
           <div class="study-pile">
             <div class="pile-heading"><span>Needs work</span><strong id="needs-work-count">0</strong></div>
             <ul id="needs-work-list" class="pile-list"><li>Cards you mark for review appear here.</li></ul>
-            <button id="review-needs-work" class="pile-button" type="button" disabled>Review this pile next</button>
           </div>
           <div class="study-pile">
             <div class="pile-heading"><span>I knew it</span><strong id="known-count-live">0</strong></div>
             <ul id="known-list" class="pile-list"><li>Cards you know appear here.</li></ul>
-            <button id="review-known" class="pile-button" type="button" disabled>Review this pile next</button>
           </div>
         </section>
+        <button id="resume-deck" class="resume-button hidden" type="button">Resume remaining deck</button>
       </section>
 
       <section id="results-screen" class="screen results-screen hidden">
