@@ -116,6 +116,14 @@ const commonLanguages = {
 };
 
 const curatedFacts = {
+  'Armenia': { history: ['Armenia was the first state to adopt Christianity as its official religion, in the early fourth century.', 'It was divided between larger empires for centuries.', 'Armenia declared independence from the Soviet Union in 1991.'], fun: ['Armenia has a unique alphabet created in the fifth century.', 'Mount Ararat is a powerful national symbol.', 'Yerevan is one of the world’s oldest continually inhabited cities.'] },
+  'Azerbaijan': { history: ['Azerbaijan lay on historic trade routes between Europe and Asia.', 'It was absorbed into the Russian Empire during the 19th century.', 'Azerbaijan declared independence from the Soviet Union in 1991.'], fun: ['Azerbaijan is called the Land of Fire because of natural gas flames.', 'Baku lies on the Caspian Sea.', 'Carpet weaving is an important cultural tradition.'] },
+  'Georgia': { history: ['Georgia was an early Christian kingdom in the Caucasus.', 'It was divided between Persian, Ottoman, and Russian influence.', 'Georgia declared independence from the Soviet Union in 1991.'], fun: ['Georgia has an ancient winemaking tradition.', 'Its unique alphabet has three historic writing systems.', 'The Caucasus mountains shape much of its landscape.'] },
+  'Kazakhstan': { history: ['Kazakh khanates emerged from the steppe in the 15th century.', 'Kazakhstan became part of the Russian Empire and later the Soviet Union.', 'It became independent in 1991.'], fun: ['Kazakhstan is the world’s largest landlocked country.', 'The Baikonur Cosmodrome launched the first human into space.', 'Its steppe is one of the world’s largest grassland regions.'] },
+  'Kyrgyzstan': { history: ['Kyrgyz peoples have long lived across Central Asian mountain and steppe regions.', 'Kyrgyzstan became part of the Russian Empire and later the Soviet Union.', 'It became independent in 1991.'], fun: ['More than 90 percent of Kyrgyzstan is mountainous.', 'Lake Issyk-Kul is one of the world’s largest alpine lakes.', 'Traditional felt yurts remain an important cultural symbol.'] },
+  'Tajikistan': { history: ['Tajik culture is closely connected to the Persian-speaking world.', 'The region was ruled by successive Persian, Arab, Mongol, and Russian powers.', 'Tajikistan became independent in 1991.'], fun: ['Tajikistan has some of Central Asia’s highest mountains.', 'The Pamir Highway crosses dramatic high-altitude landscapes.', 'Tajik is closely related to Persian.'] },
+  'Turkmenistan': { history: ['Turkmen lands were crossed by branches of the Silk Road.', 'Turkmenistan was incorporated into the Russian Empire and later the Soviet Union.', 'It became independent in 1991.'], fun: ['The Karakum Desert covers much of the country.', 'The Darvaza gas crater is known as the “Door to Hell.”', 'Akhal-Teke horses are a celebrated national breed.'] },
+  'Uzbekistan': { history: ['Cities such as Samarkand and Bukhara were major Silk Road centres.', 'The Timurid Empire was based in the region in the 14th and 15th centuries.', 'Uzbekistan became independent in 1991.'], fun: ['Samarkand’s Registan is one of Central Asia’s best-known architectural ensembles.', 'Uzbekistan is one of only two doubly landlocked countries.', 'Plov is a famous rice dish in Uzbek cuisine.'] },
   'Belarus': { history: ['Belarus was part of the Grand Duchy of Lithuania and later the Polish-Lithuanian Commonwealth.', 'It became part of the Russian Empire after the late-18th-century partitions of Poland.', 'Belarus declared independence as the Soviet Union dissolved in 1991.'], fun: ['Belarus is often called the land of lakes and forests.', 'Belovezhskaya Pushcha is home to European bison.', 'The red and green flag includes a traditional ornamental pattern.'] },
   'Bosnia': { history: ['Medieval Bosnia developed as an independent banate and kingdom.', 'Bosnia was ruled by the Ottoman Empire and later Austria-Hungary.', 'The 1992–95 war followed the breakup of Yugoslavia.'], fun: ['Sarajevo hosted the 1984 Winter Olympics.', 'The Stari Most bridge in Mostar is a celebrated symbol of the country.', 'Bosnia and Herzegovina has a short Adriatic coastline.'] },
   'Bulgaria': { history: ['The First Bulgarian Empire became a major medieval Balkan state.', 'Bulgaria was ruled by the Ottoman Empire for nearly five centuries.', 'It became a communist state after World War II and a democracy after 1989.'], fun: ['Bulgaria is famous for rose oil from the Valley of Roses.', 'Its Cyrillic alphabet is used by millions beyond Bulgaria.', 'Yogurt-making bacteria were first studied in Bulgarian yogurt.'] },
@@ -267,6 +275,14 @@ const curatedFacts = {
 };
 
 const majorHistoricalEmpires = {
+  'Armenia':'Achaemenid Persian Empire; Roman Empire; Byzantine Empire; Ottoman Empire; Russian Empire; Soviet Union',
+  'Azerbaijan':'Achaemenid Persian Empire; Sasanian Empire; Russian Empire; Soviet Union',
+  'Georgia':'Roman Empire; Byzantine Empire; Persian empires; Ottoman Empire; Russian Empire; Soviet Union',
+  'Kazakhstan':'Mongol Empire; Russian Empire; Soviet Union',
+  'Kyrgyzstan':'Mongol Empire; Russian Empire; Soviet Union',
+  'Tajikistan':'Achaemenid Persian Empire; Arab Caliphates; Mongol Empire; Russian Empire; Soviet Union',
+  'Turkmenistan':'Achaemenid Persian Empire; Arab Caliphates; Mongol Empire; Russian Empire; Soviet Union',
+  'Uzbekistan':'Achaemenid Persian Empire; Arab Caliphates; Mongol Empire; Timurid Empire; Russian Empire; Soviet Union',
   'Belarus':'Grand Duchy of Lithuania; Polish-Lithuanian Commonwealth; Russian Empire; Soviet Union',
   'Bosnia':'Roman Empire; Byzantine Empire; Ottoman Empire; Austria-Hungary',
   'Bulgaria':'Roman Empire; Byzantine Empire; First and Second Bulgarian Empires; Ottoman Empire',
