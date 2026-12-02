@@ -16,6 +16,30 @@ let isFlipped = false;
 let isAnimating = false;
 let medianPopulation = 11_000_000;
 
+const fallbackReferenceFacts = {
+  'Australia': { currency: 'Australian dollar', government: 'Federal parliamentary constitutional monarchy' },
+  'Brazil': { currency: 'Brazilian real', government: 'Federal presidential republic' },
+  'Canada': { currency: 'Canadian dollar', government: 'Federal parliamentary constitutional monarchy' },
+  'China': { currency: 'Chinese yuan', government: 'Single-party socialist republic' },
+  'Egypt': { currency: 'Egyptian pound', government: 'Presidential republic' },
+  'France': { currency: 'Euro', government: 'Semi-presidential republic' },
+  'Germany': { currency: 'Euro', government: 'Federal parliamentary republic' },
+  'India': { currency: 'Indian rupee', government: 'Federal parliamentary republic' },
+  'Indonesia': { currency: 'Indonesian rupiah', government: 'Presidential republic' },
+  'Japan': { currency: 'Japanese yen', government: 'Parliamentary constitutional monarchy' },
+  'Kenya': { currency: 'Kenyan shilling', government: 'Presidential republic' },
+  'Mexico': { currency: 'Mexican peso', government: 'Federal presidential republic' },
+  'New Zealand': { currency: 'New Zealand dollar', government: 'Parliamentary constitutional monarchy' },
+  'Nigeria': { currency: 'Nigerian naira', government: 'Federal presidential republic' },
+  'Norway': { currency: 'Norwegian krone', government: 'Parliamentary constitutional monarchy' },
+  'South Africa': { currency: 'South African rand', government: 'Parliamentary republic' },
+  'South Korea': { currency: 'South Korean won', government: 'Presidential republic' },
+  'Spain': { currency: 'Euro', government: 'Parliamentary constitutional monarchy' },
+  'Thailand': { currency: 'Thai baht', government: 'Constitutional monarchy' },
+  'United Kingdom': { currency: 'Pound sterling', government: 'Parliamentary constitutional monarchy' },
+  'United States': { currency: 'United States dollar', government: 'Federal presidential constitutional republic' }
+};
+
 const $ = id => document.getElementById(id);
 const screens = ['library', 'setup', 'study', 'results'];
 const shuffle = items => [...items].sort(() => Math.random() - .5);
@@ -65,6 +89,10 @@ function displayCountryName(name) {
 
 function commonLanguage(card) {
   return card.language || commonLanguages[card.name] || 'No single language listed';
+}
+
+function referenceFact(card, field) {
+  return card[field] || fallbackReferenceFacts[card.name]?.[field] || 'Not available';
 }
 
 function setMedianPopulation(cards) {
@@ -133,7 +161,9 @@ function renderBack(card) {
   $('fact-list').innerHTML = selectedFacts.map(fact => {
     if (fact === 'capital') return `<div><span>Capital City</span><strong>${card.capital}</strong></div>`;
     if (fact === 'population') return `<div><span>Population</span><strong>${number(card.population)}<b class="population-band population-band-${band.code.toLowerCase()}" aria-label="${band.name} population band: ${band.range}">${band.code}</b></strong></div>`;
-    return `<div><span>Common language</span><strong>${commonLanguage(card)}</strong></div>`;
+    if (fact === 'language') return `<div><span>Common language</span><strong>${commonLanguage(card)}</strong></div>`;
+    if (fact === 'currency') return `<div><span>Currency</span><strong>${referenceFact(card, 'currency')}</strong></div>`;
+    return `<div><span>Government type</span><strong>${referenceFact(card, 'government')}</strong></div>`;
   }).join('');
 }
 
@@ -241,9 +271,29 @@ async function loadDeck() {
     const [countriesData, populationData] = await Promise.all([countriesResponse.json(), populationResponse.json()]);
     if (!Array.isArray(countriesData) || !Array.isArray(populationData)) throw new Error('Invalid API response');
     const populations = new Map(populationData[1].filter(row => row.countryiso3code && row.value).map(row => [row.countryiso3code, { value: row.value, year: row.date }]));
-    const freshDeck = countriesData[1].filter(country => country.region?.id !== 'NA' && country.capitalCity && populations.has(country.id)).map(country => ({ name: country.name, capital: country.capitalCity, population: populations.get(country.id).value, year: populations.get(country.id).year }));
+    const freshDeck = countriesData[1].filter(country => country.region?.id !== 'NA' && country.capitalCity && populations.has(country.id)).map(country => ({ id: country.id, name: country.name, capital: country.capitalCity, population: populations.get(country.id).value, year: populations.get(country.id).year }));
     if (freshDeck.length > 100) deck = freshDeck;
   } catch (_) { /* The offline starter deck remains available. */ }
+  try {
+    const query = `SELECT ?iso3 ?currencyLabel ?governmentLabel WHERE {
+      ?country wdt:P298 ?iso3 .
+      OPTIONAL { ?country wdt:P38 ?currency . }
+      OPTIONAL { ?country wdt:P122 ?government . }
+      SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+    }`;
+    const response = await fetch(`https://query.wikidata.org/sparql?${new URLSearchParams({ query, format: 'json' })}`);
+    const data = await response.json();
+    const factsByCode = new Map();
+    data.results.bindings.forEach(row => {
+      const code = row.iso3?.value;
+      if (!code) return;
+      const facts = factsByCode.get(code) || {};
+      if (!facts.currency && row.currencyLabel?.value) facts.currency = row.currencyLabel.value;
+      if (!facts.government && row.governmentLabel?.value) facts.government = row.governmentLabel.value;
+      factsByCode.set(code, facts);
+    });
+    deck = deck.map(card => ({ ...card, ...factsByCode.get(card.id) }));
+  } catch (_) { /* Built-in answers cover the compact offline deck. */ }
   setMedianPopulation(deck);
   $('country-count').textContent = `${deck.length} countries`;
 }
