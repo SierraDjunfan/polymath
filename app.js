@@ -58,6 +58,57 @@ const linguisticsDeck = [
   ['-acy', 'Suffix', 'A state or quality.'], ['-al', 'Suffix', 'Relating to.'], ['-ance', 'Suffix', 'A state or action.'], ['-ant', 'Suffix', 'A person or thing that does.'], ['-ary', 'Suffix', 'Relating to; a place for.'], ['-ate', 'Suffix', 'To make; to become.'], ['-dom', 'Suffix', 'A state, condition, or domain.'], ['-ed', 'Suffix', 'In a completed state.'], ['-eer', 'Suffix', 'A person involved in.'], ['-ence', 'Suffix', 'A state or quality.'], ['-er', 'Suffix', 'A person or thing that does.'], ['-ery', 'Suffix', 'A place or collection.'], ['-esque', 'Suffix', 'In the style of.'], ['-ess', 'Suffix', 'Female person.'], ['-hood', 'Suffix', 'A state or relationship.'], ['-ic', 'Suffix', 'Relating to.'], ['-ify', 'Suffix', 'To make; to cause to become.'], ['-ing', 'Suffix', 'An action or process.'], ['-ion', 'Suffix', 'An action or condition.'], ['-ish', 'Suffix', 'Somewhat like.'], ['-ism', 'Suffix', 'A belief, practice, or system.'], ['-ity', 'Suffix', 'A state or quality.'], ['-ive', 'Suffix', 'Tending to; having the nature of.'], ['-ize', 'Suffix', 'To make or become.'], ['-let', 'Suffix', 'Small.'], ['-ling', 'Suffix', 'Small; young.'], ['-ly', 'Suffix', 'In a manner.'], ['-ness', 'Suffix', 'A state or quality.'], ['-or', 'Suffix', 'A person or thing that does.'], ['-ory', 'Suffix', 'Relating to; a place for.'], ['-ous', 'Suffix', 'Full of; having.'], ['-ship', 'Suffix', 'A condition, skill, or relationship.'], ['-some', 'Suffix', 'Likely to cause; characterised by.'], ['-th', 'Suffix', 'A state or quality.'], ['-ty', 'Suffix', 'A state or quality.'], ['-ward', 'Suffix', 'In a direction.'], ['-wise', 'Suffix', 'In relation to; in a direction.'], ['-y', 'Suffix', 'Characterised by; full of.']
 ].map(([name, cardKicker, meaning]) => ({ name, cardKicker, meaning, deckName: 'Prefixes and Suffixes' }));
 
+// A focused, curated science deck. Rarity describes how practical it is to
+// obtain or make the element on Earth, rather than its abundance in space.
+const elementAlternateNames = {
+  Aluminium: 'Aluminum (US spelling)', Sodium: 'Natrium', Potassium: 'Kalium',
+  Tin: 'Stannum', Gold: 'Aurum', Mercury: 'Quicksilver', Lead: 'Plumbum'
+};
+const elementsDeck = [
+  ['Hydrogen', 'H', 1, '1.008', 'Nonmetal; hydrogen group', 'Ammonia fertiliser; petroleum refining; fuel cells and rockets', 'Very abundant in compounds; obtained from water or natural gas.'],
+  ['Helium', 'He', 2, '4.0026', 'Noble gas', 'Cryogenics; MRI scanners; shielding gas and balloons', 'Scarce on Earth; recovered mainly from some natural-gas fields.'],
+  ['Lithium', 'Li', 3, '6.94', 'Alkali metal', 'Rechargeable batteries; lubricants; heat-resistant glass', 'Moderately available; extracted from brines and hard-rock ores.'],
+  ['Beryllium', 'Be', 4, '9.0122', 'Alkaline earth metal', 'Aerospace parts; X-ray windows; specialised alloys', 'Scarce; extracted from beryl and bertrandite ores.'],
+  ['Boron', 'B', 5, '10.81', 'Metalloid; boron group', 'Borosilicate glass; detergents; fertilisers', 'Moderately available; obtained from borate minerals.'],
+  ['Carbon', 'C', 6, '12.011', 'Nonmetal; carbon group', 'Steelmaking; filters; fuels; graphite electrodes', 'Readily available in coal, carbonates, biomass, and air.'],
+  ['Nitrogen', 'N', 7, '14.007', 'Nonmetal; nitrogen group', 'Fertilisers; inert packaging; liquid-nitrogen cooling', 'Very abundant; separated from air.'],
+  ['Oxygen', 'O', 8, '15.999', 'Nonmetal; chalcogen', 'Medical oxygen; steelmaking; water treatment', 'Very abundant; separated from air or produced from water.'],
+  ['Fluorine', 'F', 9, '18.998', 'Halogen', 'Toothpaste fluoride; non-stick materials; uranium processing', 'Available from fluoride minerals, but difficult and hazardous to isolate.'],
+  ['Neon', 'Ne', 10, '20.180', 'Noble gas', 'Lighting signs; lasers; cryogenic equipment', 'Rare in air; separated as a by-product of air liquefaction.'],
+  ['Sodium', 'Na', 11, '22.990', 'Alkali metal', 'Table salt and chemicals; street lighting; heat-transfer systems', 'Very common in salt and minerals, but the pure metal must be manufactured.'],
+  ['Magnesium', 'Mg', 12, '24.305', 'Alkaline earth metal', 'Light alloys; fireworks; antacids', 'Common; extracted from seawater, brines, and minerals.'],
+  ['Aluminium', 'Al', 13, '26.982', 'Post-transition metal; boron group', 'Cans and foil; aircraft; construction', 'Very common in ores, especially bauxite; energy-intensive to refine.'],
+  ['Silicon', 'Si', 14, '28.085', 'Metalloid; carbon group', 'Computer chips; solar panels; glass and concrete', 'Very abundant in sand and rock; purified for electronics.'],
+  ['Phosphorus', 'P', 15, '30.974', 'Nonmetal; nitrogen group', 'Fertilisers; matches; detergents and food additives', 'Moderately available; obtained chiefly from phosphate rock.'],
+  ['Sulfur', 'S', 16, '32.06', 'Nonmetal; chalcogen', 'Sulfuric acid; fertilisers; rubber vulcanisation', 'Common; recovered from petroleum and natural-gas processing.'],
+  ['Chlorine', 'Cl', 17, '35.45', 'Halogen', 'Water disinfection; PVC plastic; bleach', 'Very common in salts; manufactured from brine by electrolysis.'],
+  ['Argon', 'Ar', 18, '39.948', 'Noble gas', 'Welding shield gas; light bulbs; insulated windows', 'Moderately available; separated from air.'],
+  ['Potassium', 'K', 19, '39.098', 'Alkali metal', 'Fertilisers; soaps; specialised glass', 'Common in minerals and salts; pure metal is manufactured.'],
+  ['Calcium', 'Ca', 20, '40.078', 'Alkaline earth metal', 'Cement and lime; steelmaking; supplements', 'Very common in limestone and other minerals.'],
+  ['Iron', 'Fe', 26, '55.845', 'Transition metal', 'Steel; construction; machinery and transport', 'Abundant and widely mined from iron ores.'],
+  ['Copper', 'Cu', 29, '63.546', 'Transition metal', 'Electrical wiring; plumbing; electronics', 'Moderately available; mined from ores and extensively recycled.'],
+  ['Zinc', 'Zn', 30, '65.38', 'Transition metal', 'Galvanising steel; brass; batteries', 'Moderately available; mined from zinc ores and recycled.'],
+  ['Silver', 'Ag', 47, '107.87', 'Transition metal', 'Jewellery; electronics; mirrors; solar cells', 'Scarce; mined and often recovered as a by-product of other metals.'],
+  ['Tin', 'Sn', 50, '118.71', 'Post-transition metal; carbon group', 'Solder; protective coatings; bronze', 'Moderately scarce; extracted from cassiterite ore.'],
+  ['Iodine', 'I', 53, '126.90', 'Halogen', 'Antiseptics; medical imaging; iodised salt', 'Scarce; recovered from brines and seaweed-related sources.'],
+  ['Gold', 'Au', 79, '196.97', 'Transition metal', 'Jewellery; electronics; dentistry and investment', 'Rare; mined from low-concentration ores and recycled.'],
+  ['Mercury', 'Hg', 80, '200.59', 'Transition metal', 'Scientific instruments; some industrial processes', 'Scarce and toxic; recovered chiefly from cinnabar ore.'],
+  ['Lead', 'Pb', 82, '207.2', 'Post-transition metal; carbon group', 'Lead-acid batteries; radiation shielding; weights', 'Moderately available; mined and heavily recycled, but toxic.'],
+  ['Uranium', 'U', 92, '238.03', 'Actinide', 'Nuclear fuel; research; isotope production', 'Naturally occurring but comparatively scarce; mined from specialised ores.']
+].map(([name, symbol, atomicNumber, atomicWeight, family, uses, rarity]) => ({
+  name,
+  symbol,
+  atomicNumber,
+  atomicWeight,
+  family,
+  uses,
+  rarity,
+  element: true,
+  cardKicker: 'Element',
+  commonNames: `${name}${elementAlternateNames[name] ? ` (${elementAlternateNames[name]})` : ''}`,
+  deckName: 'Elements'
+}));
+
 const fallbackReferenceFacts = {
   'Australia': { currency: 'Australian dollar', government: 'Federal parliamentary constitutional monarchy' },
   'Brazil': { currency: 'Brazilian real', government: 'Federal presidential republic' },
@@ -83,7 +134,7 @@ const fallbackReferenceFacts = {
 };
 
 const $ = id => document.getElementById(id);
-const screens = ['library', 'setup', 'study', 'results'];
+const screens = ['library', 'setup', 'elements-setup', 'study', 'results'];
 const shuffle = items => [...items].sort(() => Math.random() - .5);
 const number = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(value);
 const decimal = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 }).format(value);
@@ -748,10 +799,29 @@ function updateStudyStatus() {
 
 function renderFront(card) {
   $('card-kicker').textContent = card.cardKicker || (card.characteristics ? 'Government system' : 'Country');
-  $('country-name').textContent = card.characteristics || card.meaning ? card.name : displayCountryName(card.name);
+  $('country-name').textContent = card.element || card.characteristics || card.meaning ? card.name : displayCountryName(card.name);
 }
 
 function renderBack(card) {
+  if (card.element) {
+    const elementFacts = {
+      commonNames: ['Name and common names', card.commonNames],
+      atomicNumber: ['Number on periodic table', card.atomicNumber],
+      atomicWeight: ['Atomic weight', card.atomicWeight],
+      symbol: ['Chemical symbol', card.symbol],
+      family: ['Family on periodic table', card.family],
+      uses: ['Top common usages', card.uses],
+      rarity: ['Rarity on Earth', card.rarity]
+    };
+    const explanatoryFacts = ['uses', 'rarity'];
+    $('flashcard').classList.toggle('fact-heavy', selectedFacts.length > 3 || selectedFacts.some(fact => explanatoryFacts.includes(fact)));
+    $('fact-list').innerHTML = selectedFacts.map(fact => {
+      const [label, value] = elementFacts[fact];
+      return `<div class="fact-element fact-${fact}"><span>${label}</span><strong>${value}</strong></div>`;
+    }).join('');
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
+    return;
+  }
   if (card.meaning) {
     $('flashcard').classList.remove('fact-heavy');
     $('fact-list').innerHTML = '<div class="fact-linguistic"><span>Meaning</span><strong>' + card.meaning + '</strong></div>';
@@ -831,6 +901,7 @@ function startSession(cards = deck, revision = false, keepPiles = false) {
   }
   $('revision-badge').classList.toggle('hidden', !revision);
   $('study-mode').textContent = revision ? 'Revision round' : (cards[0]?.deckName || 'Countries');
+  document.querySelector('.exit-button').dataset.go = cards[0]?.element ? 'elements-setup' : (cards === deck ? 'setup' : 'library');
   renderPiles();
   show('study');
   drawNextCard();
@@ -955,6 +1026,7 @@ $('linguistics-deck').addEventListener('click', () => {
   selectedFacts = [];
   startSession(linguisticsDeck);
 });
+$('elements-deck').addEventListener('click', () => show('elements-setup'));
 document.querySelectorAll('[data-go]').forEach(element => element.addEventListener('click', () => show(element.dataset.go)));
 $('setup-form').addEventListener('submit', async event => {
   event.preventDefault();
@@ -964,6 +1036,12 @@ $('setup-form').addEventListener('submit', async event => {
   const usesCuratedFacts = selectedFacts.includes('history') || selectedFacts.includes('empires') || selectedFacts.includes('fun');
   const sessionDeck = usesCuratedFacts ? deck.filter(factsFor) : deck;
   if (selectedFacts.length && sessionDeck.length) startSession(sessionDeck);
+});
+$('elements-setup-form').addEventListener('submit', event => {
+  event.preventDefault();
+  selectedFacts = [...new FormData(event.currentTarget).keys()];
+  $('elements-selection-warning').classList.toggle('hidden', selectedFacts.length > 0);
+  if (selectedFacts.length) startSession(elementsDeck);
 });
 $('flashcard').addEventListener('click', () => {
   if (isAnimating) return;

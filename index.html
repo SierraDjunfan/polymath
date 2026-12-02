@@ -27,7 +27,31 @@
             <span class="deck-action">Study deck</span>
           </button>
           <button id="governments-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">=</span><span class="deck-content"><span class="deck-label">Civics</span><strong>Systems of Government</strong><span class="deck-detail">12 systems</span></span><span class="deck-action">Study deck</span></button>
-          <button id="linguistics-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">Aa</span><span class="deck-content"><span class="deck-label">Linguistics</span><strong>Prefixes and Suffixes</strong><span class="deck-detail">20 affixes</span></span><span class="deck-action">Study deck</span></button>
+          <button id="linguistics-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">Aa</span><span class="deck-content"><span class="deck-label">Linguistics</span><strong>Prefixes and Suffixes</strong><span class="deck-detail">100 affixes</span></span><span class="deck-action">Study deck</span></button>
+          <button id="elements-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">H</span><span class="deck-content"><span class="deck-label">Science</span><strong>Elements</strong><span class="deck-detail">30 core elements</span></span><span class="deck-action">Study deck</span></button>
+        </div>
+      </section>
+
+      <section id="elements-setup-screen" class="screen setup-screen hidden" aria-labelledby="elements-setup-title">
+        <button class="back-link" data-go="library" type="button">Back to decks</button>
+        <div class="setup-layout">
+          <div>
+            <div class="eyebrow">Elements deck</div>
+            <h1 id="elements-setup-title">Customise</h1>
+          </div>
+          <form id="elements-setup-form" class="setup-form">
+            <div class="fact-picker">
+              <label class="fact-option"><input type="checkbox" name="commonNames" checked /><span class="checkbox"></span><span><strong>Name and common names</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="atomicNumber" checked /><span class="checkbox"></span><span><strong>Number on periodic table</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="atomicWeight" checked /><span class="checkbox"></span><span><strong>Atomic weight</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="symbol" checked /><span class="checkbox"></span><span><strong>Chemical symbol</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="family" checked /><span class="checkbox"></span><span><strong>Family on periodic table</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="uses" checked /><span class="checkbox"></span><span><strong>Top common usages</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="rarity" checked /><span class="checkbox"></span><span><strong>Rarity on Earth</strong></span></label>
+            </div>
+            <p id="elements-selection-warning" class="warning hidden">Choose at least one fact to begin.</p>
+            <button class="primary-button" type="submit">BEGIN STUDYING</button>
+          </form>
         </div>
       </section>
 
