@@ -116,6 +116,16 @@ const commonLanguages = {
 };
 
 const curatedFacts = {
+  'Afghanistan': { history: ['Afghanistan sat on routes linking Central, South, and West Asia.', 'It was contested by British and Russian imperial interests in the 19th century.', 'Decades of conflict followed the Soviet invasion of 1979.'], fun: ['The Hindu Kush mountains cross much of the country.', 'Lapis lazuli has been mined there for thousands of years.', 'The ancient city of Herat was a major Silk Road centre.'] },
+  'Bangladesh': { history: ['Bengal was a major cultural and commercial region under several empires.', 'East Pakistan became independent as Bangladesh in 1971.', 'Language activism was central to the Bengali nationalist movement.'], fun: ['Bangladesh lies on the vast Ganges-Brahmaputra delta.', 'The Sundarbans mangrove forest is home to Bengal tigers.', 'It has one of the world’s largest river networks.'] },
+  'Bhutan': { history: ['Bhutan developed as a Himalayan Buddhist kingdom in the 17th century.', 'It maintained independence while neighbouring powers expanded.', 'Bhutan transitioned to constitutional monarchy in 2008.'], fun: ['Bhutan measures Gross National Happiness alongside economic indicators.', 'Much of the country is mountainous and forested.', 'The takin is Bhutan’s unusual national animal.'] },
+  'Cambodia': { history: ['The Khmer Empire built Angkor, one of the great cities of the medieval world.', 'Cambodia became a French protectorate in the 19th century.', 'The Khmer Rouge regime caused immense suffering from 1975 to 1979.'], fun: ['Angkor Wat is the world’s largest religious monument.', 'The Mekong River and Tonlé Sap shape Cambodian life.', 'The Cambodian flag features Angkor Wat.'] },
+  'Laos': { history: ['The kingdom of Lan Xang was a major Lao state from the 14th century.', 'Laos became a French protectorate in the late 19th century.', 'The Lao People’s Democratic Republic was established in 1975.'], fun: ['Laos is Southeast Asia’s only landlocked country.', 'The Mekong forms much of its western border.', 'Sticky rice is a staple of Lao cuisine.'] },
+  'Malaysia': { history: ['The Malacca Sultanate became a major maritime trading power.', 'Britain controlled Malaya through colonies and protectorates.', 'Malaysia was formed in 1963.'], fun: ['Malaysia is split between the Malay Peninsula and Borneo.', 'It is one of the world’s most biodiverse countries.', 'The rafflesia, the largest flower, grows in its forests.'] },
+  'Maldives': { history: ['The Maldives was a Buddhist kingdom before converting to Islam in the 12th century.', 'It was a British protectorate until independence in 1965.', 'The Maldives became a republic in 1968.'], fun: ['The Maldives is the world’s lowest-lying country by average elevation.', 'Its islands sit on coral atolls in the Indian Ocean.', 'Bioluminescent plankton can make some beaches glow at night.'] },
+  'Mongolia': { history: ['Genghis Khan united Mongol tribes in 1206.', 'The Mongol Empire became the largest contiguous land empire in history.', 'Mongolia became independent from Qing China in the early 20th century.'], fun: ['Mongolia is one of the world’s least densely populated countries.', 'The Gobi Desert covers much of the south.', 'Horses remain central to Mongolian culture.'] },
+  'Myanmar': { history: ['The Pagan Kingdom unified much of present-day Myanmar in the 11th century.', 'Britain incorporated Burma into its Indian empire after three wars.', 'Myanmar gained independence in 1948.'], fun: ['Bagan contains thousands of Buddhist temples and pagodas.', 'Myanmar is known for the golden Shwedagon Pagoda.', 'Longyi garments are widely worn by people of all genders.'] },
+  'Nepal': { history: ['Nepal was unified by Prithvi Narayan Shah in the 18th century.', 'It remained independent between British India and Qing China.', 'Nepal became a federal democratic republic in 2008.'], fun: ['Nepal contains eight of the world’s fourteen highest mountains.', 'Mount Everest lies on its border with China.', 'The national flag is the world’s only non-rectangular national flag.'] },
   'Belize': { history: ['Maya civilisation flourished in the region before European colonisation.', 'Britain ruled the territory as British Honduras.', 'Belize became independent in 1981.'], fun: ['Belize has the world’s second-largest barrier reef system.', 'English is its official language.', 'The Great Blue Hole is a famous marine sinkhole.'] },
   'Costa Rica': { history: ['Costa Rica was part of the Spanish colonial Captaincy General of Guatemala.', 'It became independent from Spain in 1821.', 'Costa Rica abolished its army in 1948.'], fun: ['Costa Rica protects a large share of its land for conservation.', 'It has coastlines on both the Pacific and Caribbean.', 'The phrase pura vida is a well-known national expression.'] },
   'Cuba': { history: ['Cuba was a Spanish colony until the end of the Spanish-American War in 1898.', 'The Cuban Revolution brought Fidel Castro to power in 1959.', 'Cuba became a one-party socialist state after the revolution.'], fun: ['Cuba is the Caribbean’s largest island nation.', 'Classic American cars are a familiar sight in Havana.', 'Cuban music has influenced styles around the world.'] },
@@ -311,6 +321,16 @@ const curatedFacts = {
 };
 
 const majorHistoricalEmpires = {
+  'Afghanistan':'Achaemenid Persian Empire; Macedonian Empire; Kushan Empire; Mongol Empire; British Empire influence',
+  'Bangladesh':'Maurya Empire; Gupta Empire; Mughal Empire; British Empire; Pakistan',
+  'Bhutan':'Tibetan Empire influence; Bhutanese Kingdom; British Empire influence',
+  'Cambodia':'Khmer Empire; French colonial empire',
+  'Laos':'Lan Xang Kingdom; French colonial empire',
+  'Malaysia':'Malacca Sultanate; Portuguese Empire; Dutch Empire; British Empire',
+  'Maldives':'Maldivian Sultanate; Portuguese Empire influence; British protectorate',
+  'Mongolia':'Mongol Empire; Yuan dynasty; Qing Empire; Soviet influence',
+  'Myanmar':'Pagan Kingdom; Taungoo Empire; Konbaung Dynasty; British Empire',
+  'Nepal':'Malla kingdoms; Kingdom of Nepal; British Empire influence',
   'Belize':'Maya city-states; Spanish Empire claim; British Empire',
   'Costa Rica':'Spanish Empire; Federal Republic of Central America',
   'Cuba':'Spanish Empire; United States occupation',
