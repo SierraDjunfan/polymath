@@ -2,6 +2,12 @@ const fallbackDeck = [
   ['Australia','Canberra',27196853,2024],['Brazil','Brasília',212812405,2024],['Canada','Ottawa',41288599,2024],['China','Beijing',1408975000,2024],['Egypt','Cairo',116538258,2024],['France','Paris',66548530,2024],['Germany','Berlin',83517441,2024],['India','New Delhi',1450935791,2024],['Indonesia','Jakarta',283487931,2024],['Japan','Tokyo',124516650,2024],['Kenya','Nairobi',56432944,2024],['Mexico','Mexico City',130861007,2024],['New Zealand','Wellington',5213944,2024],['Nigeria','Abuja',232679478,2024],['Norway','Oslo',5577823,2024],['South Africa','Pretoria',64007187,2024],['South Korea','Seoul',51717590,2024],['Spain','Madrid',48373336,2024],['Thailand','Bangkok',71668011,2024],['United Kingdom','London',69138192,2024],['United States','Washington, D.C.',340110988,2024]
 ].map(([name, capital, population, year]) => ({ name, capital, population, year }));
 
+const fallbackRegions = {
+  'Australia':'East Asia & Pacific','Brazil':'Latin America & Caribbean','Canada':'North America','China':'East Asia & Pacific','Egypt':'Middle East, North Africa, Afghanistan & Pakistan','France':'Europe & Central Asia','Germany':'Europe & Central Asia','India':'South Asia','Indonesia':'East Asia & Pacific','Japan':'East Asia & Pacific','Kenya':'Sub-Saharan Africa','Mexico':'Latin America & Caribbean','New Zealand':'East Asia & Pacific','Nigeria':'Sub-Saharan Africa','Norway':'Europe & Central Asia','South Africa':'Sub-Saharan Africa','South Korea':'East Asia & Pacific','Spain':'Europe & Central Asia','Thailand':'East Asia & Pacific','United Kingdom':'Europe & Central Asia','United States':'North America'
+};
+
+fallbackDeck.forEach(card => { card.region = fallbackRegions[card.name]; });
+
 let deck = fallbackDeck;
 let remaining = [];
 let knownCards = [];
@@ -162,6 +168,7 @@ function renderBack(card) {
     if (fact === 'capital') return `<div><span>Capital City</span><strong>${card.capital}</strong></div>`;
     if (fact === 'population') return `<div><span>Population</span><strong>${number(card.population)}<b class="population-band population-band-${band.code.toLowerCase()}" aria-label="${band.name} population band: ${band.range}">${band.code}</b></strong></div>`;
     if (fact === 'language') return `<div><span>Common language</span><strong>${commonLanguage(card)}</strong></div>`;
+    if (fact === 'region') return `<div><span>Region</span><strong>${card.region || 'Not available'}</strong></div>`;
     if (fact === 'currency') return `<div><span>Currency</span><strong>${referenceFact(card, 'currency')}</strong></div>`;
     return `<div><span>Government type</span><strong>${referenceFact(card, 'government')}</strong></div>`;
   }).join('');
@@ -271,7 +278,7 @@ async function loadDeck() {
     const [countriesData, populationData] = await Promise.all([countriesResponse.json(), populationResponse.json()]);
     if (!Array.isArray(countriesData) || !Array.isArray(populationData)) throw new Error('Invalid API response');
     const populations = new Map(populationData[1].filter(row => row.countryiso3code && row.value).map(row => [row.countryiso3code, { value: row.value, year: row.date }]));
-    const freshDeck = countriesData[1].filter(country => country.region?.id !== 'NA' && country.capitalCity && populations.has(country.id)).map(country => ({ id: country.id, name: country.name, capital: country.capitalCity, population: populations.get(country.id).value, year: populations.get(country.id).year }));
+    const freshDeck = countriesData[1].filter(country => country.region?.id !== 'NA' && country.capitalCity && populations.has(country.id)).map(country => ({ id: country.id, name: country.name, capital: country.capitalCity, population: populations.get(country.id).value, year: populations.get(country.id).year, region: country.region.value }));
     if (freshDeck.length > 100) deck = freshDeck;
   } catch (_) { /* The offline starter deck remains available. */ }
   try {
