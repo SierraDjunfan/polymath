@@ -182,6 +182,46 @@ const curatedFacts = {
     history: ['The Acts of Union of 1707 joined England and Scotland to create Great Britain; Ireland joined in 1801, forming the United Kingdom.', 'The Industrial Revolution began in Britain in the late 18th century and transformed manufacturing, transport, and urban life.', 'The British Empire once governed territories across much of the world, with decolonisation accelerating after World War II.'],
     fun: ['The United Kingdom contains four constituent countries: England, Scotland, Wales, and Northern Ireland.', 'London’s Underground was the world’s first underground railway, opening in 1863.', 'The UK has no single written constitutional document; its constitution is formed from laws, conventions, and court judgments.']
   },
+  'Austria': {
+    history: ['The Habsburg monarchy made Vienna a major European political and cultural centre for centuries.', 'Austria-Hungary was created in 1867 and dissolved after World War I.', 'Austria regained sovereignty in 1955 and adopted permanent neutrality.'],
+    fun: ['Vienna is famous for coffeehouse culture.', 'Austria is the birthplace of composers including Mozart and Schubert.', 'About two-thirds of Austria is mountainous.']
+  },
+  'Belgium': {
+    history: ['Belgium became independent from the Netherlands in 1830.', 'German armies invaded Belgium in both World Wars.', 'Belgium was a founding member of the European Coal and Steel Community.'],
+    fun: ['Belgium has three official languages: Dutch, French, and German.', 'Belgian chocolatiers are renowned worldwide.', 'Brussels hosts major EU and NATO institutions.']
+  },
+  'Greece': {
+    history: ['Ancient Greek city-states developed influential ideas in democracy, philosophy, and theatre.', 'Greece was part of the Byzantine and later Ottoman empires.', 'Modern Greece won independence from Ottoman rule in the 1820s.'],
+    fun: ['Greece has thousands of islands, though only a fraction are inhabited.', 'The Olympic Games began at Olympia in ancient Greece.', 'Greek has been written for more than 3,000 years.']
+  },
+  'Hungary': {
+    history: ['The Kingdom of Hungary was founded around 1000 under Stephen I.', 'Hungary became one half of Austria-Hungary in 1867.', 'The 1956 Hungarian Revolution challenged Soviet rule.'],
+    fun: ['Hungary’s capital, Budapest, is divided by the Danube.', 'Rubik’s Cube was invented by Hungarian Ernő Rubik.', 'Hungarian belongs to the Uralic language family, unlike most neighbouring languages.']
+  },
+  'Italy': {
+    history: ['Ancient Rome grew from a city-state into an empire spanning much of Europe and the Mediterranean.', 'Italy unified as a modern kingdom in 1861.', 'Italy became a republic after a 1946 referendum ended the monarchy.'],
+    fun: ['Italy contains two independent states within its borders: Vatican City and San Marino.', 'The Leaning Tower of Pisa has leaned since its construction.', 'Italy has more UNESCO World Heritage Sites than any other country.']
+  },
+  'Netherlands': {
+    history: ['The Dutch Republic became independent from Spanish rule in the late 16th century.', 'The Netherlands built a global trading empire during its 17th-century Golden Age.', 'The country was occupied by Nazi Germany during World War II.'],
+    fun: ['Much of the Netherlands lies at or below sea level.', 'The Dutch have used windmills and pumping stations to reclaim land from water.', 'The Netherlands is one of the world’s leading flower exporters.']
+  },
+  'Poland': {
+    history: ['Poland was once part of the large Polish-Lithuanian Commonwealth.', 'It was partitioned by neighbouring powers in the late 18th century and disappeared from the map for 123 years.', 'Poland helped trigger the end of communist rule in Eastern Europe through the Solidarity movement.'],
+    fun: ['Poland is home to Europe’s largest population of wild bison.', 'Marie Curie was born in Warsaw.', 'Pierogi are a well-known Polish dumpling.']
+  },
+  'Portugal': {
+    history: ['Portugal became an independent kingdom in the 12th century.', 'Portuguese explorers built one of the earliest global maritime empires.', 'Portugal’s 1974 Carnation Revolution ended an authoritarian dictatorship.'],
+    fun: ['Portugal is Europe’s westernmost mainland country.', 'Portuguese is spoken across several continents.', 'The country is famous for azulejo painted tiles.']
+  },
+  'Sweden': {
+    history: ['Sweden was a major Baltic power during the 17th century.', 'It entered a union with Norway in 1814, which ended peacefully in 1905.', 'Sweden has avoided direct involvement in war since 1814.'],
+    fun: ['The Nobel Prizes are awarded in Stockholm, except the Peace Prize in Oslo.', 'Sweden’s right of public access allows people to roam much open countryside responsibly.', 'ABBA is one of Sweden’s best-known cultural exports.']
+  },
+  'Switzerland': {
+    history: ['The Swiss Confederation developed from alliances among Alpine communities in the late Middle Ages.', 'Switzerland became a federal state in 1848.', 'Its long-standing neutrality was internationally recognised in 1815.'],
+    fun: ['Switzerland has four national languages: German, French, Italian, and Romansh.', 'The country has more than 1,500 lakes.', 'Swiss direct democracy includes frequent national referendums.']
+  },
   'United States': {
     history: ['The United States declared independence from Britain in 1776 and secured it after the American Revolutionary War.', 'Its Constitution was adopted in 1787 and established a federal system with separate executive, legislative, and judicial branches.', 'The Civil War of 1861–65 ended with the defeat of the Confederacy and the abolition of slavery.'],
     fun: ['The United States has 63 national parks, ranging from Arctic Alaska to tropical Florida.', 'It spans multiple climate zones, from tropical to Arctic.', 'The Library of Congress is the largest library in the world.']
@@ -189,6 +229,16 @@ const curatedFacts = {
 };
 
 const majorHistoricalEmpires = {
+  'Austria':'Roman Empire; Holy Roman Empire; Habsburg monarchy; Austrian Empire; Austria-Hungary',
+  'Belgium':'Roman Empire; Frankish Empire; Spanish Empire; Austrian Habsburg monarchy',
+  'Greece':'Roman Empire; Byzantine Empire; Ottoman Empire',
+  'Hungary':'Roman Empire (Pannonia); Ottoman Empire; Habsburg monarchy; Austria-Hungary',
+  'Italy':'Roman Empire; Byzantine Empire (parts); Holy Roman Empire (north); Italian Empire',
+  'Netherlands':'Roman Empire (south); Spanish Empire; Dutch Empire',
+  'Poland':'Roman Empire (western fringe); Polish-Lithuanian Commonwealth; Russian Empire; German Empire; Austrian Empire',
+  'Portugal':'Roman Empire; Portuguese Empire',
+  'Sweden':'Swedish Empire',
+  'Switzerland':'Roman Empire; Holy Roman Empire',
   'Australia':'British Empire (colonial rule)',
   'Brazil':'Portuguese Empire; Empire of Brazil',
   'Canada':'French colonial empire; British Empire',
