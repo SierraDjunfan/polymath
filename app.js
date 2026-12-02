@@ -120,6 +120,16 @@ const commonLanguages = {
 };
 
 const curatedFacts = {
+  'Dominica': { history: ['Dominica was claimed by France and later controlled by Britain.', 'It became independent in 1978.', 'It is a republic within the Commonwealth.'], fun: ['Dominica is called the Nature Island.', 'It has rainforest, waterfalls, and volcanic features.', 'The Caribbean’s largest Indigenous Kalinago community lives there.'] },
+  'Kiribati': { history: ['Micronesian peoples settled the islands long before European contact.', 'Britain governed them as part of the Gilbert and Ellice Islands.', 'Kiribati became independent in 1979.'], fun: ['Kiribati spans all four hemispheres.', 'It is made up of low-lying coral atolls.', 'The Line Islands are among the first places to see a new day.'] },
+  'Marshall Islands': { history: ['Marshallese people developed sophisticated Pacific navigation traditions.', 'The United States administered the islands after World War II.', 'The Marshall Islands became independent in free association with the US in 1986.'], fun: ['The islands are made of coral atolls and reefs.', 'Bikini Atoll gave its name to the swimsuit.', 'Rising sea levels are a major concern.'] },
+  'Micronesia': { history: ['The islands were ruled by Spain, Germany, Japan, and the United States.', 'The Federated States of Micronesia formed in 1986.', 'It is in free association with the United States.'], fun: ['The country spans hundreds of islands across the Pacific.', 'Nan Madol is an ancient stone-built city on Pohnpei.', 'Traditional navigation remains important to island cultures.'] },
+  'Monaco': { history: ['The Grimaldi family has ruled Monaco for centuries.', 'Monaco became a constitutional monarchy in the 19th century.', 'It has been closely linked to France while remaining sovereign.'], fun: ['Monaco is the world’s second-smallest sovereign state.', 'The Monaco Grand Prix runs through city streets.', 'It is famous for its casino district, Monte Carlo.'] },
+  'Nauru': { history: ['Nauru was ruled by Germany, Australia, Japan, and later Australia again.', 'It became independent in 1968.', 'Phosphate mining transformed the island during the 20th century.'], fun: ['Nauru is one of the world’s smallest countries.', 'It is a single raised coral island.', 'It has no official capital city.'] },
+  'Palau': { history: ['Palau was controlled by Spain, Germany, Japan, and the United States.', 'It became independent in free association with the US in 1994.', 'Palauan culture has deep Austronesian roots.'], fun: ['Palau is famous for its marine biodiversity.', 'Jellyfish Lake contains millions of mostly stingless jellyfish.', 'The Rock Islands are a UNESCO World Heritage Site.'] },
+  'Papua New Guinea': { history: ['Papua New Guinea has thousands of years of diverse Indigenous history.', 'Germany and Britain controlled different parts before Australian administration.', 'It became independent in 1975.'], fun: ['More than 800 languages are spoken there.', 'It has the world’s third-largest island, New Guinea.', 'Birds-of-paradise are iconic native wildlife.'] },
+  'San Marino': { history: ['San Marino traces its founding tradition to the fourth century.', 'It survived as an independent enclave through major European changes.', 'It is one of the world’s oldest republics.'], fun: ['San Marino is completely surrounded by Italy.', 'It has two elected heads of state at once.', 'Mount Titano overlooks its medieval towers.'] },
+  'Tuvalu': { history: ['Tuvalu was governed by Britain as part of the Gilbert and Ellice Islands.', 'It became independent in 1978.', 'It remains a Commonwealth realm.'], fun: ['Tuvalu is one of the world’s smallest countries.', 'It consists of low-lying coral atolls.', 'Its internet domain, .tv, is internationally valuable.'] },
   'Andorra': { history: ['Andorra developed as a co-principality in the medieval Pyrenees.', 'France and the bishop of Urgell remain its co-princes.', 'It adopted its modern constitution in 1993.'], fun: ['Andorra is a small mountain state between France and Spain.', 'It has no airport or railway station.', 'Skiing and tourism are central to its economy.'] },
   'Bahrain': { history: ['Bahrain was part of ancient Dilmun trading networks.', 'Britain protected Bahrain from the 19th century.', 'Bahrain became independent in 1971.'], fun: ['Bahrain is an island kingdom in the Persian Gulf.', 'It was the first Gulf state to discover oil.', 'The Bahrain Fort is a UNESCO World Heritage Site.'] },
   'Brunei Darussalam': { history: ['Brunei was a powerful maritime sultanate in the 15th and 16th centuries.', 'Britain made Brunei a protectorate in 1888.', 'Brunei became fully independent in 1984.'], fun: ['Brunei lies on the island of Borneo.', 'Its wealth is closely linked to oil and gas.', 'The capital has a large water village called Kampong Ayer.'] },
@@ -395,6 +405,16 @@ const curatedFacts = {
 };
 
 const majorHistoricalEmpires = {
+  'Dominica':'Kalinago societies; French colonial empire; British Empire',
+  'Kiribati':'Gilbertese chiefdoms; British Empire',
+  'Marshall Islands':'Marshallese chiefdoms; Japanese Empire; United States trusteeship',
+  'Micronesia':'Spanish Empire; German colonial empire; Japanese Empire; United States trusteeship',
+  'Monaco':'Genoese Republic; Grimaldi dynasty; French protectorate influence',
+  'Nauru':'German colonial empire; Japanese Empire; Australian administration',
+  'Palau':'Spanish Empire; German colonial empire; Japanese Empire; United States trusteeship',
+  'Papua New Guinea':'German colonial empire; British Empire; Australian administration',
+  'San Marino':'Roman Empire legacy; independent republic',
+  'Tuvalu':'Polynesian chiefdoms; British Empire',
   'Andorra':'Roman Empire; Carolingian Empire; Holy Roman Empire influence',
   'Bahrain':'Dilmun civilisation; Achaemenid Persian Empire; Arab Caliphates; British protectorate',
   'Brunei Darussalam':'Bruneian Empire; British Empire protectorate',
