@@ -116,6 +116,18 @@ const commonLanguages = {
 };
 
 const curatedFacts = {
+  'Belarus': { history: ['Belarus was part of the Grand Duchy of Lithuania and later the Polish-Lithuanian Commonwealth.', 'It became part of the Russian Empire after the late-18th-century partitions of Poland.', 'Belarus declared independence as the Soviet Union dissolved in 1991.'], fun: ['Belarus is often called the land of lakes and forests.', 'Belovezhskaya Pushcha is home to European bison.', 'The red and green flag includes a traditional ornamental pattern.'] },
+  'Bosnia': { history: ['Medieval Bosnia developed as an independent banate and kingdom.', 'Bosnia was ruled by the Ottoman Empire and later Austria-Hungary.', 'The 1992–95 war followed the breakup of Yugoslavia.'], fun: ['Sarajevo hosted the 1984 Winter Olympics.', 'The Stari Most bridge in Mostar is a celebrated symbol of the country.', 'Bosnia and Herzegovina has a short Adriatic coastline.'] },
+  'Bulgaria': { history: ['The First Bulgarian Empire became a major medieval Balkan state.', 'Bulgaria was ruled by the Ottoman Empire for nearly five centuries.', 'It became a communist state after World War II and a democracy after 1989.'], fun: ['Bulgaria is famous for rose oil from the Valley of Roses.', 'Its Cyrillic alphabet is used by millions beyond Bulgaria.', 'Yogurt-making bacteria were first studied in Bulgarian yogurt.'] },
+  'Croatia': { history: ['Croatia was linked to Hungary for centuries before Habsburg rule.', 'It became part of Yugoslavia after World War I.', 'Croatia declared independence in 1991.'], fun: ['Croatia has more than a thousand Adriatic islands.', 'The necktie is associated with Croatian soldiers and the word cravat.', 'Dubrovnik’s old city was used as a major filming location.'] },
+  'Cyprus': { history: ['Cyprus was ruled by successive powers including Romans, Byzantines, Venetians, Ottomans, and Britain.', 'It became independent from Britain in 1960.', 'The island has been divided between Greek Cypriot and Turkish Cypriot administrations since 1974.'], fun: ['Cyprus is the third-largest island in the Mediterranean.', 'The island is associated with the ancient goddess Aphrodite.', 'Its national flag uniquely depicts the island’s outline.'] },
+  'Luxembourg': { history: ['Luxembourg began as a medieval fortress county and later became a grand duchy.', 'It was occupied by Germany in both World Wars.', 'Luxembourg helped found European integration institutions after World War II.'], fun: ['Luxembourg is the world’s only remaining grand duchy.', 'It has three official administrative languages.', 'Public transport is free nationwide.'] },
+  'Malta': { history: ['Malta was ruled by Phoenicians, Romans, Arabs, and the Knights of St John.', 'It became a British colony in 1814.', 'Malta gained independence in 1964 and became a republic in 1974.'], fun: ['Malta has some of the world’s oldest free-standing stone structures.', 'Maltese is a Semitic language written in the Latin alphabet.', 'The islands were awarded the George Cross for wartime resilience.'] },
+  'Moldova': { history: ['Medieval Moldavia was a principality between larger regional powers.', 'Bessarabia became part of the Russian Empire in 1812.', 'Moldova declared independence from the Soviet Union in 1991.'], fun: ['Moldova is known for extensive underground wine cellars.', 'The country lies between Romania and Ukraine.', 'Its national language is Romanian.'] },
+  'Montenegro': { history: ['Montenegro maintained periods of autonomy while much of the Balkans was under Ottoman rule.', 'It was an independent kingdom before joining Yugoslavia after World War I.', 'Montenegro restored independence by referendum in 2006.'], fun: ['Its name means “Black Mountain” in Venetian Italian.', 'Montenegro has dramatic Adriatic coast and high mountains in a small area.', 'Kotor is a UNESCO-listed fortified town.'] },
+  'North Macedonia': { history: ['The region was part of ancient Macedon, the Roman Empire, and later Byzantine and Ottoman rule.', 'It became a republic within Yugoslavia after World War II.', 'It declared independence in 1991.'], fun: ['Lake Ohrid is one of Europe’s oldest and deepest lakes.', 'The country is landlocked in the Balkans.', 'Its capital Skopje sits on the Vardar River.'] },
+  'Slovakia': { history: ['Slovak lands were part of Great Moravia and the Kingdom of Hungary.', 'They later belonged to Austria-Hungary.', 'Slovakia became independent after Czechoslovakia peacefully split in 1993.'], fun: ['Slovakia has thousands of caves, several open to visitors.', 'The High Tatras contain the country’s highest peaks.', 'Bratislava borders both Austria and Hungary.'] },
+  'Slovenia': { history: ['Slovenian lands were long associated with the Habsburg monarchy.', 'Slovenia became part of Yugoslavia after World War I.', 'It declared independence in 1991 after a brief conflict.'], fun: ['More than half of Slovenia is forested.', 'Lake Bled has an island church and medieval castle.', 'The country has a small but diverse Adriatic coastline.'] },
   'Albania': { history: ['Illyrian lands were incorporated into the Roman Empire.', 'Albania declared independence from the Ottoman Empire in 1912.', 'Communist rule ended in the early 1990s.'], fun: ['Albania’s coast faces both the Adriatic and Ionian seas.', 'The Albanian language forms its own branch of Indo-European.', 'Its national flag features a double-headed eagle.'] },
   'Czechia': { history: ['Bohemia was an important kingdom within the Holy Roman Empire.', 'Czechoslovakia formed in 1918 after Austria-Hungary collapsed.', 'The Velvet Revolution ended communist rule in 1989.'], fun: ['Prague’s astronomical clock dates from the early 15th century.', 'Czechia has one of the highest densities of castles in Europe.', 'Pilsner beer originated in the city of Plzeň.'] },
   'Denmark': { history: ['Viking-age Denmark was a powerful Scandinavian kingdom.', 'Denmark ruled Norway in a union for centuries.', 'It was occupied by Nazi Germany during World War II.'], fun: ['Denmark is connected to Sweden by the Øresund Bridge.', 'LEGO was founded in Denmark.', 'The Danish flag is among the world’s oldest continuously used national flags.'] },
@@ -255,6 +267,18 @@ const curatedFacts = {
 };
 
 const majorHistoricalEmpires = {
+  'Belarus':'Grand Duchy of Lithuania; Polish-Lithuanian Commonwealth; Russian Empire; Soviet Union',
+  'Bosnia':'Roman Empire; Byzantine Empire; Ottoman Empire; Austria-Hungary',
+  'Bulgaria':'Roman Empire; Byzantine Empire; First and Second Bulgarian Empires; Ottoman Empire',
+  'Croatia':'Roman Empire; Habsburg monarchy; Austria-Hungary',
+  'Cyprus':'Roman Empire; Byzantine Empire; Venetian Empire; Ottoman Empire; British Empire',
+  'Luxembourg':'Holy Roman Empire; Burgundian Netherlands; Habsburg monarchy',
+  'Malta':'Roman Empire; Byzantine Empire; Arab Caliphates; British Empire',
+  'Moldova':'Ottoman Empire; Russian Empire; Soviet Union',
+  'Montenegro':'Roman Empire; Byzantine Empire; Ottoman Empire; Austria-Hungary',
+  'North Macedonia':'Roman Empire; Byzantine Empire; Ottoman Empire; Yugoslavia',
+  'Slovakia':'Great Moravia; Kingdom of Hungary; Habsburg monarchy; Austria-Hungary',
+  'Slovenia':'Roman Empire; Holy Roman Empire; Habsburg monarchy; Austria-Hungary',
   'Albania':'Roman Empire; Byzantine Empire; Ottoman Empire',
   'Czechia':'Great Moravia; Holy Roman Empire; Habsburg monarchy; Austria-Hungary',
   'Denmark':'Danish Empire; Kalmar Union',
