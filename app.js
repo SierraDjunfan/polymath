@@ -81,6 +81,8 @@ const screens = ['library', 'setup', 'study', 'results'];
 const shuffle = items => [...items].sort(() => Math.random() - .5);
 const number = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(value);
 const decimal = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 }).format(value);
+const titleCase = value => value.replace(/\b\w/g, letter => letter.toUpperCase());
+const sentenceCase = value => value ? `${value.charAt(0).toUpperCase()}${value.slice(1).toLowerCase()}` : value;
 const sameCard = (first, second) => first.name === second.name;
 
 const commonCountryNames = {
@@ -759,12 +761,12 @@ function renderBack(card) {
     if (fact === 'region') return `<div class="fact-${fact}"><span>Region</span><strong>${card.region || 'Not available'}</strong></div>`;
     if (fact === 'area') return `<div class="fact-${fact}"><span>Land area</span><strong>${card.area ? `${number(card.area)} km²` : 'Not available'}</strong></div>`;
     if (fact === 'density') return `<div class="fact-${fact}"><span>Population density</span><strong>${card.density ? `${decimal(card.density)} people / km²` : 'Not available'}</strong></div>`;
-    if (fact === 'largestCity') return `<div class="fact-${fact}"><span>Largest urban area</span><strong>${largestUrbanArea(card)}</strong></div>`;
-    if (fact === 'currency') return `<div class="fact-${fact}"><span>Currency</span><strong>${referenceFact(card, 'currency')}</strong></div>`;
+    if (fact === 'largestCity') return `<div class="fact-${fact}"><span>Largest urban area</span><strong>${sentenceCase(largestUrbanArea(card))}</strong></div>`;
+    if (fact === 'currency') return `<div class="fact-${fact}"><span>Currency</span><strong>${titleCase(referenceFact(card, 'currency'))}</strong></div>`;
     if (fact === 'history') return `<div class="fact-${fact}"><span>Historical fact</span><strong>${randomFact(card, 'history')}</strong></div>`;
     if (fact === 'empires') return `<div class="fact-${fact}"><span>Major historical empires</span><strong>${majorEmpires(card)}</strong></div>`;
     if (fact === 'fun') return `<div class="fact-${fact}"><span>Fun fact</span><strong>${randomFact(card, 'fun')}</strong></div>`;
-    return `<div class="fact-country-government"><span>Government type</span><strong>${referenceFact(card, 'government')}</strong></div>`;
+    return `<div class="fact-country-government"><span>Government type</span><strong>${titleCase(referenceFact(card, 'government'))}</strong></div>`;
   }).join('');
   window.requestAnimationFrame(sizeFlashcardToAnswer);
 }
