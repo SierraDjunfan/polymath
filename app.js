@@ -197,6 +197,57 @@ const elementsDeck = [
   deckName: 'Elements'
 }));
 
+const timePeriodsDeck = [
+  ['Ancient Egypt', 'c. 3100-30 BCE', ['Unification of Upper and Lower Egypt.', 'Pyramids were built during the Old Kingdom.', 'Egypt became a Roman province after Cleopatra VII.']],
+  ['Classical Greece', 'c. 510-323 BCE', ['Athenian democracy developed.', 'The Persian Wars shaped Greek identity.', 'Alexander the Great spread Greek influence.']],
+  ['Roman Republic', '509-27 BCE', ['Rome expanded across the Mediterranean.', 'Political conflict led to civil wars.', 'Augustus ended the republic and began imperial rule.']],
+  ['Roman Empire', '27 BCE-476 CE', ['Roman law, roads, and cities spread widely.', 'Christianity became central to imperial life.', 'The Western Empire fell in 476 CE.']],
+  ['Han Dynasty', '206 BCE-220 CE', ['China was unified under a durable imperial system.', 'The Silk Road expanded long-distance trade.', 'Confucian ideas shaped government and education.']],
+  ['Gupta Empire', 'c. 320-550 CE', ['Northern India experienced political and cultural flourishing.', 'Major advances were made in mathematics and astronomy.', 'Classical Sanskrit literature thrived.']],
+  ['Middle Ages', 'c. 500-1500', ['Feudal relationships shaped much of European society.', 'The Byzantine Empire preserved and developed Roman traditions.', 'The Black Death transformed populations and economies.']],
+  ['Islamic Golden Age', 'c. 750-1258', ['Baghdad became a major centre of learning.', 'Scholars advanced mathematics, medicine, and astronomy.', 'The Mongol capture of Baghdad marked a major turning point.']],
+  ['Renaissance', 'c. 1300-1600', ['Humanism renewed interest in classical learning.', 'New artistic techniques changed European art.', 'Printing helped ideas spread more widely.']],
+  ['Age of Exploration', 'c. 1400-1700', ['European ocean voyages connected continents more directly.', 'Colonial empires and Atlantic trade expanded.', 'Disease, conquest, and forced migration devastated Indigenous peoples.']],
+  ['Reformation', '1517-1648', ['Martin Luther challenged Catholic Church authority.', 'New Protestant churches emerged across Europe.', 'Religious conflict reshaped European politics.']],
+  ['Enlightenment', 'c. 1685-1815', ['Thinkers emphasised reason, evidence, and individual rights.', 'Political ideas about consent and liberty spread.', 'Its ideas influenced revolutions in America and France.']],
+  ['Industrial Revolution', 'c. 1760-1914', ['Mechanised production transformed work and cities.', 'Coal, steam power, and railways reshaped economies.', 'Industrialisation created new wealth and harsh working conditions.']],
+  ['French Revolution', '1789-1799', ['The monarchy was overthrown.', 'The Declaration of the Rights of Man was issued.', 'Political violence and war changed France and Europe.']],
+  ['Victorian Era', '1837-1901', ['Queen Victoria reigned over the United Kingdom.', 'Britain expanded its global empire.', 'Industrial growth, reform movements, and urbanisation reshaped society.']],
+  ['Meiji Era', '1868-1912', ['Japan ended the Tokugawa shogunate.', 'The state modernised its military, industry, and education.', 'Japan emerged as a major imperial power.']],
+  ['World War I', '1914-1918', ['Trench warfare caused unprecedented casualties.', 'The Russian Revolution occurred during the war.', 'The Treaty of Versailles redrew borders and imposed terms on Germany.']],
+  ['Interwar Period', '1918-1939', ['Economic instability culminated in the Great Depression.', 'Fascist and authoritarian movements gained power.', 'International tensions set the stage for another world war.']],
+  ['World War II', '1939-1945', ['The Holocaust murdered six million Jews and other persecuted groups.', 'The Allies defeated the Axis powers.', 'The war ended with nuclear attacks on Hiroshima and Nagasaki.']],
+  ['Cold War', '1947-1991', ['The United States and Soviet Union led rival blocs.', 'Nuclear deterrence shaped global politics.', 'The Soviet Union dissolved in 1991.']]
+].map(([name, dates, moments]) => ({ name, dates, moments, timePeriod: true, cardKicker: 'Time period', deckName: 'Time Periods' }));
+
+const logicDeck = [
+  ['Premise', 'A statement offered as support for a conclusion.', 'Ask whether the premise is true and relevant.'],
+  ['Conclusion', 'The claim an argument is trying to establish.', 'Check whether the conclusion actually follows from its premises.'],
+  ['Deductive reasoning', 'Reasoning where true premises guarantee a true conclusion if the argument is valid.', 'Use it to test whether a conclusion logically follows.'],
+  ['Inductive reasoning', 'Reasoning from observations to a likely general conclusion.', 'Strong evidence can support a conclusion without guaranteeing it.'],
+  ['Abductive reasoning', 'Inferring the most likely explanation for the evidence.', 'Compare alternative explanations before settling on one.'],
+  ['Validity', 'A deductive argument is valid when its conclusion follows from its structure.', 'Validity concerns form, not whether the premises are true.'],
+  ['Soundness', 'A sound argument is valid and has true premises.', 'A valid argument can still be unsound if a premise is false.'],
+  ['Correlation and causation', 'Two things changing together does not prove that one causes the other.', 'Look for confounders, reverse causation, and stronger evidence.'],
+  ['Falsifiability', 'A claim is falsifiable when evidence could show it to be wrong.', 'Prefer claims that can be meaningfully tested.'],
+  ['Burden of proof', 'The person making a claim should provide reasons or evidence for it.', 'Lack of disproof is not proof that a claim is true.'],
+  ['Straw man', 'Misrepresenting a position so it is easier to attack.', 'Return to the strongest accurate version of the other view.'],
+  ['Ad hominem', 'Attacking a person instead of addressing their argument.', 'A persons character does not by itself settle whether a claim is true.'],
+  ['False dilemma', 'Presenting only two choices when more options exist.', 'Ask what alternatives or middle positions have been omitted.'],
+  ['Slippery slope', 'Claiming one step will inevitably lead to extreme outcomes without enough support.', 'Examine the evidence for each step in the alleged chain.'],
+  ['Circular reasoning', 'Using a conclusion as part of the evidence for that same conclusion.', 'Look for independent support rather than restated assumptions.'],
+  ['Hasty generalisation', 'Drawing a broad conclusion from too little or unrepresentative evidence.', 'Ask whether the sample is large and representative enough.'],
+  ['Appeal to authority', 'Treating an authority figure as conclusive proof.', 'Expert opinion can matter, but check expertise, evidence, and consensus.'],
+  ['Confirmation bias', 'Favouring information that supports existing beliefs.', 'Deliberately seek credible evidence that could challenge your view.'],
+  ['Availability heuristic', 'Judging likelihood by how easily examples come to mind.', 'Memorable events are not always common events.'],
+  ['Survivorship bias', 'Focusing on visible successes while ignoring unseen failures.', 'Ask what cases are missing from the evidence.'],
+  ['Sunk cost fallacy', 'Continuing because of past investment rather than future value.', 'Base the next decision on likely future costs and benefits.'],
+  ['Base-rate neglect', 'Ignoring how common something is overall when judging a case.', 'Start with the background rate before focusing on vivid details.'],
+  ['Post hoc fallacy', 'Assuming that because one event followed another, the first caused the second.', 'Time order alone is not evidence of causation.'],
+  ['Occams razor', 'When explanations fit equally well, prefer the one with fewer unsupported assumptions.', 'Simplicity is a guide, not proof.'],
+  ['Steelman', 'Presenting the strongest fair version of another position before responding.', 'It improves understanding and makes disagreement more productive.']
+].map(([name, definition, practice]) => ({ name, definition, practice, logic: true, cardKicker: 'Critical thinking', deckName: 'Logic and Critical Thinking' }));
+
 const fallbackReferenceFacts = {
   'Australia': { currency: 'Australian dollar', government: 'Federal parliamentary constitutional monarchy' },
   'Brazil': { currency: 'Brazilian real', government: 'Federal presidential republic' },
@@ -891,6 +942,18 @@ function renderFront(card) {
 }
 
 function renderBack(card) {
+  if (card.timePeriod) {
+    $('flashcard').classList.add('fact-heavy');
+    $('fact-list').innerHTML = `<div class="fact-time-dates"><span>When</span><strong>${card.dates}</strong></div><div class="fact-time-moments"><span>Defining moments</span><strong>${card.moments.join('<br>')}</strong></div>`;
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
+    return;
+  }
+  if (card.logic) {
+    $('flashcard').classList.add('fact-heavy');
+    $('fact-list').innerHTML = `<div class="fact-logic-definition"><span>Definition</span><strong>${card.definition}</strong></div><div class="fact-logic-practice"><span>Think critically</span><strong>${card.practice}</strong></div>`;
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
+    return;
+  }
   if (card.element) {
     const elementFacts = {
       commonNames: ['Name and common names', card.commonNames],
@@ -1115,6 +1178,14 @@ $('linguistics-deck').addEventListener('click', () => {
   startSession(linguisticsDeck);
 });
 $('elements-deck').addEventListener('click', () => show('elements-setup'));
+$('time-periods-deck').addEventListener('click', () => {
+  selectedFacts = [];
+  startSession(timePeriodsDeck);
+});
+$('logic-deck').addEventListener('click', () => {
+  selectedFacts = [];
+  startSession(logicDeck);
+});
 document.querySelectorAll('[data-go]').forEach(element => element.addEventListener('click', () => show(element.dataset.go)));
 $('setup-form').addEventListener('submit', async event => {
   event.preventDefault();
