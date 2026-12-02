@@ -21,6 +21,14 @@ const shuffle = items => [...items].sort(() => Math.random() - .5);
 const number = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(value);
 const sameCard = (first, second) => first.name === second.name;
 
+function populationBand(population) {
+  if (population < 1_000_000) return { code: 'XS', name: 'Extra small', range: 'under 1 million' };
+  if (population < 10_000_000) return { code: 'S', name: 'Small', range: '1–10 million' };
+  if (population < 50_000_000) return { code: 'M', name: 'Medium', range: '10–50 million' };
+  if (population < 150_000_000) return { code: 'L', name: 'Large', range: '50–150 million' };
+  return { code: 'XL', name: 'Extra large', range: '150 million or more' };
+}
+
 function show(name) {
   screens.forEach(screen => $(`${screen}-screen`).classList.toggle('hidden', screen !== name));
   window.scrollTo({ top: 0, behavior: 'auto' });
@@ -67,9 +75,10 @@ function renderFront(card) {
 }
 
 function renderBack(card) {
+  const band = populationBand(card.population);
   $('fact-list').innerHTML = selectedFacts.map(fact => fact === 'capital'
     ? `<div><span>Capital City</span><strong>${card.capital}</strong></div>`
-    : `<div><span>Population</span><strong>${number(card.population)} <small>(${card.year})</small></strong></div>`).join('');
+    : `<div><span>Population</span><strong>${number(card.population)} <small>(${card.year})</small><b class="population-band population-band-${band.code.toLowerCase()}" aria-label="${band.name} population band: ${band.range}">${band.code}</b></strong></div>`).join('');
 }
 
 function renderCard() {
