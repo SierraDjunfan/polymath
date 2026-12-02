@@ -19,7 +19,7 @@
 
       <section id="library-screen" class="screen library-screen">
         <div class="eyebrow">Your study library</div>
-        <p class="intro">Choose a deck, tune the facts you want to practise, then test what you know.</p>
+        <p class="intro">Choose and customise your flash cards.</p>
         <div class="deck-grid">
           <button id="countries-deck" class="deck-card" type="button">
             <span class="deck-globe" aria-hidden="true">◒</span>
@@ -35,15 +35,13 @@
         <div class="setup-layout">
           <div>
             <div class="eyebrow">Countries deck</div>
-            <h1 id="setup-title">What would you like<br />to recall?</h1>
-            <p class="intro">Select one or both facts. Each country name will appear first; flip the card to reveal your choices.</p>
+            <h1 id="setup-title">Customise</h1>
           </div>
           <form id="setup-form" class="fact-picker">
-            <label class="fact-option"><input type="checkbox" name="capital" checked /><span class="checkbox"></span><span><strong>Capital city</strong><small>The administrative capital</small></span></label>
-            <label class="fact-option"><input type="checkbox" name="population" checked /><span class="checkbox"></span><span><strong>Population</strong><small>Latest annual estimate</small></span></label>
+            <label class="fact-option"><input type="checkbox" name="capital" checked /><span class="checkbox"></span><span><strong>Capital City</strong></span></label>
+            <label class="fact-option"><input type="checkbox" name="population" checked /><span class="checkbox"></span><span><strong>Population</strong></span></label>
             <p id="selection-warning" class="warning hidden">Choose at least one fact to begin.</p>
             <button class="primary-button" type="submit">Start studying <span id="setup-total">countries</span></button>
-            <p class="data-caption">Live data is requested from the World Bank API. A compact offline deck is available if it cannot be reached.</p>
           </form>
         </div>
       </section>

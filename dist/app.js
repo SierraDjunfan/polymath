@@ -20,7 +20,7 @@ async function loadDeck(){
     const fresh = countriesData[1].filter(c=>c.region?.id !== 'NA' && c.capitalCity && populations.has(c.id)).map(c=>({name:c.name,capital:c.capitalCity,population:populations.get(c.id).value,year:populations.get(c.id).year}));
     if(fresh.length > 100) deck = fresh;
   } catch (_) { /* fallback is intentionally available for offline study */ }
-  $('country-count').textContent = `${deck.length} countries · 2 facts`;
+  $('country-count').textContent = `${deck.length} countries`;
   $('setup-total').textContent = `${deck.length} countries`;
 }
 
