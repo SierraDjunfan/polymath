@@ -148,6 +148,8 @@ h1, h2 {
 .fact-list .fact-government { display: block; }
 .fact-list .fact-government strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.55; text-align: left; }
 .fact-list .fact-country-government strong { text-transform: capitalize; }
+.fact-list .fact-linguistic { display: block; text-align: center; }
+.fact-list .fact-linguistic strong { display: block; margin-top: .75rem; font-size: 1.45rem; text-align: center; }
 .population-band-xs { background: #c8b8ff; }
 .population-band-s { background: #70e4cc; }
 .population-band-m { background: #ffd166; }

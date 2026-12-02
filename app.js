@@ -51,6 +51,10 @@ const governmentDeck = [
   characteristics: characteristics.map((fact, index) => ['Who is in charge: ', 'How it works: ', 'What this means: '][index] + fact),
   deckName: 'Systems of Government'
 }));
+const linguisticsDeck = [
+  ['pre-', 'Prefix', 'Before; earlier.'], ['re-', 'Prefix', 'Again; back.'], ['un-', 'Prefix', 'Not; the opposite of.'], ['mis-', 'Prefix', 'Wrongly; badly.'], ['anti-', 'Prefix', 'Against; opposed to.'], ['inter-', 'Prefix', 'Between; among.'], ['trans-', 'Prefix', 'Across; beyond; through.'], ['sub-', 'Prefix', 'Under; below.'], ['bio-', 'Prefix', 'Life; living things.'], ['geo-', 'Prefix', 'Earth; land.'],
+  ['-able', 'Suffix', 'Capable of; able to be.'], ['-less', 'Suffix', 'Without.'], ['-ment', 'Suffix', 'An action, process, or result.'], ['-tion', 'Suffix', 'An action, process, or state.'], ['-ist', 'Suffix', 'A person connected with a practice or belief.'], ['-ize', 'Suffix', 'To make; to become.'], ['-ology', 'Suffix', 'The study of a subject.'], ['-phobia', 'Suffix', 'Fear of something.'], ['-scope', 'Suffix', 'An instrument for seeing or examining.'], ['-ful', 'Suffix', 'Full of; having.']
+].map(([name, cardKicker, meaning]) => ({ name, cardKicker, meaning, deckName: 'Prefixes and Suffixes' }));
 
 const fallbackReferenceFacts = {
   'Australia': { currency: 'Australian dollar', government: 'Federal parliamentary constitutional monarchy' },
@@ -741,11 +745,17 @@ function updateStudyStatus() {
 }
 
 function renderFront(card) {
-  $('card-kicker').textContent = card.characteristics ? 'Government system' : 'Country';
-  $('country-name').textContent = card.characteristics ? card.name : displayCountryName(card.name);
+  $('card-kicker').textContent = card.cardKicker || (card.characteristics ? 'Government system' : 'Country');
+  $('country-name').textContent = card.characteristics || card.meaning ? card.name : displayCountryName(card.name);
 }
 
 function renderBack(card) {
+  if (card.meaning) {
+    $('flashcard').classList.remove('fact-heavy');
+    $('fact-list').innerHTML = '<div class="fact-linguistic"><span>Meaning</span><strong>' + card.meaning + '</strong></div>';
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
+    return;
+  }
   if (card.characteristics) {
     $('flashcard').classList.add('fact-heavy');
     $('fact-list').innerHTML = '<div class="fact-government"><span>Main characteristics</span><strong>' + card.characteristics.join('<br>') + '</strong></div>';
@@ -938,6 +948,10 @@ $('countries-deck').addEventListener('click', () => show('setup'));
 $('governments-deck').addEventListener('click', () => {
   selectedFacts = [];
   startSession(governmentDeck);
+});
+$('linguistics-deck').addEventListener('click', () => {
+  selectedFacts = [];
+  startSession(linguisticsDeck);
 });
 document.querySelectorAll('[data-go]').forEach(element => element.addEventListener('click', () => show(element.dataset.go)));
 $('setup-form').addEventListener('submit', async event => {
