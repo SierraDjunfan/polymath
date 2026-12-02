@@ -116,6 +116,16 @@ const commonLanguages = {
 };
 
 const curatedFacts = {
+  'Argentina': { history: ['Argentina declared independence from Spain in 1816.', 'It experienced major immigration from Europe in the late 19th and early 20th centuries.', 'Military rule ended and democracy returned in 1983.'], fun: ['Argentina is home to both the Andes and the Pampas grasslands.', 'Tango developed in the Río de la Plata region.', 'Aconcagua is the highest mountain outside Asia.'] },
+  'Bolivia': { history: ['Bolivia was part of the Inca Empire before Spanish rule.', 'It gained independence from Spain in 1825.', 'It became a plurinational state under its 2009 constitution.'], fun: ['Bolivia has two capitals: Sucre and La Paz.', 'Salar de Uyuni is the world’s largest salt flat.', 'Lake Titicaca is among the world’s highest navigable lakes.'] },
+  'Chile': { history: ['Chile declared independence from Spain in 1818.', 'A military dictatorship ruled from 1973 to 1990.', 'Chile returned to elected civilian government in 1990.'], fun: ['Chile is one of the world’s longest north-to-south countries.', 'The Atacama is among the driest places on Earth.', 'Easter Island is part of Chile.'] },
+  'Colombia': { history: ['Colombia was part of the Spanish Viceroyalty of New Granada.', 'It gained independence from Spain in 1810–19.', 'It was part of Gran Colombia before that union dissolved.'], fun: ['Colombia is one of the world’s most biodiverse countries.', 'It is famous for emeralds and coffee.', 'The country has Caribbean and Pacific coastlines.'] },
+  'Ecuador': { history: ['Ecuador was part of the Inca Empire and later Spanish rule.', 'It gained independence from Spain in 1822.', 'It left Gran Colombia to become an independent republic in 1830.'], fun: ['Ecuador is named for the equator.', 'The Galápagos Islands inspired Darwin’s thinking on evolution.', 'Cotopaxi is one of the world’s highest active volcanoes.'] },
+  'Guyana': { history: ['Guyana was settled by Dutch trading colonies before British rule.', 'It became independent from Britain in 1966.', 'It became a republic within the Commonwealth in 1970.'], fun: ['Guyana is the only English-speaking country in South America.', 'Kaieteur Falls is one of the world’s most powerful waterfalls.', 'Much of Guyana is covered by rainforest.'] },
+  'Paraguay': { history: ['Paraguay declared independence from Spain in 1811.', 'The Paraguayan War devastated the country in the 1860s.', 'A long military dictatorship ended in 1989.'], fun: ['Paraguay is officially bilingual in Spanish and Guaraní.', 'It is one of South America’s two landlocked countries.', 'The Paraguay River divides much of the country.'] },
+  'Peru': { history: ['Peru was the centre of the Inca Empire before Spanish conquest.', 'It declared independence from Spain in 1821.', 'Ancient civilizations flourished there long before the Inca.'], fun: ['Machu Picchu is one of the world’s best-known archaeological sites.', 'Peru contains coast, Andes, and Amazon rainforest.', 'The potato was first domesticated in the Andes.'] },
+  'Uruguay': { history: ['Uruguay became independent in 1828 between Brazil and Argentina.', 'It developed strong democratic institutions in the 20th century.', 'Military rule ended in 1985.'], fun: ['Uruguay is known for its Atlantic beaches and cattle culture.', 'Mate is a popular shared herbal drink.', 'It has one of South America’s smallest populations.'] },
+  'Venezuela': { history: ['Venezuela declared independence from Spain in 1811.', 'Simón Bolívar was born in Caracas and helped lead regional independence struggles.', 'Venezuela was part of Gran Colombia until 1830.'], fun: ['Venezuela has the world’s highest uninterrupted waterfall, Angel Falls.', 'It has Caribbean coastlines, plains, mountains, and rainforest.', 'The country has very large petroleum reserves.'] },
   'Algeria': { history: ['Algeria was part of the Roman Empire and later major Islamic dynasties.', 'France conquered Algeria in 1830 and ruled it as a colony.', 'Algeria gained independence after a long war in 1962.'], fun: ['The Sahara covers most of Algeria.', 'Algeria is Africa’s largest country by area.', 'The ancient Roman site of Timgad is a UNESCO World Heritage Site.'] },
   'Angola': { history: ['Kingdoms including Kongo and Ndongo shaped pre-colonial Angola.', 'Portugal established a colonial presence from the 16th century.', 'Angola gained independence in 1975 after a long anti-colonial struggle.'], fun: ['Angola’s coastline faces the Atlantic Ocean.', 'The giant sable antelope is a national symbol.', 'Kalandula Falls is among Africa’s largest waterfalls.'] },
   'Botswana': { history: ['Tswana-speaking communities formed states in the region before colonial rule.', 'Britain administered the Bechuanaland Protectorate from the late 19th century.', 'Botswana became independent in 1966.'], fun: ['Botswana contains much of the Kalahari Desert.', 'The Okavango Delta is an inland delta rich in wildlife.', 'Diamonds have been central to Botswana’s modern economy.'] },
@@ -291,6 +301,16 @@ const curatedFacts = {
 };
 
 const majorHistoricalEmpires = {
+  'Argentina':'Inca Empire (northwest); Spanish Empire; Viceroyalty of the Río de la Plata',
+  'Bolivia':'Tiwanaku state; Inca Empire; Spanish Empire',
+  'Chile':'Inca Empire (north); Spanish Empire',
+  'Colombia':'Muisca confederation; Spanish Empire; Gran Colombia',
+  'Ecuador':'Inca Empire; Spanish Empire; Gran Colombia',
+  'Guyana':'Dutch colonial empire; British Empire',
+  'Paraguay':'Guaraní societies; Spanish Empire; Jesuit missions',
+  'Peru':'Wari Empire; Inca Empire; Spanish Empire',
+  'Uruguay':'Spanish Empire; Portuguese Empire; Brazilian Empire',
+  'Venezuela':'Spanish Empire; Gran Colombia',
   'Algeria':'Roman Empire; Byzantine Empire; Umayyad Caliphate; Ottoman Empire; French colonial empire',
   'Angola':'Kingdom of Kongo; Portuguese Empire',
   'Botswana':'Tswana states; British Empire protectorate',
