@@ -116,6 +116,16 @@ const commonLanguages = {
 };
 
 const curatedFacts = {
+  'Mali': { history: ['The Mali Empire became a major West African power in the 13th century.', 'Timbuktu was an important centre of learning and trade.', 'Mali gained independence from France in 1960.'], fun: ['The Niger River runs through much of Mali.', 'Timbuktu is a UNESCO World Heritage Site.', 'The country spans Sahara, Sahel, and savanna zones.'] },
+  'Mauritania': { history: ['The region was influenced by Berber and Arab trading networks.', 'France colonised Mauritania in the early 20th century.', 'Mauritania became independent in 1960.'], fun: ['Most of Mauritania lies within the Sahara.', 'The Eye of the Sahara is a striking circular geological formation.', 'The Atlantic coast supports major fishing grounds.'] },
+  'Mozambique': { history: ['Swahili trading towns linked the coast to Indian Ocean commerce.', 'Portugal controlled Mozambique for centuries.', 'Mozambique gained independence in 1975.'], fun: ['Mozambique has a long Indian Ocean coastline.', 'The Bazaruto Archipelago is known for marine life.', 'Its flag includes a book, hoe, and rifle.'] },
+  'Namibia': { history: ['Germany colonised Namibia in the late 19th century.', 'South Africa administered the territory after World War I.', 'Namibia gained independence in 1990.'], fun: ['Namibia contains the Namib, one of the world’s oldest deserts.', 'Its dunes meet the Atlantic Ocean along the Skeleton Coast.', 'It has one of the world’s lowest population densities.'] },
+  'Niger': { history: ['The region was linked to trans-Saharan trade and states such as Songhai.', 'France colonised Niger in the early 20th century.', 'Niger became independent in 1960.'], fun: ['The Niger River gives the country its name.', 'Much of Niger is covered by the Sahara.', 'The Air Mountains rise dramatically from the desert.'] },
+  'Rwanda': { history: ['The Kingdom of Rwanda developed a centralised monarchy before colonial rule.', 'Germany and then Belgium controlled Rwanda as a colony.', 'The 1994 genocide against the Tutsi devastated the country.'], fun: ['Rwanda is known as the Land of a Thousand Hills.', 'Mountain gorillas live in Volcanoes National Park.', 'Plastic bags are restricted nationwide.'] },
+  'Senegal': { history: ['Senegal was connected to empires and trade networks in West Africa.', 'France made Dakar a major colonial administrative centre.', 'Senegal became independent in 1960.'], fun: ['Dakar sits on the Atlantic coast.', 'Gorée Island is a major site of memory for the Atlantic slave trade.', 'Senegal is famous for music including mbalax.'] },
+  'Somalia': { history: ['Somali coastal cities traded across the Indian Ocean for centuries.', 'Britain and Italy divided the region into colonial territories.', 'Somalia became independent and unified in 1960.'], fun: ['Somalia has Africa’s longest mainland coastline.', 'Camels remain central to Somali culture and livelihoods.', 'Frankincense grows in parts of the north.'] },
+  'Sudan': { history: ['Ancient Nubian kingdoms flourished along the Nile.', 'Sudan was ruled by the Turco-Egyptian and then Anglo-Egyptian administrations.', 'Sudan became independent in 1956.'], fun: ['Sudan has more ancient pyramids than Egypt.', 'The Blue and White Nile meet at Khartoum.', 'Its landscapes range from desert to savanna.'] },
+  'Uganda': { history: ['Kingdoms including Buganda were important before colonial rule.', 'Britain administered Uganda as a protectorate.', 'Uganda became independent in 1962.'], fun: ['Uganda contains the source region of the Nile.', 'It is home to mountain gorillas and chimpanzees.', 'Lake Victoria borders much of southern Uganda.'] },
   'Benin': { history: ['The Kingdom of Dahomey was a powerful state in the region.', 'France colonised the territory in the 19th century.', 'Benin gained independence in 1960.'], fun: ['Benin is widely associated with the origins of Vodun traditions.', 'Its coast faces the Gulf of Guinea.', 'The Royal Palaces of Abomey are a UNESCO World Heritage Site.'] },
   'Burkina Faso': { history: ['Mossi kingdoms shaped the region for centuries.', 'France ruled the territory as Upper Volta.', 'Burkina Faso gained independence in 1960.'], fun: ['Its name means “Land of Upright People.”', 'Ouagadougou hosts a major African film festival.', 'The country lies in the Sahel region.'] },
   'Cameroon': { history: ['Cameroon was a German colony before being divided between France and Britain after World War I.', 'French Cameroon became independent in 1960.', 'British Southern Cameroons joined the new state in 1961.'], fun: ['Cameroon is often called “Africa in miniature” for its varied landscapes.', 'It has rainforest, savanna, mountains, and coastline.', 'Mount Cameroon is one of Africa’s highest volcanoes.'] },
@@ -331,6 +341,16 @@ const curatedFacts = {
 };
 
 const majorHistoricalEmpires = {
+  'Mali':'Ghana Empire; Mali Empire; Songhai Empire; French colonial empire',
+  'Mauritania':'Ghana Empire influence; Almoravid Empire; French colonial empire',
+  'Mozambique':'Swahili city-states; Portuguese Empire',
+  'Namibia':'German colonial empire; South African administration',
+  'Niger':'Mali Empire; Songhai Empire; Kanem-Bornu Empire; French colonial empire',
+  'Rwanda':'Kingdom of Rwanda; German colonial empire; Belgian colonial empire',
+  'Senegal':'Mali Empire; Jolof Empire; French colonial empire',
+  'Somalia':'Ajuran Sultanate; Omani Empire influence; British and Italian colonial empires',
+  'Sudan':'Kingdom of Kush; Ottoman Empire influence; Mahdist State; British Empire administration',
+  'Uganda':'Buganda Kingdom; British Empire protectorate',
   'Benin':'Kingdom of Dahomey; Oyo Empire influence; French colonial empire',
   'Burkina Faso':'Mossi kingdoms; Mali Empire influence; French colonial empire',
   'Cameroon':'German colonial empire; French colonial empire; British Empire mandate',
