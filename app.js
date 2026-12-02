@@ -120,6 +120,16 @@ const commonLanguages = {
 };
 
 const curatedFacts = {
+  'Burundi': { history: ['The Kingdom of Burundi existed before European colonisation.', 'Germany and then Belgium controlled Burundi in the colonial era.', 'Burundi became independent in 1962.'], fun: ['Burundi is one of Africa’s most densely populated countries.', 'It lies beside Lake Tanganyika.', 'Drumming is an important cultural tradition.'] },
+  'Cabo Verde': { history: ['Portugal settled the previously uninhabited islands in the 15th century.', 'Cabo Verde became a key Atlantic trade outpost.', 'It gained independence from Portugal in 1975.'], fun: ['The archipelago is volcanic and lies in the Atlantic Ocean.', 'Its music includes the melancholic style morna.', 'Cabo Verde is one of Africa’s most stable democracies.'] },
+  'Comoros': { history: ['Comoros was linked to Indian Ocean trade networks and Swahili culture.', 'France controlled the islands during the colonial era.', 'Comoros became independent in 1975.'], fun: ['Comoros is an archipelago in the Indian Ocean.', 'It is known as the Perfume Islands for its fragrant crops.', 'The coelacanth, once thought extinct, lives in nearby waters.'] },
+  'Equatorial Guinea': { history: ['The islands and mainland were colonised by Spain.', 'Equatorial Guinea gained independence in 1968.', 'Oil discovery transformed its economy in the late 20th century.'], fun: ['It is Africa’s only sovereign Spanish-speaking country.', 'The country includes a mainland region and islands.', 'It lies near the equator on the Gulf of Guinea.'] },
+  'Guinea-Bissau': { history: ['The region was connected to West African trading states before Portuguese rule.', 'Portugal colonised Guinea-Bissau in the 19th century.', 'It declared independence in 1973, recognised by Portugal in 1974.'], fun: ['Guinea-Bissau has a low-lying Atlantic coast and many islands.', 'The Bijagós Archipelago is a biosphere reserve.', 'Cashews are a major export.'] },
+  'Mauritius': { history: ['The island was colonised by the Dutch, French, and then British.', 'Mauritius became independent from Britain in 1968.', 'It became a republic in 1992.'], fun: ['The dodo lived only on Mauritius before becoming extinct.', 'Mauritius is surrounded by coral reefs.', 'Its population reflects African, Asian, and European heritage.'] },
+  'Seychelles': { history: ['France settled the islands in the 18th century before British rule.', 'Seychelles became independent in 1976.', 'It became a republic shortly afterward.'], fun: ['Seychelles is an Indian Ocean archipelago of 115 islands.', 'The coco de mer produces the world’s largest seed.', 'Aldabra Atoll is home to giant tortoises.'] },
+  'South Sudan': { history: ['The region was administered within Anglo-Egyptian Sudan.', 'South Sudan experienced long civil wars with Sudan.', 'It became independent in 2011.'], fun: ['South Sudan is home to the vast Sudd wetland.', 'The White Nile flows through the country.', 'It is the world’s newest widely recognised sovereign state.'] },
+  'Tunisia': { history: ['Carthage was a major ancient Mediterranean power near modern Tunis.', 'Tunisia was part of the Roman and later Ottoman empires.', 'The 2010–11 revolution sparked the Arab Spring.'], fun: ['The ancient ruins of Carthage overlook the Mediterranean.', 'Tunisia’s Sahara includes sets used in Star Wars films.', 'Harissa chilli paste is a signature food.'] },
+  'Zambia': { history: ['The region was home to diverse Bantu-speaking societies before colonial rule.', 'Britain ruled it as Northern Rhodesia.', 'Zambia became independent in 1964.'], fun: ['Victoria Falls lies on Zambia’s border with Zimbabwe.', 'The country is named after the Zambezi River.', 'Zambia is landlocked in southern Africa.'] },
   'Cote d\'Ivoire': { history: ['The region included Akan and other West African societies before French rule.', 'France colonised Côte d’Ivoire in the late 19th century.', 'It became independent in 1960.'], fun: ['Côte d’Ivoire is the world’s leading cocoa producer.', 'Its official capital is Yamoussoukro.', 'Abidjan is its largest city and economic centre.'] },
   'Djibouti': { history: ['Djibouti’s location made it important to Red Sea trade routes.', 'France established a colony there in the 19th century.', 'Djibouti became independent in 1977.'], fun: ['It sits near one of the world’s busiest shipping routes.', 'Lake Assal is one of Africa’s lowest points.', 'Whale sharks visit its waters seasonally.'] },
   'Eritrea': { history: ['Eritrea was linked to the ancient kingdom of Aksum.', 'Italy colonised Eritrea in the late 19th century.', 'Eritrea became independent from Ethiopia in 1993.'], fun: ['Eritrea has a long Red Sea coastline.', 'Asmara is known for Italian colonial-era modernist architecture.', 'The Dahlak Islands are a Red Sea archipelago.'] },
@@ -355,6 +365,16 @@ const curatedFacts = {
 };
 
 const majorHistoricalEmpires = {
+  'Burundi':'Kingdom of Burundi; German colonial empire; Belgian colonial empire',
+  'Cabo Verde':'Portuguese Empire',
+  'Comoros':'Swahili sultanates; French colonial empire',
+  'Equatorial Guinea':'Spanish Empire',
+  'Guinea-Bissau':'Mali Empire influence; Portuguese Empire',
+  'Mauritius':'Dutch Empire; French colonial empire; British Empire',
+  'Seychelles':'French colonial empire; British Empire',
+  'South Sudan':'Turco-Egyptian rule; British Empire administration; Sudan',
+  'Tunisia':'Carthaginian Empire; Roman Empire; Byzantine Empire; Ottoman Empire; French protectorate',
+  'Zambia':'Luba Empire influence; British Empire protectorate',
   'Cote d\'Ivoire':'Mali Empire influence; French colonial empire',
   'Djibouti':'Aksumite Empire influence; Ottoman Empire influence; French colonial empire',
   'Eritrea':'Aksumite Empire; Ottoman Empire; Italian colonial empire',
