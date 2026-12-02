@@ -146,6 +146,7 @@ h1, h2 {
 .population-band-m { background: #ffd166; }
 .population-band-l { background: #ffad75; }
 .population-band-xl { background: #ff9fbb; }
+.population-band-xxl { background: #ff718f; }
 
 .answer-controls { margin-top: 24px; text-align: center; }
 .answer-controls > div { display: flex; justify-content: center; gap: 12px; }

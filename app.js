@@ -14,6 +14,7 @@ let sessionTotal = 0;
 let revisionMode = false;
 let isFlipped = false;
 let isAnimating = false;
+let medianPopulation = 11_000_000;
 
 const $ = id => document.getElementById(id);
 const screens = ['library', 'setup', 'study', 'results'];
@@ -21,12 +22,54 @@ const shuffle = items => [...items].sort(() => Math.random() - .5);
 const number = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(value);
 const sameCard = (first, second) => first.name === second.name;
 
+const commonCountryNames = {
+  'Bahamas, The': 'The Bahamas',
+  'Bosnia and Herzegovina': 'Bosnia',
+  'Brunei Darussalam': 'Brunei',
+  'Cabo Verde': 'Cape Verde',
+  'Congo, Dem. Rep.': 'Democratic Republic of the Congo',
+  'Congo, Rep.': 'Republic of the Congo',
+  'Czechia': 'Czech Republic',
+  'Egypt, Arab Rep.': 'Egypt',
+  'Gambia, The': 'The Gambia',
+  'Hong Kong SAR, China': 'Hong Kong',
+  'Iran, Islamic Rep.': 'Iran',
+  "Korea, Dem. People's Rep.": 'North Korea',
+  'Korea, Rep.': 'South Korea',
+  'Kyrgyz Republic': 'Kyrgyzstan',
+  'Lao PDR': 'Laos',
+  'Macao SAR, China': 'Macau',
+  'Micronesia, Fed. Sts.': 'Micronesia',
+  'Russian Federation': 'Russia',
+  'Slovak Republic': 'Slovakia',
+  'Syrian Arab Republic': 'Syria',
+  'Taiwan, China': 'Taiwan',
+  'Türkiye': 'Turkey',
+  'Venezuela, RB': 'Venezuela',
+  'Viet Nam': 'Vietnam',
+  'West Bank and Gaza': 'Palestine',
+  'Yemen, Rep.': 'Yemen'
+};
+
+function displayCountryName(name) {
+  const commonName = commonCountryNames[name];
+  return commonName && commonName !== name ? `${name} (${commonName})` : name;
+}
+
+function setMedianPopulation(cards) {
+  if (cards.length < 100) return;
+  const values = cards.map(card => card.population).filter(Number.isFinite).sort((first, second) => first - second);
+  const middle = Math.floor(values.length / 2);
+  medianPopulation = values.length % 2 ? values[middle] : (values[middle - 1] + values[middle]) / 2;
+}
+
 function populationBand(population) {
-  if (population < 1_000_000) return { code: 'XS', name: 'Extra small', range: 'under 1 million' };
-  if (population < 10_000_000) return { code: 'S', name: 'Small', range: '1–10 million' };
-  if (population < 50_000_000) return { code: 'M', name: 'Medium', range: '10–50 million' };
-  if (population < 150_000_000) return { code: 'L', name: 'Large', range: '50–150 million' };
-  return { code: 'XL', name: 'Extra large', range: '150 million or more' };
+  if (population < medianPopulation / 4) return { code: 'XS', name: 'Extra small', range: 'under one quarter of the global median' };
+  if (population < medianPopulation / 1.5) return { code: 'S', name: 'Small', range: 'one quarter to two thirds of the global median' };
+  if (population <= medianPopulation * 1.5) return { code: 'M', name: 'Medium', range: 'within one and a half times the global median' };
+  if (population <= medianPopulation * 8) return { code: 'L', name: 'Large', range: 'one and a half to eight times the global median' };
+  if (population <= medianPopulation * 30) return { code: 'XL', name: 'Extra large', range: 'eight to thirty times the global median' };
+  return { code: 'XXL', name: 'Giant', range: 'more than thirty times the global median' };
 }
 
 function show(name) {
@@ -53,7 +96,7 @@ function renderPile(kind) {
   const emptyMessage = isNeeds ? 'Cards you mark for review appear here.' : 'Cards you know appear here.';
   count.textContent = cards.length;
   list.innerHTML = cards.length
-    ? cards.map(card => `<li><button type="button" class="pile-card" data-pile="${kind}" data-card="${card.name}">${card.name}</button></li>`).join('')
+    ? cards.map(card => `<li><button type="button" class="pile-card" data-pile="${kind}" data-card="${card.name}">${displayCountryName(card.name)}</button></li>`).join('')
     : `<li>${emptyMessage}</li>`;
 }
 
@@ -71,7 +114,7 @@ function updateStudyStatus() {
 }
 
 function renderFront(card) {
-  $('country-name').textContent = card.name;
+  $('country-name').textContent = displayCountryName(card.name);
 }
 
 function renderBack(card) {
@@ -188,6 +231,7 @@ async function loadDeck() {
     const freshDeck = countriesData[1].filter(country => country.region?.id !== 'NA' && country.capitalCity && populations.has(country.id)).map(country => ({ name: country.name, capital: country.capitalCity, population: populations.get(country.id).value, year: populations.get(country.id).year }));
     if (freshDeck.length > 100) deck = freshDeck;
   } catch (_) { /* The offline starter deck remains available. */ }
+  setMedianPopulation(deck);
   $('country-count').textContent = `${deck.length} countries`;
 }
 
