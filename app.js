@@ -120,6 +120,11 @@ const commonLanguages = {
 };
 
 const curatedFacts = {
+  'Sao Tome and Principe': { history: ['Portugal settled the previously uninhabited islands in the 15th century.', 'Plantations shaped the colonial economy.', 'The country became independent in 1975.'], fun: ['It is Africa’s second-smallest sovereign state.', 'The islands lie near the equator in the Gulf of Guinea.', 'Cocoa is an important crop.'] },
+  'Sint Maarten (Dutch part)': { history: ['France and the Netherlands divided Saint Martin in 1648.', 'The Dutch part was part of the Netherlands Antilles.', 'It became a separate country within the Kingdom of the Netherlands in 2010.'], fun: ['The island is shared with French Saint Martin.', 'Philipsburg is its capital.', 'Tourism is central to its economy.'] },
+  'Turks and Caicos Islands': { history: ['The islands were inhabited by Lucayan people before European contact.', 'Britain governed them through several Caribbean colonies.', 'They remain a British overseas territory.'], fun: ['The islands are known for coral reefs and clear water.', 'Grand Turk is the capital island.', 'Salt production was historically important.'] },
+  'British Virgin Islands': { history: ['The islands were inhabited by Indigenous Caribbean peoples before colonisation.', 'Britain took control in the 17th century.', 'They remain a British overseas territory.'], fun: ['The territory includes more than 50 islands and cays.', 'Road Town is its capital.', 'Sailing and diving are major attractions.'] },
+  'Virgin Islands (U.S.)': { history: ['Denmark colonised the islands in the 17th century.', 'The United States purchased them from Denmark in 1917.', 'They remain an unincorporated US territory.'], fun: ['The territory includes Saint Thomas, Saint John, and Saint Croix.', 'Most of Saint John is protected as national parkland.', 'Charlotte Amalie has a famous natural harbour.'] },
   'Bermuda': { history: ['England settled Bermuda after a shipwreck in 1609.', 'It became a British overseas territory.', 'Bermuda has governed itself internally for centuries.'], fun: ['Bermuda is famous for pink-sand beaches.', 'It lies in the North Atlantic, not the Caribbean.', 'Bermuda shorts became a local formal style.'] },
   'Cayman Islands': { history: ['The islands were claimed by Britain in the 17th century.', 'They were administered from Jamaica until 1959.', 'They remain a British overseas territory.'], fun: ['The Cayman Islands are known for diving.', 'Grand Cayman is the largest island.', 'Seven Mile Beach is a famous shoreline.'] },
   'Faroe Islands': { history: ['Norse settlers arrived in the early medieval period.', 'The islands became part of the Danish realm.', 'They have extensive self-government within Denmark.'], fun: ['The Faroes lie between Iceland and Norway.', 'Their landscape is steep, green, and treeless.', 'Faroese is closely related to Old Norse.'] },
@@ -425,6 +430,11 @@ const curatedFacts = {
 };
 
 const majorHistoricalEmpires = {
+  'Sao Tome and Principe':'Portuguese Empire',
+  'Sint Maarten (Dutch part)':'Dutch Empire; French colonial empire',
+  'Turks and Caicos Islands':'Lucayan societies; British Empire',
+  'British Virgin Islands':'Indigenous Caribbean societies; British Empire',
+  'Virgin Islands (U.S.)':'Danish Empire; United States territory',
   'Bermuda':'British Empire',
   'Cayman Islands':'Spanish Empire claim; British Empire',
   'Faroe Islands':'Norwegian Kingdom; Danish Empire',
@@ -647,13 +657,13 @@ function commonLanguage(card) {
 
 function factsFor(card) {
   const displayName = commonCountryNames[card.name] || card.name;
-  const factAliases = { 'The Gambia': 'Gambia', 'Brunei': 'Brunei Darussalam', 'Türkiye': 'Turkey' };
+  const factAliases = { 'The Gambia': 'Gambia', 'Brunei': 'Brunei Darussalam', 'Türkiye': 'Turkey', 'Turkiye': 'Turkey', 'Cape Verde': 'Cabo Verde', 'Czech Republic': 'Czechia', 'Naoero': 'Nauru', 'Somalia, Fed. Rep.': 'Somalia' };
   return curatedFacts[displayName] || curatedFacts[factAliases[displayName]];
 }
 
 function majorEmpires(card) {
   const displayName = commonCountryNames[card.name] || card.name;
-  const empireAliases = { 'The Gambia': 'Gambia, The', 'Brunei': 'Brunei Darussalam', 'Türkiye': 'Turkey' };
+  const empireAliases = { 'The Gambia': 'Gambia, The', 'Brunei': 'Brunei Darussalam', 'Türkiye': 'Turkey', 'Turkiye': 'Turkey', 'Cape Verde': 'Cabo Verde', 'Czech Republic': 'Czechia', 'Naoero': 'Nauru', 'Somalia, Fed. Rep.': 'Somalia' };
   return majorHistoricalEmpires[displayName] || majorHistoricalEmpires[empireAliases[displayName]] || 'Not available';
 }
 
