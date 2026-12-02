@@ -764,7 +764,7 @@ function renderBack(card) {
     if (fact === 'history') return `<div class="fact-${fact}"><span>Historical fact</span><strong>${randomFact(card, 'history')}</strong></div>`;
     if (fact === 'empires') return `<div class="fact-${fact}"><span>Major historical empires</span><strong>${majorEmpires(card)}</strong></div>`;
     if (fact === 'fun') return `<div class="fact-${fact}"><span>Fun fact</span><strong>${randomFact(card, 'fun')}</strong></div>`;
-    return `<div class="fact-${fact}"><span>Government type</span><strong>${referenceFact(card, 'government')}</strong></div>`;
+    return `<div class="fact-country-government"><span>Government type</span><strong>${referenceFact(card, 'government')}</strong></div>`;
   }).join('');
   window.requestAnimationFrame(sizeFlashcardToAnswer);
 }
