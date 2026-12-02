@@ -120,6 +120,16 @@ const commonLanguages = {
 };
 
 const curatedFacts = {
+  'Pakistan': { history: ['Pakistan was created in 1947 during the partition of British India.', 'East Pakistan became Bangladesh after war in 1971.', 'Pakistan has alternated between civilian and military rule.'], fun: ['Pakistan contains K2, the world’s second-highest mountain.', 'The Indus River runs the length of the country.', 'The Indus Valley civilisation flourished there over 4,000 years ago.'] },
+  'Philippines': { history: ['The Philippines was colonised by Spain for more than three centuries.', 'The United States took control after the Spanish-American War.', 'The Philippines gained full independence in 1946.'], fun: ['The Philippines is an archipelago of more than 7,000 islands.', 'It has one of the world’s longest coastlines.', 'Jeepneys are a distinctive form of public transport.'] },
+  'Singapore': { history: ['Singapore was a British trading port from the 19th century.', 'It joined Malaysia in 1963 but became independent in 1965.', 'Its location helped it become a major global trading hub.'], fun: ['Singapore is a city-state.', 'It has four official languages.', 'The country is known for hawker-centre food culture.'] },
+  'Sri Lanka': { history: ['Ancient Sri Lankan kingdoms developed around irrigation and Buddhist culture.', 'Portugal, the Netherlands, and Britain successively controlled coastal areas.', 'Sri Lanka gained independence from Britain in 1948.'], fun: ['Sri Lanka is known for tea-growing highlands.', 'It has large populations of Asian elephants.', 'The island was historically called Ceylon.'] },
+  'Timor-Leste': { history: ['Portugal colonised the eastern part of Timor for centuries.', 'Indonesia occupied it from 1975 to 1999.', 'Timor-Leste restored independence in 2002.'], fun: ['Timor-Leste is one of Southeast Asia’s newest countries.', 'It shares the island of Timor with Indonesia.', 'Coffee is an important crop.'] },
+  'Fiji': { history: ['Fiji was shaped by Indigenous iTaukei societies and Pacific navigation.', 'Britain annexed Fiji in 1874.', 'Fiji became independent in 1970.'], fun: ['Fiji is an archipelago of more than 300 islands.', 'Rugby is hugely popular.', 'The country has coral reefs and tropical forests.'] },
+  'Samoa': { history: ['Samoan society is organised around a long-standing chiefly system.', 'Germany and then New Zealand administered Samoa.', 'Samoa became independent in 1962.'], fun: ['Samoa was the first Pacific island country to gain independence in the 20th century.', 'Fa’a Samoa means the Samoan way of life.', 'The islands are volcanic and tropical.'] },
+  'Solomon Islands': { history: ['The islands were home to diverse Melanesian societies before colonial rule.', 'Britain governed the Solomon Islands as a protectorate.', 'The country became independent in 1978.'], fun: ['The country consists of nearly 1,000 islands.', 'It has some of the world’s richest coral reefs.', 'World War II wrecks are popular diving sites.'] },
+  'Tonga': { history: ['Tonga developed a powerful Polynesian maritime kingdom.', 'It was a British protected state but was never formally colonised.', 'Tonga became fully independent in 1970.'], fun: ['Tonga is the Pacific’s only remaining monarchy.', 'It is an archipelago of more than 170 islands.', 'Tonga was among the first places to greet a new day.'] },
+  'Vanuatu': { history: ['Vanuatu was jointly governed by Britain and France as the New Hebrides.', 'It became independent in 1980.', 'Its many islands retain diverse Melanesian cultures.'], fun: ['Vanuatu has more than 100 Indigenous languages.', 'It lies on the Pacific Ring of Fire.', 'Land diving on Pentecost Island helped inspire bungee jumping.'] },
   'Burundi': { history: ['The Kingdom of Burundi existed before European colonisation.', 'Germany and then Belgium controlled Burundi in the colonial era.', 'Burundi became independent in 1962.'], fun: ['Burundi is one of Africa’s most densely populated countries.', 'It lies beside Lake Tanganyika.', 'Drumming is an important cultural tradition.'] },
   'Cabo Verde': { history: ['Portugal settled the previously uninhabited islands in the 15th century.', 'Cabo Verde became a key Atlantic trade outpost.', 'It gained independence from Portugal in 1975.'], fun: ['The archipelago is volcanic and lies in the Atlantic Ocean.', 'Its music includes the melancholic style morna.', 'Cabo Verde is one of Africa’s most stable democracies.'] },
   'Comoros': { history: ['Comoros was linked to Indian Ocean trade networks and Swahili culture.', 'France controlled the islands during the colonial era.', 'Comoros became independent in 1975.'], fun: ['Comoros is an archipelago in the Indian Ocean.', 'It is known as the Perfume Islands for its fragrant crops.', 'The coelacanth, once thought extinct, lives in nearby waters.'] },
@@ -365,6 +375,16 @@ const curatedFacts = {
 };
 
 const majorHistoricalEmpires = {
+  'Pakistan':'Maurya Empire; Gupta Empire; Delhi Sultanate; Mughal Empire; British Empire',
+  'Philippines':'Bruneian Empire influence; Spanish Empire; United States colonial empire; Japanese Empire occupation',
+  'Singapore':'Srivijaya Empire influence; Malacca Sultanate; British Empire; Japanese Empire occupation',
+  'Sri Lanka':'Anuradhapura Kingdom; Chola Empire; Portuguese Empire; Dutch Empire; British Empire',
+  'Timor-Leste':'Portuguese Empire; Japanese Empire occupation; Indonesian occupation',
+  'Fiji':'Fijian kingdoms; British Empire',
+  'Samoa':'Samoan chiefdoms; German colonial empire; New Zealand administration',
+  'Solomon Islands':'Melanesian chiefdoms; British Empire',
+  'Tonga':'Tongan Empire; British protected state',
+  'Vanuatu':'Melanesian chiefdoms; British and French condominium',
   'Burundi':'Kingdom of Burundi; German colonial empire; Belgian colonial empire',
   'Cabo Verde':'Portuguese Empire',
   'Comoros':'Swahili sultanates; French colonial empire',
