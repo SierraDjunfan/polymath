@@ -23,7 +23,7 @@ const sameCard = (first, second) => first.name === second.name;
 
 function show(name) {
   screens.forEach(screen => $(`${screen}-screen`).classList.toggle('hidden', screen !== name));
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: 'auto' });
 }
 
 function removeCard(list, card) {
