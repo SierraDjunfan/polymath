@@ -6,7 +6,18 @@ const fallbackRegions = {
   'Australia':'East Asia & Pacific','Brazil':'Latin America & Caribbean','Canada':'North America','China':'East Asia & Pacific','Egypt':'Middle East, North Africa, Afghanistan & Pakistan','France':'Europe & Central Asia','Germany':'Europe & Central Asia','India':'South Asia','Indonesia':'East Asia & Pacific','Japan':'East Asia & Pacific','Kenya':'Sub-Saharan Africa','Mexico':'Latin America & Caribbean','New Zealand':'East Asia & Pacific','Nigeria':'Sub-Saharan Africa','Norway':'Europe & Central Asia','South Africa':'Sub-Saharan Africa','South Korea':'East Asia & Pacific','Spain':'Europe & Central Asia','Thailand':'East Asia & Pacific','United Kingdom':'Europe & Central Asia','United States':'North America'
 };
 
+const largestUrbanAreas = {"Mali":"BAMAKO","Mozambique":"Matola","Saint Lucia":"CASTRIES","Isle of Man":"DOUGLAS","China":"Shanghai","Kyrgyzstan":"BISHKEK","Solomon Islands":"HONIARA","Guernsey":"SAINT PETER PORT","Italy":"ROME","Iraq":"BAGHDAD","Cayman Islands":"GEORGE TOWN","New Zealand":"Auckland","Maldives":"MALE","Mauritius":"PORT LOUIS","Liberia":"MONROVIA","Somalia":"MOGADISHU","Nigeria":"Lagos","Latvia":"RIGA","Holy See (Vatican City)":"VATICAN CITY","Lebanon":"BEIRUT","Malawi":"LILONGWE","Liechtenstein":"VADUZ","Bahrain":"MANAMA","Portugal":"LISBON","Samoa":"APIA","Ethiopia":"ADDIS ABABA","Brazil":"So Paulo","Germany":"BERLIN","Tunisia":"TUNIS","Hong Kong":"Hong Kong","Bhutan":"THIMPHU","Nicaragua":"MANAGUA","Serbia":"BELGRADE","Fiji":"SUVA","Saint Kitts and Nevis":"BASSETERRE","Israel":"Tel Aviv-Yafo","Mauritania":"NOUAKCHOTT","Egypt":"CAIRO","Guinea":"CONAKRY","Qatar":"Ar-Rayyan","India":"NEW DELHI","Curacao":"WILLEMSTAD","Uganda":"KAMPALA","Armenia":"YEREVAN","Uzbekistan":"TASHKENT","Kenya":"NAIROBI","Japan":"TOKYO","El Salvador":"SAN SALVADOR","Guam":"HAGATNA","South Korea":"SEOUL","Canada":"Toronto","Brunei":"BANDAR SERI BEGAWAN","Netherlands":"AMSTERDAM","Albania":"TIRANA","Turkmenistan":"ASHGABAT","Monaco":"MONACO","Angola":"LUANDA","Turkey":"Istanbul","Moldova":"CHISINAU","Malta":"VALLETTA","Slovakia":"BRATISLAVA","Croatia":"ZAGREB","Niger":"NIAMEY","Gaza, Gaza Strip":"Gaza","Burundi":"BUJUMBURA","Cuba":"HAVANA","The Dominican":"SANTO DOMINGO","Peru":"LIMA","Switzerland":"Zurich","Argentina":"BUENOS AIRES","Eritrea":"ASMARA","Austria":"VIENNA","Jamaica":"KINGSTON","Indonesia":"JAKARTA","Namibia":"WINDHOEK","Grenada":"SAINT GEORGE'S","New Caledonia":"NOUMEA","Mexico":"MEXICO CITY","Sierra Leone":"FREETOWN","Oman":"MUSCAT","Finland":"HELSINKI","Kazakhstan":"Almaty","Macau":"Macau","Iceland":"REYKJAVIK","British Virgin Islands":"ROAD TOWN","Bulgaria":"SOFIA","Belgium":"BRUSSELS","Montenegro":"PODGORICA","Wallis and Futuna":"MATA-UTU","French Polynesia":"PAPEETE","Colombia":"BOGOTA","Anguilla":"THE VALLEY","Gibraltar":"GIBRALTAR","Romania":"BUCHAREST","Djibouti":"DJIBOUTI","North Macedonia":"SKOPJE","South Africa":"Johannesburg","Botswana":"GABORONE","Chad":"N'DJAMENA","Suriname":"PARAMARIBO","Seychelles":"VICTORIA","Algeria":"ALGIERS","Bangladesh":"DHAKA","Norway":"OSLO","Mongolia":"ULAANBAATAR","Puerto Rico":"SAN JUAN","Philippines":"MANILA","American Samoa":"PAGO PAGO","Malaysia":"KUALA LUMPUR","Burma":"RANGOON","United Kingdom":"LONDON","France":"PARIS","Guatemala":"GUATEMALA CITY","Kiribati":"TARAWA","Russia":"MOSCOW","South Sudan":"JUBA","Zambia":"LUSAKA","Antigua and Barbuda":"SAINT JOHN'S","Cambodia":"PHNOM PENH","Australia":"Melbourne","C&ocirc;te d'Ivoire":"YAMOUSSOUKRO","Sint Maarten":"PHILIPSBURG","Costa Rica":"SAN JOSE","Rwanda":"KIGALI","United States":"New York-Newark","Saint Pierre and Miquelon":"SAINT-PIERRE","Taiwan":"New Taipei City","Togo":"LOME","Honduras":"TEGUCIGALPA","Faroe Islands":"TORSHAVN","Iran":"TEHRAN","Bosnia and Herzegovina":"SARAJEVO","Guinea-Bissau":"BISSAU","Greece":"ATHENS","Lithuania":"VILNIUS","Sao Tome and Principe":"SAO TOME","Tuvalu":"FUNAFUTI","Venezuela":"CARACAS","Yemen":"SANAA","Hungary":"BUDAPEST","Afghanistan":"KABUL","Saint Vincent and the Grenadines":"KINGSTOWN","Paraguay":"ASUNCION","Panama":"PANAMA CITY","Libya":"TRIPOLI","Trinidad and Tobago":"PORT-OF-SPAIN","Gabon":"LIBREVILLE","Turks and Caicos Islands":"GRAND TURK","Vietnam":"Ho Chi Minh City","Chile":"SANTIAGO","Estonia":"TALLINN","Belize":"BELMOPAN","Jersey":"SAINT HELIER","Benin":"PORTO-NOVO","Zimbabwe":"HARARE","North Korea":"PYONGYANG","Sri Lanka":"Sri Jayewardenepura Kotte","The Gambia":"BANJUL","Pakistan":"Karachi","Comoros":"MORONI","Timor-Leste":"DILI","Cabo Verde":"PRAIA","Lesotho":"MASERU","Western Sahara":"Laayoune","Singapore":"SINGAPORE","Vanuatu":"PORT-VILA","Czechia":"PRAGUE","Georgia":"TBILISI","Haiti":"PORT-AU-PRINCE","Burkina Faso":"OUAGADOUGOU","Greenland":"NUUK","Thailand":"BANGKOK","San Marino":"SAN MARINO","Kosovo":"PRISTINA","Cameroon":"YAOUNDE","The Bahamas":"NASSAU","Congo (Brazzaville)":"BRAZZAVILLE","Uruguay":"MONTEVIDEO","Cyprus":"NICOSIA","Madagascar":"ANTANANARIVO","Bolivia":"LA PAZ","Syria":"DAMASCUS","Bermuda":"HAMILTON","Jordan":"AMMAN","Belarus":"MINSK","Morocco":"Casablanca","Sweden":"STOCKHOLM","Luxembourg":"LUXEMBOURG","Papua New Guinea":"PORT MORESBY","Aruba":"ORANJESTAD","Marshall Islands":"MAJURO","Tonga":"NUKU'ALOFA","Ghana":"Kumasi","Guyana":"GEORGETOWN","Saudi Arabia":"RIYADH","Dominica":"ROSEAU","Nepal":"KATHMANDU","Andorra":"ANDORRA LA VELLA","Ecuador":"Guayaquil","Virgin Islands":"CHARLOTTE AMALIE","Poland":"WARSAW","Denmark":"COPENHAGEN","Slovenia":"LJUBLJANA","Eswatini":"MBABANE","Niue":"ALOFI","Spain":"MADRID","Azerbaijan":"BAKU","Palau":"NGERULMUD","Sudan":"KHARTOUM","Ukraine":"KYIV","Tajikistan":"DUSHANBE","Equatorial Guinea":"MALABO","Tanzania":"Dodoma","Kuwait":"KUWAIT","Laos":"VIENTIANE","Barbados":"BRIDGETOWN","Ireland":"DUBLIN","Northern Mariana Islands":"SAIPAN","DRC":"KINSHASA","Falkland Islands (Islas Malvinas)":"STANLEY","Senegal":"DAKAR"};
+
+const urbanAreaAliases = {
+  'Bahamas, The':'The Bahamas','Brunei Darussalam':'Brunei','Congo, Dem. Rep.':'DRC','Congo, Rep.':'Congo (Brazzaville)','Cote d\'Ivoire':"Côte d'Ivoire",'Dominican Republic':'The Dominican','Egypt, Arab Rep.':'Egypt','Gambia, The':'The Gambia','Iran, Islamic Rep.':'Iran',"Korea, Dem. People's Rep.":'North Korea','Korea, Rep.':'South Korea','Kyrgyz Republic':'Kyrgyzstan','Lao PDR':'Laos','Macao SAR, China':'Macau','Myanmar':'Burma','Russian Federation':'Russia','Slovak Republic':'Slovakia','Syrian Arab Republic':'Syria','Taiwan, China':'Taiwan','Turkiye':'Turkey','Türkiye':'Turkey','Venezuela, RB':'Venezuela','Viet Nam':'Vietnam','Yemen, Rep.':'Yemen'
+};
+
+const fallbackLandAreas = {
+  'Australia':7682300,'Brazil':8358140,'Canada':9093510,'China':9388211,'Egypt':995450,'France':547557,'Germany':348560,'India':2973190,'Indonesia':1811570,'Japan':364555,'Kenya':569140,'Mexico':1943950,'New Zealand':263310,'Nigeria':910770,'Norway':365268,'South Africa':1213090,'South Korea':100210,'Spain':498800,'Thailand':510890,'United Kingdom':241930,'United States':9147420
+};
+
 fallbackDeck.forEach(card => { card.region = fallbackRegions[card.name]; });
+fallbackDeck.forEach(card => { card.area = fallbackLandAreas[card.name]; card.density = card.area ? card.population / card.area : null; });
 
 let deck = fallbackDeck;
 let remaining = [];
@@ -50,6 +61,7 @@ const $ = id => document.getElementById(id);
 const screens = ['library', 'setup', 'study', 'results'];
 const shuffle = items => [...items].sort(() => Math.random() - .5);
 const number = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(value);
+const decimal = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 }).format(value);
 const sameCard = (first, second) => first.name === second.name;
 
 const commonCountryNames = {
@@ -95,6 +107,10 @@ function displayCountryName(name) {
 
 function commonLanguage(card) {
   return card.language || commonLanguages[card.name] || 'No single language listed';
+}
+
+function largestUrbanArea(card) {
+  return card.largestUrbanArea || largestUrbanAreas[urbanAreaAliases[card.name] || card.name] || 'Not available';
 }
 
 function referenceFact(card, field) {
@@ -169,6 +185,9 @@ function renderBack(card) {
     if (fact === 'population') return `<div><span>Population</span><strong>${number(card.population)}<b class="population-band population-band-${band.code.toLowerCase()}" aria-label="${band.name} population band: ${band.range}">${band.code}</b></strong></div>`;
     if (fact === 'language') return `<div><span>Common language</span><strong>${commonLanguage(card)}</strong></div>`;
     if (fact === 'region') return `<div><span>Region</span><strong>${card.region || 'Not available'}</strong></div>`;
+    if (fact === 'area') return `<div><span>Land area</span><strong>${card.area ? `${number(card.area)} km²` : 'Not available'}</strong></div>`;
+    if (fact === 'density') return `<div><span>Population density</span><strong>${card.density ? `${decimal(card.density)} people / km²` : 'Not available'}</strong></div>`;
+    if (fact === 'largestCity') return `<div><span>Largest urban area</span><strong>${largestUrbanArea(card)}</strong></div>`;
     if (fact === 'currency') return `<div><span>Currency</span><strong>${referenceFact(card, 'currency')}</strong></div>`;
     return `<div><span>Government type</span><strong>${referenceFact(card, 'government')}</strong></div>`;
   }).join('');
@@ -271,14 +290,18 @@ function renderResults() {
 
 async function loadDeck() {
   try {
-    const [countriesResponse, populationResponse] = await Promise.all([
+    const [countriesResponse, populationResponse, areaResponse, densityResponse] = await Promise.all([
       fetch('https://api.worldbank.org/v2/country?format=json&per_page=400'),
-      fetch('https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=400&MRV=1')
+      fetch('https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=400&MRV=1'),
+      fetch('https://api.worldbank.org/v2/country/all/indicator/AG.LND.TOTL.K2?format=json&per_page=400&MRV=1'),
+      fetch('https://api.worldbank.org/v2/country/all/indicator/EN.POP.DNST?format=json&per_page=400&MRV=1')
     ]);
-    const [countriesData, populationData] = await Promise.all([countriesResponse.json(), populationResponse.json()]);
-    if (!Array.isArray(countriesData) || !Array.isArray(populationData)) throw new Error('Invalid API response');
+    const [countriesData, populationData, areaData, densityData] = await Promise.all([countriesResponse.json(), populationResponse.json(), areaResponse.json(), densityResponse.json()]);
+    if (!Array.isArray(countriesData) || !Array.isArray(populationData) || !Array.isArray(areaData) || !Array.isArray(densityData)) throw new Error('Invalid API response');
     const populations = new Map(populationData[1].filter(row => row.countryiso3code && row.value).map(row => [row.countryiso3code, { value: row.value, year: row.date }]));
-    const freshDeck = countriesData[1].filter(country => country.region?.id !== 'NA' && country.capitalCity && populations.has(country.id)).map(country => ({ id: country.id, name: country.name, capital: country.capitalCity, population: populations.get(country.id).value, year: populations.get(country.id).year, region: country.region.value }));
+    const areas = new Map(areaData[1].filter(row => row.countryiso3code && row.value).map(row => [row.countryiso3code, row.value]));
+    const densities = new Map(densityData[1].filter(row => row.countryiso3code && row.value).map(row => [row.countryiso3code, row.value]));
+    const freshDeck = countriesData[1].filter(country => country.region?.id !== 'NA' && country.capitalCity && populations.has(country.id)).map(country => ({ id: country.id, name: country.name, capital: country.capitalCity, population: populations.get(country.id).value, year: populations.get(country.id).year, region: country.region.value, area: areas.get(country.id), density: densities.get(country.id) }));
     if (freshDeck.length > 100) deck = freshDeck;
   } catch (_) { /* The offline starter deck remains available. */ }
   try {
