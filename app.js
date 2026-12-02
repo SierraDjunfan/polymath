@@ -117,6 +117,7 @@ function finishCurrentCard(outcome) {
   $('answer-controls').classList.add('hidden');
   const nextCard = reviewingPile ? heldDeckCard : remaining.shift() || null;
   if (nextCard) renderFront(nextCard);
+  isFlipped = false;
   $('flashcard').classList.remove('flipped');
 
   window.setTimeout(() => {
