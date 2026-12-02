@@ -120,6 +120,16 @@ const commonLanguages = {
 };
 
 const curatedFacts = {
+  'Kosovo': { history: ['Kosovo was part of the Ottoman Empire for centuries.', 'It was part of Yugoslavia in the 20th century.', 'Kosovo declared independence in 2008.'], fun: ['Kosovo is a landlocked Balkan territory.', 'Pristina is its capital and largest city.', 'The country has a notably young population.'] },
+  'Kuwait': { history: ['Kuwait grew as a Gulf port and pearling centre.', 'Britain protected Kuwait from 1899 to 1961.', 'Iraq invaded Kuwait in 1990 and was expelled in 1991.'], fun: ['Kuwait lies at the northern end of the Persian Gulf.', 'Oil transformed its economy in the 20th century.', 'The Kuwait Towers are a national landmark.'] },
+  'Russia': { history: ['The Russian Empire became one of history’s largest states.', 'The 1917 Revolution led to the Soviet Union.', 'Russia became independent after the Soviet Union dissolved in 1991.'], fun: ['Russia is the world’s largest country by area.', 'It spans 11 time zones.', 'Lake Baikal is the world’s deepest freshwater lake.'] },
+  'Turkey': { history: ['Anatolia was home to ancient civilisations including the Hittites and Byzantines.', 'The Ottoman Empire ruled from the 13th century until after World War I.', 'The Republic of Türkiye was founded in 1923.'], fun: ['Türkiye bridges Europe and Asia.', 'Istanbul spans the Bosporus between two continents.', 'Cappadocia is famous for rock formations and balloon flights.'] },
+  'Vietnam': { history: ['Vietnam resisted Chinese imperial control and developed independent dynasties.', 'France colonised Vietnam in the 19th century.', 'Vietnam reunified in 1975 after decades of war.'], fun: ['Vietnam has a long coastline on the South China Sea.', 'Ha Long Bay is known for limestone islands.', 'Vietnam is one of the world’s largest coffee producers.'] },
+  'American Samoa': { history: ['Samoan peoples settled the islands long before European contact.', 'The eastern islands became a US territory in 1900.', 'American Samoa remains an unincorporated US territory.'], fun: ['American Samoa is in the South Pacific.', 'Its culture is strongly connected to fa’a Samoa.', 'Pago Pago has one of the Pacific’s best natural harbours.'] },
+  'Aruba': { history: ['Aruba was inhabited by Caquetío people before European colonisation.', 'The Netherlands controlled Aruba from the 17th century.', 'Aruba became a separate country within the Kingdom of the Netherlands in 1986.'], fun: ['Aruba lies outside the main hurricane belt.', 'It is known for dry, sunny weather and beaches.', 'Papiamento is one of its official languages.'] },
+  'Curacao': { history: ['Curaçao was inhabited by Caquetío people before Dutch colonisation.', 'The Dutch West India Company controlled the island from the 17th century.', 'Curaçao is now a country within the Kingdom of the Netherlands.'], fun: ['Willemstad is known for colourful waterfront buildings.', 'Papiamento is an official language.', 'The island lies in the southern Caribbean.'] },
+  'Guam': { history: ['Chamorro people have lived on Guam for thousands of years.', 'Spain ruled Guam from the 17th century until 1898.', 'Guam became a US territory after the Spanish-American War.'], fun: ['Guam is the largest island in Micronesia.', 'Ancient latte stones are a Chamorro cultural symbol.', 'It lies in the western Pacific Ocean.'] },
+  'Hong Kong': { history: ['Hong Kong was ceded to Britain after the First Opium War.', 'Britain returned Hong Kong to China in 1997.', 'It operates as a special administrative region of China.'], fun: ['Hong Kong has one of the world’s busiest harbours.', 'More than three-quarters of its land is undeveloped countryside.', 'Its skyline is among the world’s most recognisable.'] },
   'Dominica': { history: ['Dominica was claimed by France and later controlled by Britain.', 'It became independent in 1978.', 'It is a republic within the Commonwealth.'], fun: ['Dominica is called the Nature Island.', 'It has rainforest, waterfalls, and volcanic features.', 'The Caribbean’s largest Indigenous Kalinago community lives there.'] },
   'Kiribati': { history: ['Micronesian peoples settled the islands long before European contact.', 'Britain governed them as part of the Gilbert and Ellice Islands.', 'Kiribati became independent in 1979.'], fun: ['Kiribati spans all four hemispheres.', 'It is made up of low-lying coral atolls.', 'The Line Islands are among the first places to see a new day.'] },
   'Marshall Islands': { history: ['Marshallese people developed sophisticated Pacific navigation traditions.', 'The United States administered the islands after World War II.', 'The Marshall Islands became independent in free association with the US in 1986.'], fun: ['The islands are made of coral atolls and reefs.', 'Bikini Atoll gave its name to the swimsuit.', 'Rising sea levels are a major concern.'] },
@@ -405,6 +415,16 @@ const curatedFacts = {
 };
 
 const majorHistoricalEmpires = {
+  'Kosovo':'Roman Empire; Byzantine Empire; Ottoman Empire; Yugoslavia',
+  'Kuwait':'Arab Caliphates; Ottoman Empire influence; British protectorate',
+  'Russia':'Kievan Rus; Mongol Empire; Russian Empire; Soviet Union',
+  'Turkey':'Hittite Empire; Roman Empire; Byzantine Empire; Ottoman Empire',
+  'Vietnam':'Chinese empires; Đại Việt; French colonial empire',
+  'American Samoa':'Samoan chiefdoms; United States territory',
+  'Aruba':'Spanish Empire; Dutch Empire',
+  'Curacao':'Spanish Empire; Dutch Empire',
+  'Guam':'Spanish Empire; United States territory; Japanese Empire occupation',
+  'Hong Kong':'Qing Empire; British Empire; China',
   'Dominica':'Kalinago societies; French colonial empire; British Empire',
   'Kiribati':'Gilbertese chiefdoms; British Empire',
   'Marshall Islands':'Marshallese chiefdoms; Japanese Empire; United States trusteeship',
@@ -607,13 +627,13 @@ function commonLanguage(card) {
 
 function factsFor(card) {
   const displayName = commonCountryNames[card.name] || card.name;
-  const factAliases = { 'The Gambia': 'Gambia', 'Brunei': 'Brunei Darussalam' };
+  const factAliases = { 'The Gambia': 'Gambia', 'Brunei': 'Brunei Darussalam', 'Türkiye': 'Turkey' };
   return curatedFacts[displayName] || curatedFacts[factAliases[displayName]];
 }
 
 function majorEmpires(card) {
   const displayName = commonCountryNames[card.name] || card.name;
-  const empireAliases = { 'The Gambia': 'Gambia, The', 'Brunei': 'Brunei Darussalam' };
+  const empireAliases = { 'The Gambia': 'Gambia, The', 'Brunei': 'Brunei Darussalam', 'Türkiye': 'Turkey' };
   return majorHistoricalEmpires[displayName] || majorHistoricalEmpires[empireAliases[displayName]] || 'Not available';
 }
 
