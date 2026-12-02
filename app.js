@@ -116,6 +116,14 @@ const commonLanguages = {
 };
 
 const curatedFacts = {
+  'Algeria': { history: ['Algeria was part of the Roman Empire and later major Islamic dynasties.', 'France conquered Algeria in 1830 and ruled it as a colony.', 'Algeria gained independence after a long war in 1962.'], fun: ['The Sahara covers most of Algeria.', 'Algeria is Africa’s largest country by area.', 'The ancient Roman site of Timgad is a UNESCO World Heritage Site.'] },
+  'Angola': { history: ['Kingdoms including Kongo and Ndongo shaped pre-colonial Angola.', 'Portugal established a colonial presence from the 16th century.', 'Angola gained independence in 1975 after a long anti-colonial struggle.'], fun: ['Angola’s coastline faces the Atlantic Ocean.', 'The giant sable antelope is a national symbol.', 'Kalandula Falls is among Africa’s largest waterfalls.'] },
+  'Botswana': { history: ['Tswana-speaking communities formed states in the region before colonial rule.', 'Britain administered the Bechuanaland Protectorate from the late 19th century.', 'Botswana became independent in 1966.'], fun: ['Botswana contains much of the Kalahari Desert.', 'The Okavango Delta is an inland delta rich in wildlife.', 'Diamonds have been central to Botswana’s modern economy.'] },
+  'Ethiopia': { history: ['Ethiopia has a long history of statehood linked to the ancient kingdom of Aksum.', 'It was briefly occupied by Italy in the 1930s but was not permanently colonised.', 'Ethiopia became a federal republic after the fall of the Derg regime in 1991.'], fun: ['Ethiopia follows a calendar with 13 months.', 'Coffee’s origins are traditionally associated with Ethiopia.', 'The country has its own Ge’ez-derived writing system.'] },
+  'Ghana': { history: ['The region included powerful states such as the Ashanti Empire.', 'Britain ruled the Gold Coast as a colony.', 'Ghana became the first sub-Saharan African colony to gain independence in 1957.'], fun: ['Ghana is one of the world’s leading cocoa producers.', 'Kente cloth is a globally recognised Ghanaian textile tradition.', 'Lake Volta is one of the world’s largest artificial lakes.'] },
+  'Morocco': { history: ['Morocco was shaped by Amazigh kingdoms and Islamic dynasties including the Almoravids.', 'It became a French and Spanish protectorate in the early 20th century.', 'Morocco regained independence in 1956.'], fun: ['Morocco sits where the Atlantic Ocean meets the Mediterranean Sea.', 'The medina of Fez is one of the world’s largest car-free urban areas.', 'Moroccan cuisine is famous for tagines and couscous.'] },
+  'Tanzania': { history: ['Swahili city-states linked the East African coast to Indian Ocean trade.', 'Tanganyika was governed by Germany and later Britain.', 'Tanganyika and Zanzibar united to form Tanzania in 1964.'], fun: ['Mount Kilimanjaro is Africa’s highest mountain.', 'The Serengeti hosts one of the world’s largest animal migrations.', 'Tanzania has more than 120 languages.'] },
+  'Zimbabwe': { history: ['Great Zimbabwe was a major medieval stone-built city and trading centre.', 'Britain ruled the territory as Southern Rhodesia.', 'Zimbabwe became independent in 1980.'], fun: ['The country is named after Great Zimbabwe.', 'Victoria Falls lies on Zimbabwe’s border with Zambia.', 'Balancing rocks are a well-known Zimbabwean landscape feature.'] },
   'Iran': { history: ['Ancient Persia was home to the Achaemenid Empire, one of history’s largest empires.', 'Iran was long ruled by Persian dynasties including the Safavids and Qajars.', 'The 1979 revolution replaced the monarchy with an Islamic republic.'], fun: ['Iran has 24 UNESCO World Heritage Sites.', 'Persian poetry is central to Iranian culture.', 'The country spans deserts, mountains, and two major seas.'] },
   'Iraq': { history: ['Mesopotamia, between the Tigris and Euphrates, was home to early cities and writing.', 'Baghdad was the capital of the Abbasid Caliphate during an intellectual golden age.', 'Modern Iraq became independent from Britain in 1932.'], fun: ['The world’s earliest known writing developed in ancient Mesopotamia.', 'The marshes of southern Iraq are a unique wetland landscape.', 'Iraq contains ancient sites linked to Sumer, Akkad, Babylon, and Assyria.'] },
   'Israel': { history: ['The region contains sites sacred to Judaism, Christianity, and Islam.', 'The modern State of Israel was established in 1948.', 'Its history has been shaped by successive ancient and imperial powers.'], fun: ['Israel has coastlines on the Mediterranean, Red Sea, and Dead Sea.', 'The Dead Sea’s surface is one of Earth’s lowest land elevations.', 'Hebrew was revived as a widely spoken modern language.'] },
@@ -283,6 +291,14 @@ const curatedFacts = {
 };
 
 const majorHistoricalEmpires = {
+  'Algeria':'Roman Empire; Byzantine Empire; Umayyad Caliphate; Ottoman Empire; French colonial empire',
+  'Angola':'Kingdom of Kongo; Portuguese Empire',
+  'Botswana':'Tswana states; British Empire protectorate',
+  'Ethiopia':'Aksumite Empire; Ethiopian Empire; Italian Empire occupation',
+  'Ghana':'Ghana Empire influence; Ashanti Empire; British Empire',
+  'Morocco':'Roman Empire (north); Almoravid Empire; Almohad Empire; French and Spanish protectorates',
+  'Tanzania':'Omani Empire; German colonial empire; British Empire mandate',
+  'Zimbabwe':'Kingdom of Zimbabwe; British Empire',
   'Iran':'Achaemenid Persian Empire; Parthian Empire; Sasanian Empire; Arab Caliphates; Safavid Empire',
   'Iraq':'Akkadian Empire; Assyrian Empire; Babylonian Empire; Achaemenid Persian Empire; Abbasid Caliphate; Ottoman Empire',
   'Israel':'Assyrian Empire; Babylonian Empire; Achaemenid Persian Empire; Roman Empire; Byzantine Empire; Ottoman Empire',
