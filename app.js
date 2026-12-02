@@ -51,9 +51,20 @@ const commonCountryNames = {
   'Yemen, Rep.': 'Yemen'
 };
 
+// The World Factbook language field gives percentages where available, otherwise
+// lists languages in prevalence order. This compact local map keeps the deck
+// usable without a second live data request.
+const commonLanguages = {
+  'Afghanistan':'Dari','Albania':'Albanian','Algeria':'Arabic','Andorra':'Catalan','Angola':'Portuguese','Antigua and Barbuda':'English','Argentina':'Spanish','Armenia':'Armenian','Australia':'English','Austria':'German','Azerbaijan':'Azerbaijani','Bahamas, The':'English','Bahrain':'Arabic','Bangladesh':'Bangla','Barbados':'English','Belarus':'Russian','Belgium':'Dutch','Belize':'English','Benin':'Fon','Bhutan':'Sharchopkha','Bolivia':'Spanish','Bosnia and Herzegovina':'Bosnian','Botswana':'Setswana','Brazil':'Portuguese','Brunei Darussalam':'Malay','Bulgaria':'Bulgarian','Burkina Faso':'Mossi','Burundi':'Kirundi','Cabo Verde':'Portuguese','Cambodia':'Khmer','Cameroon':'Cameroonian Pidgin English','Canada':'English','Central African Republic':'Sango','Chad':'Arabic','Chile':'Spanish','China':'Mandarin Chinese','Colombia':'Spanish','Comoros':'Comorian','Congo, Dem. Rep.':'French','Congo, Rep.':'French','Costa Rica':'Spanish','Cote d\'Ivoire':'Dioula','Croatia':'Croatian','Cuba':'Spanish','Cyprus':'Greek','Czechia':'Czech','Denmark':'Danish','Djibouti':'Somali','Dominican Republic':'Spanish','Ecuador':'Spanish','Egypt, Arab Rep.':'Arabic','El Salvador':'Spanish','Equatorial Guinea':'Spanish','Eritrea':'Tigrinya','Estonia':'Estonian','Eswatini':'siSwati','Ethiopia':'Oromo','Fiji':'Fijian','Finland':'Finnish','France':'French','Gabon':'French','Gambia, The':'Mandinka','Georgia':'Georgian','Germany':'German','Ghana':'Asante Twi','Greece':'Greek','Grenada':'English','Guatemala':'Spanish','Guinea':'Pular','Guinea-Bissau':'Guinea-Bissau Creole','Guyana':'English','Haiti':'Haitian Creole','Honduras':'Spanish','Hong Kong SAR, China':'Cantonese','Hungary':'Hungarian','Iceland':'Icelandic','India':'Hindi','Indonesia':'Indonesian','Iran, Islamic Rep.':'Persian','Iraq':'Arabic','Ireland':'English','Israel':'Hebrew','Italy':'Italian','Jamaica':'English','Japan':'Japanese','Jordan':'Arabic','Kazakhstan':'Kazakh','Kenya':'Swahili','Kiribati':'Gilbertese','Korea, Dem. People\'s Rep.':'Korean','Korea, Rep.':'Korean','Kosovo':'Albanian','Kuwait':'Arabic','Kyrgyz Republic':'Kyrgyz','Lao PDR':'Lao','Latvia':'Latvian','Lebanon':'Arabic','Lesotho':'Sesotho','Liberia':'English','Libya':'Arabic','Liechtenstein':'German','Lithuania':'Lithuanian','Luxembourg':'Luxembourgish','Macao SAR, China':'Cantonese','Madagascar':'Malagasy','Malawi':'Chichewa','Malaysia':'Malay','Maldives':'Dhivehi','Mali':'Bambara','Malta':'Maltese','Marshall Islands':'Marshallese','Mauritania':'Arabic','Mauritius':'Mauritian Creole','Mexico':'Spanish','Micronesia, Fed. Sts.':'English','Moldova':'Romanian','Monaco':'French','Mongolia':'Mongolian','Montenegro':'Serbian','Morocco':'Arabic','Mozambique':'Makhuwa','Myanmar':'Burmese','Namibia':'Oshiwambo','Nauru':'Nauruan','Nepal':'Nepali','Netherlands':'Dutch','New Zealand':'English','Nicaragua':'Spanish','Niger':'Hausa','Nigeria':'English','North Macedonia':'Macedonian','Norway':'Norwegian','Oman':'Arabic','Pakistan':'Punjabi','Palau':'Palauan','Panama':'Spanish','Papua New Guinea':'Tok Pisin','Paraguay':'Spanish','Peru':'Spanish','Philippines':'Tagalog','Poland':'Polish','Portugal':'Portuguese','Qatar':'Arabic','Romania':'Romanian','Russian Federation':'Russian','Rwanda':'Kinyarwanda','Samoa':'Samoan','San Marino':'Italian','Sao Tome and Principe':'Portuguese','Saudi Arabia':'Arabic','Senegal':'Wolof','Serbia':'Serbian','Seychelles':'Seychellois Creole','Sierra Leone':'Krio','Singapore':'English','Slovak Republic':'Slovak','Slovenia':'Slovene','Solomon Islands':'Pijin','Somalia':'Somali','South Africa':'Zulu','South Sudan':'Arabic','Spain':'Spanish','Sri Lanka':'Sinhala','St. Kitts and Nevis':'English','St. Lucia':'English','St. Vincent and the Grenadines':'English','Sudan':'Arabic','Suriname':'Dutch','Sweden':'Swedish','Switzerland':'German','Syrian Arab Republic':'Arabic','Taiwan, China':'Mandarin Chinese','Tajikistan':'Tajik','Tanzania':'Swahili','Thailand':'Thai','Timor-Leste':'Tetum','Togo':'Ewe','Tonga':'Tongan','Trinidad and Tobago':'English','Tunisia':'Arabic','Turkiye':'Turkish','T\u00fcrkiye':'Turkish','Turkmenistan':'Turkmen','Tuvalu':'Tuvaluan','Uganda':'English','Ukraine':'Ukrainian','United Arab Emirates':'Arabic','United Kingdom':'English','United States':'English','Uruguay':'Spanish','Uzbekistan':'Uzbek','Vanuatu':'Bislama','Venezuela, RB':'Spanish','Viet Nam':'Vietnamese','West Bank and Gaza':'Arabic','Yemen, Rep.':'Arabic','Zambia':'Bemba','Zimbabwe':'Shona'
+};
+
 function displayCountryName(name) {
   const commonName = commonCountryNames[name];
   return commonName && commonName !== name ? `${name} (${commonName})` : name;
+}
+
+function commonLanguage(card) {
+  return card.language || commonLanguages[card.name] || 'No single language listed';
 }
 
 function setMedianPopulation(cards) {
@@ -119,9 +130,11 @@ function renderFront(card) {
 
 function renderBack(card) {
   const band = populationBand(card.population);
-  $('fact-list').innerHTML = selectedFacts.map(fact => fact === 'capital'
-    ? `<div><span>Capital City</span><strong>${card.capital}</strong></div>`
-    : `<div><span>Population</span><strong>${number(card.population)}<b class="population-band population-band-${band.code.toLowerCase()}" aria-label="${band.name} population band: ${band.range}">${band.code}</b></strong></div>`).join('');
+  $('fact-list').innerHTML = selectedFacts.map(fact => {
+    if (fact === 'capital') return `<div><span>Capital City</span><strong>${card.capital}</strong></div>`;
+    if (fact === 'population') return `<div><span>Population</span><strong>${number(card.population)}<b class="population-band population-band-${band.code.toLowerCase()}" aria-label="${band.name} population band: ${band.range}">${band.code}</b></strong></div>`;
+    return `<div><span>Common language</span><strong>${commonLanguage(card)}</strong></div>`;
+  }).join('');
 }
 
 function renderCard() {
