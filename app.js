@@ -78,7 +78,7 @@ function renderBack(card) {
   const band = populationBand(card.population);
   $('fact-list').innerHTML = selectedFacts.map(fact => fact === 'capital'
     ? `<div><span>Capital City</span><strong>${card.capital}</strong></div>`
-    : `<div><span>Population</span><strong>${number(card.population)} <small>(${card.year})</small><b class="population-band population-band-${band.code.toLowerCase()}" aria-label="${band.name} population band: ${band.range}">${band.code}</b></strong></div>`).join('');
+    : `<div><span>Population</span><strong>${number(card.population)}<b class="population-band population-band-${band.code.toLowerCase()}" aria-label="${band.name} population band: ${band.range}">${band.code}</b></strong></div>`).join('');
 }
 
 function renderCard() {
