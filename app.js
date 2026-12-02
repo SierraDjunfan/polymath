@@ -102,6 +102,18 @@ const commonLanguages = {
 };
 
 const curatedFacts = {
+  'Albania': { history: ['Illyrian lands were incorporated into the Roman Empire.', 'Albania declared independence from the Ottoman Empire in 1912.', 'Communist rule ended in the early 1990s.'], fun: ['Albania’s coast faces both the Adriatic and Ionian seas.', 'The Albanian language forms its own branch of Indo-European.', 'Its national flag features a double-headed eagle.'] },
+  'Czechia': { history: ['Bohemia was an important kingdom within the Holy Roman Empire.', 'Czechoslovakia formed in 1918 after Austria-Hungary collapsed.', 'The Velvet Revolution ended communist rule in 1989.'], fun: ['Prague’s astronomical clock dates from the early 15th century.', 'Czechia has one of the highest densities of castles in Europe.', 'Pilsner beer originated in the city of Plzeň.'] },
+  'Denmark': { history: ['Viking-age Denmark was a powerful Scandinavian kingdom.', 'Denmark ruled Norway in a union for centuries.', 'It was occupied by Nazi Germany during World War II.'], fun: ['Denmark is connected to Sweden by the Øresund Bridge.', 'LEGO was founded in Denmark.', 'The Danish flag is among the world’s oldest continuously used national flags.'] },
+  'Estonia': { history: ['Estonia was ruled at different times by Danish, Swedish, and Russian powers.', 'It declared independence in 1918.', 'Estonia restored independence as the Soviet Union collapsed in 1991.'], fun: ['Estonia has more than 2,000 islands and islets.', 'It is known for early nationwide digital public services.', 'Nearly half of Estonia is forest.'] },
+  'Finland': { history: ['Finland was part of Sweden for centuries.', 'It became a Russian grand duchy in 1809.', 'Finland declared independence in 1917.'], fun: ['Finland has around 188,000 lakes.', 'Saunas are central to Finnish culture.', 'The northern lights are regularly visible in Lapland.'] },
+  'Iceland': { history: ['Norse settlers established the Alþingi around 930.', 'Iceland was ruled by Norway and later Denmark.', 'It became a republic in 1944.'], fun: ['Iceland sits on the Mid-Atlantic Ridge.', 'It has no native mosquitoes.', 'Most of its electricity comes from renewable sources.'] },
+  'Ireland': { history: ['Ireland was incorporated into the United Kingdom in 1801.', 'Most of Ireland gained independence after the Irish War of Independence.', 'The Republic of Ireland was declared in 1949.'], fun: ['Ireland is known as the Emerald Isle for its green landscapes.', 'The harp is Ireland’s national emblem.', 'Halloween has roots in the Irish festival of Samhain.'] },
+  'Latvia': { history: ['Latvia was shaped by German, Swedish, Polish-Lithuanian, and Russian rule.', 'It declared independence in 1918.', 'Latvia restored independence in 1991.'], fun: ['Latvia is one of Europe’s greenest countries by forest cover.', 'Riga is famous for Art Nouveau architecture.', 'The Latvian flag is among Europe’s oldest documented flags.'] },
+  'Lithuania': { history: ['The Grand Duchy of Lithuania was once one of Europe’s largest states.', 'Lithuania joined Poland in a long-lasting commonwealth.', 'It was the first Soviet republic to declare independence in 1990.'], fun: ['Lithuanian is one of the oldest living Indo-European languages.', 'The Hill of Crosses is a renowned pilgrimage site.', 'Lithuania has a Baltic Sea coastline.'] },
+  'Romania': { history: ['The Roman Empire conquered Dacia in the second century CE.', 'Wallachia and Moldavia united in 1859, forming modern Romania.', 'Romania’s communist regime fell in 1989.'], fun: ['The Danube Delta is one of Europe’s largest wetlands.', 'Romania has Europe’s largest brown-bear population outside Russia.', 'The Palace of Parliament in Bucharest is one of the world’s largest buildings.'] },
+  'Serbia': { history: ['Medieval Serbia became an empire under Stefan Dušan in the 14th century.', 'Serbia was ruled by the Ottoman Empire for centuries.', 'Serbia became part of Yugoslavia after World War I.'], fun: ['Belgrade stands where the Danube meets the Sava.', 'Serbia is associated with inventor Nikola Tesla’s birthplace.', 'The Serbian alphabet is used alongside Latin script.'] },
+  'Ukraine': { history: ['Kyiv was a major centre of the medieval state of Kyivan Rus.', 'Much of Ukraine was ruled by the Polish-Lithuanian Commonwealth and Russian Empire.', 'Ukraine declared independence from the Soviet Union in 1991.'], fun: ['Ukraine is one of the world’s leading sunflower-oil producers.', 'Kyiv’s Saint Sophia Cathedral is a UNESCO World Heritage Site.', 'The country has extensive fertile black-earth soils.'] },
   'Australia': {
     history: ['Aboriginal and Torres Strait Islander peoples have cared for the continent for tens of thousands of years, making their cultures among the world’s oldest continuing cultures.', 'Six self-governing British colonies federated on 1 January 1901 to form the Commonwealth of Australia.', 'The 1967 referendum enabled the federal government to make laws relating to Aboriginal and Torres Strait Islander peoples and include them in the census.'],
     fun: ['Australia is the only country that is also an entire continent.', 'The Great Barrier Reef is the world’s largest coral-reef system and can be seen from space under suitable conditions.', 'Australia has more than 10,000 beaches—enough to visit a different one every day for more than 27 years.']
@@ -229,6 +241,18 @@ const curatedFacts = {
 };
 
 const majorHistoricalEmpires = {
+  'Albania':'Roman Empire; Byzantine Empire; Ottoman Empire',
+  'Czechia':'Great Moravia; Holy Roman Empire; Habsburg monarchy; Austria-Hungary',
+  'Denmark':'Danish Empire; Kalmar Union',
+  'Estonia':'Danish Empire; Swedish Empire; Russian Empire; Soviet Union',
+  'Finland':'Swedish Empire; Russian Empire',
+  'Iceland':'Norwegian kingdom; Danish Empire',
+  'Ireland':'Roman Empire never ruled Ireland; British Empire',
+  'Latvia':'Swedish Empire; Russian Empire; Soviet Union',
+  'Lithuania':'Grand Duchy of Lithuania; Polish-Lithuanian Commonwealth; Russian Empire; Soviet Union',
+  'Romania':'Roman Empire; Ottoman Empire; Habsburg monarchy',
+  'Serbia':'Byzantine Empire; Serbian Empire; Ottoman Empire; Austria-Hungary',
+  'Ukraine':'Mongol Empire; Polish-Lithuanian Commonwealth; Russian Empire; Habsburg monarchy; Soviet Union',
   'Austria':'Roman Empire; Holy Roman Empire; Habsburg monarchy; Austrian Empire; Austria-Hungary',
   'Belgium':'Roman Empire; Frankish Empire; Spanish Empire; Austrian Habsburg monarchy',
   'Greece':'Roman Empire; Byzantine Empire; Ottoman Empire',
