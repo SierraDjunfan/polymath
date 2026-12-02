@@ -120,6 +120,16 @@ const commonLanguages = {
 };
 
 const curatedFacts = {
+  'Andorra': { history: ['Andorra developed as a co-principality in the medieval Pyrenees.', 'France and the bishop of Urgell remain its co-princes.', 'It adopted its modern constitution in 1993.'], fun: ['Andorra is a small mountain state between France and Spain.', 'It has no airport or railway station.', 'Skiing and tourism are central to its economy.'] },
+  'Bahrain': { history: ['Bahrain was part of ancient Dilmun trading networks.', 'Britain protected Bahrain from the 19th century.', 'Bahrain became independent in 1971.'], fun: ['Bahrain is an island kingdom in the Persian Gulf.', 'It was the first Gulf state to discover oil.', 'The Bahrain Fort is a UNESCO World Heritage Site.'] },
+  'Brunei Darussalam': { history: ['Brunei was a powerful maritime sultanate in the 15th and 16th centuries.', 'Britain made Brunei a protectorate in 1888.', 'Brunei became fully independent in 1984.'], fun: ['Brunei lies on the island of Borneo.', 'Its wealth is closely linked to oil and gas.', 'The capital has a large water village called Kampong Ayer.'] },
+  'Central African Republic': { history: ['The region was linked to Central African kingdoms and trade networks.', 'France colonised it as part of French Equatorial Africa.', 'It became independent in 1960.'], fun: ['The country is landlocked near Africa’s geographic centre.', 'Its name describes its central location on the continent.', 'Sango is a widely used national language.'] },
+  'Liechtenstein': { history: ['Liechtenstein was created as a principality within the Holy Roman Empire.', 'It became sovereign after the empire dissolved in 1806.', 'It has remained a constitutional monarchy.'], fun: ['Liechtenstein is one of the world’s smallest countries.', 'It is doubly landlocked.', 'It has no airport.'] },
+  'North Korea': { history: ['Korea was divided after World War II and North Korea was established in 1948.', 'The Korean War ended in an armistice in 1953.', 'North Korea developed as a highly centralised one-party state.'], fun: ['North Korea is on the northern half of the Korean Peninsula.', 'Its capital is Pyongyang.', 'The country shares borders with China, Russia, and South Korea.'] },
+  'Qatar': { history: ['Qatar was shaped by Gulf maritime trade and pearling.', 'Britain protected Qatar until independence in 1971.', 'Natural gas transformed Qatar’s modern economy.'], fun: ['Qatar is a peninsula projecting into the Persian Gulf.', 'It hosted the 2022 FIFA World Cup.', 'The country has very large natural-gas reserves.'] },
+  'Syria': { history: ['Syria contains some of the world’s oldest continually inhabited cities.', 'It was part of Roman, Byzantine, and Ottoman empires.', 'Syria became independent from France in 1946.'], fun: ['Damascus is famous for its ancient markets and crafts.', 'Palmyra was a major oasis city on ancient trade routes.', 'Syria lies at a historic crossroads of Asia, Africa, and Europe.'] },
+  'Taiwan': { history: ['Taiwan was governed by Qing China, Japan, and the Republic of China at different times.', 'Japan ruled Taiwan from 1895 to 1945.', 'The Republic of China government relocated to Taiwan in 1949.'], fun: ['Taiwan is a mountainous island in East Asia.', 'Taipei 101 was once the world’s tallest building.', 'Night markets are a well-known feature of Taiwanese culture.'] },
+  'Yemen': { history: ['Ancient South Arabian kingdoms prospered from incense trade.', 'North and South Yemen unified in 1990.', 'Yemen has experienced prolonged conflict in the 21st century.'], fun: ['Socotra is known for distinctive dragon’s-blood trees.', 'Sana’a is famous for its tower houses.', 'Yemen sits near the narrow Bab el-Mandeb shipping route.'] },
   'Antigua and Barbuda': { history: ['Britain colonised the islands in the 17th century.', 'Antigua and Barbuda became independent in 1981.', 'It remains a Commonwealth realm.'], fun: ['The country consists of two main islands and many smaller ones.', 'It is known for beaches and sailing.', 'English is the official language.'] },
   'The Bahamas': { history: ['The Lucayan people lived in the islands before European colonisation.', 'Britain made the Bahamas a crown colony in 1718.', 'The Bahamas became independent in 1973.'], fun: ['The Bahamas is an archipelago of more than 700 islands and cays.', 'It has some of the world’s clearest blue water.', 'The capital Nassau is on New Providence Island.'] },
   'Barbados': { history: ['Britain settled Barbados in 1627.', 'Sugar plantations shaped its colonial economy.', 'Barbados became independent in 1966 and a republic in 2021.'], fun: ['Barbados is the easternmost island in the Caribbean.', 'Rihanna was born in Barbados.', 'Flying fish is a traditional national dish.'] },
@@ -385,6 +395,16 @@ const curatedFacts = {
 };
 
 const majorHistoricalEmpires = {
+  'Andorra':'Roman Empire; Carolingian Empire; Holy Roman Empire influence',
+  'Bahrain':'Dilmun civilisation; Achaemenid Persian Empire; Arab Caliphates; British protectorate',
+  'Brunei Darussalam':'Bruneian Empire; British Empire protectorate',
+  'Central African Republic':'Kanem-Bornu influence; French colonial empire',
+  'Liechtenstein':'Holy Roman Empire; Austrian Empire influence',
+  'North Korea':'Goguryeo Kingdom; Korean Empire; Japanese Empire; Soviet influence',
+  'Qatar':'Arab Caliphates; Ottoman Empire; British protectorate',
+  'Syria':'Assyrian Empire; Achaemenid Persian Empire; Roman Empire; Byzantine Empire; Ottoman Empire; French mandate',
+  'Taiwan':'Qing Empire; Japanese Empire; Republic of China',
+  'Yemen':'Sabaean Kingdom; Himyarite Kingdom; Ottoman Empire; British Empire (south)',
   'Antigua and Barbuda':'British Empire; French colonial influence',
   'The Bahamas':'Lucayan societies; British Empire',
   'Barbados':'British Empire',
@@ -567,13 +587,13 @@ function commonLanguage(card) {
 
 function factsFor(card) {
   const displayName = commonCountryNames[card.name] || card.name;
-  const factAliases = { 'The Gambia': 'Gambia' };
+  const factAliases = { 'The Gambia': 'Gambia', 'Brunei': 'Brunei Darussalam' };
   return curatedFacts[displayName] || curatedFacts[factAliases[displayName]];
 }
 
 function majorEmpires(card) {
   const displayName = commonCountryNames[card.name] || card.name;
-  const empireAliases = { 'The Gambia': 'Gambia, The' };
+  const empireAliases = { 'The Gambia': 'Gambia, The', 'Brunei': 'Brunei Darussalam' };
   return majorHistoricalEmpires[displayName] || majorHistoricalEmpires[empireAliases[displayName]] || 'Not available';
 }
 
