@@ -41,6 +41,24 @@
           <button id="statistics-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">%</span><span class="deck-content"><span class="deck-label">Data</span><strong>Statistics and Data Literacy</strong><span class="deck-detail">20 concepts</span></span><span class="deck-action">Study deck</span></button>
           <button id="movements-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">Art</span><span class="deck-content"><span class="deck-label">Culture</span><strong>Art, Literature and Music Movements</strong><span class="deck-detail">21 movements</span></span><span class="deck-action">Study deck</span></button>
           <button id="battles-wars-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">⚔</span><span class="deck-content"><span class="deck-label">History</span><strong>Battles and Wars</strong><span class="deck-detail">20 turning points</span></span><span class="deck-action">Study deck</span></button>
+          <button id="flags-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">⚑</span><span class="deck-content"><span class="deck-label">Geography</span><strong>Flags</strong><span id="flags-count" class="deck-detail">Loading countries…</span></span><span class="deck-action">Study deck</span></button>
+        </div>
+      </section>
+
+      <section id="flags-setup-screen" class="screen setup-screen hidden" aria-labelledby="flags-setup-title">
+        <button class="back-link" data-go="library" type="button">Back to decks</button>
+        <div class="setup-layout">
+          <div><div class="eyebrow">Flags deck</div><h1 id="flags-setup-title">Customise</h1></div>
+          <form id="flags-setup-form" class="setup-form">
+            <div class="fact-picker">
+              <label class="fact-option"><input type="checkbox" name="image" checked /><span class="checkbox"></span><span><strong>Image</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="description" checked /><span class="checkbox"></span><span><strong>Text description</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="symbology" checked /><span class="checkbox"></span><span><strong>Symbology</strong></span></label>
+            </div>
+            <p class="source-note">Flag descriptions and meanings are sourced from the World Factbook and cached in this browser as you study.</p>
+            <p id="flags-selection-warning" class="warning hidden">Choose at least one option to begin.</p>
+            <button id="flags-begin" class="primary-button" type="submit">BEGIN STUDYING</button>
+          </form>
         </div>
       </section>
 
@@ -208,6 +226,6 @@
         <div class="result-actions"><button id="revise-button" class="primary-button" type="button">Revise needs-work cards</button><button id="new-session-button" class="secondary-button" type="button">Start a new session</button><button class="text-button" data-go="library" type="button">Return to decks</button></div>
       </section>
     </main>
-    <script src="app.js?v=20261203-country-pronunciations-c-d"></script>
+    <script src="app.js?v=20261203-flags"></script>
   </body>
 </html>

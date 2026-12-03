@@ -35,6 +35,9 @@ fallbackDeck.forEach(card => { card.continent = fallbackContinents[card.name]; }
 fallbackDeck.forEach(card => { card.area = fallbackLandAreas[card.name]; card.density = card.area ? card.population / card.area : null; });
 
 let deck = fallbackDeck;
+let flagsDeck = [];
+let flagDetailsByName = {};
+let flagDetailsPromise = null;
 let remaining = [];
 let knownCards = [];
 let needsWork = [];
@@ -578,7 +581,7 @@ const capitalDetails = {
 };
 
 const $ = id => document.getElementById(id);
-const screens = ['library', 'country-selection', 'setup', 'elements-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'study', 'results'];
+const screens = ['library', 'country-selection', 'setup', 'flags-setup', 'elements-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'study', 'results'];
 const shuffle = items => [...items].sort(() => Math.random() - .5);
 const number = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(value);
 const decimal = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 }).format(value);
@@ -1728,7 +1731,65 @@ function renderCountryScopeSelection() {
 }
 
 function isCountryCard(card) {
-  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState && !card.ism && !card.knowledgeDeck;
+  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState && !card.ism && !card.knowledgeDeck && !card.flag;
+}
+
+const flagFactNameAliases = {
+  'Bahamas, The': 'The Bahamas', 'Brunei Darussalam': 'Brunei', 'Congo, Dem. Rep.': 'Democratic Republic of the Congo', 'Congo, Rep.': 'Republic of the Congo', 'Cote d\'Ivoire': 'Cote d\'Ivoire', 'Egypt, Arab Rep.': 'Egypt', 'Gambia, The': 'The Gambia', 'Iran, Islamic Rep.': 'Iran', "Korea, Dem. People's Rep.": 'Korea, North', 'Korea, Rep.': 'Korea, South', 'Kyrgyz Republic': 'Kyrgyzstan', 'Lao PDR': 'Laos', 'Micronesia, Fed. Sts.': 'Micronesia, Federated States of', 'Myanmar': 'Burma', 'Naoero': 'Nauru', 'Puerto Rico (US)': 'Puerto Rico', 'Russian Federation': 'Russia', 'Slovak Republic': 'Slovakia', 'Somalia, Fed. Rep.': 'Somalia', 'St. Kitts and Nevis': 'Saint Kitts and Nevis', 'St. Lucia': 'Saint Lucia', 'St. Martin (French part)': 'Saint Martin', 'St. Vincent and the Grenadines': 'Saint Vincent and the Grenadines', 'Syrian Arab Republic': 'Syria', 'Turkiye': 'Turkey', 'Venezuela, RB': 'Venezuela', 'Viet Nam': 'Vietnam', 'Virgin Islands (U.S.)': 'Virgin Islands', 'Yemen, Rep.': 'Yemen'
+};
+const flagFactPathOverrides = {
+  'United Arab Emirates': 'middle-east/ae.json', 'Central African Republic': 'africa/ct.json', 'Cote d\'Ivoire': 'africa/iv.json', 'Congo, Dem. Rep.': 'africa/cg.json', 'Congo, Rep.': 'africa/cf.json', 'Dominican Republic': 'central-america-n-caribbean/dr.json', 'Micronesia, Fed. Sts.': 'australia-oceania/fm.json', 'Korea, Rep.': 'east-n-southeast-asia/ks.json', 'Myanmar': 'east-n-southeast-asia/bm.json', 'Puerto Rico (US)': 'central-america-n-caribbean/rq.json', "Korea, Dem. People's Rep.": 'east-n-southeast-asia/kn.json', 'Somalia, Fed. Rep.': 'africa/so.json', 'Sint Maarten (Dutch part)': 'central-america-n-caribbean/nn.json'
+};
+const normaliseFlagName = name => String(name || '').toLowerCase().replace(/[^a-z0-9]/g, '').replace(/the$/g, '');
+const escapeHtml = text => String(text).replace(/[&<>'"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[character]);
+
+function flagParts(raw) {
+  const text = new DOMParser().parseFromString(String(raw).replace(/<br\s*\/?\s*>/gi, '\n'), 'text/html').body.textContent.replace(/\s+/g, ' ').trim();
+  const descriptionMatch = text.match(/description:\s*(.*?)(?=meaning:|$)/i);
+  const meaningMatch = text.match(/meaning:\s*(.*)$/i);
+  return { description: descriptionMatch?.[1]?.trim() || '', symbology: meaningMatch?.[1]?.trim() || '' };
+}
+
+function buildFlagsDeck() {
+  flagsDeck = deck.map(card => ({ ...card, flag: true, cardKicker: 'National flag', deckName: 'Flags' }));
+  $('flags-count').textContent = `${flagsDeck.length} flags`;
+}
+
+async function loadFlagDetails() {
+  if (flagDetailsPromise) return flagDetailsPromise;
+  flagDetailsPromise = (async () => {
+    try {
+      const cached = JSON.parse(localStorage.getItem('polymath-flag-details-v1'));
+      if (cached && Object.keys(cached).length > 100) {
+        flagDetailsByName = cached;
+        return;
+      }
+    } catch (_) { /* A fresh source request remains available. */ }
+
+    try {
+      const tree = await fetchWithTimeout('https://api.github.com/repos/factbook/factbook.json/git/trees/master?recursive=1').then(response => response.json());
+      const paths = tree.tree.filter(item => item.path.endsWith('.json') && item.path !== 'meta/categories.json').map(item => item.path);
+      const records = [];
+      for (let index = 0; index < paths.length; index += 16) {
+        const batch = await Promise.all(paths.slice(index, index + 16).map(async path => {
+          try {
+            const record = await fetchWithTimeout(`https://raw.githubusercontent.com/factbook/factbook.json/master/${path}`).then(response => response.json());
+            return { path, name: record.Government?.['Country name']?.['conventional short form']?.text, parts: flagParts(record.Government?.Flag?.text) };
+          } catch (_) { return null; }
+        }));
+        records.push(...batch.filter(record => record?.name && (record.parts.description || record.parts.symbology)));
+      }
+      const detailsBySourceName = new Map(records.map(record => [normaliseFlagName(record.name), record.parts]));
+      const detailsByPath = new Map(records.map(record => [record.path, record.parts]));
+      flagDetailsByName = Object.fromEntries(deck.map(card => {
+        const name = flagFactNameAliases[card.name] || card.name;
+        return [card.name, detailsBySourceName.get(normaliseFlagName(name)) || detailsByPath.get(flagFactPathOverrides[card.name]) || { description: '', symbology: '' }];
+      }));
+      try { localStorage.setItem('polymath-flag-details-v1', JSON.stringify(flagDetailsByName)); } catch (_) { /* Browser storage is optional. */ }
+      if (currentCard?.flag) renderBack(currentCard);
+    } catch (_) { /* The image remains available if the reference text cannot be reached. */ }
+  })();
+  return flagDetailsPromise;
 }
 
 function removeCard(list, card) {
@@ -1776,6 +1837,22 @@ function renderFront(card) {
 }
 
 function renderBack(card) {
+  if (card.flag) {
+    const details = flagDetailsByName[card.name];
+    const sourceText = details || { description: 'Flag details are loading from the World Factbook.', symbology: 'Flag details are loading from the World Factbook.' };
+    const flagUrl = card.iso2 ? `https://flagcdn.com/w640/${card.iso2.toLowerCase()}.png` : '';
+    $('flashcard').classList.add('fact-heavy');
+    $('fact-list').innerHTML = selectedFacts.map(fact => {
+      if (fact === 'image') return flagUrl
+        ? `<div class="fact-flag-image"><img src="${flagUrl}" alt="Flag of ${escapeHtml(displayCountryName(card.name))}" /></div>`
+        : '<div class="fact-flag-text"><span>Image</span><strong>Flag image not available offline.</strong></div>';
+      const label = fact === 'description' ? 'Text description' : 'Symbology';
+      const value = sourceText[fact] || 'A sourced flag detail is not available for this card.';
+      return `<div class="fact-flag-text"><span>${label}</span><strong>${escapeHtml(value)}</strong></div>`;
+    }).join('');
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
+    return;
+  }
   if (card.knowledgeDeck) {
     $('flashcard').classList.add('fact-heavy');
     $('fact-list').innerHTML = `<div class="fact-knowledge"><span>Key ideas</span><strong>${card.traits.join('<br>')}</strong></div>`;
@@ -2016,7 +2093,7 @@ async function loadDeck() {
     const [countriesData, populationData] = await Promise.all([countriesResponse.json(), populationResponse.json()]);
     if (!Array.isArray(countriesData) || !Array.isArray(populationData)) throw new Error('Invalid API response');
     const populations = new Map(populationData[1].filter(row => row.countryiso3code && row.value).map(row => [row.countryiso3code, { value: row.value, year: row.date }]));
-    const freshDeck = countriesData[1].filter(country => country.region?.id !== 'NA' && country.capitalCity && populations.has(country.id)).map(country => ({ id: country.id, name: country.name, capital: country.capitalCity, population: populations.get(country.id).value, year: populations.get(country.id).year, region: country.region.value }));
+    const freshDeck = countriesData[1].filter(country => country.region?.id !== 'NA' && country.capitalCity && populations.has(country.id)).map(country => ({ id: country.id, iso2: country.iso2Code, name: country.name, capital: country.capitalCity, population: populations.get(country.id).value, year: populations.get(country.id).year, region: country.region.value }));
     if (freshDeck.length > 100) deck = freshDeck;
     try {
       const geographyResponse = await fetchWithTimeout('https://restcountries.com/v3.1/all?fields=cca3,subregion,region,latlng');
@@ -2067,6 +2144,7 @@ async function loadDeck() {
   deck = deck.map(card => ({ ...card, continent: card.continent || continentForIso3(card.id) }));
   cacheCountryDeck();
   setMedianPopulation(deck);
+  buildFlagsDeck();
   $('country-count').textContent = `${deck.length} countries`;
   updateCountryScopeCounts();
 }
@@ -2074,6 +2152,14 @@ async function loadDeck() {
 $('countries-deck').addEventListener('click', () => {
   renderCountryScopeSelection();
   show('country-selection');
+});
+$('flags-deck').addEventListener('click', async () => {
+  show('flags-setup');
+  $('flags-begin').disabled = true;
+  await deckLoaded;
+  buildFlagsDeck();
+  $('flags-begin').disabled = !flagsDeck.length;
+  loadFlagDetails();
 });
 document.querySelectorAll('[data-country-scope]').forEach(button => button.addEventListener('click', () => {
   const continent = button.dataset.countryScope;
@@ -2147,6 +2233,12 @@ $('setup-form').addEventListener('submit', event => {
   const sessionDeck = usesCuratedFacts ? countryDeck.filter(factsFor) : countryDeck;
   if (selectedFacts.length && sessionDeck.length) startSession(sessionDeck);
 });
+$('flags-setup-form').addEventListener('submit', event => {
+  event.preventDefault();
+  selectedFacts = [...new FormData(event.currentTarget).keys()];
+  $('flags-selection-warning').classList.toggle('hidden', selectedFacts.length > 0);
+  if (selectedFacts.length && flagsDeck.length) startSession(flagsDeck);
+});
 $('elements-setup-form').addEventListener('submit', event => {
   event.preventDefault();
   selectedFacts = [...new FormData(event.currentTarget).keys()];
@@ -2194,6 +2286,7 @@ $('new-session-button').addEventListener('click', () => startSession(sessionDeck
 
 restoreCachedCountryDeck();
 setMedianPopulation(deck);
+buildFlagsDeck();
 $('country-count').textContent = `${deck.length} countries`;
 updateCountryScopeCounts();
 const deckLoaded = loadDeck();
