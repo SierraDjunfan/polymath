@@ -31,6 +31,8 @@
           <button id="elements-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">H</span><span class="deck-content"><span class="deck-label">Science</span><strong>Elements</strong><span class="deck-detail">118 elements</span></span><span class="deck-action">Study deck</span></button>
           <button id="time-periods-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">&amp;</span><span class="deck-content"><span class="deck-label">History</span><strong>Time Periods</strong><span class="deck-detail">20 key periods</span></span><span class="deck-action">Study deck</span></button>
           <button id="logic-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">?</span><span class="deck-content"><span class="deck-label">Thinking</span><strong>Logic and Critical Thinking</strong><span class="deck-detail">25 core concepts</span></span><span class="deck-action">Study deck</span></button>
+          <button id="religions-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">+</span><span class="deck-content"><span class="deck-label">Religion</span><strong>Religions</strong><span class="deck-detail">12 traditions</span></span><span class="deck-action">Study deck</span></button>
+          <button id="networking-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">&lt;/&gt;</span><span class="deck-content"><span class="deck-label">Technology</span><strong>Networking</strong><span class="deck-detail">30 terms</span></span><span class="deck-action">Study deck</span></button>
         </div>
       </section>
 
@@ -89,6 +91,24 @@
               <label class="fact-option"><input type="checkbox" name="example" checked /><span class="checkbox"></span><span><strong>Clear example</strong></span></label>
             </div>
             <p id="logic-selection-warning" class="warning hidden">Choose at least one fact to begin.</p>
+            <button class="primary-button" type="submit">BEGIN STUDYING</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="religions-setup-screen" class="screen setup-screen hidden" aria-labelledby="religions-setup-title">
+        <button class="back-link" data-go="library" type="button">Back to decks</button>
+        <div class="setup-layout">
+          <div>
+            <div class="eyebrow">Religions deck</div>
+            <h1 id="religions-setup-title">Customise</h1>
+          </div>
+          <form id="religions-setup-form" class="setup-form">
+            <div class="fact-picker">
+              <label class="fact-option"><input type="checkbox" name="origin" checked /><span class="checkbox"></span><span><strong>Origin</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="ideology" checked /><span class="checkbox"></span><span><strong>Ideology</strong></span></label>
+            </div>
+            <p id="religions-selection-warning" class="warning hidden">Choose at least one fact to begin.</p>
             <button class="primary-button" type="submit">BEGIN STUDYING</button>
           </form>
         </div>

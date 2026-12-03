@@ -264,6 +264,54 @@ const logicDeck = [
   ['Thinking tool', 'Steelman', 'Presenting the strongest fair version of another position before responding.', 'It improves understanding and makes disagreement more productive.', 'Before criticising school uniforms, describe the best case for them: they can reduce clothing costs and pressure to dress a certain way.']
 ].map(([conceptType, name, definition, practice, example]) => ({ conceptType, name, definition, practice, example, logic: true, cardKicker: 'Critical thinking', deckName: 'Logic and Critical Thinking' }));
 
+const religionDeck = [
+  ['Buddhism', 'Northeastern Indian subcontinent, especially the ancient Magadha region.', ['The Four Noble Truths address suffering and its ending.', 'The Noble Eightfold Path guides ethical conduct, meditation, and wisdom.', 'Karma, rebirth, and liberation (nirvana) are important ideas in many traditions.']],
+  ['Christianity', 'Roman Judaea in the eastern Mediterranean, in the 1st century CE.', ['Jesus Christ and his teachings are central.', 'Most Christians affirm one God and understand Jesus as the Christ.', 'Scripture, worship, and community life are important, with practices varying among churches.']],
+  ['Hinduism', 'The Indian subcontinent; it developed through many traditions rather than a single founding event.', ['Dharma concerns duty, ethics, and right living.', 'Karma and rebirth shape many Hindu understandings of life.', 'Many paths and forms of devotion seek liberation (moksha).']],
+  ['Islam', 'Mecca and Medina on the Arabian Peninsula, in the 7th century CE.', ['Belief in one God (Allah) and Muhammad as a prophet is central.', 'The Quran is regarded as revelation.', 'The Five Pillars structure core religious practice.']],
+  ['Judaism', 'The ancient Levant, especially the land of Israel, over the 2nd and 1st millennia BCE.', ['The covenant between God and the Jewish people is central.', 'The Torah and its interpretation guide religious life.', 'Community, ethical practice, worship, and study are important.']],
+  ['Sikhism', 'The Punjab region of South Asia, in the late 15th century CE.', ['Belief in one God is central.', 'The teachings of the Gurus and the Guru Granth Sahib guide the tradition.', 'Equality, service, honest work, and sharing are core values.']],
+  ['Jainism', 'Northern Indian subcontinent; its roots are ancient and it was shaped by teachers called Tirthankaras.', ['Ahimsa, or non-violence toward living beings, is a central principle.', 'Karma and rebirth bind the soul; liberation is the goal.', 'Non-possessiveness and careful ethical discipline are highly valued.']],
+  ['Baháʼí Faith', 'Iran, in the 19th century CE.', ['The unity of humanity is a central teaching.', 'It teaches progressive revelation through a line of messengers.', 'It promotes peace, equality, education, and the elimination of prejudice.']],
+  ['Shinto', 'Japan; it developed from ancient Japanese religious traditions.', ['Kami, often described as sacred presences or spirits, are important.', 'Shrine rituals emphasise respect, gratitude, and purity.', 'Seasonal festivals and ties to places, ancestors, and community are significant.']],
+  ['Daoism', 'China, with formative texts and traditions emerging in the first millennium BCE.', ['The Dao is understood as the underlying way or order of reality.', 'Wu wei encourages action in harmony with circumstances rather than force.', 'Balance, naturalness, and cultivation are important themes.']],
+  ['Confucianism', 'China, associated with the teachings of Confucius in the 6th-5th centuries BCE.', ['Ethical relationships and social responsibility are central.', 'Learning, self-cultivation, and humane conduct are valued.', 'Ritual propriety and respect for family and ancestors are important.']],
+  ['Zoroastrianism', 'Ancient Iran; its early history is associated with the teachings of Zarathustra.', ['Ahura Mazda is the supreme wise lord in Zoroastrian belief.', 'Good thoughts, good words, and good deeds are central ethical ideals.', 'Human choice is important in the struggle between good and destructive forces.']]
+].map(([name, origin, ideology]) => ({ name, origin, ideology, religion: true, cardKicker: 'Religion', deckName: 'Religions' }));
+
+const networkingDeck = [
+  ['IP address', 'A numerical address that identifies a device on an IP network.'],
+  ['MAC address', 'A hardware identifier assigned to a network interface, usually used on a local network.'],
+  ['DNS', 'The Domain Name System translates names such as example.com into IP addresses.'],
+  ['DHCP', 'A service that automatically gives devices IP addresses and other network settings.'],
+  ['Router', 'A device that forwards traffic between different networks, such as a home network and the internet.'],
+  ['Switch', 'A device that connects devices on the same local network and forwards data to the right port.'],
+  ['Firewall', 'Hardware or software that permits, blocks, or monitors network traffic according to rules.'],
+  ['Modem', 'A device that connects a local network to an internet service by converting signals for the service line.'],
+  ['Subnet mask', 'A value that separates the network part of an IP address from the device part.'],
+  ['Default gateway', 'The router a device uses to reach addresses outside its local network.'],
+  ['NAT', 'Network Address Translation lets many private devices share one public IP address.'],
+  ['LAN', 'A Local Area Network connects devices within a limited area such as a home, school, or office.'],
+  ['WAN', 'A Wide Area Network links networks across large distances; the internet is the largest example.'],
+  ['VPN', 'A Virtual Private Network creates an encrypted connection through another network.'],
+  ['TCP', 'Transmission Control Protocol delivers data reliably and in order.'],
+  ['UDP', 'User Datagram Protocol sends data with low overhead but does not guarantee delivery or order.'],
+  ['HTTP', 'The web protocol used to request and transfer web pages and other resources.'],
+  ['HTTPS', 'HTTP protected by TLS encryption, helping keep data private and verify the website.'],
+  ['TLS', 'Transport Layer Security encrypts data sent between systems over a network.'],
+  ['Port', 'A numbered endpoint that identifies a particular network service on a device.'],
+  ['Packet', 'A small formatted unit of data sent across a network.'],
+  ['Bandwidth', 'The maximum amount of data a connection can carry in a given time.'],
+  ['Latency', 'The delay between sending data and receiving a response.'],
+  ['Jitter', 'Variation in network delay over time.'],
+  ['Packet loss', 'Packets that fail to reach their destination.'],
+  ['Ethernet', 'A common wired-networking standard used to connect devices by cable.'],
+  ['Wi-Fi', 'A wireless networking technology that uses radio signals to connect devices to a network.'],
+  ['Access point', 'A device that provides Wi-Fi access to a wired network.'],
+  ['SSID', 'The name used to identify a Wi-Fi network.'],
+  ['Ping', 'A tool that tests reachability and estimates the round-trip delay to another device.']
+].map(([name, definition]) => ({ name, definition, networking: true, cardKicker: 'Networking term', deckName: 'Networking' }));
+
 const fallbackReferenceFacts = {
   'Australia': { currency: 'Australian dollar', government: 'Federal parliamentary constitutional monarchy' },
   'Brazil': { currency: 'Brazilian real', government: 'Federal presidential republic' },
@@ -305,7 +353,7 @@ const capitalDetails = {
 };
 
 const $ = id => document.getElementById(id);
-const screens = ['library', 'country-selection', 'setup', 'elements-setup', 'logic-setup', 'study', 'results'];
+const screens = ['library', 'country-selection', 'setup', 'elements-setup', 'logic-setup', 'religions-setup', 'study', 'results'];
 const shuffle = items => [...items].sort(() => Math.random() - .5);
 const number = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(value);
 const decimal = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 }).format(value);
@@ -1043,6 +1091,25 @@ function renderFront(card) {
 }
 
 function renderBack(card) {
+  if (card.religion) {
+    const religionFacts = {
+      origin: ['Suggested place of origin', card.origin],
+      ideology: ['Ideology', card.ideology.join('<br>')]
+    };
+    $('flashcard').classList.toggle('fact-heavy', selectedFacts.includes('ideology'));
+    $('fact-list').innerHTML = selectedFacts.map(fact => {
+      const [label, value] = religionFacts[fact];
+      return `<div class="fact-religion-${fact}"><span>${label}</span><strong>${value}</strong></div>`;
+    }).join('');
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
+    return;
+  }
+  if (card.networking) {
+    $('flashcard').classList.remove('fact-heavy');
+    $('fact-list').innerHTML = `<div class="fact-linguistic"><span>Definition</span><strong>${card.definition}</strong></div>`;
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
+    return;
+  }
   if (card.timePeriod) {
     $('flashcard').classList.add('fact-heavy');
     $('fact-list').innerHTML = `<div class="fact-time-dates"><span>When</span><strong>${card.dates}</strong></div><div class="fact-time-moments"><span>Defining moments</span><strong>${card.moments.join('<br>')}</strong></div>`;
@@ -1319,6 +1386,11 @@ $('time-periods-deck').addEventListener('click', () => {
   startSession(timePeriodsDeck);
 });
 $('logic-deck').addEventListener('click', () => show('logic-setup'));
+$('religions-deck').addEventListener('click', () => show('religions-setup'));
+$('networking-deck').addEventListener('click', () => {
+  selectedFacts = [];
+  startSession(networkingDeck);
+});
 document.querySelectorAll('[data-go]').forEach(element => element.addEventListener('click', () => show(element.dataset.go)));
 $('setup-form').addEventListener('submit', event => {
   event.preventDefault();
@@ -1340,6 +1412,12 @@ $('logic-setup-form').addEventListener('submit', event => {
   selectedFacts = [...new FormData(event.currentTarget).keys()];
   $('logic-selection-warning').classList.toggle('hidden', selectedFacts.length > 0);
   if (selectedFacts.length) startSession(logicDeck);
+});
+$('religions-setup-form').addEventListener('submit', event => {
+  event.preventDefault();
+  selectedFacts = [...new FormData(event.currentTarget).keys()];
+  $('religions-selection-warning').classList.toggle('hidden', selectedFacts.length > 0);
+  if (selectedFacts.length) startSession(religionDeck);
 });
 $('flashcard').addEventListener('click', () => {
   if (isAnimating) return;
