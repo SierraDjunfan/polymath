@@ -150,6 +150,10 @@ h1, h2 {
 .card-back .card-kicker { color: var(--accent); }
 #country-name { color: var(--text); font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.15; text-align: center; }
 .country-pronunciation { margin-top: .7rem; color: var(--accent); font-size: 1.05rem; font-weight: 700; letter-spacing: .04em; }
+.front-flag-content { width: min(430px, 100%); text-align: left; }
+.front-flag-content img { display: block; width: min(250px, 100%); max-height: 150px; margin: 0 auto 1rem; border: 1px solid var(--muted); object-fit: contain; }
+.front-flag-content span { display: block; color: var(--accent); font-size: .875rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.front-flag-content strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.45; }
 .flip-hint { position: absolute; bottom: 24px; color: var(--muted); font-size: .95rem; }
 .fact-list { width: min(430px, 100%); display: grid; gap: 16px; }
 .fact-list div { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding-bottom: 12px; border-bottom: 1px solid #b5c3cf; }
@@ -215,6 +219,13 @@ h1, h2 {
 .result-actions { display: grid; max-width: 320px; gap: 12px; margin: 0 auto; }
 .result-actions .text-button { margin: 8px auto; }
 .result-actions #revise-button:disabled { opacity: .5; cursor: not-allowed; }
+
+.flag-study-direction { display: grid; gap: 12px; width: fit-content; margin: 0 0 20px; padding: 16px; border: 1px solid var(--border); border-radius: 8px; }
+.flag-study-direction legend { padding: 0 6px; color: var(--accent); font-size: .875rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.flag-study-direction label { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: start; cursor: pointer; }
+.flag-study-direction input { width: 1.15rem; height: 1.15rem; margin-top: .1rem; accent-color: var(--accent); }
+.flag-study-direction strong { display: block; }
+.flag-study-direction span { grid-column: 2; color: var(--muted); font-size: .95rem; }
 
 .flag-preview { width: min(1000px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 20px; border: 2px solid var(--accent); border-radius: var(--radius); background: var(--panel); color: var(--text); }
 .flag-preview::backdrop { background: rgb(0 0 0 / .82); }

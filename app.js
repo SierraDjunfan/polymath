@@ -38,6 +38,7 @@ let deck = fallbackDeck;
 let flagsDeck = [];
 let flagDetailsByName = {};
 let flagDetailsPromise = null;
+let flagPromptMode = 'country-first';
 let remaining = [];
 let knownCards = [];
 let needsWork = [];
@@ -1205,41 +1206,43 @@ const countryPronunciations = {
   "Cayman Islands": 'KAY-mun',
   "Cyprus": 'S-EYE-pruhs',
   "Czechia": 'The CHECK republic',
-  "Germany": '',
+  "Germany": 'JER-muh-knee',
   "Djibouti": 'jee-BOOT-tee',
   "Dominica": 'duh-MIN-ik-uh',
   "Denmark": 'DENN-mark',
-  "Dominican Republic": '',
+  "Dominican Republic": 'duh-MIN-ik-uhn Republic',
   "Algeria": 'al-JEER-ee-uh',
-  "Ecuador": '',
-  "Egypt, Arab Rep.": '',
-  "Eritrea": '',
+  "Ecuador": 'EKK-wah-door',
+  "Egypt, Arab Rep.": 'EE-jipt',
+  "Eritrea": 'erra-TRAY-yuh',
   "Spain": '',
-  "Estonia": '',
-  "Ethiopia": '',
-  "Finland": '',
-  "Fiji": '',
-  "France": '',
-  "Faroe Islands": '',
+  "Estonia": 'es-STONY-yuh',
+  "Ethiopia": 'ee-thee-OH-pee-yuh',
+  "Finland": 'FIN-luhnd',
+  "Fiji": 'FEE-gee',
+  "France": 'FRUH-ns',
+  "French Guiana": 'guy-ANN-nuh',
+  "Faroe Islands": 'FAIR-row Islands',
   "Micronesia, Fed. Sts.": '',
-  "Gabon": '',
+  "Gabon": 'ga-BONN',
   "United Kingdom": '',
-  "Georgia": '',
-  "Ghana": '',
-  "Guinea": '',
-  "Gambia, The": '',
-  "Guinea-Bissau": '',
-  "Equatorial Guinea": '',
-  "Greece": '',
-  "Grenada": '',
-  "Greenland": '',
-  "Guatemala": '',
-  "Guam": '',
-  "Guyana": '',
-  "Honduras": '',
+  "Georgia": 'JAW-juh',
+  "Ghana": 'GARN-uh',
+  "Guinea": 'GIN-knee',
+  "Gambia, The": 'GAM-bee-uh',
+  "Guinea-Bissau": 'GIN-knee biss-OW',
+  "Equatorial Guinea": 'eh-kwa-TOR-ee-al GIN-knee',
+  "Greece": 'GREE-s',
+  "Grenada": 'gruh-NAY-duh',
+  "Greenland": 'GREEN-lund',
+  "Guatemala": 'gwuht-tum-MAH-luh',
+  "Guam": 'g-WUH-m',
+  "Guyana": 'gi-ANN-uh',
+  "Honduras": 'hon-DYUR-iss',
+  "Hong Kong": 'hong KONG',
   "Croatia": 'crow-AY-shuh',
-  "Haiti": '',
-  "Hungary": '',
+  "Haiti": 'HATE-tea',
+  "Hungary": 'HUNG-guh-ree',
   "Indonesia": '',
   "Isle of Man": '',
   "India": '',
@@ -1312,7 +1315,7 @@ const countryPronunciations = {
   "Korea, Dem. People's Rep.": '',
   "Portugal": '',
   "Paraguay": '',
-  "French Polynesia": '',
+  "French Polynesia": 'French poll-lin-KNEE-ja',
   "Qatar": '',
   "Romania": '',
   "Russian Federation": '',
@@ -1323,7 +1326,7 @@ const countryPronunciations = {
   "Singapore": '',
   "Solomon Islands": '',
   "Sierra Leone": '',
-  "El Salvador": '',
+  "El Salvador": 'el SAL-va-door',
   "San Marino": '',
   "Somalia, Fed. Rep.": '',
   "Serbia": '',
@@ -1333,7 +1336,7 @@ const countryPronunciations = {
   "Slovak Republic": '',
   "Slovenia": '',
   "Sweden": '',
-  "Eswatini": '',
+  "Eswatini": 'es-wa-TEEN-knee',
   "Sint Maarten (Dutch part)": '',
   "Seychelles": '',
   "Syrian Arab Republic": '',
@@ -1343,7 +1346,7 @@ const countryPronunciations = {
   "Thailand": '',
   "Tajikistan": '',
   "Turkmenistan": '',
-  "Timor-Leste": '',
+  "Timor-Leste": 'tea-more-LEST-eh',
   "Tonga": '',
   "Trinidad and Tobago": '',
   "Tunisia": '',
@@ -1795,7 +1798,10 @@ async function loadFlagDetails() {
         return [card.name, detailsBySourceName.get(normaliseFlagName(name)) || detailsByPath.get(flagFactPathOverrides[card.name]) || { description: '', symbology: '' }];
       }));
       try { localStorage.setItem('polymath-flag-details-v1', JSON.stringify(flagDetailsByName)); } catch (_) { /* Browser storage is optional. */ }
-      if (currentCard?.flag) renderBack(currentCard);
+      if (currentCard?.flag) {
+        renderFront(currentCard);
+        renderBack(currentCard);
+      }
     } catch (_) { /* The image remains available if the reference text cannot be reached. */ }
   })();
   return flagDetailsPromise;
@@ -1843,6 +1849,25 @@ function renderFront(card) {
   const pronunciation = isCountryCard(card) ? countryPronunciation(card) : '';
   $('country-pronunciation').textContent = pronunciation;
   $('country-pronunciation').classList.toggle('hidden', !pronunciation);
+  const frontFlagContent = $('front-flag-content');
+  const flagFirst = card.flag && flagPromptMode === 'flag-first';
+  $('country-name').classList.toggle('hidden', flagFirst);
+  if (flagFirst) {
+    const details = flagDetailsByName[card.name];
+    const description = details?.description || 'Flag details are loading from the World Factbook.';
+    const flagUrl = card.iso2 ? `https://flagcdn.com/w640/${card.iso2.toLowerCase()}.png` : '';
+    $('card-kicker').textContent = 'Name this country';
+    frontFlagContent.innerHTML = `${flagUrl ? `<img class="front-flag-image" src="${flagUrl}" alt="" />` : ''}<span>Text description</span><strong>${escapeHtml(description)}</strong>`;
+    frontFlagContent.classList.remove('hidden');
+    window.requestAnimationFrame(() => {
+      const image = frontFlagContent.querySelector('img');
+      if (image?.complete) sizeFlashcardToAnswer();
+      else image?.addEventListener('load', sizeFlashcardToAnswer, { once: true });
+    });
+  } else {
+    frontFlagContent.innerHTML = '';
+    frontFlagContent.classList.add('hidden');
+  }
 }
 
 function renderBack(card) {
@@ -1851,7 +1876,11 @@ function renderBack(card) {
     const sourceText = details || { description: 'Flag details are loading from the World Factbook.', symbology: 'Flag details are loading from the World Factbook.' };
     const flagUrl = card.iso2 ? `https://flagcdn.com/w640/${card.iso2.toLowerCase()}.png` : '';
     $('flashcard').classList.add('fact-heavy');
-    $('fact-list').innerHTML = selectedFacts.map(fact => {
+    const answerFacts = flagPromptMode === 'flag-first'
+      ? ['<div class="fact-flag-text fact-flag-country"><span>Country</span><strong>' + escapeHtml(displayCountryName(card.name)) + '</strong></div>', ...selectedFacts.filter(fact => fact === 'symbology')]
+      : selectedFacts;
+    $('fact-list').innerHTML = answerFacts.map(fact => {
+      if (typeof fact === 'string' && fact.startsWith('<div')) return fact;
       if (fact === 'image') return flagUrl
         ? `<div class="fact-flag-image"><img class="flag-image" src="${flagUrl}" data-large-url="https://flagcdn.com/w1280/${card.iso2.toLowerCase()}.png" alt="Flag of ${escapeHtml(displayCountryName(card.name))}. Select to enlarge." tabindex="0" role="button" aria-label="Open a large image of the flag of ${escapeHtml(displayCountryName(card.name))}" /></div>`
         : '<div class="fact-flag-text"><span>Image</span><strong>Flag image not available offline.</strong></div>';
@@ -1974,6 +2003,12 @@ function renderBack(card) {
   $('flashcard').classList.toggle('fact-heavy', capital.multiple || selectedFacts.includes('history') || selectedFacts.includes('empires') || selectedFacts.includes('fun'));
   $('fact-list').innerHTML = selectedFacts.map(fact => {
     if (fact === 'capital') return `<div class="fact-${fact}${capital.multiple ? ' fact-capital-multiple' : ''}"><span>${capital.label}</span><strong>${capital.value}${capital.pronunciation !== '' ? `<em class="answer-pronunciation">${capital.pronunciation}</em>` : ''}</strong></div>`;
+    if (fact === 'flag') {
+      const flagUrl = card.iso2 ? `https://flagcdn.com/w640/${card.iso2.toLowerCase()}.png` : '';
+      return flagUrl
+        ? `<div class="fact-flag-image"><span>Flag</span><img class="flag-image" src="${flagUrl}" data-large-url="https://flagcdn.com/w1280/${card.iso2.toLowerCase()}.png" alt="Flag of ${escapeHtml(displayCountryName(card.name))}. Select to enlarge." tabindex="0" role="button" aria-label="Open a large image of the flag of ${escapeHtml(displayCountryName(card.name))}" /></div>`
+        : '<div class="fact-flag-text"><span>Flag</span><strong>Flag image not available offline.</strong></div>';
+    }
     if (fact === 'population') return `<div class="fact-${fact}"><span>Population</span><strong>${number(card.population)}<b class="population-band population-band-${band.code.toLowerCase()}" aria-label="${band.name} population band: ${band.range}">${band.code}</b></strong></div>`;
     if (fact === 'language') return `<div class="fact-${fact}"><span>Common language</span><strong>${commonLanguage(card)}</strong></div>`;
     if (fact === 'region') return `<div class="fact-${fact}"><span>Region</span><strong>${card.region || 'Not available'}</strong></div>`;
@@ -1987,17 +2022,26 @@ function renderBack(card) {
     if (fact === 'fun') return `<div class="fact-${fact}"><span>Fun fact</span><strong>${randomFact(card, 'fun')}</strong></div>`;
     return `<div class="fact-country-government"><span>Government type</span><strong>${titleCase(referenceFact(card, 'government'))}</strong></div>`;
   }).join('');
-  window.requestAnimationFrame(sizeFlashcardToAnswer);
+  window.requestAnimationFrame(() => {
+    sizeFlashcardToAnswer();
+    document.querySelectorAll('.flag-image').forEach(image => {
+      const resize = () => sizeFlashcardToAnswer();
+      if (image.complete) resize();
+      else image.addEventListener('load', resize, { once: true });
+    });
+  });
 }
 
 function sizeFlashcardToAnswer() {
   const flashcard = $('flashcard');
   const stage = document.querySelector('.card-stage');
   const facts = $('fact-list');
+  const frontFlagContent = $('front-flag-content');
   const compact = window.matchMedia('(max-width: 700px)').matches;
   const minimumHeight = compact ? 320 : 350;
   const verticalSpace = compact ? 112 : 136;
-  const requiredHeight = Math.max(minimumHeight, facts.scrollHeight + verticalSpace);
+  const contentHeight = Math.max(facts.scrollHeight, frontFlagContent.classList.contains('hidden') ? 0 : frontFlagContent.scrollHeight);
+  const requiredHeight = Math.max(minimumHeight, contentHeight + verticalSpace);
 
   flashcard.style.height = `${requiredHeight}px`;
   stage.style.height = `${requiredHeight}px`;
@@ -2256,7 +2300,9 @@ $('setup-form').addEventListener('submit', event => {
 });
 $('flags-setup-form').addEventListener('submit', event => {
   event.preventDefault();
-  selectedFacts = [...new FormData(event.currentTarget).keys()];
+  const formData = new FormData(event.currentTarget);
+  flagPromptMode = formData.get('flagPrompt');
+  selectedFacts = ['image', 'description', 'symbology'].filter(fact => formData.has(fact));
   $('flags-selection-warning').classList.toggle('hidden', selectedFacts.length > 0);
   if (selectedFacts.length && flagsDeck.length) startSession(flagsDeck);
 });
