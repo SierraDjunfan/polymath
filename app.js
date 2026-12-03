@@ -366,6 +366,46 @@ const usStatesDeck = [
   ['Wyoming','Cheyenne','WY','West','Cheyenne','Jul 10, 1890 (44th)','Equality State','97,813 sq mi']
 ].map(([name, capital, abbreviation, region, largestCity, statehood, nickname, area]) => ({ name, capital, abbreviation, region, largestCity, statehood, nickname, area, usState: true, cardKicker: 'US state', deckName: 'US States' }));
 
+const ismsDeck = [
+  ['Political ideology', 'Communism', ['Seeks a classless society with common ownership of major productive resources.', 'Marxist traditions analyse history through material conditions and class conflict.', 'Communist theory and historical communist states have taken varied forms.']],
+  ['Political ideology', 'Socialism', ['Supports social, public, or worker ownership or control of significant productive resources.', 'Places strong emphasis on reducing economic inequality and securing material welfare.', 'Includes democratic, revolutionary, market-socialist, and planned-economy traditions.']],
+  ['Political ideology', 'Liberalism', ['Emphasises individual rights, civil liberties, and equality before the law.', 'Usually supports constitutional government and limits on state power.', 'Includes diverse traditions, from social liberalism to classical liberalism.']],
+  ['Political ideology', 'Conservatism', ['Values inherited institutions, social continuity, and established traditions.', 'Usually favours gradual change over sweeping reform.', 'Contains varied economic, social, religious, and national traditions.']],
+  ['Political ideology', 'Libertarianism', ['Places individual liberty at the centre of political life.', 'Usually seeks limited government and strong protections for personal choice and property.', 'Includes different views on markets, civil liberties, and the role of the state.']],
+  ['Political ideology', 'Nationalism', ['Treats the nation as a primary source of political identity and loyalty.', 'Often supports national self-determination and sovereignty.', 'Can be civic, ethnic, cultural, inclusive, or exclusionary in different contexts.']],
+  ['Political ideology', 'Fascism', ['An authoritarian, ultranationalist politics centred on national rebirth and hierarchy.', 'Rejects liberal pluralism and often elevates a leader, party, or unified national will.', 'Historical fascist movements used militarism, mass mobilisation, and political violence.']],
+  ['Political ideology', 'Populism', ['Frames politics as a conflict between ordinary people and a corrupt elite.', 'Claims politics should express the will of the people.', 'Can attach to left-wing, right-wing, democratic, or authoritarian movements.']],
+  ['Political ideology', 'Anarchism', ['Challenges coercive hierarchy, especially the state.', 'Favours voluntary association, mutual aid, and decentralised organisation.', 'Includes individualist, communist, syndicalist, and other traditions.']],
+  ['Political ideology', 'Feminism', ['Seeks gender equality in rights, power, and social opportunity.', 'Examines how gender roles and institutions can create unequal outcomes.', 'Includes liberal, radical, socialist, intersectional, and other traditions.']],
+  ['Political ideology', 'Environmentalism', ['Prioritises protection of ecosystems and long-term ecological sustainability.', 'Connects environmental conditions to policy, economics, health, and justice.', 'Ranges from conservation-focused approaches to transformative green politics.']],
+  ['Political ideology', 'Social democracy', ['Pursues equality and social protection through democratic institutions.', 'Usually supports a mixed economy with regulation and public services.', 'Differs from revolutionary socialism by seeking reform within constitutional democracy.']],
+  ['Economic system', 'Capitalism', ['Uses private ownership of productive assets and voluntary exchange.', 'Relies heavily on markets and prices to coordinate economic activity.', 'Profit, investment, and competition are important incentives, with varying levels of regulation.']],
+  ['Economic system', 'Mercantilism', ['Treats national wealth and power as closely connected to trade and state policy.', 'Traditionally favours exports, protective barriers, and accumulation of reserves.', 'Was prominent in early modern European imperial and commercial policy.']],
+  ['Economic theory', 'Keynesianism', ['Argues that aggregate demand strongly affects output and employment.', 'Supports public spending, taxation, and monetary policy to stabilise downturns.', 'Accepts a role for markets while advocating active macroeconomic management.']],
+  ['Economic policy', 'Neoliberalism', ['A contested term commonly used for market-oriented reforms from the late 20th century.', 'Often associated with deregulation, privatisation, free trade, and fiscal restraint.', 'Supporters and critics use the term differently, so context matters.']],
+  ['Economic policy', 'Protectionism', ['Uses trade barriers or preferences to shield domestic producers from foreign competition.', 'Tools can include tariffs, quotas, subsidies, and procurement rules.', 'It trades some gains from open trade for domestic industry or strategic goals.']],
+  ['Political principle', 'Individualism', ['Treats the individual as a primary unit of moral and political importance.', 'Emphasises personal autonomy, responsibility, and rights.', 'Can coexist with many different economic and political systems.']],
+  ['Political principle', 'Collectivism', ['Gives priority to group goals, shared duties, or social solidarity.', 'Often stresses cooperation and collective responsibility.', 'Can appear in many ideologies and does not by itself specify one form of government.']],
+  ['Political principle', 'Egalitarianism', ['Treats equality as a central moral or political value.', 'May focus on equal rights, equal opportunity, equal social standing, or more equal outcomes.', 'Different forms disagree about how much inequality is acceptable and how it should be addressed.']],
+  ['Political principle', 'Statism', ['Favours a substantial role for the state in directing social or economic life.', 'Can involve public ownership, regulation, planning, or central administration.', 'Exists in democratic as well as authoritarian political systems.']],
+  ['Government structure', 'Federalism', ['Divides authority between a national government and regional governments.', 'Each level has constitutionally protected powers.', 'It aims to combine shared rule with regional self-government.']],
+  ['Government structure', 'Authoritarianism', ['Concentrates political power in a leader or small group.', 'Limits political competition, civil liberties, or independent institutions.', 'It may permit some social or economic freedom while restricting political power.']],
+  ['Government structure', 'Totalitarianism', ['Seeks unusually extensive control over public and private life.', 'Uses an official ideology, mass mobilisation, and strong surveillance or coercion.', 'The term is most often applied to extreme twentieth-century regimes.']],
+  ['Power and empire', 'Imperialism', ['Extends a state’s power beyond its borders through political, military, economic, or cultural dominance.', 'Can operate formally through rule or informally through unequal influence.', 'Often connects to strategic competition, resources, markets, and prestige.']],
+  ['Power and empire', 'Colonialism', ['Involves external control of a territory and its people, often with settlement or administrative rule.', 'Typically reorganises land, labour, law, and trade for the colonising power.', 'Its effects include dispossession, resistance, cultural change, and enduring inequalities.']],
+  ['Social theory', 'Marxism', ['Analyses society through material conditions and conflict between economic classes.', 'Critiques capitalism as a system based on private ownership and exploitation.', 'Envisions the abolition of class divisions, though Marxist traditions differ sharply in strategy.']],
+  ['Social theory', 'Syndicalism', ['Sees trade unions as key organisations for transforming society.', 'Favours worker control of industry through unions or industrial federations.', 'Often supports direct action such as strikes rather than relying only on electoral politics.']],
+  ['Social theory', 'Corporatism', ['Organises society through recognised occupational or interest groups.', 'Seeks coordination among labour, business, professions, and the state.', 'It can appear in democratic bargaining systems or authoritarian state-controlled systems.']],
+  ['Ethical theory', 'Utilitarianism', ['Judges actions largely by their consequences for well-being.', 'Aims to promote the greatest overall good or happiness.', 'Raises questions about how to measure welfare and protect individual rights.']],
+  ['Philosophical approach', 'Rationalism', ['Treats reason as a major source of knowledge.', 'Often holds that some truths can be known independently of sensory experience.', 'Emphasises logical principles, concepts, and deduction.']],
+  ['Philosophical approach', 'Empiricism', ['Treats experience and observation as central sources of knowledge.', 'Emphasises evidence gathered through the senses and experiment.', 'Has strongly influenced modern scientific methods.']],
+  ['Philosophical approach', 'Pragmatism', ['Evaluates ideas partly by how they work in practice.', 'Treats inquiry as problem-solving rather than a search for certainty alone.', 'Emphasises testing beliefs through their practical consequences.']],
+  ['Philosophical approach', 'Existentialism', ['Focuses on individual existence, freedom, choice, and responsibility.', 'Examines anxiety, meaning, and living authentically in an uncertain world.', 'Includes both religious and non-religious thinkers.']],
+  ['Humanistic outlook', 'Humanism', ['Centres human dignity, agency, and flourishing.', 'Emphasises reason, ethical reflection, and concern for human welfare.', 'Can be religious or secular.']],
+  ['Public philosophy', 'Secularism', ['Seeks to distinguish religious institutions from state authority.', 'Supports equal treatment of people with different beliefs or no religion.', 'Takes different legal and cultural forms across countries.']],
+  ['Public philosophy', 'Pluralism', ['Recognises that diverse beliefs, groups, and interests can legitimately coexist.', 'Supports institutions that allow disagreement, participation, and compromise.', 'Contrasts with systems that demand a single official worldview.']]
+].map(([category, term, traits]) => ({ name: `${category.replace(/\b\w/g, letter => letter.toUpperCase())}: ${term}`, traits, ism: true, cardKicker: 'Key -ism', deckName: '-Isms' }));
+
 const fallbackReferenceFacts = {
   'Australia': { currency: 'Australian dollar', government: 'Federal parliamentary constitutional monarchy' },
   'Brazil': { currency: 'Brazilian real', government: 'Federal presidential republic' },
@@ -1100,7 +1140,7 @@ function renderCountryScopeSelection() {
 }
 
 function isCountryCard(card) {
-  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState;
+  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState && !card.ism;
 }
 
 function removeCard(list, card) {
@@ -1145,6 +1185,12 @@ function renderFront(card) {
 }
 
 function renderBack(card) {
+  if (card.ism) {
+    $('flashcard').classList.add('fact-heavy');
+    $('fact-list').innerHTML = `<div class="fact-ism"><span>Defining traits</span><strong>${card.traits.join('<br>')}</strong></div>`;
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
+    return;
+  }
   if (card.usState) {
     const stateFacts = {
       capital: ['Capital', card.capital],
@@ -1464,6 +1510,10 @@ $('networking-deck').addEventListener('click', () => {
   startSession(networkingDeck);
 });
 $('us-states-deck').addEventListener('click', () => show('us-states-setup'));
+$('isms-deck').addEventListener('click', () => {
+  selectedFacts = [];
+  startSession(ismsDeck);
+});
 document.querySelectorAll('[data-go]').forEach(element => element.addEventListener('click', () => show(element.dataset.go)));
 $('setup-form').addEventListener('submit', event => {
   event.preventDefault();
