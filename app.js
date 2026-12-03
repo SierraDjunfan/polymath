@@ -10,6 +10,16 @@ const fallbackContinents = {
   'Australia':'Oceania','Brazil':'South America','Canada':'North America','China':'Asia','Egypt':'Africa','France':'Europe','Germany':'Europe','India':'Asia','Indonesia':'Asia','Japan':'Asia','Kenya':'Africa','Mexico':'North America','New Zealand':'Oceania','Nigeria':'Africa','Norway':'Europe','South Africa':'Africa','South Korea':'Asia','Spain':'Europe','Thailand':'Asia','United Kingdom':'Europe','United States':'North America'
 };
 
+const countryDeckCacheKey = 'polymath-country-deck-v1';
+const continentCodes = {
+  Africa: new Set('AGO BDI BEN BFA BWA CAF CIV CMR COD COG COM CPV DJI DZA EGY ERI ESH ETH GAB GHA GIN GMB GNB GNQ KEN LBR LBY LSO MAR MDG MLI MOZ MRT MUS MWI NAM NER NGA REU RWA SDN SEN SHN SLE SOM SSD STP SWZ SYC TCD TGO TUN TZA UGA ZAF ZMB ZWE'.split(' ')),
+  Asia: new Set('AFG ARE ARM AZE BGD BHR BRN BTN CHN CYP GEO HKG IDN IND ISR JOR JPN KAZ KGZ KHM KOR KWT LAO LBN LKA MAC MDV MMR MNG MYS NPL OMN PAK PHL PRK PSE QAT SAU SGP SYR THA TJK TKM TLS TUR TWN UZB VNM YEM'.split(' ')),
+  Europe: new Set('ALB AND AUT BEL BGR BIH BLR CHE CZE DEU DNK ESP EST FIN FRA FRO GBR GGY GIB GRC GRL HRV HUN IMN IRL ISL ITA JEY LIE LTU LUX LVA MCO MDA MKD MLT MNE NLD NOR POL PRT ROU RUS SMR SRB SVK SVN SWE UKR VAT XKX'.split(' ')),
+  'North America': new Set('ABW AIA ATG BHS BLM BLZ BMU BRB BES CAN CRI CUB CUW CYM DMA DOM GLP GRD GTM HND HTI JAM KNA LCA MAF MEX MSR MTQ NIC PAN PRI SPM SLV SXM TCA TTO USA VCT VGB VIR'.split(' ')),
+  'South America': new Set('ARG BOL BRA CHL COL ECU FLK GUF GUY PER PRY SUR URY VEN'.split(' ')),
+  Oceania: new Set('ASM AUS CCK COK FJI FSM GUM KIR MHL NCL NFK NIU NRU NZL PCN PLW PNG PYF SLB TKL TON TUV UMI VUT WLF WSM'.split(' '))
+};
+
 const largestUrbanAreas = {"Mali":"BAMAKO","Mozambique":"Matola","Saint Lucia":"CASTRIES","Isle of Man":"DOUGLAS","China":"Shanghai","Kyrgyzstan":"BISHKEK","Solomon Islands":"HONIARA","Guernsey":"SAINT PETER PORT","Italy":"ROME","Iraq":"BAGHDAD","Cayman Islands":"GEORGE TOWN","New Zealand":"Auckland","Maldives":"MALE","Mauritius":"PORT LOUIS","Liberia":"MONROVIA","Somalia":"MOGADISHU","Nigeria":"Lagos","Latvia":"RIGA","Holy See (Vatican City)":"VATICAN CITY","Lebanon":"BEIRUT","Malawi":"LILONGWE","Liechtenstein":"VADUZ","Bahrain":"MANAMA","Portugal":"LISBON","Samoa":"APIA","Ethiopia":"ADDIS ABABA","Brazil":"So Paulo","Germany":"BERLIN","Tunisia":"TUNIS","Hong Kong":"Hong Kong","Bhutan":"THIMPHU","Nicaragua":"MANAGUA","Serbia":"BELGRADE","Fiji":"SUVA","Saint Kitts and Nevis":"BASSETERRE","Israel":"Tel Aviv-Yafo","Mauritania":"NOUAKCHOTT","Egypt":"CAIRO","Guinea":"CONAKRY","Qatar":"Ar-Rayyan","India":"NEW DELHI","Curacao":"WILLEMSTAD","Uganda":"KAMPALA","Armenia":"YEREVAN","Uzbekistan":"TASHKENT","Kenya":"NAIROBI","Japan":"TOKYO","El Salvador":"SAN SALVADOR","Guam":"HAGATNA","South Korea":"SEOUL","Canada":"Toronto","Brunei":"BANDAR SERI BEGAWAN","Netherlands":"AMSTERDAM","Albania":"TIRANA","Turkmenistan":"ASHGABAT","Monaco":"MONACO","Angola":"LUANDA","Turkey":"Istanbul","Moldova":"CHISINAU","Malta":"VALLETTA","Slovakia":"BRATISLAVA","Croatia":"ZAGREB","Niger":"NIAMEY","Gaza, Gaza Strip":"Gaza","Burundi":"BUJUMBURA","Cuba":"HAVANA","The Dominican":"SANTO DOMINGO","Peru":"LIMA","Switzerland":"Zurich","Argentina":"BUENOS AIRES","Eritrea":"ASMARA","Austria":"VIENNA","Jamaica":"KINGSTON","Indonesia":"JAKARTA","Namibia":"WINDHOEK","Grenada":"SAINT GEORGE'S","New Caledonia":"NOUMEA","Mexico":"MEXICO CITY","Sierra Leone":"FREETOWN","Oman":"MUSCAT","Finland":"HELSINKI","Kazakhstan":"Almaty","Macau":"Macau","Iceland":"REYKJAVIK","British Virgin Islands":"ROAD TOWN","Bulgaria":"SOFIA","Belgium":"BRUSSELS","Montenegro":"PODGORICA","Wallis and Futuna":"MATA-UTU","French Polynesia":"PAPEETE","Colombia":"BOGOTA","Anguilla":"THE VALLEY","Gibraltar":"GIBRALTAR","Romania":"BUCHAREST","Djibouti":"DJIBOUTI","North Macedonia":"SKOPJE","South Africa":"Johannesburg","Botswana":"GABORONE","Chad":"N'DJAMENA","Suriname":"PARAMARIBO","Seychelles":"VICTORIA","Algeria":"ALGIERS","Bangladesh":"DHAKA","Norway":"OSLO","Mongolia":"ULAANBAATAR","Puerto Rico":"SAN JUAN","Philippines":"MANILA","American Samoa":"PAGO PAGO","Malaysia":"KUALA LUMPUR","Burma":"RANGOON","United Kingdom":"LONDON","France":"PARIS","Guatemala":"GUATEMALA CITY","Kiribati":"TARAWA","Russia":"MOSCOW","South Sudan":"JUBA","Zambia":"LUSAKA","Antigua and Barbuda":"SAINT JOHN'S","Cambodia":"PHNOM PENH","Australia":"Melbourne","C&ocirc;te d'Ivoire":"YAMOUSSOUKRO","Sint Maarten":"PHILIPSBURG","Costa Rica":"SAN JOSE","Rwanda":"KIGALI","United States":"New York-Newark","Saint Pierre and Miquelon":"SAINT-PIERRE","Taiwan":"New Taipei City","Togo":"LOME","Honduras":"TEGUCIGALPA","Faroe Islands":"TORSHAVN","Iran":"TEHRAN","Bosnia and Herzegovina":"SARAJEVO","Guinea-Bissau":"BISSAU","Greece":"ATHENS","Lithuania":"VILNIUS","Sao Tome and Principe":"SAO TOME","Tuvalu":"FUNAFUTI","Venezuela":"CARACAS","Yemen":"SANAA","Hungary":"BUDAPEST","Afghanistan":"KABUL","Saint Vincent and the Grenadines":"KINGSTOWN","Paraguay":"ASUNCION","Panama":"PANAMA CITY","Libya":"TRIPOLI","Trinidad and Tobago":"PORT-OF-SPAIN","Gabon":"LIBREVILLE","Turks and Caicos Islands":"GRAND TURK","Vietnam":"Ho Chi Minh City","Chile":"SANTIAGO","Estonia":"TALLINN","Belize":"BELMOPAN","Jersey":"SAINT HELIER","Benin":"PORTO-NOVO","Zimbabwe":"HARARE","North Korea":"PYONGYANG","Sri Lanka":"Sri Jayewardenepura Kotte","The Gambia":"BANJUL","Pakistan":"Karachi","Comoros":"MORONI","Timor-Leste":"DILI","Cabo Verde":"PRAIA","Lesotho":"MASERU","Western Sahara":"Laayoune","Singapore":"SINGAPORE","Vanuatu":"PORT-VILA","Czechia":"PRAGUE","Georgia":"TBILISI","Haiti":"PORT-AU-PRINCE","Burkina Faso":"OUAGADOUGOU","Greenland":"NUUK","Thailand":"BANGKOK","San Marino":"SAN MARINO","Kosovo":"PRISTINA","Cameroon":"YAOUNDE","The Bahamas":"NASSAU","Congo (Brazzaville)":"BRAZZAVILLE","Uruguay":"MONTEVIDEO","Cyprus":"NICOSIA","Madagascar":"ANTANANARIVO","Bolivia":"LA PAZ","Syria":"DAMASCUS","Bermuda":"HAMILTON","Jordan":"AMMAN","Belarus":"MINSK","Morocco":"Casablanca","Sweden":"STOCKHOLM","Luxembourg":"LUXEMBOURG","Papua New Guinea":"PORT MORESBY","Aruba":"ORANJESTAD","Marshall Islands":"MAJURO","Tonga":"NUKU'ALOFA","Ghana":"Kumasi","Guyana":"GEORGETOWN","Saudi Arabia":"RIYADH","Dominica":"ROSEAU","Nepal":"KATHMANDU","Andorra":"ANDORRA LA VELLA","Ecuador":"Guayaquil","Virgin Islands":"CHARLOTTE AMALIE","Poland":"WARSAW","Denmark":"COPENHAGEN","Slovenia":"LJUBLJANA","Eswatini":"MBABANE","Niue":"ALOFI","Spain":"MADRID","Azerbaijan":"BAKU","Palau":"NGERULMUD","Sudan":"KHARTOUM","Ukraine":"KYIV","Tajikistan":"DUSHANBE","Equatorial Guinea":"MALABO","Tanzania":"Dodoma","Kuwait":"KUWAIT","Laos":"VIENTIANE","Barbados":"BRIDGETOWN","Ireland":"DUBLIN","Northern Mariana Islands":"SAIPAN","DRC":"KINSHASA","Falkland Islands (Islas Malvinas)":"STANLEY","Senegal":"DAKAR"};
 
 const urbanAreaAliases = {
@@ -906,6 +916,12 @@ function show(name) {
   window.scrollTo({ top: 0, behavior: 'auto' });
 }
 
+function fetchWithTimeout(url, timeout = 8000) {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), timeout);
+  return fetch(url, { signal: controller.signal }).finally(() => window.clearTimeout(timer));
+}
+
 const countryContinents = ['Africa', 'Asia', 'Europe', 'North America', 'South America', 'Oceania'];
 
 function continentForGeography(country) {
@@ -913,7 +929,25 @@ function continentForGeography(country) {
   return country.region;
 }
 
+function continentForIso3(code) {
+  return countryContinents.find(continent => continentCodes[continent].has(code));
+}
+
+function restoreCachedCountryDeck() {
+  try {
+    const cached = JSON.parse(localStorage.getItem(countryDeckCacheKey));
+    if (Array.isArray(cached?.cards) && cached.cards.length > 100 && cached.cards.every(card => card.continent)) deck = cached.cards;
+  } catch (_) { /* Browsing can continue without local storage. */ }
+}
+
+function cacheCountryDeck() {
+  try {
+    if (deck.length > 100 && deck.every(card => card.continent)) localStorage.setItem(countryDeckCacheKey, JSON.stringify({ cards: deck }));
+  } catch (_) { /* Browser storage is optional for this static site. */ }
+}
+
 function countryDeckForScope() {
+  if (selectedCountryScopes.size === countryContinents.length) return deck;
   return deck.filter(card => selectedCountryScopes.has(card.continent));
 }
 
@@ -1161,8 +1195,8 @@ function renderResults() {
 async function loadDeck() {
   try {
     const [countriesResponse, populationResponse] = await Promise.all([
-      fetch('https://api.worldbank.org/v2/country?format=json&per_page=400'),
-      fetch('https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=400&MRV=1')
+      fetchWithTimeout('https://api.worldbank.org/v2/country?format=json&per_page=400'),
+      fetchWithTimeout('https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=400&MRV=1')
     ]);
     const [countriesData, populationData] = await Promise.all([countriesResponse.json(), populationResponse.json()]);
     if (!Array.isArray(countriesData) || !Array.isArray(populationData)) throw new Error('Invalid API response');
@@ -1170,18 +1204,21 @@ async function loadDeck() {
     const freshDeck = countriesData[1].filter(country => country.region?.id !== 'NA' && country.capitalCity && populations.has(country.id)).map(country => ({ id: country.id, name: country.name, capital: country.capitalCity, population: populations.get(country.id).value, year: populations.get(country.id).year, region: country.region.value }));
     if (freshDeck.length > 100) deck = freshDeck;
     try {
-      const geographyResponse = await fetch('https://restcountries.com/v3.1/all?fields=cca3,subregion,region');
+      const geographyResponse = await fetchWithTimeout('https://restcountries.com/v3.1/all?fields=cca3,subregion,region');
       if (!geographyResponse.ok) throw new Error('Geographic region request failed');
       const geographyData = await geographyResponse.json();
       const geographyByCode = new Map(geographyData.filter(country => country.cca3).map(country => [country.cca3, {
         region: country.subregion || country.region,
         continent: continentForGeography(country)
       }]));
-      deck = deck.map(card => ({ ...card, ...geographyByCode.get(card.id), region: geographyByCode.get(card.id)?.region || card.region, continent: geographyByCode.get(card.id)?.continent || card.continent }));
+      deck = deck.map(card => {
+        const geography = geographyByCode.get(card.id);
+        return { ...card, region: geography?.region || card.region, continent: geography?.continent || card.continent || continentForIso3(card.id) };
+      });
     } catch (_) { /* The broad World Bank region remains as a fallback. */ }
     const [areaResult, densityResult] = await Promise.allSettled([
-      fetch('https://api.worldbank.org/v2/country/all/indicator/AG.LND.TOTL.K2?format=json&per_page=400&MRV=1').then(response => response.json()),
-      fetch('https://api.worldbank.org/v2/country/all/indicator/EN.POP.DNST?format=json&per_page=400&MRV=1').then(response => response.json())
+      fetchWithTimeout('https://api.worldbank.org/v2/country/all/indicator/AG.LND.TOTL.K2?format=json&per_page=400&MRV=1').then(response => response.json()),
+      fetchWithTimeout('https://api.worldbank.org/v2/country/all/indicator/EN.POP.DNST?format=json&per_page=400&MRV=1').then(response => response.json())
     ]);
     const areas = areaResult.status === 'fulfilled' && Array.isArray(areaResult.value) ? new Map(areaResult.value[1].filter(row => row.countryiso3code && row.value).map(row => [row.countryiso3code, row.value])) : new Map();
     const densities = densityResult.status === 'fulfilled' && Array.isArray(densityResult.value) ? new Map(densityResult.value[1].filter(row => row.countryiso3code && row.value).map(row => [row.countryiso3code, row.value])) : new Map();
@@ -1198,7 +1235,7 @@ async function loadDeck() {
       OPTIONAL { ?country wdt:P122 ?government . }
       SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
     }`;
-    const response = await fetch(`https://query.wikidata.org/sparql?${new URLSearchParams({ query, format: 'json' })}`);
+    const response = await fetchWithTimeout(`https://query.wikidata.org/sparql?${new URLSearchParams({ query, format: 'json' })}`);
     const data = await response.json();
     const factsByCode = new Map();
     data.results.bindings.forEach(row => {
@@ -1211,6 +1248,8 @@ async function loadDeck() {
     });
     deck = deck.map(card => ({ ...card, ...factsByCode.get(card.id) }));
   } catch (_) { /* Built-in answers cover the compact offline deck. */ }
+  deck = deck.map(card => ({ ...card, continent: card.continent || continentForIso3(card.id) }));
+  cacheCountryDeck();
   setMedianPopulation(deck);
   $('country-count').textContent = `${deck.length} countries`;
   updateCountryScopeCounts();
@@ -1288,6 +1327,8 @@ $('restart-button').addEventListener('click', () => startSession(revisionMode ? 
 $('revise-button').addEventListener('click', () => startSession(needsWork, true, true));
 $('new-session-button').addEventListener('click', () => startSession(sessionDeck));
 
+restoreCachedCountryDeck();
+setMedianPopulation(deck);
 $('country-count').textContent = `${deck.length} countries`;
 updateCountryScopeCounts();
 const deckLoaded = loadDeck();
