@@ -90,9 +90,14 @@ h1, h2 {
 .scope-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 320px)); gap: 14px; margin-top: 32px; }
 .scope-card { min-height: 112px; padding: 20px; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 10px; border: 2px solid var(--text); border-radius: var(--radius); background: var(--panel); color: var(--text); cursor: pointer; text-align: left; }
 .scope-card:hover { background: var(--panel-hover); }
-.scope-card-all { border-color: var(--accent); }
 .scope-card strong { font-size: 1.2rem; }
 .scope-card span { color: var(--muted); font-size: .95rem; }
+.scope-card[aria-pressed="true"] { border-color: var(--accent); background: #1e342d; }
+.scope-card[aria-pressed="true"] span { color: var(--text); }
+.scope-select-all { display: flex; align-items: baseline; gap: 8px; margin-top: 24px; }
+.scope-select-all span { color: inherit; font-size: .9rem; font-weight: 400; }
+#continue-country-selection { width: min(100%, 240px); margin-top: 4px; }
+#continue-country-selection:disabled { opacity: .55; cursor: not-allowed; }
 
 .coming-soon { min-height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 1px dashed var(--border); border-radius: var(--radius); color: var(--text); font-weight: 700; }
 .coming-soon small { color: var(--muted); font-size: .9rem; font-weight: 400; }

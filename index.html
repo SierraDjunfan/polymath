@@ -38,16 +38,18 @@
         <button class="back-link" data-go="library" type="button">Back to decks</button>
         <div class="eyebrow">Countries deck</div>
         <h1 id="country-selection-title">Choose a set</h1>
-        <p class="intro">Study every country, or focus on one continent.</p>
+        <p class="intro">Turn continents on or off to build your study set.</p>
+        <button id="select-all-countries" class="secondary-button scope-select-all" type="button">Select all countries <span id="scope-count-all">Loading...</span></button>
         <div class="scope-grid" aria-label="Country set">
-          <button class="scope-card scope-card-all" type="button" data-country-scope="all"><strong>All countries</strong><span id="scope-count-all">Loading...</span></button>
-          <button class="scope-card" type="button" data-country-scope="Africa"><strong>Africa</strong><span id="scope-count-Africa">Loading...</span></button>
-          <button class="scope-card" type="button" data-country-scope="Asia"><strong>Asia</strong><span id="scope-count-Asia">Loading...</span></button>
-          <button class="scope-card" type="button" data-country-scope="Europe"><strong>Europe</strong><span id="scope-count-Europe">Loading...</span></button>
-          <button class="scope-card" type="button" data-country-scope="North America"><strong>North America</strong><span id="scope-count-North-America">Loading...</span></button>
-          <button class="scope-card" type="button" data-country-scope="South America"><strong>South America</strong><span id="scope-count-South-America">Loading...</span></button>
-          <button class="scope-card" type="button" data-country-scope="Oceania"><strong>Oceania</strong><span id="scope-count-Oceania">Loading...</span></button>
+          <button class="scope-card" type="button" data-country-scope="Africa" aria-pressed="false"><strong>Africa</strong><span id="scope-count-Africa">Loading...</span></button>
+          <button class="scope-card" type="button" data-country-scope="Asia" aria-pressed="false"><strong>Asia</strong><span id="scope-count-Asia">Loading...</span></button>
+          <button class="scope-card" type="button" data-country-scope="Europe" aria-pressed="false"><strong>Europe</strong><span id="scope-count-Europe">Loading...</span></button>
+          <button class="scope-card" type="button" data-country-scope="North America" aria-pressed="false"><strong>North America</strong><span id="scope-count-North-America">Loading...</span></button>
+          <button class="scope-card" type="button" data-country-scope="South America" aria-pressed="false"><strong>South America</strong><span id="scope-count-South-America">Loading...</span></button>
+          <button class="scope-card" type="button" data-country-scope="Oceania" aria-pressed="false"><strong>Oceania</strong><span id="scope-count-Oceania">Loading...</span></button>
         </div>
+        <p id="country-selection-summary" class="data-caption" aria-live="polite">Select one or more continents.</p>
+        <button id="continue-country-selection" class="primary-button" type="button" disabled>CONTINUE</button>
       </section>
 
       <section id="elements-setup-screen" class="screen setup-screen hidden" aria-labelledby="elements-setup-title">

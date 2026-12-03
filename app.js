@@ -32,7 +32,7 @@ let currentCard = null;
 let heldDeckCard = null;
 let reviewingPile = false;
 let selectedFacts = ['capital', 'population'];
-let selectedCountryScope = 'all';
+let selectedCountryScopes = new Set();
 let sessionTotal = 0;
 let sessionDeck = deck;
 let revisionMode = false;
@@ -914,7 +914,7 @@ function continentForGeography(country) {
 }
 
 function countryDeckForScope() {
-  return selectedCountryScope === 'all' ? deck : deck.filter(card => card.continent === selectedCountryScope);
+  return deck.filter(card => selectedCountryScopes.has(card.continent));
 }
 
 function updateCountryScopeCounts() {
@@ -923,6 +923,21 @@ function updateCountryScopeCounts() {
     const count = deck.filter(card => card.continent === continent).length;
     $(`scope-count-${continent.replaceAll(' ', '-')}`).textContent = `${count} countr${count === 1 ? 'y' : 'ies'}`;
   });
+  renderCountryScopeSelection();
+}
+
+function renderCountryScopeSelection() {
+  const selectedDeck = countryDeckForScope();
+  const allSelected = selectedCountryScopes.size === countryContinents.length;
+  document.querySelectorAll('[data-country-scope]').forEach(button => {
+    button.setAttribute('aria-pressed', String(selectedCountryScopes.has(button.dataset.countryScope)));
+  });
+  $('continue-country-selection').disabled = selectedCountryScopes.size === 0;
+  $('country-selection-summary').textContent = allSelected
+    ? `All ${deck.length} countries selected.`
+    : selectedCountryScopes.size
+      ? `${selectedDeck.length} countries selected across ${selectedCountryScopes.size} continent${selectedCountryScopes.size === 1 ? '' : 's'}.`
+      : 'Select one or more continents.';
 }
 
 function isCountryCard(card) {
@@ -1201,15 +1216,24 @@ async function loadDeck() {
   updateCountryScopeCounts();
 }
 
-$('countries-deck').addEventListener('click', () => show('country-selection'));
-$('[data-country-scope="all"]').addEventListener('click', () => {
-  selectedCountryScope = 'all';
+$('countries-deck').addEventListener('click', () => {
+  renderCountryScopeSelection();
+  show('country-selection');
+});
+document.querySelectorAll('[data-country-scope]').forEach(button => button.addEventListener('click', () => {
+  const continent = button.dataset.countryScope;
+  if (selectedCountryScopes.has(continent)) selectedCountryScopes.delete(continent);
+  else selectedCountryScopes.add(continent);
+  renderCountryScopeSelection();
+}));
+$('select-all-countries').addEventListener('click', () => {
+  selectedCountryScopes = new Set(countryContinents);
+  renderCountryScopeSelection();
+});
+$('continue-country-selection').addEventListener('click', () => {
+  if (!selectedCountryScopes.size) return;
   show('setup');
 });
-document.querySelectorAll('[data-country-scope]:not([data-country-scope="all"])').forEach(button => button.addEventListener('click', () => {
-  selectedCountryScope = button.dataset.countryScope;
-  show('setup');
-}));
 $('governments-deck').addEventListener('click', () => {
   selectedFacts = [];
   startSession(governmentDeck);
