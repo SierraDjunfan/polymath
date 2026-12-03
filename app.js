@@ -288,6 +288,22 @@ const fallbackReferenceFacts = {
   'United States': { currency: 'United States dollar', government: 'Federal presidential constitutional republic' }
 };
 
+// Some countries distinguish between constitutional, legislative,
+// administrative, or government-seat capitals. Keep those distinctions visible.
+const capitalDetails = {
+  BOL: 'Sucre (constitutional and judicial); La Paz (seat of government)',
+  BEN: 'Porto-Novo (official); Cotonou (seat of government)',
+  BDI: 'Gitega (political); Bujumbura (economic)',
+  CIV: 'Yamoussoukro (official); Abidjan (main government and economic centre)',
+  LKA: 'Sri Jayawardenepura Kotte (legislative); Colombo (executive and commercial centre)',
+  MYS: 'Kuala Lumpur (national); Putrajaya (federal administrative centre)',
+  NLD: 'Amsterdam (constitutional); The Hague (seat of government)',
+  SWZ: 'Mbabane (administrative); Lobamba (legislative and royal)',
+  ZAF: 'Pretoria (administrative); Cape Town (legislative); Bloemfontein (judicial)',
+  NRU: 'Yaren (de facto administrative centre; Nauru has no official capital)',
+  'South Africa': 'Pretoria (administrative); Cape Town (legislative); Bloemfontein (judicial)'
+};
+
 const $ = id => document.getElementById(id);
 const screens = ['library', 'country-selection', 'setup', 'elements-setup', 'study', 'results'];
 const shuffle = items => [...items].sort(() => Math.random() - .5);
@@ -869,6 +885,13 @@ function commonLanguage(card) {
   return card.language || commonLanguages[card.name] || 'No single language listed';
 }
 
+function capitalFact(card) {
+  const detail = capitalDetails[card.id] || capitalDetails[card.name];
+  return detail
+    ? { label: 'Capital cities and seats', value: detail, multiple: true }
+    : { label: 'Capital city', value: card.capital || 'Not available', multiple: false };
+}
+
 function factsFor(card) {
   const displayName = commonCountryNames[card.name] || card.name;
   const factAliases = { 'The Gambia': 'Gambia', 'Brunei': 'Brunei Darussalam', 'Türkiye': 'Turkey', 'Turkiye': 'Turkey', 'Cape Verde': 'Cabo Verde', 'Czech Republic': 'Czechia', 'Naoero': 'Nauru', 'Somalia, Fed. Rep.': 'Somalia' };
@@ -1064,9 +1087,10 @@ function renderBack(card) {
     return;
   }
   const band = populationBand(card.population);
-  $('flashcard').classList.toggle('fact-heavy', selectedFacts.includes('history') || selectedFacts.includes('empires') || selectedFacts.includes('fun'));
+  const capital = capitalFact(card);
+  $('flashcard').classList.toggle('fact-heavy', capital.multiple || selectedFacts.includes('history') || selectedFacts.includes('empires') || selectedFacts.includes('fun'));
   $('fact-list').innerHTML = selectedFacts.map(fact => {
-    if (fact === 'capital') return `<div class="fact-${fact}"><span>Capital City</span><strong>${card.capital}</strong></div>`;
+    if (fact === 'capital') return `<div class="fact-${fact}${capital.multiple ? ' fact-capital-multiple' : ''}"><span>${capital.label}</span><strong>${capital.value}</strong></div>`;
     if (fact === 'population') return `<div class="fact-${fact}"><span>Population</span><strong>${number(card.population)}<b class="population-band population-band-${band.code.toLowerCase()}" aria-label="${band.name} population band: ${band.range}">${band.code}</b></strong></div>`;
     if (fact === 'language') return `<div class="fact-${fact}"><span>Common language</span><strong>${commonLanguage(card)}</strong></div>`;
     if (fact === 'region') return `<div class="fact-${fact}"><span>Region</span><strong>${card.region || 'Not available'}</strong></div>`;
