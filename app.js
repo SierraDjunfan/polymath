@@ -1880,6 +1880,7 @@ function renderFront(card) {
     const flagUrl = card.iso2 ? `https://flagcdn.com/w640/${card.iso2.toLowerCase()}.png` : '';
     $('card-kicker').textContent = 'Name this country';
     $('country-name').classList.add('hidden');
+    $('country-pronunciation').classList.add('hidden');
     frontFlagContent.innerHTML = `${flagUrl ? `<img class="flag-image front-flag-image" src="${flagUrl}" data-large-url="https://flagcdn.com/w1280/${card.iso2.toLowerCase()}.png" alt="" tabindex="0" role="button" aria-label="Open a large version of this flag" />` : ''}<span>Text description</span><strong>${escapeHtml(description)}</strong>`;
     frontFlagContent.classList.remove('hidden');
     window.requestAnimationFrame(() => {
