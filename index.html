@@ -29,10 +29,13 @@
           <button id="governments-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">=</span><span class="deck-content"><span class="deck-label">Civics</span><strong>Systems of Government</strong><span class="deck-detail">12 systems</span></span><span class="deck-action">Study deck</span></button>
           <button id="linguistics-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">Aa</span><span class="deck-content"><span class="deck-label">Linguistics</span><strong>Prefixes and Suffixes</strong><span class="deck-detail">100 affixes</span></span><span class="deck-action">Study deck</span></button>
           <button id="elements-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">H</span><span class="deck-content"><span class="deck-label">Science</span><strong>Elements</strong><span class="deck-detail">118 elements</span></span><span class="deck-action">Study deck</span></button>
+          <button id="dinosaurs-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">D</span><span class="deck-content"><span class="deck-label">Palaeontology</span><strong>Dinosaurs</strong><span class="deck-detail">25 dinosaurs</span></span><span class="deck-action">Study deck</span></button>
           <button id="time-periods-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">&amp;</span><span class="deck-content"><span class="deck-label">History</span><strong>Time Periods</strong><span class="deck-detail">20 key periods</span></span><span class="deck-action">Study deck</span></button>
           <button id="logic-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">?</span><span class="deck-content"><span class="deck-label">Thinking</span><strong>Logic and Critical Thinking</strong><span class="deck-detail">25 core concepts</span></span><span class="deck-action">Study deck</span></button>
           <button id="religions-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">+</span><span class="deck-content"><span class="deck-label">Religion</span><strong>Religions</strong><span class="deck-detail">12 traditions</span></span><span class="deck-action">Study deck</span></button>
           <button id="networking-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">&lt;/&gt;</span><span class="deck-content"><span class="deck-label">Technology</span><strong>Networking</strong><span class="deck-detail">30 terms</span></span><span class="deck-action">Study deck</span></button>
+          <button id="technology-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">Tech</span><span class="deck-content"><span class="deck-label">Technology</span><strong>Major Technological Inventions</strong><span class="deck-detail">20 turning points</span></span><span class="deck-action">Study deck</span></button>
+          <button id="industry-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">Ind</span><span class="deck-content"><span class="deck-label">Industry</span><strong>Major Industrial Advancements</strong><span class="deck-detail">20 turning points</span></span><span class="deck-action">Study deck</span></button>
           <button id="us-states-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">US</span><span class="deck-content"><span class="deck-label">Geography</span><strong>US States</strong><span class="deck-detail">50 states</span></span><span class="deck-action">Study deck</span></button>
           <button id="isms-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">-ism</span><span class="deck-content"><span class="deck-label">Ideas</span><strong>-Isms</strong><span class="deck-detail">37 key concepts</span></span><span class="deck-action">Study deck</span></button>
           <button id="economics-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">$</span><span class="deck-content"><span class="deck-label">Economics</span><strong>Economic Foundations</strong><span class="deck-detail">18 key ideas</span></span><span class="deck-action">Study deck</span></button>
@@ -135,6 +138,33 @@
               <label class="fact-option"><input type="checkbox" name="rarity" checked /><span class="checkbox"></span><span><strong>Rarity on Earth</strong></span></label>
             </div>
             <p id="elements-selection-warning" class="warning hidden">Choose at least one fact and one row to begin.</p>
+            <button class="primary-button" type="submit">BEGIN STUDYING</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="dinosaurs-setup-screen" class="screen setup-screen hidden" aria-labelledby="dinosaurs-setup-title">
+        <button class="back-link" data-go="library" type="button">Back to decks</button>
+        <div class="setup-layout">
+          <div>
+            <div class="eyebrow">Dinosaurs deck</div>
+            <h1 id="dinosaurs-setup-title">Customise</h1>
+          </div>
+          <form id="dinosaurs-setup-form" class="setup-form">
+            <fieldset class="flag-study-direction">
+              <legend>Study direction</legend>
+              <label><input type="radio" name="dinosaurPrompt" value="name-first" checked /> <strong>Dinosaur name first</strong><span>See the dinosaur, then reveal the selected facts.</span></label>
+              <label><input type="radio" name="dinosaurPrompt" value="facts-first" /> <strong>Facts first</strong><span>Use the selected clues to identify the dinosaur.</span></label>
+            </fieldset>
+            <div class="fact-picker">
+              <label class="fact-option"><input type="checkbox" name="diet" checked /><span class="checkbox"></span><span><strong>Diet</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="bodyType" checked /><span class="checkbox"></span><span><strong>Body type</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="period" checked /><span class="checkbox"></span><span><strong>Geologic period</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="size" /><span class="checkbox"></span><span><strong>Approximate size</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="location" /><span class="checkbox"></span><span><strong>Known from</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="feature" /><span class="checkbox"></span><span><strong>Defining feature</strong></span></label>
+            </div>
+            <p id="dinosaurs-selection-warning" class="warning hidden">Choose at least one fact to begin.</p>
             <button class="primary-button" type="submit">BEGIN STUDYING</button>
           </form>
         </div>
@@ -267,6 +297,6 @@
       <div class="flag-preview-bar"><strong id="flag-preview-title">Flag preview</strong><button id="close-flag-preview" class="secondary-button" type="button">Close</button></div>
       <img id="flag-preview-image" alt="" />
     </dialog>
-    <script src="app.js?v=20261203-flag-and-element-filters"></script>
+    <script src="app.js?v=20261203-technology-industry-dinosaurs"></script>
   </body>
 </html>

@@ -39,6 +39,7 @@ let flagsDeck = [];
 let flagDetailsByName = {};
 let flagDetailsPromise = null;
 let flagPromptMode = 'country-first';
+let dinosaurPromptMode = 'name-first';
 let remaining = [];
 let knownCards = [];
 let needsWork = [];
@@ -556,6 +557,80 @@ const battlesWarsDeck = [
   ['War', 'Vietnam War', ['A long conflict in Vietnam that intensified with major United States involvement in the 1960s and early 1970s.', 'It combined conventional warfare, guerrilla warfare, and a wider Cold War struggle across Indochina.', 'North Vietnamese victory in 1975 reunified Vietnam under a communist government and deeply affected US politics and military strategy.']]
 ].map(([category, name, traits]) => ({ name: `${category}: ${name}`, traits, knowledgeDeck: true, cardKicker: 'Battles and wars', deckName: 'Battles and Wars' }));
 
+const technologicalAdvancementsDeck = [
+  ['Movable-type printing press', 'c. 1450', 'Johannes Gutenberg', 'Made books far cheaper to reproduce in Europe and accelerated the spread of literacy, religious debate, and scientific ideas.'],
+  ['Mechanical clock', 'c. 1300', 'Medieval European clockmakers', 'Introduced regular mechanical timekeeping, which helped coordinate work, trade, and public life.'],
+  ['Steam locomotive', '1804', 'Richard Trevithick', 'Applied high-pressure steam power to rail transport, helping make rapid overland freight and passenger travel practical.'],
+  ['Electric telegraph', '1837', 'William Fothergill Cooke and Charles Wheatstone', 'Sent coded messages through electrical wires, shrinking the time needed for long-distance communication.'],
+  ['Photography', '1839', 'Louis Daguerre', 'Provided the first widely practical photographic process, permanently recording images with light-sensitive materials.'],
+  ['Telephone', '1876', 'Alexander Graham Bell', 'Converted speech into electrical signals and back again, enabling real-time voice communication at a distance.'],
+  ['Internal-combustion engine', '1876', 'Nikolaus Otto', 'The four-stroke engine became a foundation for cars, trucks, aircraft, and many portable machines.'],
+  ['Radio communication', '1895', 'Guglielmo Marconi', 'Demonstrated practical wireless telegraphy, laying the groundwork for broadcasting, navigation, and wireless networks.'],
+  ['Powered aeroplane', '1903', 'Orville and Wilbur Wright', 'Achieved controlled, sustained powered flight with a heavier-than-air aircraft.'],
+  ['Electronic computer', '1941', 'Konrad Zuse', 'The Z3 was a programmable, automatic digital computer, an important step toward modern general-purpose computing.'],
+  ['Penicillin', '1928', 'Alexander Fleming', 'The discovery of penicillin launched the antibiotic era and transformed treatment of bacterial infections.'],
+  ['Transistor', '1947', 'John Bardeen, Walter Brattain, and William Shockley', 'Replaced many vacuum tubes with a small, durable electronic switch and amplifier.'],
+  ['Integrated circuit', '1958', 'Jack Kilby', 'Placed multiple electronic components on one semiconductor chip, enabling compact and reliable electronics.'],
+  ['Laser', '1960', 'Theodore Maiman', 'Produced a controlled beam of coherent light now used in communications, manufacturing, medicine, and measurement.'],
+  ['Microprocessor', '1971', 'Federico Faggin, Ted Hoff, Stan Mazor, and Masatoshi Shima', 'Put a computer central processing unit on one chip, making personal and embedded computing possible at scale.'],
+  ['Global Positioning System', '1978', 'United States Department of Defense', 'The first GPS satellite began a navigation system that uses timing signals from orbit to determine position on Earth.'],
+  ['TCP/IP internet protocol suite', '1974', 'Vinton Cerf and Robert Kahn', 'Defined the networking rules that let independent networks exchange data as one internet.'],
+  ['World Wide Web', '1989', 'Tim Berners-Lee', 'Combined web addresses, hyperlinks, and browsers to make information easy to publish and navigate over the internet.'],
+  ['Lithium-ion battery', '1980', 'John B. Goodenough and colleagues', 'Provided a high-energy rechargeable battery chemistry central to portable electronics and electric vehicles.'],
+  ['CRISPR-Cas9 genome editing', '2012', 'Jennifer Doudna and Emmanuelle Charpentier', 'Turned a bacterial defence system into a precise, widely usable tool for editing DNA.']
+].map(([name, date, inventor, description]) => ({ name, date, inventor, description, advancement: true, cardKicker: 'Technological advancement', deckName: 'Major Technological Inventions' }));
+
+const industrialAdvancementsDeck = [
+  ['Coke smelting for iron', '1709', 'Abraham Darby I', 'Used coke instead of charcoal to smelt iron, helping expand iron production without relying on scarce wood fuel.'],
+  ['Seed drill', '1701', 'Jethro Tull', 'Placed seeds at regular depth and spacing, improving sowing efficiency and supporting higher agricultural output.'],
+  ['Spinning jenny', 'c. 1764', 'James Hargreaves', 'Let one worker spin several threads at once, sharply increasing yarn production.'],
+  ['Water frame', '1769', 'Richard Arkwright', 'Used water power to spin strong cotton thread and helped establish the factory system.'],
+  ['Watt steam engine', '1769', 'James Watt', 'Its separate condenser greatly improved steam-engine efficiency and made steam power useful across industry.'],
+  ['Power loom', '1785', 'Edmund Cartwright', 'Mechanised weaving and moved textile production further from homes into mills and factories.'],
+  ['Interchangeable parts', 'c. 1798', 'Eli Whitney', 'Standardised components so products could be assembled and repaired more quickly, a key step toward mass production.'],
+  ['Bessemer process', '1856', 'Henry Bessemer', 'Made large quantities of steel far more cheaply by blowing air through molten iron.'],
+  ['Open-hearth steelmaking', '1865', 'Carl Wilhelm Siemens and Pierre-Emile Martin', 'Enabled controlled, large-scale steel production using a regenerative furnace.'],
+  ['Electric dynamo', '1866', 'Werner von Siemens', 'Generated electricity efficiently enough to support practical electric power systems and factories.'],
+  ['Refrigerated railcar', '1867', 'J. B. Sutherland', 'Allowed perishable food to travel long distances, reshaping agriculture, cities, and food supply chains.'],
+  ['Scientific management', '1911', 'Frederick Winslow Taylor', 'Applied measurement and task analysis to factory work, increasing output while also intensifying debates over worker control.'],
+  ['Moving assembly line', '1913', 'Ford Motor Company', 'Brought work to workers in sequence, drastically reducing the time needed to build a Model T.'],
+  ['Haber-Bosch process', '1909', 'Fritz Haber and Carl Bosch', 'Synthesised ammonia from nitrogen and hydrogen, enabling large-scale fertiliser production and many industrial chemicals.'],
+  ['Numerical control machining', '1952', 'John T. Parsons and MIT', 'Used coded instructions to guide machine tools, paving the way for computer numerical control and automated manufacturing.'],
+  ['Containerisation', '1956', 'Malcolm McLean', 'Standard shipping containers made cargo transfers faster, cheaper, and more reliable across ships, trains, and trucks.'],
+  ['Industrial robot', '1961', 'George Devol and Unimation', 'The first Unimate robot began automated heavy, repetitive factory work.'],
+  ['Programmable logic controller', '1968', 'Richard Morley', 'Replaced hard-wired relay controls with reprogrammable industrial automation.'],
+  ['Lean production system', '1950s', 'Taiichi Ohno and Toyota', 'Focused on reducing waste, improving flow, and continuous improvement in manufacturing.'],
+  ['Stereolithography', '1983', 'Chuck Hull', 'Created objects layer by layer from digital designs, launching modern additive manufacturing.']
+].map(([name, date, inventor, description]) => ({ name, date, inventor, description, advancement: true, cardKicker: 'Industrial advancement', deckName: 'Major Industrial Advancements' }));
+
+const dinosaurDeck = [
+  ['Tyrannosaurus rex', 'Carnivore', 'Theropod; bipedal', 'Late Cretaceous, about 68-66 million years ago', 'About 12-13 m long', 'Western North America', 'One of the largest known terrestrial predators, with a deep skull and powerful bite.'],
+  ['Triceratops', 'Herbivore', 'Ceratopsian; quadrupedal', 'Late Cretaceous, about 68-66 million years ago', 'About 8-9 m long', 'Western North America', 'Recognisable for three facial horns and a large bony neck frill.'],
+  ['Velociraptor mongoliensis', 'Carnivore', 'Dromaeosaurid theropod; feathered and bipedal', 'Late Cretaceous, about 75-71 million years ago', 'About 2 m long', 'Mongolia and northern China', 'A relatively small predator with a large sickle-shaped claw on each hind foot.'],
+  ['Stegosaurus', 'Herbivore', 'Thyreophoran; quadrupedal', 'Late Jurassic, about 155-145 million years ago', 'About 7-9 m long', 'North America and Portugal', 'Had two rows of large back plates and tail spikes known as a thagomizer.'],
+  ['Brachiosaurus', 'Herbivore', 'Sauropod; quadrupedal', 'Late Jurassic, about 154-150 million years ago', 'About 20-22 m long', 'North America', 'Its longer front limbs gave it a high, giraffe-like posture for browsing tall vegetation.'],
+  ['Diplodocus', 'Herbivore', 'Sauropod; quadrupedal', 'Late Jurassic, about 154-152 million years ago', 'About 24-27 m long', 'North America', 'A long-necked dinosaur with an exceptionally long, whip-like tail.'],
+  ['Allosaurus', 'Carnivore', 'Theropod; bipedal', 'Late Jurassic, about 155-145 million years ago', 'About 8-10 m long', 'North America and Portugal', 'A major Jurassic predator with blade-like teeth and arms ending in three claws.'],
+  ['Spinosaurus', 'Carnivore', 'Theropod; bipedal and semi-aquatic', 'Late Cretaceous, about 99-93 million years ago', 'About 14-15 m long', 'North Africa', 'Had a tall sail and adaptations consistent with hunting in and around waterways.'],
+  ['Ankylosaurus', 'Herbivore', 'Armoured thyreophoran; quadrupedal', 'Late Cretaceous, about 68-66 million years ago', 'About 6-8 m long', 'Western North America', 'Its body armour and heavy tail club were formidable defensive features.'],
+  ['Iguanodon', 'Herbivore', 'Ornithopod; mainly bipedal or quadrupedal', 'Early Cretaceous, about 126-122 million years ago', 'About 9-10 m long', 'Europe', 'Had a distinctive thumb spike, once mistakenly reconstructed as a horn.'],
+  ['Parasaurolophus', 'Herbivore', 'Hadrosaur; bipedal or quadrupedal', 'Late Cretaceous, about 76-73 million years ago', 'About 9-10 m long', 'Western North America', 'Its long hollow head crest may have helped with sound production and display.'],
+  ['Pachycephalosaurus', 'Likely herbivore or omnivore', 'Marginocephalian; bipedal', 'Late Cretaceous, about 70-66 million years ago', 'About 4-5 m long', 'Western North America', 'Known for a thick, domed skull roof, probably used in display or combat.'],
+  ['Archaeopteryx', 'Carnivore', 'Avialan theropod; feathered and capable of flight or gliding', 'Late Jurassic, about 150 million years ago', 'About 0.5 m long', 'Germany', 'A bird-like dinosaur with feathers, wings, teeth, and a long bony tail.'],
+  ['Deinonychus', 'Carnivore', 'Dromaeosaurid theropod; feathered and bipedal', 'Early Cretaceous, about 115-108 million years ago', 'About 3-3.5 m long', 'North America', 'Its discovery helped reshape scientific views of dinosaurs as active, dynamic animals.'],
+  ['Carnotaurus', 'Carnivore', 'Abelisaurid theropod; bipedal', 'Late Cretaceous, about 72-69 million years ago', 'About 7.5-9 m long', 'Argentina', 'Had two horns above its eyes and unusually short forelimbs.'],
+  ['Apatosaurus', 'Herbivore', 'Sauropod; quadrupedal', 'Late Jurassic, about 152-151 million years ago', 'About 21-23 m long', 'North America', 'A massive long-necked dinosaur once commonly, but incorrectly, called Brontosaurus in many museums.'],
+  ['Giganotosaurus', 'Carnivore', 'Carcharodontosaurid theropod; bipedal', 'Late Cretaceous, about 99-97 million years ago', 'About 12-13 m long', 'Argentina', 'One of the largest known meat-eating dinosaurs, discovered in Patagonia.'],
+  ['Microraptor', 'Carnivore', 'Dromaeosaurid theropod; feathered and four-winged glider', 'Early Cretaceous, about 120 million years ago', 'About 1 m long', 'China', 'Had long flight feathers on both its arms and legs.'],
+  ['Gallimimus', 'Likely omnivore', 'Ornithomimid theropod; bipedal', 'Late Cretaceous, about 70 million years ago', 'About 6 m long', 'Mongolia', 'An ostrich-like dinosaur with long legs adapted for fast running.'],
+  ['Oviraptor', 'Likely omnivore', 'Oviraptorosaur theropod; feathered and bipedal', 'Late Cretaceous, about 75-71 million years ago', 'About 1.5-2 m long', 'Mongolia', 'Fossils found brooding eggs corrected the mistaken idea that it was simply an egg thief.'],
+  ['Therizinosaurus', 'Herbivore', 'Therizinosaur theropod; bipedal', 'Late Cretaceous, about 70-66 million years ago', 'About 9-10 m long', 'Mongolia', 'A giant theropod with a long neck, small head, and enormous hand claws.'],
+  ['Maiasaura', 'Herbivore', 'Hadrosaur; bipedal or quadrupedal', 'Late Cretaceous, about 76-74 million years ago', 'About 8-9 m long', 'North America', 'Nesting sites with young fossils provided strong evidence of dinosaur parental care.'],
+  ['Coelophysis', 'Carnivore', 'Early theropod; bipedal', 'Late Triassic, about 216-203 million years ago', 'About 2.5-3 m long', 'North America', 'A slender early dinosaur known from large bonebeds at Ghost Ranch, New Mexico.'],
+  ['Plateosaurus', 'Herbivore', 'Early sauropodomorph; bipedal or quadrupedal', 'Late Triassic, about 214-204 million years ago', 'About 7-10 m long', 'Europe', 'One of the earliest well-known large herbivorous dinosaurs.'],
+  ['Utahraptor', 'Carnivore', 'Dromaeosaurid theropod; feathered and bipedal', 'Early Cretaceous, about 135-130 million years ago', 'About 5-7 m long', 'North America', 'A very large relative of Velociraptor with a formidable sickle claw.']
+].map(([name, diet, bodyType, period, size, location, feature]) => ({ name, diet, bodyType, period, size, location, feature, dinosaur: true, cardKicker: 'Dinosaur', deckName: 'Dinosaurs' }));
+
 const fallbackReferenceFacts = {
   'Australia': { currency: 'Australian dollar', government: 'Federal parliamentary constitutional monarchy' },
   'Brazil': { currency: 'Brazilian real', government: 'Federal presidential republic' },
@@ -597,7 +672,7 @@ const capitalDetails = {
 };
 
 const $ = id => document.getElementById(id);
-const screens = ['library', 'country-selection', 'flags-selection', 'setup', 'flags-setup', 'elements-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'study', 'results'];
+const screens = ['library', 'country-selection', 'flags-selection', 'setup', 'flags-setup', 'elements-setup', 'dinosaurs-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'study', 'results'];
 const shuffle = items => [...items].sort(() => Math.random() - .5);
 const number = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(value);
 const decimal = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 }).format(value);
@@ -1824,7 +1899,7 @@ function renderElementPeriodSelection() {
 }
 
 function isCountryCard(card) {
-  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState && !card.ism && !card.knowledgeDeck && !card.flag;
+  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState && !card.ism && !card.knowledgeDeck && !card.advancement && !card.dinosaur && !card.flag;
 }
 
 const flagFactNameAliases = {
@@ -1925,6 +2000,24 @@ function updateStudyStatus() {
   $('resume-deck').classList.toggle('hidden', !reviewingPile);
 }
 
+function dinosaurFactEntries(card, facts = selectedFacts) {
+  const labels = {
+    diet: 'Diet',
+    bodyType: 'Body type',
+    period: 'Geologic period',
+    size: 'Approximate size',
+    location: 'Known from',
+    feature: 'Defining feature'
+  };
+  return facts.map(fact => ({ label: labels[fact], value: card[fact] })).filter(entry => entry.label && entry.value);
+}
+
+function dinosaurFactsMarkup(card, facts = selectedFacts, className = 'fact-dinosaur') {
+  return dinosaurFactEntries(card, facts)
+    .map(({ label, value }) => `<div class="${className}"><span>${label}</span><strong>${escapeHtml(value)}</strong></div>`)
+    .join('');
+}
+
 function renderFront(card) {
   $('card-kicker').textContent = card.cardKicker || (card.characteristics ? 'Government system' : 'Country');
   $('country-name').textContent = card.logic ? `${titleCase(card.conceptType)} - ${card.name}` : (card.element || card.characteristics || card.meaning ? card.name : displayCountryName(card.name));
@@ -1934,6 +2027,7 @@ function renderFront(card) {
   $('country-pronunciation').classList.toggle('hidden', !pronunciation);
   const frontFlagContent = $('front-flag-content');
   const flagFirst = card.flag && flagPromptMode === 'flag-first';
+  const dinosaurFactsFirst = card.dinosaur && dinosaurPromptMode === 'facts-first';
   if (flagFirst) {
     const details = flagDetailsByName[card.name];
     const description = details?.description || 'Flag details are loading from the World Factbook.';
@@ -1948,6 +2042,13 @@ function renderFront(card) {
       if (image?.complete) sizeFlashcardToAnswer();
       else image?.addEventListener('load', sizeFlashcardToAnswer, { once: true });
     });
+  } else if (dinosaurFactsFirst) {
+    $('card-kicker').textContent = 'Name this dinosaur';
+    $('country-name').classList.add('hidden');
+    $('country-pronunciation').classList.add('hidden');
+    frontFlagContent.innerHTML = `<div class="front-dinosaur-clues">${dinosaurFactsMarkup(card, selectedFacts, 'front-dinosaur-fact')}</div>`;
+    frontFlagContent.classList.remove('hidden');
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
   } else {
     frontFlagContent.innerHTML = '';
     frontFlagContent.classList.add('hidden');
@@ -1980,6 +2081,20 @@ function renderBack(card) {
         else image.addEventListener('load', resize, { once: true });
       });
     });
+    return;
+  }
+  if (card.dinosaur) {
+    $('flashcard').classList.add('fact-heavy');
+    $('fact-list').innerHTML = dinosaurPromptMode === 'facts-first'
+      ? `<div class="fact-dinosaur"><span>Dinosaur</span><strong>${escapeHtml(card.name)}</strong></div>`
+      : dinosaurFactsMarkup(card);
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
+    return;
+  }
+  if (card.advancement) {
+    $('flashcard').classList.add('fact-heavy');
+    $('fact-list').innerHTML = `<div class="fact-advancement"><span>Date</span><strong>${escapeHtml(card.date)}</strong></div><div class="fact-advancement"><span>Inventor / developer</span><strong>${escapeHtml(card.inventor)}</strong></div><div class="fact-advancement fact-advancement-description"><span>Why it matters</span><strong>${escapeHtml(card.description)}</strong></div>`;
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
     return;
   }
   if (card.knowledgeDeck) {
@@ -2167,7 +2282,7 @@ function startSession(cards = deck, revision = false, keepPiles = false) {
   }
   $('revision-badge').classList.toggle('hidden', !revision);
   $('study-mode').textContent = revision ? 'Revision round' : (cards[0]?.deckName || 'Countries');
-  document.querySelector('.exit-button').dataset.go = cards[0]?.element ? 'elements-setup' : (cards[0]?.flag ? 'flags-selection' : (isCountryCard(cards[0]) ? 'setup' : 'library'));
+  document.querySelector('.exit-button').dataset.go = cards[0]?.element ? 'elements-setup' : (cards[0]?.dinosaur ? 'dinosaurs-setup' : (cards[0]?.flag ? 'flags-selection' : (isCountryCard(cards[0]) ? 'setup' : 'library')));
   renderPiles();
   show('study');
   drawNextCard();
@@ -2350,6 +2465,7 @@ $('elements-deck').addEventListener('click', () => {
   renderElementPeriodSelection();
   show('elements-setup');
 });
+$('dinosaurs-deck').addEventListener('click', () => show('dinosaurs-setup'));
 document.querySelectorAll('[data-element-period]').forEach(button => button.addEventListener('click', () => {
   const period = Number(button.dataset.elementPeriod);
   if (selectedElementPeriods.has(period)) selectedElementPeriods.delete(period);
@@ -2369,6 +2485,14 @@ $('religions-deck').addEventListener('click', () => show('religions-setup'));
 $('networking-deck').addEventListener('click', () => {
   selectedFacts = [];
   startSession(networkingDeck);
+});
+$('technology-deck').addEventListener('click', () => {
+  selectedFacts = [];
+  startSession(technologicalAdvancementsDeck);
+});
+$('industry-deck').addEventListener('click', () => {
+  selectedFacts = [];
+  startSession(industrialAdvancementsDeck);
 });
 $('us-states-deck').addEventListener('click', () => show('us-states-setup'));
 $('isms-deck').addEventListener('click', () => {
@@ -2425,6 +2549,14 @@ $('elements-setup-form').addEventListener('submit', event => {
   const selectedElements = elementsDeckForPeriods();
   $('elements-selection-warning').classList.toggle('hidden', selectedFacts.length > 0 && selectedElements.length > 0);
   if (selectedFacts.length && selectedElements.length) startSession(selectedElements);
+});
+$('dinosaurs-setup-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const formData = new FormData(event.currentTarget);
+  dinosaurPromptMode = formData.get('dinosaurPrompt');
+  selectedFacts = ['diet', 'bodyType', 'period', 'size', 'location', 'feature'].filter(fact => formData.has(fact));
+  $('dinosaurs-selection-warning').classList.toggle('hidden', selectedFacts.length > 0);
+  if (selectedFacts.length) startSession(dinosaurDeck);
 });
 $('logic-setup-form').addEventListener('submit', event => {
   event.preventDefault();

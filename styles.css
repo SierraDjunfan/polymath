@@ -159,6 +159,11 @@ h1, h2 {
 .front-flag-content img { display: block; width: min(250px, 100%); max-height: 150px; margin: 0 auto 1rem; border: 1px solid var(--muted); object-fit: contain; }
 .front-flag-content span { display: block; color: var(--accent); font-size: .875rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
 .front-flag-content strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.45; }
+.front-dinosaur-clues { display: grid; gap: 12px; }
+.front-dinosaur-fact { padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.front-dinosaur-fact span, .front-dinosaur-fact strong { display: block; }
+.front-dinosaur-fact span { color: var(--accent); font-size: .8rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.front-dinosaur-fact strong { margin-top: .25rem; font-size: 1rem; line-height: 1.35; }
 .flip-hint { position: absolute; bottom: 24px; color: var(--muted); font-size: .95rem; }
 .fact-list { width: min(430px, 100%); display: grid; gap: 16px; }
 .fact-list div { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding-bottom: 12px; border-bottom: 1px solid #b5c3cf; }
@@ -182,6 +187,8 @@ h1, h2 {
 .fact-list .fact-ism strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.45; text-align: left; }
 .fact-list .fact-knowledge { display: block; }
 .fact-list .fact-knowledge strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.45; text-align: left; }
+.fact-list .fact-dinosaur, .fact-list .fact-advancement-description { display: block; }
+.fact-list .fact-dinosaur strong, .fact-list .fact-advancement-description strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.4; text-align: left; }
 .fact-list .fact-flag-image, .fact-list .fact-flag-text { display: block; }
 .fact-list .fact-flag-image { text-align: center; }
 .fact-list .fact-flag-image img { display: block; width: min(300px, 100%); max-height: 150px; margin: 0 auto; border: 1px solid var(--muted); cursor: zoom-in; object-fit: contain; }
