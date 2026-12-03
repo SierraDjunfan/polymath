@@ -514,6 +514,29 @@ const movementsDeck = [
   ['Music movement', 'Hip-hop', ['Originated in 1970s Bronx communities in New York City.', 'Includes rapping, DJing, breakdancing, and graffiti as interconnected cultural forms.', 'Sampling, rhythmic flow, and social commentary are central to many styles.']]
 ].map(([category, term, traits]) => ({ name: `${category}: ${term}`, traits, knowledgeDeck: true, cardKicker: 'Cultural movement', deckName: 'Art, Literature and Music Movements' }));
 
+const battlesWarsDeck = [
+  ['Battle', 'Marathon', ['490 BCE: Athenian and Plataean forces defeated a Persian army near Marathon.', 'The victory helped preserve the independence of Athens during the first Persian invasion of Greece.', 'It became a lasting symbol of a smaller citizen army defeating a larger imperial force.']],
+  ['Battle', 'Gaugamela', ['331 BCE: Alexander III of Macedon decisively defeated Darius III of Persia in present-day Iraq.', 'Alexander used disciplined infantry and cavalry manoeuvres to break the Persian line.', 'The battle opened the way to the collapse of the Achaemenid Empire and Macedonian rule in much of western Asia.']],
+  ['Battle', 'Cannae', ['216 BCE: Hannibal of Carthage encircled and destroyed a much larger Roman army during the Second Punic War.', 'His double-envelopment tactic is one of historys most studied battlefield manoeuvres.', 'Rome survived by avoiding another pitched battle with Hannibal and eventually defeated Carthage.']],
+  ['Battle', 'Tours (Poitiers)', ['732: Frankish forces under Charles Martel defeated an Umayyad raiding force in what is now France.', 'The battle helped secure Frankish power in western Europe.', 'Its later reputation as a decisive defence of Christian Europe is debated; its immediate context was regional power and raiding.']],
+  ['Battle', 'Hastings', ['1066: William, duke of Normandy, defeated the English king Harold II.', 'The Norman victory followed a hard-fought battle after Harold had already marched north to defeat another invasion.', 'It transformed Englands ruling elite, landholding, language, and links with continental Europe.']],
+  ['Siege', 'Constantinople', ['1453: Ottoman forces led by Mehmed II captured Constantinople from the Byzantine Empire.', 'Cannons, naval pressure, and a prolonged siege overcame the citys formidable defences.', 'The capture ended the Byzantine Empire and made the city an Ottoman capital, later known as Istanbul.']],
+  ['Battle', 'Waterloo', ['1815: British-led and Prussian forces defeated Napoleon Bonaparte in present-day Belgium.', 'The battle ended Napoleons return to power after his escape from exile.', 'It helped begin a long European balance-of-power settlement after years of revolutionary and Napoleonic war.']],
+  ['Battle', 'Gettysburg', ['1863: Union and Confederate armies fought a three-day battle in Pennsylvania during the American Civil War.', 'The Confederate defeat ended Robert E. Lees second invasion of the North.', 'Together with Vicksburg, it marked a major strategic turning point in favour of the Union.']],
+  ['Battle', 'the Somme', ['1916: British, French, and German forces fought a long First World War offensive on the Western Front.', 'It illustrated the enormous human cost of trench warfare and industrial firepower.', 'The offensive did not produce a decisive breakthrough, but it weakened German forces and shaped later tactics.']],
+  ['Battle', 'Stalingrad', ['1942-43: Soviet forces encircled and defeated a major German army at Stalingrad, now Volgograd.', 'The urban battle and winter conditions produced catastrophic losses on both sides.', 'It was a decisive turning point on the Eastern Front, after which Germany largely fought defensively in the east.']],
+  ['War', 'Peloponnesian War', ['431-404 BCE: Athens and Sparta led rival alliances in a prolonged Greek war.', 'Athens relied on naval power and empire; Sparta eventually gained support from Persia.', 'Spartas victory weakened the Greek city-states and ended Athenian dominance.']],
+  ['War', 'Hundred Years War', ['1337-1453: A series of conflicts between English and French rulers, mainly over claims to the French throne.', 'It featured changing alliances, longbow victories, and the rise of French figures such as Joan of Arc.', 'France emerged stronger and England largely lost its continental possessions.']],
+  ['War', 'Thirty Years War', ['1618-48: A devastating central European conflict that began with religious and constitutional disputes in the Holy Roman Empire.', 'It expanded into a struggle among major European powers, with shifting alliances across religious lines.', 'The Peace of Westphalia reshaped European diplomacy and reinforced the sovereignty of many states.']],
+  ['War', 'American Revolutionary War', ['1775-83: Thirteen British colonies fought for independence in North America.', 'French support after the American victory at Saratoga was crucial to the outcome.', 'The Treaty of Paris recognised the United States and the revolution influenced later debates over republican government and rights.']],
+  ['Revolution', 'Haitian Revolution', ['1791-1804: Enslaved people in the French colony of Saint-Domingue led a revolution against slavery and colonial rule.', 'It involved complex conflicts among formerly enslaved people, free people of colour, France, Britain, and Spain.', 'Haiti became the first independent Black republic and the first state founded after a successful revolt by enslaved people.']],
+  ['War', 'Napoleonic Wars', ['1803-15: A series of European wars involving Napoleons French Empire and successive coalitions.', 'French conquest spread some revolutionary legal and administrative ideas while also provoking resistance and nationalism.', 'Napoleons defeat led to the Congress of Vienna and a new European balance of power.']],
+  ['War', 'World War I', ['1914-18: A global war triggered by the assassination of Archduke Franz Ferdinand amid alliance rivalries, militarism, imperial competition, and nationalism.', 'Trench warfare dominated much of the Western Front, while fighting and mobilisation reached many regions.', 'The war destroyed several empires, redrew borders, and created conditions that contributed to later upheaval and World War II.']],
+  ['War', 'World War II', ['1939-45: A global war begun in Europe by Nazi Germanys invasion of Poland and expanded by Axis aggression in Europe, Asia, and the Pacific.', 'It included the Holocaust, mass civilian bombing, genocide, and unprecedented industrial mobilisation.', 'Allied victory reshaped the world through the United Nations, decolonisation, nuclear weapons, and the Cold War.']],
+  ['Cold war', 'Cold War', ['c. 1947-91: A global rivalry between the United States and its allies and the Soviet Union and its allies.', 'The superpowers avoided direct full-scale war but competed through nuclear arms, espionage, ideology, aid, and proxy conflicts.', 'It ended with the collapse of communist governments in Eastern Europe and the dissolution of the Soviet Union.']],
+  ['War', 'Vietnam War', ['A long conflict in Vietnam that intensified with major United States involvement in the 1960s and early 1970s.', 'It combined conventional warfare, guerrilla warfare, and a wider Cold War struggle across Indochina.', 'North Vietnamese victory in 1975 reunified Vietnam under a communist government and deeply affected US politics and military strategy.']]
+].map(([category, name, traits]) => ({ name: `${category}: ${name}`, traits, knowledgeDeck: true, cardKicker: 'Battles and wars', deckName: 'Battles and Wars' }));
+
 const fallbackReferenceFacts = {
   'Australia': { currency: 'Australian dollar', government: 'Federal parliamentary constitutional monarchy' },
   'Brazil': { currency: 'Brazilian real', government: 'Federal presidential republic' },
@@ -1126,9 +1149,20 @@ const majorHistoricalEmpires = {
   'United States':'British Empire; Spanish Empire; French colonial empire; Russian Empire (Alaska)'
 };
 
+// Add manual, reader-friendly country pronunciations here. For example:
+// 'Qatar': 'kuh-TAR',
+// Leave a country out of this list (or use an empty value) and no pronunciation will appear.
+const countryPronunciations = {
+};
+
 function displayCountryName(name) {
   const commonName = commonCountryNames[name];
   return commonName && commonName !== name ? `${name} (${commonName})` : name;
+}
+
+function countryPronunciation(card) {
+  const commonName = commonCountryNames[card.name];
+  return countryPronunciations[card.name] || (commonName ? countryPronunciations[commonName] : '') || '';
 }
 
 function commonLanguage(card) {
@@ -1305,6 +1339,9 @@ function updateStudyStatus() {
 function renderFront(card) {
   $('card-kicker').textContent = card.cardKicker || (card.characteristics ? 'Government system' : 'Country');
   $('country-name').textContent = card.logic ? `${titleCase(card.conceptType)} - ${card.name}` : (card.element || card.characteristics || card.meaning ? card.name : displayCountryName(card.name));
+  const pronunciation = isCountryCard(card) ? countryPronunciation(card) : '';
+  $('country-pronunciation').textContent = pronunciation;
+  $('country-pronunciation').classList.toggle('hidden', !pronunciation);
 }
 
 function renderBack(card) {
@@ -1664,6 +1701,10 @@ $('statistics-deck').addEventListener('click', () => {
 $('movements-deck').addEventListener('click', () => {
   selectedFacts = [];
   startSession(movementsDeck);
+});
+$('battles-wars-deck').addEventListener('click', () => {
+  selectedFacts = [];
+  startSession(battlesWarsDeck);
 });
 document.querySelectorAll('[data-go]').forEach(element => element.addEventListener('click', () => show(element.dataset.go)));
 $('setup-form').addEventListener('submit', event => {
