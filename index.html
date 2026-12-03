@@ -33,6 +33,7 @@
           <button id="logic-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">?</span><span class="deck-content"><span class="deck-label">Thinking</span><strong>Logic and Critical Thinking</strong><span class="deck-detail">25 core concepts</span></span><span class="deck-action">Study deck</span></button>
           <button id="religions-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">+</span><span class="deck-content"><span class="deck-label">Religion</span><strong>Religions</strong><span class="deck-detail">12 traditions</span></span><span class="deck-action">Study deck</span></button>
           <button id="networking-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">&lt;/&gt;</span><span class="deck-content"><span class="deck-label">Technology</span><strong>Networking</strong><span class="deck-detail">30 terms</span></span><span class="deck-action">Study deck</span></button>
+          <button id="us-states-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">US</span><span class="deck-content"><span class="deck-label">Geography</span><strong>US States</strong><span class="deck-detail">50 states</span></span><span class="deck-action">Study deck</span></button>
         </div>
       </section>
 
@@ -114,6 +115,29 @@
         </div>
       </section>
 
+      <section id="us-states-setup-screen" class="screen setup-screen hidden" aria-labelledby="us-states-setup-title">
+        <button class="back-link" data-go="library" type="button">Back to decks</button>
+        <div class="setup-layout">
+          <div>
+            <div class="eyebrow">US States deck</div>
+            <h1 id="us-states-setup-title">Customise</h1>
+          </div>
+          <form id="us-states-setup-form" class="setup-form">
+            <div class="fact-picker">
+              <label class="fact-option"><input type="checkbox" name="capital" checked /><span class="checkbox"></span><span><strong>Capital</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="abbreviation" checked /><span class="checkbox"></span><span><strong>Postal abbreviation</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="region" /><span class="checkbox"></span><span><strong>US region</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="largestCity" /><span class="checkbox"></span><span><strong>Largest city</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="statehood" /><span class="checkbox"></span><span><strong>Statehood</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="nickname" /><span class="checkbox"></span><span><strong>Nickname</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="area" /><span class="checkbox"></span><span><strong>Total area</strong></span></label>
+            </div>
+            <p id="us-states-selection-warning" class="warning hidden">Choose at least one fact to begin.</p>
+            <button class="primary-button" type="submit">BEGIN STUDYING</button>
+          </form>
+        </div>
+      </section>
+
       <section id="setup-screen" class="screen setup-screen hidden" aria-labelledby="setup-title">
         <button class="back-link" data-go="library" type="button">Back to decks</button>
         <div class="setup-layout">
@@ -176,6 +200,6 @@
         <div class="result-actions"><button id="revise-button" class="primary-button" type="button">Revise needs-work cards</button><button id="new-session-button" class="secondary-button" type="button">Start a new session</button><button class="text-button" data-go="library" type="button">Return to decks</button></div>
       </section>
     </main>
-    <script src="app.js?v=20261203-logic-categories"></script>
+    <script src="app.js?v=20261203-us-states"></script>
   </body>
 </html>

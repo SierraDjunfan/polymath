@@ -312,6 +312,60 @@ const networkingDeck = [
   ['Ping', 'A tool that tests reachability and estimates the round-trip delay to another device.']
 ].map(([name, definition]) => ({ name, definition, networking: true, cardKicker: 'Networking term', deckName: 'Networking' }));
 
+// A deliberately stable starter set of facts for the user to curate further.
+const usStatesDeck = [
+  ['Alabama','Montgomery','AL','South','Huntsville','Dec 14, 1819 (22nd)','Yellowhammer State','52,420 sq mi'],
+  ['Alaska','Juneau','AK','West','Anchorage','Jan 3, 1959 (49th)','The Last Frontier','665,384 sq mi'],
+  ['Arizona','Phoenix','AZ','West','Phoenix','Feb 14, 1912 (48th)','Grand Canyon State','113,990 sq mi'],
+  ['Arkansas','Little Rock','AR','South','Little Rock','Jun 15, 1836 (25th)','Natural State','53,179 sq mi'],
+  ['California','Sacramento','CA','West','Los Angeles','Sep 9, 1850 (31st)','Golden State','163,695 sq mi'],
+  ['Colorado','Denver','CO','West','Denver','Aug 1, 1876 (38th)','Centennial State','104,094 sq mi'],
+  ['Connecticut','Hartford','CT','Northeast','Bridgeport','Jan 9, 1788 (5th)','Constitution State','5,543 sq mi'],
+  ['Delaware','Dover','DE','South','Wilmington','Dec 7, 1787 (1st)','First State','2,489 sq mi'],
+  ['Florida','Tallahassee','FL','South','Jacksonville','Mar 3, 1845 (27th)','Sunshine State','65,758 sq mi'],
+  ['Georgia','Atlanta','GA','South','Atlanta','Jan 2, 1788 (4th)','Peach State','59,425 sq mi'],
+  ['Hawaii','Honolulu','HI','West','Honolulu','Aug 21, 1959 (50th)','Aloha State','10,932 sq mi'],
+  ['Idaho','Boise','ID','West','Boise','Jul 3, 1890 (43rd)','Gem State','83,569 sq mi'],
+  ['Illinois','Springfield','IL','Midwest','Chicago','Dec 3, 1818 (21st)','Prairie State','57,914 sq mi'],
+  ['Indiana','Indianapolis','IN','Midwest','Indianapolis','Dec 11, 1816 (19th)','Hoosier State','36,420 sq mi'],
+  ['Iowa','Des Moines','IA','Midwest','Des Moines','Dec 28, 1846 (29th)','Hawkeye State','56,273 sq mi'],
+  ['Kansas','Topeka','KS','Midwest','Wichita','Jan 29, 1861 (34th)','Sunflower State','82,278 sq mi'],
+  ['Kentucky','Frankfort','KY','South','Louisville','Jun 1, 1792 (15th)','Bluegrass State','40,408 sq mi'],
+  ['Louisiana','Baton Rouge','LA','South','New Orleans','Apr 30, 1812 (18th)','Pelican State','52,378 sq mi'],
+  ['Maine','Augusta','ME','Northeast','Portland','Mar 15, 1820 (23rd)','Pine Tree State','35,380 sq mi'],
+  ['Maryland','Annapolis','MD','South','Baltimore','Apr 28, 1788 (7th)','Old Line State','12,406 sq mi'],
+  ['Massachusetts','Boston','MA','Northeast','Boston','Feb 6, 1788 (6th)','Bay State','10,554 sq mi'],
+  ['Michigan','Lansing','MI','Midwest','Detroit','Jan 26, 1837 (26th)','Great Lakes State','96,714 sq mi'],
+  ['Minnesota','Saint Paul','MN','Midwest','Minneapolis','May 11, 1858 (32nd)','North Star State','86,936 sq mi'],
+  ['Mississippi','Jackson','MS','South','Jackson','Dec 10, 1817 (20th)','Magnolia State','48,432 sq mi'],
+  ['Missouri','Jefferson City','MO','Midwest','Kansas City','Aug 10, 1821 (24th)','Show-Me State','69,707 sq mi'],
+  ['Montana','Helena','MT','West','Billings','Nov 8, 1889 (41st)','Treasure State','147,040 sq mi'],
+  ['Nebraska','Lincoln','NE','Midwest','Omaha','Mar 1, 1867 (37th)','Cornhusker State','77,348 sq mi'],
+  ['Nevada','Carson City','NV','West','Las Vegas','Oct 31, 1864 (36th)','Silver State','110,572 sq mi'],
+  ['New Hampshire','Concord','NH','Northeast','Manchester','Jun 21, 1788 (9th)','Granite State','9,349 sq mi'],
+  ['New Jersey','Trenton','NJ','Northeast','Newark','Dec 18, 1787 (3rd)','Garden State','8,723 sq mi'],
+  ['New Mexico','Santa Fe','NM','West','Albuquerque','Jan 6, 1912 (47th)','Land of Enchantment','121,590 sq mi'],
+  ['New York','Albany','NY','Northeast','New York City','Jul 26, 1788 (11th)','Empire State','54,555 sq mi'],
+  ['North Carolina','Raleigh','NC','South','Charlotte','Nov 21, 1789 (12th)','Tar Heel State','53,819 sq mi'],
+  ['North Dakota','Bismarck','ND','Midwest','Fargo','Nov 2, 1889 (39th)','Peace Garden State','70,704 sq mi'],
+  ['Ohio','Columbus','OH','Midwest','Columbus','Mar 1, 1803 (17th)','Buckeye State','44,826 sq mi'],
+  ['Oklahoma','Oklahoma City','OK','South','Oklahoma City','Nov 16, 1907 (46th)','Sooner State','69,899 sq mi'],
+  ['Oregon','Salem','OR','West','Portland','Feb 14, 1859 (33rd)','Beaver State','98,379 sq mi'],
+  ['Pennsylvania','Harrisburg','PA','Northeast','Philadelphia','Dec 12, 1787 (2nd)','Keystone State','46,054 sq mi'],
+  ['Rhode Island','Providence','RI','Northeast','Providence','May 29, 1790 (13th)','Ocean State','1,545 sq mi'],
+  ['South Carolina','Columbia','SC','South','Charleston','May 23, 1788 (8th)','Palmetto State','32,020 sq mi'],
+  ['South Dakota','Pierre','SD','Midwest','Sioux Falls','Nov 2, 1889 (40th)','Mount Rushmore State','77,116 sq mi'],
+  ['Tennessee','Nashville','TN','South','Nashville','Jun 1, 1796 (16th)','Volunteer State','42,144 sq mi'],
+  ['Texas','Austin','TX','South','Houston','Dec 29, 1845 (28th)','Lone Star State','268,596 sq mi'],
+  ['Utah','Salt Lake City','UT','West','Salt Lake City','Jan 4, 1896 (45th)','Beehive State','84,897 sq mi'],
+  ['Vermont','Montpelier','VT','Northeast','Burlington','Mar 4, 1791 (14th)','Green Mountain State','9,616 sq mi'],
+  ['Virginia','Richmond','VA','South','Virginia Beach','Jun 25, 1788 (10th)','Old Dominion','42,775 sq mi'],
+  ['Washington','Olympia','WA','West','Seattle','Nov 11, 1889 (42nd)','Evergreen State','71,298 sq mi'],
+  ['West Virginia','Charleston','WV','South','Charleston','Jun 20, 1863 (35th)','Mountain State','24,230 sq mi'],
+  ['Wisconsin','Madison','WI','Midwest','Milwaukee','May 29, 1848 (30th)','Badger State','65,496 sq mi'],
+  ['Wyoming','Cheyenne','WY','West','Cheyenne','Jul 10, 1890 (44th)','Equality State','97,813 sq mi']
+].map(([name, capital, abbreviation, region, largestCity, statehood, nickname, area]) => ({ name, capital, abbreviation, region, largestCity, statehood, nickname, area, usState: true, cardKicker: 'US state', deckName: 'US States' }));
+
 const fallbackReferenceFacts = {
   'Australia': { currency: 'Australian dollar', government: 'Federal parliamentary constitutional monarchy' },
   'Brazil': { currency: 'Brazilian real', government: 'Federal presidential republic' },
@@ -353,7 +407,7 @@ const capitalDetails = {
 };
 
 const $ = id => document.getElementById(id);
-const screens = ['library', 'country-selection', 'setup', 'elements-setup', 'logic-setup', 'religions-setup', 'study', 'results'];
+const screens = ['library', 'country-selection', 'setup', 'elements-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'study', 'results'];
 const shuffle = items => [...items].sort(() => Math.random() - .5);
 const number = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(value);
 const decimal = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 }).format(value);
@@ -1046,7 +1100,7 @@ function renderCountryScopeSelection() {
 }
 
 function isCountryCard(card) {
-  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic;
+  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState;
 }
 
 function removeCard(list, card) {
@@ -1091,6 +1145,24 @@ function renderFront(card) {
 }
 
 function renderBack(card) {
+  if (card.usState) {
+    const stateFacts = {
+      capital: ['Capital', card.capital],
+      abbreviation: ['Postal abbreviation', card.abbreviation],
+      region: ['US region', card.region],
+      largestCity: ['Largest city', card.largestCity],
+      statehood: ['Statehood', card.statehood],
+      nickname: ['Nickname', card.nickname],
+      area: ['Total area', card.area]
+    };
+    $('flashcard').classList.toggle('fact-heavy', selectedFacts.length > 3 || selectedFacts.includes('statehood'));
+    $('fact-list').innerHTML = selectedFacts.map(fact => {
+      const [label, value] = stateFacts[fact];
+      return `<div class="fact-us-state fact-${fact}"><span>${label}</span><strong>${value}</strong></div>`;
+    }).join('');
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
+    return;
+  }
   if (card.religion) {
     const religionFacts = {
       origin: ['Suggested place of origin', card.origin],
@@ -1391,6 +1463,7 @@ $('networking-deck').addEventListener('click', () => {
   selectedFacts = [];
   startSession(networkingDeck);
 });
+$('us-states-deck').addEventListener('click', () => show('us-states-setup'));
 document.querySelectorAll('[data-go]').forEach(element => element.addEventListener('click', () => show(element.dataset.go)));
 $('setup-form').addEventListener('submit', event => {
   event.preventDefault();
@@ -1418,6 +1491,12 @@ $('religions-setup-form').addEventListener('submit', event => {
   selectedFacts = [...new FormData(event.currentTarget).keys()];
   $('religions-selection-warning').classList.toggle('hidden', selectedFacts.length > 0);
   if (selectedFacts.length) startSession(religionDeck);
+});
+$('us-states-setup-form').addEventListener('submit', event => {
+  event.preventDefault();
+  selectedFacts = [...new FormData(event.currentTarget).keys()];
+  $('us-states-selection-warning').classList.toggle('hidden', selectedFacts.length > 0);
+  if (selectedFacts.length) startSession(usStatesDeck);
 });
 $('flashcard').addEventListener('click', () => {
   if (isAnimating) return;
