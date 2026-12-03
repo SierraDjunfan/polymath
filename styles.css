@@ -154,6 +154,7 @@ h1, h2 {
 .fact-list div { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding-bottom: 12px; border-bottom: 1px solid #b5c3cf; }
 .fact-list span { color: var(--accent); font-size: .875rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
 .fact-list strong { font-size: 1.35rem; text-align: right; }
+.answer-pronunciation { display: block; margin-top: .4rem; color: var(--accent); font-size: .8em; font-style: normal; letter-spacing: .04em; }
 .fact-list .fact-population strong { display: inline-flex; align-items: center; line-height: 1; }
 .fact-list .fact-history, .fact-list .fact-empires, .fact-list .fact-fun { display: block; }
 .fact-list .fact-history strong, .fact-list .fact-empires strong, .fact-list .fact-fun strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.35; text-align: left; }
