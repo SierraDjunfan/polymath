@@ -1228,11 +1228,10 @@ $('logic-deck').addEventListener('click', () => {
   startSession(logicDeck);
 });
 document.querySelectorAll('[data-go]').forEach(element => element.addEventListener('click', () => show(element.dataset.go)));
-$('setup-form').addEventListener('submit', async event => {
+$('setup-form').addEventListener('submit', event => {
   event.preventDefault();
   selectedFacts = [...new FormData(event.currentTarget).keys()];
   $('selection-warning').classList.toggle('hidden', selectedFacts.length > 0);
-  await deckLoaded;
   const countryDeck = countryDeckForScope();
   const usesCuratedFacts = selectedFacts.includes('history') || selectedFacts.includes('empires') || selectedFacts.includes('fun');
   const sessionDeck = usesCuratedFacts ? countryDeck.filter(factsFor) : countryDeck;
@@ -1265,4 +1264,6 @@ $('restart-button').addEventListener('click', () => startSession(revisionMode ? 
 $('revise-button').addEventListener('click', () => startSession(needsWork, true, true));
 $('new-session-button').addEventListener('click', () => startSession(sessionDeck));
 
+$('country-count').textContent = `${deck.length} countries`;
+updateCountryScopeCounts();
 const deckLoaded = loadDeck();
