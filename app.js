@@ -47,6 +47,7 @@ let heldDeckCard = null;
 let reviewingPile = false;
 let selectedFacts = ['capital', 'population'];
 let selectedCountryScopes = new Set();
+let selectedFlagScopes = new Set();
 let sessionTotal = 0;
 let sessionDeck = deck;
 let revisionMode = false;
@@ -84,6 +85,19 @@ const elementAlternateNames = {
   Aluminium: 'Aluminum (US spelling)', Sodium: 'Natrium', Potassium: 'Kalium',
   Tin: 'Stannum', Gold: 'Aurum', Mercury: 'Quicksilver', Lead: 'Plumbum'
 };
+const elementPeriods = [1, 2, 3, 4, 5, 6, 7];
+let selectedElementPeriods = new Set(elementPeriods);
+
+function periodForAtomicNumber(atomicNumber) {
+  if (atomicNumber <= 2) return 1;
+  if (atomicNumber <= 10) return 2;
+  if (atomicNumber <= 18) return 3;
+  if (atomicNumber <= 36) return 4;
+  if (atomicNumber <= 54) return 5;
+  if (atomicNumber <= 86) return 6;
+  return 7;
+}
+
 const elementsDeck = [
   ['Hydrogen', 'H', 1, '1.008', 'Nonmetal; hydrogen group', 'Ammonia fertiliser; petroleum refining; fuel cells and rockets', 'Very abundant in compounds; obtained from water or natural gas.'],
   ['Helium', 'He', 2, '4.0026', 'Noble gas', 'Cryogenics; MRI scanners; shielding gas and balloons', 'Scarce on Earth; recovered mainly from some natural-gas fields.'],
@@ -207,6 +221,7 @@ const elementsDeck = [
   name,
   symbol,
   atomicNumber,
+  period: periodForAtomicNumber(atomicNumber),
   atomicWeight,
   family,
   uses,
@@ -582,7 +597,7 @@ const capitalDetails = {
 };
 
 const $ = id => document.getElementById(id);
-const screens = ['library', 'country-selection', 'setup', 'flags-setup', 'elements-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'study', 'results'];
+const screens = ['library', 'country-selection', 'flags-selection', 'setup', 'flags-setup', 'elements-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'study', 'results'];
 const shuffle = items => [...items].sort(() => Math.random() - .5);
 const number = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(value);
 const decimal = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 }).format(value);
@@ -1741,6 +1756,11 @@ function countryDeckForScope() {
   return deck.filter(card => selectedCountryScopes.has(card.continent));
 }
 
+function flagsDeckForScope() {
+  if (selectedFlagScopes.size === countryContinents.length) return flagsDeck;
+  return flagsDeck.filter(card => selectedFlagScopes.has(card.continent));
+}
+
 function updateCountryScopeCounts() {
   $('scope-count-all').textContent = `${deck.length} countries`;
   countryContinents.forEach(continent => {
@@ -1762,6 +1782,45 @@ function renderCountryScopeSelection() {
     : selectedCountryScopes.size
       ? `${selectedDeck.length} countries selected across ${selectedCountryScopes.size} continent${selectedCountryScopes.size === 1 ? '' : 's'}.`
       : 'Select one or more continents.';
+}
+
+function updateFlagScopeCounts() {
+  $('flag-scope-count-all').textContent = `${flagsDeck.length} flags`;
+  countryContinents.forEach(continent => {
+    const count = flagsDeck.filter(card => card.continent === continent).length;
+    $(`flag-scope-count-${continent.replaceAll(' ', '-')}`).textContent = `${count} flag${count === 1 ? '' : 's'}`;
+  });
+  renderFlagScopeSelection();
+}
+
+function renderFlagScopeSelection() {
+  const selectedDeck = flagsDeckForScope();
+  const allSelected = selectedFlagScopes.size === countryContinents.length;
+  document.querySelectorAll('[data-flag-scope]').forEach(button => {
+    button.setAttribute('aria-pressed', String(selectedFlagScopes.has(button.dataset.flagScope)));
+  });
+  $('continue-flags-selection').disabled = selectedFlagScopes.size === 0;
+  $('flags-selection-summary').textContent = allSelected
+    ? `All ${flagsDeck.length} flags selected.`
+    : selectedFlagScopes.size
+      ? `${selectedDeck.length} flags selected across ${selectedFlagScopes.size} continent${selectedFlagScopes.size === 1 ? '' : 's'}.`
+      : 'Select one or more continents.';
+}
+
+function elementsDeckForPeriods() {
+  return elementsDeck.filter(card => selectedElementPeriods.has(card.period));
+}
+
+function renderElementPeriodSelection() {
+  const selectedDeck = elementsDeckForPeriods();
+  document.querySelectorAll('[data-element-period]').forEach(button => {
+    button.setAttribute('aria-pressed', String(selectedElementPeriods.has(Number(button.dataset.elementPeriod))));
+  });
+  $('elements-period-summary').textContent = selectedElementPeriods.size === elementPeriods.length
+    ? `All ${elementsDeck.length} elements selected.`
+    : selectedElementPeriods.size
+      ? `${selectedDeck.length} elements selected across ${selectedElementPeriods.size} row${selectedElementPeriods.size === 1 ? '' : 's'}.`
+      : 'Select one or more rows.';
 }
 
 function isCountryCard(card) {
@@ -1787,6 +1846,7 @@ function flagParts(raw) {
 function buildFlagsDeck() {
   flagsDeck = deck.map(card => ({ ...card, flag: true, cardKicker: 'National flag', deckName: 'Flags' }));
   $('flags-count').textContent = `${flagsDeck.length} flags`;
+  updateFlagScopeCounts();
 }
 
 async function loadFlagDetails() {
@@ -2107,7 +2167,7 @@ function startSession(cards = deck, revision = false, keepPiles = false) {
   }
   $('revision-badge').classList.toggle('hidden', !revision);
   $('study-mode').textContent = revision ? 'Revision round' : (cards[0]?.deckName || 'Countries');
-  document.querySelector('.exit-button').dataset.go = cards[0]?.element ? 'elements-setup' : (isCountryCard(cards[0]) ? 'setup' : 'library');
+  document.querySelector('.exit-button').dataset.go = cards[0]?.element ? 'elements-setup' : (cards[0]?.flag ? 'flags-selection' : (isCountryCard(cards[0]) ? 'setup' : 'library'));
   renderPiles();
   show('study');
   drawNextCard();
@@ -2243,11 +2303,10 @@ document.querySelector('.brand').addEventListener('click', event => {
   show('library');
 });
 $('flags-deck').addEventListener('click', async () => {
-  show('flags-setup');
-  $('flags-begin').disabled = true;
   await deckLoaded;
   buildFlagsDeck();
-  $('flags-begin').disabled = !flagsDeck.length;
+  renderFlagScopeSelection();
+  show('flags-selection');
   loadFlagDetails();
 });
 document.querySelectorAll('[data-country-scope]').forEach(button => button.addEventListener('click', () => {
@@ -2264,6 +2323,21 @@ $('continue-country-selection').addEventListener('click', () => {
   if (!selectedCountryScopes.size) return;
   show('setup');
 });
+document.querySelectorAll('[data-flag-scope]').forEach(button => button.addEventListener('click', () => {
+  const continent = button.dataset.flagScope;
+  if (selectedFlagScopes.has(continent)) selectedFlagScopes.delete(continent);
+  else selectedFlagScopes.add(continent);
+  renderFlagScopeSelection();
+}));
+$('select-all-flags').addEventListener('click', () => {
+  selectedFlagScopes = new Set(countryContinents);
+  renderFlagScopeSelection();
+});
+$('continue-flags-selection').addEventListener('click', () => {
+  if (!selectedFlagScopes.size) return;
+  $('flags-begin').disabled = flagsDeckForScope().length === 0;
+  show('flags-setup');
+});
 $('governments-deck').addEventListener('click', () => {
   selectedFacts = [];
   startSession(governmentDeck);
@@ -2272,7 +2346,20 @@ $('linguistics-deck').addEventListener('click', () => {
   selectedFacts = [];
   startSession(linguisticsDeck);
 });
-$('elements-deck').addEventListener('click', () => show('elements-setup'));
+$('elements-deck').addEventListener('click', () => {
+  renderElementPeriodSelection();
+  show('elements-setup');
+});
+document.querySelectorAll('[data-element-period]').forEach(button => button.addEventListener('click', () => {
+  const period = Number(button.dataset.elementPeriod);
+  if (selectedElementPeriods.has(period)) selectedElementPeriods.delete(period);
+  else selectedElementPeriods.add(period);
+  renderElementPeriodSelection();
+}));
+$('select-all-periods').addEventListener('click', () => {
+  selectedElementPeriods = new Set(elementPeriods);
+  renderElementPeriodSelection();
+});
 $('time-periods-deck').addEventListener('click', () => {
   selectedFacts = [];
   startSession(timePeriodsDeck);
@@ -2328,13 +2415,16 @@ $('flags-setup-form').addEventListener('submit', event => {
   flagPromptMode = formData.get('flagPrompt');
   selectedFacts = ['image', 'description', 'symbology'].filter(fact => formData.has(fact));
   $('flags-selection-warning').classList.toggle('hidden', selectedFacts.length > 0);
-  if (selectedFacts.length && flagsDeck.length) startSession(flagsDeck);
+  const selectedFlagDeck = flagsDeckForScope();
+  if (selectedFacts.length && selectedFlagDeck.length) startSession(selectedFlagDeck);
 });
 $('elements-setup-form').addEventListener('submit', event => {
   event.preventDefault();
   selectedFacts = [...new FormData(event.currentTarget).keys()];
   $('elements-selection-warning').classList.toggle('hidden', selectedFacts.length > 0);
-  if (selectedFacts.length) startSession(elementsDeck);
+  const selectedElements = elementsDeckForPeriods();
+  $('elements-selection-warning').classList.toggle('hidden', selectedFacts.length > 0 && selectedElements.length > 0);
+  if (selectedFacts.length && selectedElements.length) startSession(selectedElements);
 });
 $('logic-setup-form').addEventListener('submit', event => {
   event.preventDefault();

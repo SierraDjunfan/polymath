@@ -45,6 +45,24 @@
         </div>
       </section>
 
+      <section id="flags-selection-screen" class="screen country-selection-screen hidden" aria-labelledby="flags-selection-title">
+        <button class="back-link" data-go="library" type="button">Back to decks</button>
+        <div class="eyebrow">Flags deck</div>
+        <h1 id="flags-selection-title">Choose a set</h1>
+        <p class="intro">Turn continents on or off to build your flag study set.</p>
+        <button id="select-all-flags" class="secondary-button scope-select-all" type="button">Select all flags <span id="flag-scope-count-all">Loading...</span></button>
+        <div class="scope-grid" aria-label="Flag set">
+          <button class="scope-card" type="button" data-flag-scope="Africa" aria-pressed="false"><strong>Africa</strong><span id="flag-scope-count-Africa">Loading...</span></button>
+          <button class="scope-card" type="button" data-flag-scope="Asia" aria-pressed="false"><strong>Asia</strong><span id="flag-scope-count-Asia">Loading...</span></button>
+          <button class="scope-card" type="button" data-flag-scope="Europe" aria-pressed="false"><strong>Europe</strong><span id="flag-scope-count-Europe">Loading...</span></button>
+          <button class="scope-card" type="button" data-flag-scope="North America" aria-pressed="false"><strong>North America</strong><span id="flag-scope-count-North-America">Loading...</span></button>
+          <button class="scope-card" type="button" data-flag-scope="South America" aria-pressed="false"><strong>South America</strong><span id="flag-scope-count-South-America">Loading...</span></button>
+          <button class="scope-card" type="button" data-flag-scope="Oceania" aria-pressed="false"><strong>Oceania</strong><span id="flag-scope-count-Oceania">Loading...</span></button>
+        </div>
+        <p id="flags-selection-summary" class="data-caption" aria-live="polite">Select one or more continents.</p>
+        <button id="continue-flags-selection" class="primary-button" type="button" disabled>CONTINUE</button>
+      </section>
+
       <section id="flags-setup-screen" class="screen setup-screen hidden" aria-labelledby="flags-setup-title">
         <button class="back-link" data-go="library" type="button">Back to decks</button>
         <div class="setup-layout">
@@ -93,6 +111,20 @@
             <h1 id="elements-setup-title">Customise</h1>
           </div>
           <form id="elements-setup-form" class="setup-form">
+            <fieldset class="period-picker">
+              <legend>Rows to include</legend>
+              <button id="select-all-periods" class="secondary-button scope-select-all" type="button">Select all rows <span id="period-count-all">118 elements</span></button>
+              <div class="scope-grid period-grid" aria-label="Periodic table rows">
+                <button class="scope-card" type="button" data-element-period="1" aria-pressed="true"><strong>Period 1</strong><span>2 elements</span></button>
+                <button class="scope-card" type="button" data-element-period="2" aria-pressed="true"><strong>Period 2</strong><span>8 elements</span></button>
+                <button class="scope-card" type="button" data-element-period="3" aria-pressed="true"><strong>Period 3</strong><span>8 elements</span></button>
+                <button class="scope-card" type="button" data-element-period="4" aria-pressed="true"><strong>Period 4</strong><span>18 elements</span></button>
+                <button class="scope-card" type="button" data-element-period="5" aria-pressed="true"><strong>Period 5</strong><span>18 elements</span></button>
+                <button class="scope-card" type="button" data-element-period="6" aria-pressed="true"><strong>Period 6</strong><span>32 elements</span></button>
+                <button class="scope-card" type="button" data-element-period="7" aria-pressed="true"><strong>Period 7</strong><span>32 elements</span></button>
+              </div>
+              <p id="elements-period-summary" class="data-caption" aria-live="polite">All 118 elements selected.</p>
+            </fieldset>
             <div class="fact-picker">
               <label class="fact-option"><input type="checkbox" name="commonNames" checked /><span class="checkbox"></span><span><strong>Name and common names</strong></span></label>
               <label class="fact-option"><input type="checkbox" name="atomicNumber" checked /><span class="checkbox"></span><span><strong>Number on periodic table</strong></span></label>
@@ -102,7 +134,7 @@
               <label class="fact-option"><input type="checkbox" name="uses" checked /><span class="checkbox"></span><span><strong>Top common usages</strong></span></label>
               <label class="fact-option"><input type="checkbox" name="rarity" checked /><span class="checkbox"></span><span><strong>Rarity on Earth</strong></span></label>
             </div>
-            <p id="elements-selection-warning" class="warning hidden">Choose at least one fact to begin.</p>
+            <p id="elements-selection-warning" class="warning hidden">Choose at least one fact and one row to begin.</p>
             <button class="primary-button" type="submit">BEGIN STUDYING</button>
           </form>
         </div>
@@ -235,6 +267,6 @@
       <div class="flag-preview-bar"><strong id="flag-preview-title">Flag preview</strong><button id="close-flag-preview" class="secondary-button" type="button">Close</button></div>
       <img id="flag-preview-image" alt="" />
     </dialog>
-    <script src="app.js?v=20261203-flag-first-pronunciation"></script>
+    <script src="app.js?v=20261203-flag-and-element-filters"></script>
   </body>
 </html>

@@ -97,8 +97,8 @@ h1, h2 {
 .scope-card[aria-pressed="true"] span { color: var(--text); }
 .scope-select-all { display: flex; align-items: baseline; gap: 8px; margin-top: 24px; }
 .scope-select-all span { color: inherit; font-size: .9rem; font-weight: 400; }
-#continue-country-selection { width: min(100%, 240px); margin-top: 4px; }
-#continue-country-selection:disabled { opacity: .55; cursor: not-allowed; }
+#continue-country-selection, #continue-flags-selection { width: min(100%, 240px); margin-top: 4px; }
+#continue-country-selection:disabled, #continue-flags-selection:disabled { opacity: .55; cursor: not-allowed; }
 
 .coming-soon { min-height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 1px dashed var(--border); border-radius: var(--radius); color: var(--text); font-weight: 700; }
 .coming-soon small { color: var(--muted); font-size: .9rem; font-weight: 400; }
@@ -109,6 +109,10 @@ h1, h2 {
 
 .setup-layout { display: grid; grid-template-columns: minmax(0, 620px); align-items: start; gap: 22px; }
 .setup-form { display: grid; justify-items: start; gap: 14px; }
+.period-picker { width: 100%; margin: 0; padding: 0; border: 0; }
+.period-picker legend { padding: 0; color: var(--text); font-size: 1.1rem; font-weight: 700; }
+.period-grid { margin-top: 14px; }
+.period-grid .scope-card { min-height: 88px; }
 .fact-picker { width: fit-content; padding: 8px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); }
 .fact-option { display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
 .fact-option:hover { background: var(--panel-hover); }
