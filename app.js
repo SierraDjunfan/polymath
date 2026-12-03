@@ -1281,7 +1281,7 @@ const countryPronunciations = {
   "Maldives": 'MALL-deevs',
   "Mexico": 'MEX-ee-koh',
   "Marshall Islands": '',
-  "North Macedonia": '',
+  "North Macedonia": 'North Mass-uh-DOH-knee-uh',
   "Mali": 'MAH-lee',
   "Malta": 'MALL-tuh',
   "Myanmar": 'mee-ANN-mar',
@@ -1293,30 +1293,30 @@ const countryPronunciations = {
   "Mauritius": 'mer-ISH-us',
   "Malawi": 'muh-LA-wee',
   "Malaysia": 'muh-LAY-sha',
-  "Namibia": '',
-  "New Caledonia": '',
-  "Niger": '',
-  "Nigeria": '',
-  "Nicaragua": '',
-  "Netherlands": '',
-  "Norway": '',
-  "Nepal": '',
-  "Naoero": '',
-  "New Zealand": '',
-  "Oman": '',
-  "Pakistan": '',
-  "Panama": '',
-  "Peru": '',
-  "Philippines": '',
-  "Palau": '',
-  "Papua New Guinea": '',
-  "Poland": '',
-  "Puerto Rico (US)": '',
+  "Namibia": 'nuh-MIH-bee-yuh',
+  "New Caledonia": 'New ka-luh-DOH-knee-uh',
+  "Niger": 'N-EYE-jer',
+  "Nigeria": 'Ni-JEER-ee-uh',
+  "Nicaragua": 'Ni-kor-AH-gwuh',
+  "Netherlands": 'NETH-uh-lunds',
+  "Norway": 'NORR-way',
+  "Nepal": 'nee-PALL',
+  "Naoero": 'nah-OOH-roo',
+  "New Zealand": 'New Zee-lund',
+  "Oman": 'oh-MARN',
+  "Pakistan": 'puk-ee-STARN',
+  "Panama": 'PAN-uh-muh',
+  "Peru": 'puh-ROO',
+  "Philippines": 'The FILL-uh-peens',
+  "Palau": 'puhl-OW',
+  "Papua New Guinea": 'PUP-ooh-uh new GIN-knee',
+  "Poland": 'PO-lund',
+  "Puerto Rico (US)": 'por-tor-REE-ko',
   "Korea, Dem. People's Rep.": 'kuh-REE-uh',
-  "Portugal": '',
-  "Paraguay": '',
+  "Portugal": 'POR-chu-guhl',
+  "Paraguay": 'PA-ruh-g-why',
   "French Polynesia": 'French poll-lin-KNEE-ja',
-  "Qatar": '',
+  "Qatar": 'kuh-TAR',
   "Romania": '',
   "Russian Federation": '',
   "Rwanda": '',
@@ -1597,7 +1597,13 @@ function displayCountryName(name) {
 }
 
 function countryPronunciation(card) {
-  return countryPronunciations[card.name] !== '' ? countryPronunciations[card.name] : '';
+  return countryPronunciations[card.name] || '';
+}
+
+function countryNameWithPronunciation(card) {
+  const name = escapeHtml(displayCountryName(card.name));
+  const pronunciation = countryPronunciation(card);
+  return pronunciation ? `${name}<span class="inline-country-pronunciation">${escapeHtml(pronunciation)}</span>` : name;
 }
 
 function capitalCityPronunciation(card) {
@@ -1830,7 +1836,7 @@ function renderPile(kind) {
   const emptyMessage = isNeeds ? 'Cards you mark for review appear here.' : 'Cards you know appear here.';
   count.textContent = cards.length;
   list.innerHTML = cards.length
-    ? cards.map(card => `<li><button type="button" class="pile-card" data-pile="${kind}" data-card="${card.name}">${displayCountryName(card.name)}</button></li>`).join('')
+    ? cards.map(card => `<li><button type="button" class="pile-card" data-pile="${kind}" data-card="${card.name}">${isCountryCard(card) || card.flag ? countryNameWithPronunciation(card) : escapeHtml(card.name)}</button></li>`).join('')
     : `<li>${emptyMessage}</li>`;
 }
 
@@ -1851,7 +1857,7 @@ function renderFront(card) {
   $('card-kicker').textContent = card.cardKicker || (card.characteristics ? 'Government system' : 'Country');
   $('country-name').textContent = card.logic ? `${titleCase(card.conceptType)} - ${card.name}` : (card.element || card.characteristics || card.meaning ? card.name : displayCountryName(card.name));
   $('country-name').classList.remove('hidden');
-  const pronunciation = isCountryCard(card) ? countryPronunciation(card) : '';
+  const pronunciation = isCountryCard(card) || card.flag ? countryPronunciation(card) : '';
   $('country-pronunciation').textContent = pronunciation;
   $('country-pronunciation').classList.toggle('hidden', !pronunciation);
   const frontFlagContent = $('front-flag-content');
@@ -1882,7 +1888,7 @@ function renderBack(card) {
     const flagUrl = card.iso2 ? `https://flagcdn.com/w640/${card.iso2.toLowerCase()}.png` : '';
     $('flashcard').classList.add('fact-heavy');
     const answerFacts = flagPromptMode === 'flag-first'
-      ? ['<div class="fact-flag-text fact-flag-country"><span>Country</span><strong>' + escapeHtml(displayCountryName(card.name)) + '</strong></div>', ...selectedFacts.filter(fact => fact === 'symbology')]
+      ? ['<div class="fact-flag-text fact-flag-country"><span>Country</span><strong>' + countryNameWithPronunciation(card) + '</strong></div>', ...selectedFacts.filter(fact => fact === 'symbology')]
       : selectedFacts;
     $('fact-list').innerHTML = answerFacts.map(fact => {
       if (typeof fact === 'string' && fact.startsWith('<div')) return fact;
