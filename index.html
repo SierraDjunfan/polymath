@@ -75,6 +75,25 @@
         </div>
       </section>
 
+      <section id="logic-setup-screen" class="screen setup-screen hidden" aria-labelledby="logic-setup-title">
+        <button class="back-link" data-go="library" type="button">Back to decks</button>
+        <div class="setup-layout">
+          <div>
+            <div class="eyebrow">Logic and Critical Thinking deck</div>
+            <h1 id="logic-setup-title">Customise</h1>
+          </div>
+          <form id="logic-setup-form" class="setup-form">
+            <div class="fact-picker">
+              <label class="fact-option"><input type="checkbox" name="definition" checked /><span class="checkbox"></span><span><strong>Definition</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="practice" checked /><span class="checkbox"></span><span><strong>Think critically</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="example" checked /><span class="checkbox"></span><span><strong>Clear example</strong></span></label>
+            </div>
+            <p id="logic-selection-warning" class="warning hidden">Choose at least one fact to begin.</p>
+            <button class="primary-button" type="submit">BEGIN STUDYING</button>
+          </form>
+        </div>
+      </section>
+
       <section id="setup-screen" class="screen setup-screen hidden" aria-labelledby="setup-title">
         <button class="back-link" data-go="library" type="button">Back to decks</button>
         <div class="setup-layout">

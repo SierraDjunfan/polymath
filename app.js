@@ -237,32 +237,32 @@ const timePeriodsDeck = [
 ].map(([name, dates, moments]) => ({ name, dates, moments, timePeriod: true, cardKicker: 'Time period', deckName: 'Time Periods' }));
 
 const logicDeck = [
-  ['Premise', 'A statement offered as support for a conclusion.', 'Ask whether the premise is true and relevant.'],
-  ['Conclusion', 'The claim an argument is trying to establish.', 'Check whether the conclusion actually follows from its premises.'],
-  ['Deductive reasoning', 'Reasoning where true premises guarantee a true conclusion if the argument is valid.', 'Use it to test whether a conclusion logically follows.'],
-  ['Inductive reasoning', 'Reasoning from observations to a likely general conclusion.', 'Strong evidence can support a conclusion without guaranteeing it.'],
-  ['Abductive reasoning', 'Inferring the most likely explanation for the evidence.', 'Compare alternative explanations before settling on one.'],
-  ['Validity', 'A deductive argument is valid when its conclusion follows from its structure.', 'Validity concerns form, not whether the premises are true.'],
-  ['Soundness', 'A sound argument is valid and has true premises.', 'A valid argument can still be unsound if a premise is false.'],
-  ['Correlation and causation', 'Two things changing together does not prove that one causes the other.', 'Look for confounders, reverse causation, and stronger evidence.'],
-  ['Falsifiability', 'A claim is falsifiable when evidence could show it to be wrong.', 'Prefer claims that can be meaningfully tested.'],
-  ['Burden of proof', 'The person making a claim should provide reasons or evidence for it.', 'Lack of disproof is not proof that a claim is true.'],
-  ['Straw man', 'Misrepresenting a position so it is easier to attack.', 'Return to the strongest accurate version of the other view.'],
-  ['Ad hominem', 'Attacking a person instead of addressing their argument.', 'A persons character does not by itself settle whether a claim is true.'],
-  ['False dilemma', 'Presenting only two choices when more options exist.', 'Ask what alternatives or middle positions have been omitted.'],
-  ['Slippery slope', 'Claiming one step will inevitably lead to extreme outcomes without enough support.', 'Examine the evidence for each step in the alleged chain.'],
-  ['Circular reasoning', 'Using a conclusion as part of the evidence for that same conclusion.', 'Look for independent support rather than restated assumptions.'],
-  ['Hasty generalisation', 'Drawing a broad conclusion from too little or unrepresentative evidence.', 'Ask whether the sample is large and representative enough.'],
-  ['Appeal to authority', 'Treating an authority figure as conclusive proof.', 'Expert opinion can matter, but check expertise, evidence, and consensus.'],
-  ['Confirmation bias', 'Favouring information that supports existing beliefs.', 'Deliberately seek credible evidence that could challenge your view.'],
-  ['Availability heuristic', 'Judging likelihood by how easily examples come to mind.', 'Memorable events are not always common events.'],
-  ['Survivorship bias', 'Focusing on visible successes while ignoring unseen failures.', 'Ask what cases are missing from the evidence.'],
-  ['Sunk cost fallacy', 'Continuing because of past investment rather than future value.', 'Base the next decision on likely future costs and benefits.'],
-  ['Base-rate neglect', 'Ignoring how common something is overall when judging a case.', 'Start with the background rate before focusing on vivid details.'],
-  ['Post hoc fallacy', 'Assuming that because one event followed another, the first caused the second.', 'Time order alone is not evidence of causation.'],
-  ['Occams razor', 'When explanations fit equally well, prefer the one with fewer unsupported assumptions.', 'Simplicity is a guide, not proof.'],
-  ['Steelman', 'Presenting the strongest fair version of another position before responding.', 'It improves understanding and makes disagreement more productive.']
-].map(([name, definition, practice]) => ({ name, definition, practice, logic: true, cardKicker: 'Critical thinking', deckName: 'Logic and Critical Thinking' }));
+  ['Argument part', 'Premise', 'A statement offered as support for a conclusion.', 'Ask whether the premise is true and relevant.', 'In “All birds lay eggs; a robin is a bird; therefore a robin lays eggs,” the first two statements are premises.'],
+  ['Argument part', 'Conclusion', 'The claim an argument is trying to establish.', 'Check whether the conclusion actually follows from its premises.', 'In “All birds lay eggs; a robin is a bird; therefore a robin lays eggs,” the final statement is the conclusion.'],
+  ['Reasoning method', 'Deductive reasoning', 'Reasoning where true premises guarantee a true conclusion if the argument is valid.', 'Use it to test whether a conclusion logically follows.', 'All mammals are warm-blooded. Whales are mammals. Therefore, whales are warm-blooded.'],
+  ['Reasoning method', 'Inductive reasoning', 'Reasoning from observations to a likely general conclusion.', 'Strong evidence can support a conclusion without guaranteeing it.', 'Every bus on this route arrived late this week, so the route will probably be late tomorrow too.'],
+  ['Reasoning method', 'Abductive reasoning', 'Inferring the most likely explanation for the evidence.', 'Compare alternative explanations before settling on one.', 'The grass is wet. Rain is the most likely explanation, though a sprinkler could also explain it.'],
+  ['Argument quality', 'Validity', 'A deductive argument is valid when its conclusion follows from its structure.', 'Validity concerns form, not whether the premises are true.', 'All mammals are warm-blooded. Whales are mammals. Therefore, whales are warm-blooded: the structure is valid.'],
+  ['Argument quality', 'Soundness', 'A sound argument is valid and has true premises.', 'A valid argument can still be unsound if a premise is false.', 'All mammals are warm-blooded. Whales are mammals. Therefore, whales are warm-blooded: valid and sound.'],
+  ['Evidence principle', 'Correlation and causation', 'Two things changing together does not prove that one causes the other.', 'Look for confounders, reverse causation, and stronger evidence.', 'Ice-cream sales and sunburns both rise in summer. Ice cream does not cause sunburn; sunny weather affects both.'],
+  ['Evidence principle', 'Falsifiability', 'A claim is falsifiable when evidence could show it to be wrong.', 'Prefer claims that can be meaningfully tested.', '“There is an invisible dragon that leaves no trace” cannot be tested, while “this plant grows faster with fertiliser” can be.'],
+  ['Evidence principle', 'Burden of proof', 'The person making a claim should provide reasons or evidence for it.', 'Lack of disproof is not proof that a claim is true.', 'If someone says a supplement cures every illness, they need evidence; others do not have to prove it does not.'],
+  ['Logical fallacy', 'Straw man', 'Misrepresenting a position so it is easier to attack.', 'Return to the strongest accurate version of the other view.', 'Ava suggests reducing homework. Ben replies, “Ava wants students to learn nothing.” Ben has distorted Ava’s actual view.'],
+  ['Logical fallacy', 'Ad hominem', 'Attacking a person instead of addressing their argument.', 'A persons character does not by itself settle whether a claim is true.', '“Do not listen to Leos recycling argument; he failed maths last year.” The reply attacks Leo, not the argument.'],
+  ['Logical fallacy', 'False dilemma', 'Presenting only two choices when more options exist.', 'Ask what alternatives or middle positions have been omitted.', '“Either we approve this plan exactly as written, or we do not care about children.” Revising the plan is another option.'],
+  ['Logical fallacy', 'Slippery slope', 'Claiming one step will inevitably lead to extreme outcomes without enough support.', 'Examine the evidence for each step in the alleged chain.', '“If we allow phones at lunch, soon nobody will read books and school will fail.” The chain has not been supported.'],
+  ['Logical fallacy', 'Circular reasoning', 'Using a conclusion as part of the evidence for that same conclusion.', 'Look for independent support rather than restated assumptions.', '“This website is trustworthy because it only publishes trustworthy information.” The claim is used to prove itself.'],
+  ['Logical fallacy', 'Hasty generalisation', 'Drawing a broad conclusion from too little or unrepresentative evidence.', 'Ask whether the sample is large and representative enough.', 'Two rude tourists came from City X, so everyone from City X must be rude. Two people are not a representative sample.'],
+  ['Logical fallacy', 'Appeal to authority', 'Treating an authority figure as conclusive proof.', 'Expert opinion can matter, but check expertise, evidence, and consensus.', '“A famous actor says this medicine works, so it must work.” Fame is not medical evidence.'],
+  ['Cognitive bias', 'Confirmation bias', 'Favouring information that supports existing beliefs.', 'Deliberately seek credible evidence that could challenge your view.', 'Sam thinks a diet works and only reads success stories, ignoring well-designed studies that found no benefit.'],
+  ['Cognitive bias', 'Availability heuristic', 'Judging likelihood by how easily examples come to mind.', 'Memorable events are not always common events.', 'After seeing a plane-crash story, Kim thinks flying is very dangerous, even though the event is unusually memorable.'],
+  ['Cognitive bias', 'Survivorship bias', 'Focusing on visible successes while ignoring unseen failures.', 'Ask what cases are missing from the evidence.', 'Studying only billionaire founders can make starting a business look easy because failed businesses are left out.'],
+  ['Cognitive bias', 'Sunk cost fallacy', 'Continuing because of past investment rather than future value.', 'Base the next decision on likely future costs and benefits.', 'Ravi keeps watching a film he dislikes because he paid for the ticket, even though leaving would make his evening better.'],
+  ['Cognitive bias', 'Base-rate neglect', 'Ignoring how common something is overall when judging a case.', 'Start with the background rate before focusing on vivid details.', 'A rare disease affects 1 in 10,000 people. A positive test needs careful interpretation because most people tested do not have it.'],
+  ['Logical fallacy', 'Post hoc fallacy', 'Assuming that because one event followed another, the first caused the second.', 'Time order alone is not evidence of causation.', 'Mia wore lucky socks and her team won, so she says the socks caused the win. The timing alone proves nothing.'],
+  ['Thinking tool', 'Occams razor', 'When explanations fit equally well, prefer the one with fewer unsupported assumptions.', 'Simplicity is a guide, not proof.', 'A wet desk is more likely caused by a spilled drink than by a hidden roof leak, unless there is evidence for the leak.'],
+  ['Thinking tool', 'Steelman', 'Presenting the strongest fair version of another position before responding.', 'It improves understanding and makes disagreement more productive.', 'Before criticising school uniforms, describe the best case for them: they can reduce clothing costs and pressure to dress a certain way.']
+].map(([conceptType, name, definition, practice, example]) => ({ conceptType, name, definition, practice, example, logic: true, cardKicker: 'Critical thinking', deckName: 'Logic and Critical Thinking' }));
 
 const fallbackReferenceFacts = {
   'Australia': { currency: 'Australian dollar', government: 'Federal parliamentary constitutional monarchy' },
@@ -305,7 +305,7 @@ const capitalDetails = {
 };
 
 const $ = id => document.getElementById(id);
-const screens = ['library', 'country-selection', 'setup', 'elements-setup', 'study', 'results'];
+const screens = ['library', 'country-selection', 'setup', 'elements-setup', 'logic-setup', 'study', 'results'];
 const shuffle = items => [...items].sort(() => Math.random() - .5);
 const number = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(value);
 const decimal = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 }).format(value);
@@ -1039,7 +1039,7 @@ function updateStudyStatus() {
 
 function renderFront(card) {
   $('card-kicker').textContent = card.cardKicker || (card.characteristics ? 'Government system' : 'Country');
-  $('country-name').textContent = card.element || card.characteristics || card.meaning ? card.name : displayCountryName(card.name);
+  $('country-name').textContent = card.logic ? `${titleCase(card.conceptType)} - ${card.name}` : (card.element || card.characteristics || card.meaning ? card.name : displayCountryName(card.name));
 }
 
 function renderBack(card) {
@@ -1050,8 +1050,16 @@ function renderBack(card) {
     return;
   }
   if (card.logic) {
-    $('flashcard').classList.add('fact-heavy');
-    $('fact-list').innerHTML = `<div class="fact-logic-definition"><span>Definition</span><strong>${card.definition}</strong></div><div class="fact-logic-practice"><span>Think critically</span><strong>${card.practice}</strong></div>`;
+    const logicFacts = {
+      definition: ['Definition', card.definition],
+      practice: ['Think critically', card.practice],
+      example: ['Clear example', card.example]
+    };
+    $('flashcard').classList.toggle('fact-heavy', selectedFacts.length > 1 || selectedFacts.includes('example'));
+    $('fact-list').innerHTML = selectedFacts.map(fact => {
+      const [label, value] = logicFacts[fact];
+      return `<div class="fact-logic-${fact}"><span>${label}</span><strong>${value}</strong></div>`;
+    }).join('');
     window.requestAnimationFrame(sizeFlashcardToAnswer);
     return;
   }
@@ -1310,10 +1318,7 @@ $('time-periods-deck').addEventListener('click', () => {
   selectedFacts = [];
   startSession(timePeriodsDeck);
 });
-$('logic-deck').addEventListener('click', () => {
-  selectedFacts = [];
-  startSession(logicDeck);
-});
+$('logic-deck').addEventListener('click', () => show('logic-setup'));
 document.querySelectorAll('[data-go]').forEach(element => element.addEventListener('click', () => show(element.dataset.go)));
 $('setup-form').addEventListener('submit', event => {
   event.preventDefault();
@@ -1329,6 +1334,12 @@ $('elements-setup-form').addEventListener('submit', event => {
   selectedFacts = [...new FormData(event.currentTarget).keys()];
   $('elements-selection-warning').classList.toggle('hidden', selectedFacts.length > 0);
   if (selectedFacts.length) startSession(elementsDeck);
+});
+$('logic-setup-form').addEventListener('submit', event => {
+  event.preventDefault();
+  selectedFacts = [...new FormData(event.currentTarget).keys()];
+  $('logic-selection-warning').classList.toggle('hidden', selectedFacts.length > 0);
+  if (selectedFacts.length) startSession(logicDeck);
 });
 $('flashcard').addEventListener('click', () => {
   if (isAnimating) return;

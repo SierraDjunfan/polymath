@@ -160,8 +160,8 @@ h1, h2 {
 .fact-list .fact-capital-multiple strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.4; text-align: left; }
 .fact-list .fact-element.fact-uses, .fact-list .fact-element.fact-rarity { display: block; }
 .fact-list .fact-element.fact-uses strong, .fact-list .fact-element.fact-rarity strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.35; text-align: left; }
-.fact-list .fact-time-moments, .fact-list .fact-logic-definition, .fact-list .fact-logic-practice { display: block; }
-.fact-list .fact-time-moments strong, .fact-list .fact-logic-definition strong, .fact-list .fact-logic-practice strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.45; text-align: left; }
+.fact-list .fact-time-moments, .fact-list .fact-logic-definition, .fact-list .fact-logic-practice, .fact-list .fact-logic-example { display: block; }
+.fact-list .fact-time-moments strong, .fact-list .fact-logic-definition strong, .fact-list .fact-logic-practice strong, .fact-list .fact-logic-example strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.45; text-align: left; }
 .population-band { display: inline-grid; position: relative; top: -.08em; min-width: 2.35em; margin-left: .4rem; padding: .15em .36em; place-items: center; border-radius: 4px; color: #081017; font-size: .72em; font-weight: 700; letter-spacing: .04em; line-height: 1; }
 .fact-list .fact-government { display: block; }
 .fact-list .fact-government strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.55; text-align: left; }
