@@ -406,6 +406,114 @@ const ismsDeck = [
   ['Public philosophy', 'Pluralism', ['Recognises that diverse beliefs, groups, and interests can legitimately coexist.', 'Supports institutions that allow disagreement, participation, and compromise.', 'Contrasts with systems that demand a single official worldview.']]
 ].map(([category, term, traits]) => ({ name: `${category.replace(/\b\w/g, letter => letter.toUpperCase())}: ${term}`, traits, ism: true, cardKicker: 'Key -ism', deckName: '-Isms' }));
 
+const economicsDeck = [
+  ['Scarcity', ['Resources such as time, land, labour, and money are limited relative to wants.', 'Every choice therefore involves giving up another possible use.', 'Example: spending an hour studying means not using that hour for paid work or rest.']],
+  ['Opportunity cost', ['The value of the best alternative given up when making a choice.', 'It includes more than money; time and missed opportunities matter too.', 'Example: the opportunity cost of attending university includes income not earned while studying.']],
+  ['Supply and demand', ['Demand describes how much buyers want at different prices; supply describes how much sellers offer.', 'Prices often move toward a point where quantity supplied and demanded match.', 'Shifts in either curve can change prices and quantities.']],
+  ['Inflation', ['A sustained rise in the general price level over time.', 'It reduces the purchasing power of money when incomes do not keep up.', 'Central banks commonly use interest rates to influence inflation.']],
+  ['Interest rate', ['The price paid to borrow money, usually expressed as a percentage.', 'Higher rates can discourage borrowing and encourage saving.', 'They affect mortgages, business investment, exchange rates, and inflation.']],
+  ['Gross domestic product (GDP)', ['The market value of final goods and services produced within a country over a period.', 'It is a measure of economic activity, not a complete measure of well-being.', 'Real GDP adjusts for inflation; GDP per person helps compare average output.']],
+  ['Unemployment', ['The share of people seeking work who cannot find it under a given definition.', 'It can rise in recessions and fall in expansions.', 'The rate does not capture everyone who wants work, such as discouraged workers.']],
+  ['Recession', ['A broad, sustained decline in economic activity.', 'It commonly involves weaker output, spending, investment, and employment.', 'Governments and central banks may respond with fiscal or monetary policy.']],
+  ['Fiscal policy', ['Government decisions about spending, taxation, and borrowing.', 'It can support demand during downturns or restrain demand during overheating.', 'Its effects depend on timing, design, debt, and economic conditions.']],
+  ['Monetary policy', ['Central-bank actions that influence interest rates, credit conditions, and money in the economy.', 'It is commonly used to pursue stable prices and, in some systems, employment goals.', 'Its effects reach households and firms through financial markets and banks.']],
+  ['Budget deficit', ['Occurs when a government spends more in a period than it receives in revenue.', 'Deficits add to public debt unless offset by later surpluses.', 'A deficit can be useful or risky depending on economic conditions and financing.']],
+  ['Public debt', ['The accumulated amount a government owes from past borrowing.', 'Debt is often assessed relative to the size of the economy and borrowing costs.', 'It can finance investment or emergency spending but creates future repayment obligations.']],
+  ['Productivity', ['Output produced per unit of input, such as per worker or hour worked.', 'Higher productivity can support rising living standards over time.', 'Technology, skills, infrastructure, and institutions all influence it.']],
+  ['Comparative advantage', ['A country or person has it when they can produce something at a lower opportunity cost than another.', 'It explains why trade can benefit both sides even when one side is more productive at everything.', 'Benefits from trade can still be distributed unevenly within countries.']],
+  ['Exchange rate', ['The price of one currency expressed in another currency.', 'It affects import prices, export competitiveness, travel, and foreign debt.', 'Rates move with trade, interest rates, investment flows, and expectations.']],
+  ['Externality', ['A cost or benefit imposed on people who were not part of a transaction.', 'Pollution is a negative externality; vaccination can create positive externalities.', 'Taxes, subsidies, rules, or property rights can sometimes address them.']],
+  ['Market failure', ['A situation where market outcomes do not efficiently or fairly allocate resources on their own.', 'Externalities, public goods, monopoly power, and information gaps are common causes.', 'It can justify intervention, though interventions can also fail.']],
+  ['Income inequality', ['Describes how unevenly income is distributed across people or households.', 'It can be measured using shares of income, ratios, or indices such as the Gini coefficient.', 'Debates concern both fairness and effects on opportunity, growth, and social cohesion.']]
+].map(([name, traits]) => ({ name, traits, knowledgeDeck: true, cardKicker: 'Economic foundation', deckName: 'Economic Foundations' }));
+
+const organisationsDeck = [
+  ['United Nations (UN)', ['Founded in 1945 after World War II; headquartered in New York City.', 'Provides a forum for diplomacy, international law, development, and humanitarian coordination.', 'Its Security Council has special authority over peace and security, including five permanent veto-holding members.']],
+  ['World Health Organization (WHO)', ['Founded in 1948; headquartered in Geneva, Switzerland.', 'Coordinates international public-health work and develops health guidance and standards.', 'It supports disease surveillance, emergency response, and health-system strengthening.']],
+  ['International Monetary Fund (IMF)', ['Founded in 1944; headquartered in Washington, DC.', 'Promotes international monetary cooperation and financial stability.', 'It lends to countries facing balance-of-payments crises, often alongside policy conditions.']],
+  ['World Bank Group', ['Created in 1944; headquartered in Washington, DC.', 'Finances development projects and provides policy research and technical support.', 'Its institutions lend or support investment in lower- and middle-income countries.']],
+  ['World Trade Organization (WTO)', ['Established in 1995; headquartered in Geneva, Switzerland.', 'Provides rules and a negotiating forum for international trade.', 'It administers trade agreements and offers a process for resolving member disputes.']],
+  ['North Atlantic Treaty Organization (NATO)', ['Founded in 1949; headquartered in Brussels, Belgium.', 'A collective-defence alliance linking North American and European members.', 'Its core commitment is that an attack on one member is treated as an attack on all.']],
+  ['European Union (EU)', ['Developed from postwar European communities; its modern form began in 1993.', 'A political and economic union with shared institutions and a single market.', 'Member states pool some sovereignty while retaining national governments.']],
+  ['African Union (AU)', ['Launched in 2002; headquartered in Addis Ababa, Ethiopia.', 'Brings African states together on peace, development, integration, and governance.', 'It succeeded the Organisation of African Unity and supports continental cooperation.']],
+  ['Association of Southeast Asian Nations (ASEAN)', ['Founded in 1967; headquartered in Jakarta, Indonesia.', 'Promotes regional cooperation, stability, and economic integration in Southeast Asia.', 'It operates largely through consultation and consensus among member states.']],
+  ['Organization of American States (OAS)', ['Founded in 1948; headquartered in Washington, DC.', 'Brings together states of the Americas around democracy, human rights, security, and development.', 'It also observes elections and supports regional diplomacy.']],
+  ['Organisation for Economic Co-operation and Development (OECD)', ['Founded in 1961; headquartered in Paris, France.', 'A policy forum best known for comparative data and analysis among mostly high-income economies.', 'It develops standards and recommendations on issues such as tax, education, and governance.']],
+  ['Group of Seven (G7)', ['An informal forum of major advanced economies, plus the European Union.', 'Leaders coordinate on economic issues, security, development, and global crises.', 'It is not a treaty organisation and has no permanent legal authority.']],
+  ['Group of Twenty (G20)', ['A forum bringing together major advanced and emerging economies.', 'Members coordinate on global economic and financial issues.', 'Its wider membership gives it a broader economic reach than the G7.']],
+  ['International Atomic Energy Agency (IAEA)', ['Established in 1957; headquartered in Vienna, Austria.', 'Promotes safe, secure, and peaceful uses of nuclear technology.', 'It applies safeguards to help verify that nuclear materials are not diverted to weapons.']],
+  ['International Court of Justice (ICJ)', ['Created in 1945; based in The Hague, Netherlands.', 'It is the principal judicial organ of the United Nations.', 'It decides legal disputes between states that consent to its jurisdiction and gives advisory opinions.']],
+  ['International Criminal Court (ICC)', ['Established by the Rome Statute in 2002; based in The Hague, Netherlands.', 'Tries individuals for genocide, crimes against humanity, war crimes, and aggression.', 'It acts when national courts are unwilling or unable genuinely to prosecute.']]
+].map(([name, traits]) => ({ name, traits, knowledgeDeck: true, cardKicker: 'International organisation', deckName: 'Major International Organisations' }));
+
+const climateDeck = [
+  ['Weather and climate', ['Weather is short-term atmospheric conditions; climate is the long-term pattern, usually measured over decades.', 'A cold day does not disprove long-term warming, just as a hot day alone does not prove it.', 'Climate affects expected conditions and risks, while weather describes a particular event.']],
+  ['Greenhouse effect', ['Certain gases absorb and re-emit heat, warming the lower atmosphere and surface.', 'The natural greenhouse effect makes Earth habitable.', 'Human activities increase this effect by adding heat-trapping gases.']],
+  ['Greenhouse gases', ['Carbon dioxide, methane, nitrous oxide, and fluorinated gases trap heat in the atmosphere.', 'They differ in sources, potency, and how long they persist.', 'Reducing emissions requires addressing energy, land use, industry, agriculture, and waste.']],
+  ['Carbon cycle', ['Carbon moves among the atmosphere, oceans, land, living things, and rocks.', 'Burning fossil fuels moves long-stored carbon into the atmosphere quickly.', 'Forests, soils, and oceans absorb some emissions but cannot absorb all of them indefinitely.']],
+  ['Global warming', ['The long-term rise in Earths average surface temperature, chiefly driven by human greenhouse-gas emissions.', 'Warming changes rainfall, ice, oceans, ecosystems, and extreme-heat risk.', 'Its effects vary by place and interact with existing vulnerabilities.']],
+  ['Radiative forcing', ['A measure of how a factor changes Earths energy balance.', 'Positive forcing warms the climate; negative forcing cools it.', 'Greenhouse gases create positive forcing, while some aerosols have cooling effects.']],
+  ['Mitigation', ['Actions that reduce greenhouse-gas emissions or increase removal of greenhouse gases.', 'Examples include clean energy, efficiency, electrification, forest protection, and methane reduction.', 'Mitigation limits the scale of future climate change.']],
+  ['Adaptation', ['Adjusting systems and communities to actual or expected climate impacts.', 'Examples include heat plans, flood protection, drought-tolerant crops, and resilient infrastructure.', 'Adaptation reduces harm but cannot prevent every loss.']],
+  ['Climate feedback', ['A process that amplifies or dampens an initial climate change.', 'Melting ice reduces reflectivity, which can cause more warming: a positive feedback.', 'Some feedbacks are well understood while others add uncertainty to projections.']],
+  ['Albedo', ['The share of incoming sunlight a surface reflects back into space.', 'Ice and snow have high albedo; dark ocean and land absorb more energy.', 'Loss of reflective ice can increase regional warming.']],
+  ['Sea-level rise', ['Sea level rises as ocean water warms and expands and as land ice melts.', 'It increases coastal flooding, erosion, and saltwater intrusion risks.', 'Local sea-level change can differ because land also rises or sinks.']],
+  ['Extreme events', ['Climate change shifts the likelihood or intensity of some heatwaves, heavy rainfall, droughts, and fire weather.', 'It does not mean every extreme event has one single cause.', 'Scientists use attribution studies to estimate how climate change affected an event.']],
+  ['Net zero', ['A balance between human-caused greenhouse-gas emissions and removals from the atmosphere.', 'It requires deep emissions cuts; removals cannot substitute for all reductions.', 'The date and pathway matter because cumulative emissions drive warming.']],
+  ['Climate justice', ['Examines how climate harms and responsibilities are unevenly distributed.', 'Places that contributed least to emissions may face severe impacts.', 'It connects climate action with equity, development, rights, and participation.']],
+  ['Tipping point', ['A threshold after which a system can change rapidly or become hard to reverse.', 'Potential examples include ice sheets, coral reefs, and forest systems.', 'Risk increases with warming, though timing and thresholds remain uncertain.']],
+  ['El Niño and La Niña', ['Natural Pacific Ocean-atmosphere patterns that influence weather around the world.', 'They can temporarily raise or lower global average temperature and shift rainfall.', 'They occur alongside, not instead of, the long-term warming trend.']],
+  ['Paris Agreement', ['A 2015 international climate agreement under the UN climate convention.', 'Countries submit and update national climate plans and report progress.', 'It aims to hold warming well below 2C and pursue efforts toward 1.5C.']],
+  ['Climate resilience', ['The capacity of people, systems, and ecosystems to withstand and recover from climate shocks.', 'It combines preparation, adaptation, social support, and robust infrastructure.', 'Resilience is strongest when planning includes local knowledge and vulnerable groups.']]
+].map(([name, traits]) => ({ name, traits, knowledgeDeck: true, cardKicker: 'Climate concept', deckName: 'Climate Literacy' }));
+
+const statisticsDeck = [
+  ['Mean', ['The arithmetic average: add all values and divide by how many there are.', 'It is sensitive to extreme values.', 'Example: for 2, 3, and 100, the mean is 35, which does not describe a typical value well.']],
+  ['Median', ['The middle value after observations are ordered.', 'It is less affected by extreme values than the mean.', 'Example: for 2, 3, and 100, the median is 3.']],
+  ['Mode', ['The most frequent value in a dataset.', 'A dataset can have one mode, several modes, or none.', 'Example: in 1, 2, 2, 3, the mode is 2.']],
+  ['Range', ['The difference between the largest and smallest values.', 'It is a simple measure of spread but depends entirely on two observations.', 'Example: scores from 40 to 90 have a range of 50.']],
+  ['Standard deviation', ['A measure of how spread out values are around the mean.', 'A larger standard deviation means observations vary more.', 'Example: two classes can have the same average score but very different consistency.']],
+  ['Distribution', ['The overall pattern of values in a dataset, including centre, spread, shape, and outliers.', 'Looking at a distribution often reveals more than one summary number.', 'Example: income data are often right-skewed because a few values are very high.']],
+  ['Population and sample', ['A population is the full group of interest; a sample is the part actually studied.', 'Samples are used because measuring everyone is often impractical.', 'Example: polling 1,000 voters is a sample of all eligible voters.']],
+  ['Sampling bias', ['A systematic problem that makes a sample unrepresentative of the population.', 'Larger samples do not fix a biased sampling method.', 'Example: an online poll may miss people without reliable internet access.']],
+  ['Margin of error', ['A range expressing expected sampling uncertainty in an estimate.', 'It is affected by sample size and confidence level.', 'Example: 52 percent plus or minus 3 points suggests a plausible range around 49 to 55 percent.']],
+  ['Confidence interval', ['A range produced by a method designed to capture an unknown population value at a stated frequency.', 'It communicates uncertainty better than a single estimate alone.', 'Example: a 95 percent interval is not a 95 percent chance that one fixed interval contains the true value.']],
+  ['Correlation', ['A measure of how two variables move together.', 'Correlation can be positive, negative, or near zero.', 'Example: ice-cream sales and sunburns correlate because both rise in hot weather.']],
+  ['Causation', ['A relationship where changing one factor produces a change in another.', 'Causal claims need stronger evidence than correlation alone.', 'Example: a randomised trial can help test whether a treatment causes an outcome.']],
+  ['Base rate', ['The underlying frequency of an event before considering extra information.', 'Ignoring it can produce dramatic errors in judgement.', 'Example: a highly accurate test for a very rare condition can still produce many false positives.']],
+  ['Absolute risk', ['The direct probability that an outcome will occur in a group.', 'It shows the real-world size of a risk.', 'Example: risk rising from 1 in 10,000 to 2 in 10,000 doubles relatively but remains small absolutely.']],
+  ['Relative risk', ['A comparison of risk between two groups.', 'It can sound large even when the absolute difference is small.', 'Example: “100 percent higher risk” may mean an increase from 1 case to 2 cases per 10,000.']],
+  ['P-value', ['A measure of how unusual observed data would be if a specified null model were true.', 'It is not the probability that a hypothesis is true or false.', 'Example: a small p-value can signal evidence against a null model but does not measure practical importance.']],
+  ['Regression to the mean', ['Extreme observations tend to be followed by less extreme observations partly by chance.', 'It can make ineffective interventions look successful.', 'Example: a team with an unusually bad game often improves next game even without a new strategy.']],
+  ['Outlier', ['An observation far from the rest of the data.', 'It may be an error, a rare event, or an important signal.', 'Example: one billionaire can strongly raise the mean income of a small group.']],
+  ['Percentage points', ['The arithmetic difference between two percentages.', 'It is different from a percentage change.', 'Example: a rate moving from 10 percent to 12 percent rises by 2 percentage points, or 20 percent relatively.']],
+  ['Misleading graph', ['A chart can distort perception through truncated axes, unequal scales, or omitted context.', 'Always inspect labels, units, time span, and denominator.', 'Example: a y-axis beginning at 95 can make a small change look enormous.']]
+].map(([name, traits]) => ({ name, traits, knowledgeDeck: true, cardKicker: 'Data concept', deckName: 'Statistics and Data Literacy' }));
+
+const movementsDeck = [
+  ['Art movement', 'Renaissance', ['c. 1400-1600 in Europe; renewed engagement with classical learning.', 'Used perspective, naturalistic observation, and human-centred subjects.', 'Associated figures include Leonardo da Vinci, Michelangelo, and Raphael.']],
+  ['Art movement', 'Baroque', ['c. 1600-1750; developed across Europe and its empires.', 'Known for drama, movement, rich contrast, and emotional intensity.', 'Associated figures include Caravaggio, Rembrandt, and Bernini.']],
+  ['Art movement', 'Neoclassicism', ['c. 1750-1850; drew on Greek and Roman models.', 'Favoured clarity, order, civic virtue, and restrained form.', 'Associated figures include Jacques-Louis David and Antonio Canova.']],
+  ['Art movement', 'Romanticism', ['Late 18th to mid-19th century; reacted against strict rationalism and industrial modernity.', 'Emphasised emotion, imagination, nature, and the sublime.', 'Associated figures include J.M.W. Turner, Delacroix, and Goya.']],
+  ['Art movement', 'Impressionism', ['Late 19th-century France; focused on modern life and fleeting visual impressions.', 'Used visible brushstrokes and changing light rather than polished finish.', 'Associated figures include Monet, Renoir, and Degas.']],
+  ['Art movement', 'Cubism', ['Early 20th century, especially Paris.', 'Broke objects into geometric forms and multiple viewpoints.', 'Associated figures include Pablo Picasso and Georges Braque.']],
+  ['Art movement', 'Surrealism', ['Early to mid-20th century; influenced by dreams and the unconscious.', 'Used unexpected imagery and irrational juxtapositions.', 'Associated figures include Salvador Dali, Rene Magritte, and Leonora Carrington.']],
+  ['Literary movement', 'Enlightenment', ['17th and 18th centuries; linked literature with reason, science, and reform.', 'Used satire, essays, and political writing to question authority.', 'Associated figures include Voltaire, Jonathan Swift, and Mary Wollstonecraft.']],
+  ['Literary movement', 'Romanticism', ['Late 18th to mid-19th century; valued feeling, imagination, and nature.', 'Often focused on the individual, the sublime, and rebellion against convention.', 'Associated figures include Wordsworth, Goethe, and Mary Shelley.']],
+  ['Literary movement', 'Realism', ['Mid-19th century onward; portrayed ordinary life and social conditions.', 'Favoured detailed observation over idealisation or melodrama.', 'Associated figures include George Eliot, Flaubert, and Tolstoy.']],
+  ['Literary movement', 'Modernism', ['Late 19th to mid-20th century; responded to rapid social and technological change.', 'Experimented with form, fragmentation, and subjective experience.', 'Associated figures include Virginia Woolf, James Joyce, and T.S. Eliot.']],
+  ['Literary movement', 'Harlem Renaissance', ['1920s-1930s cultural flowering centred in Harlem, New York.', 'Celebrated Black life while confronting racism and inequality.', 'Associated figures include Langston Hughes, Zora Neale Hurston, and Claude McKay.']],
+  ['Literary movement', 'Magical realism', ['20th-century mode strongly associated with Latin American literature.', 'Treats extraordinary events as part of ordinary reality.', 'Associated figures include Gabriel Garcia Marquez, Isabel Allende, and Alejo Carpentier.']],
+  ['Literary movement', 'Postmodernism', ['Mid- to late-20th century onward; questions grand narratives and fixed meanings.', 'Uses irony, metafiction, pastiche, and fragmentation.', 'Associated figures include Toni Morrison, Thomas Pynchon, and Italo Calvino.']],
+  ['Music period', 'Baroque', ['c. 1600-1750; developed complex tonal harmony and formal structures.', 'Known for ornamentation, counterpoint, and the concerto.', 'Associated composers include Bach, Handel, and Vivaldi.']],
+  ['Music period', 'Classical', ['c. 1750-1820; emphasised balance, clarity, and formal proportion.', 'The symphony, string quartet, and sonata became central forms.', 'Associated composers include Haydn, Mozart, and early Beethoven.']],
+  ['Music period', 'Romantic', ['19th century; expanded expressive range, orchestral colour, and virtuosity.', 'Often drew on nationalism, literature, and personal emotion.', 'Associated composers include Chopin, Tchaikovsky, and Wagner.']],
+  ['Music movement', 'Jazz', ['Originated in African American communities in the United States in the early 20th century.', 'Improvisation, swing, blue notes, and rhythmic interplay are central.', 'Major styles include New Orleans jazz, bebop, cool jazz, and fusion.']],
+  ['Music movement', 'Blues', ['Developed in African American communities of the southern United States.', 'Often uses blue notes, call-and-response, and recurring chord patterns.', 'It strongly influenced jazz, rock, rhythm and blues, and popular music.']],
+  ['Music movement', 'Rock', ['Developed in the 1950s from blues, country, rhythm and blues, and other styles.', 'Often centres on electric guitar, drums, bass, and strong backbeat rhythms.', 'It diversified into many subgenres and became a major global popular-music form.']],
+  ['Music movement', 'Hip-hop', ['Originated in 1970s Bronx communities in New York City.', 'Includes rapping, DJing, breakdancing, and graffiti as interconnected cultural forms.', 'Sampling, rhythmic flow, and social commentary are central to many styles.']]
+].map(([category, term, traits]) => ({ name: `${category}: ${term}`, traits, knowledgeDeck: true, cardKicker: 'Cultural movement', deckName: 'Art, Literature and Music Movements' }));
+
 const fallbackReferenceFacts = {
   'Australia': { currency: 'Australian dollar', government: 'Federal parliamentary constitutional monarchy' },
   'Brazil': { currency: 'Brazilian real', government: 'Federal presidential republic' },
@@ -1027,6 +1135,21 @@ function commonLanguage(card) {
   return card.language || commonLanguages[card.name] || 'No single language listed';
 }
 
+const aridClimateCountries = new Set('AFG ARE BHR BWA DZA DJI EGY IRN IRQ JOR KWT LBY MLI MNG MRT NAM NER OMN QAT SAU SOM TCD TKM TUN UZB YEM'.split(' '));
+const mediterraneanClimateCountries = new Set('ALB CYP ESP FRA GRC HRV ISR ITA LBN MAR MLT MNE PRT SVN SYR TUR ZAF'.split(' '));
+
+function generalClimate(card) {
+  if (aridClimateCountries.has(card.id)) return 'Mostly arid or semi-arid';
+  if (mediterraneanClimateCountries.has(card.id)) return 'Mostly Mediterranean, with regional variation';
+
+  const latitude = Math.abs(card.latitude ?? 0);
+  if (latitude >= 60) return 'Mostly cool temperate to subarctic';
+  if (latitude >= 40) return 'Mostly temperate';
+  if (latitude >= 23.5) return 'Mostly subtropical to temperate';
+  if (latitude > 0) return 'Mostly tropical';
+  return 'Varied; broad climate depends on region';
+}
+
 function capitalFact(card) {
   const detail = capitalDetails[card.id] || capitalDetails[card.name];
   return detail
@@ -1140,7 +1263,7 @@ function renderCountryScopeSelection() {
 }
 
 function isCountryCard(card) {
-  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState && !card.ism;
+  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState && !card.ism && !card.knowledgeDeck;
 }
 
 function removeCard(list, card) {
@@ -1185,6 +1308,12 @@ function renderFront(card) {
 }
 
 function renderBack(card) {
+  if (card.knowledgeDeck) {
+    $('flashcard').classList.add('fact-heavy');
+    $('fact-list').innerHTML = `<div class="fact-knowledge"><span>Key ideas</span><strong>${card.traits.join('<br>')}</strong></div>`;
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
+    return;
+  }
   if (card.ism) {
     $('flashcard').classList.add('fact-heavy');
     $('fact-list').innerHTML = `<div class="fact-ism"><span>Defining traits</span><strong>${card.traits.join('<br>')}</strong></div>`;
@@ -1287,6 +1416,7 @@ function renderBack(card) {
     if (fact === 'population') return `<div class="fact-${fact}"><span>Population</span><strong>${number(card.population)}<b class="population-band population-band-${band.code.toLowerCase()}" aria-label="${band.name} population band: ${band.range}">${band.code}</b></strong></div>`;
     if (fact === 'language') return `<div class="fact-${fact}"><span>Common language</span><strong>${commonLanguage(card)}</strong></div>`;
     if (fact === 'region') return `<div class="fact-${fact}"><span>Region</span><strong>${card.region || 'Not available'}</strong></div>`;
+    if (fact === 'climate') return `<div class="fact-${fact}"><span>General climate</span><strong>${generalClimate(card)}</strong></div>`;
     if (fact === 'area') return `<div class="fact-${fact}"><span>Land area</span><strong>${card.area ? `${number(card.area)} km²` : 'Not available'}</strong></div>`;
     if (fact === 'density') return `<div class="fact-${fact}"><span>Population density</span><strong>${card.density ? `${decimal(card.density)} people / km²` : 'Not available'}</strong></div>`;
     if (fact === 'largestCity') return `<div class="fact-${fact}"><span>Largest urban area</span><strong>${sentenceCase(largestUrbanArea(card))}</strong></div>`;
@@ -1421,16 +1551,17 @@ async function loadDeck() {
     const freshDeck = countriesData[1].filter(country => country.region?.id !== 'NA' && country.capitalCity && populations.has(country.id)).map(country => ({ id: country.id, name: country.name, capital: country.capitalCity, population: populations.get(country.id).value, year: populations.get(country.id).year, region: country.region.value }));
     if (freshDeck.length > 100) deck = freshDeck;
     try {
-      const geographyResponse = await fetchWithTimeout('https://restcountries.com/v3.1/all?fields=cca3,subregion,region');
+      const geographyResponse = await fetchWithTimeout('https://restcountries.com/v3.1/all?fields=cca3,subregion,region,latlng');
       if (!geographyResponse.ok) throw new Error('Geographic region request failed');
       const geographyData = await geographyResponse.json();
       const geographyByCode = new Map(geographyData.filter(country => country.cca3).map(country => [country.cca3, {
         region: country.subregion || country.region,
-        continent: continentForGeography(country)
+        continent: continentForGeography(country),
+        latitude: country.latlng?.[0]
       }]));
       deck = deck.map(card => {
         const geography = geographyByCode.get(card.id);
-        return { ...card, region: geography?.region || card.region, continent: geography?.continent || card.continent || continentForIso3(card.id) };
+        return { ...card, region: geography?.region || card.region, continent: geography?.continent || card.continent || continentForIso3(card.id), latitude: geography?.latitude ?? card.latitude };
       });
     } catch (_) { /* The broad World Bank region remains as a fallback. */ }
     const [areaResult, densityResult] = await Promise.allSettled([
@@ -1513,6 +1644,26 @@ $('us-states-deck').addEventListener('click', () => show('us-states-setup'));
 $('isms-deck').addEventListener('click', () => {
   selectedFacts = [];
   startSession(ismsDeck);
+});
+$('economics-deck').addEventListener('click', () => {
+  selectedFacts = [];
+  startSession(economicsDeck);
+});
+$('organisations-deck').addEventListener('click', () => {
+  selectedFacts = [];
+  startSession(organisationsDeck);
+});
+$('climate-deck').addEventListener('click', () => {
+  selectedFacts = [];
+  startSession(climateDeck);
+});
+$('statistics-deck').addEventListener('click', () => {
+  selectedFacts = [];
+  startSession(statisticsDeck);
+});
+$('movements-deck').addEventListener('click', () => {
+  selectedFacts = [];
+  startSession(movementsDeck);
 });
 document.querySelectorAll('[data-go]').forEach(element => element.addEventListener('click', () => show(element.dataset.go)));
 $('setup-form').addEventListener('submit', event => {
