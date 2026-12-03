@@ -39,6 +39,7 @@ button { color: inherit; }
 }
 
 .brand { color: var(--text); font-size: 1.25rem; font-weight: 700; letter-spacing: .02em; text-decoration: none; }
+.brand:hover { color: var(--accent); }
 .source-note { color: var(--muted); font-size: .875rem; }
 .screen { padding: 72px 0; }
 .hidden { display: none !important; }
@@ -174,7 +175,7 @@ h1, h2 {
 .fact-list .fact-knowledge strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.45; text-align: left; }
 .fact-list .fact-flag-image, .fact-list .fact-flag-text { display: block; }
 .fact-list .fact-flag-image { text-align: center; }
-.fact-list .fact-flag-image img { display: block; width: min(300px, 100%); max-height: 150px; margin: 0 auto; border: 1px solid var(--muted); object-fit: contain; }
+.fact-list .fact-flag-image img { display: block; width: min(300px, 100%); max-height: 150px; margin: 0 auto; border: 1px solid var(--muted); cursor: zoom-in; object-fit: contain; }
 .fact-list .fact-flag-text strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.45; text-align: left; }
 .population-band { display: inline-grid; position: relative; top: -.08em; min-width: 2.35em; margin-left: .4rem; padding: .15em .36em; place-items: center; border-radius: 4px; color: #081017; font-size: .72em; font-weight: 700; letter-spacing: .04em; line-height: 1; }
 .fact-list .fact-government { display: block; }
@@ -214,6 +215,11 @@ h1, h2 {
 .result-actions { display: grid; max-width: 320px; gap: 12px; margin: 0 auto; }
 .result-actions .text-button { margin: 8px auto; }
 .result-actions #revise-button:disabled { opacity: .5; cursor: not-allowed; }
+
+.flag-preview { width: min(1000px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 20px; border: 2px solid var(--accent); border-radius: var(--radius); background: var(--panel); color: var(--text); }
+.flag-preview::backdrop { background: rgb(0 0 0 / .82); }
+.flag-preview-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.flag-preview img { display: block; width: 100%; max-height: calc(100dvh - 150px); margin: 0 auto; object-fit: contain; }
 
 :focus-visible { outline: 4px solid var(--focus); outline-offset: 4px; }
 

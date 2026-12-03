@@ -1672,6 +1672,15 @@ function show(name) {
   window.scrollTo({ top: 0, behavior: 'auto' });
 }
 
+function openFlagPreview(image) {
+  const dialog = $('flag-preview');
+  $('flag-preview-title').textContent = image.alt.replace(/\. Select to enlarge\.$/, '');
+  $('flag-preview-image').src = image.dataset.largeUrl || image.src;
+  $('flag-preview-image').alt = image.alt.replace(/\. Select to enlarge\.$/, '');
+  if (!dialog.open) dialog.showModal();
+  $('close-flag-preview').focus();
+}
+
 function fetchWithTimeout(url, timeout = 8000) {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), timeout);
@@ -1844,13 +1853,20 @@ function renderBack(card) {
     $('flashcard').classList.add('fact-heavy');
     $('fact-list').innerHTML = selectedFacts.map(fact => {
       if (fact === 'image') return flagUrl
-        ? `<div class="fact-flag-image"><img src="${flagUrl}" alt="Flag of ${escapeHtml(displayCountryName(card.name))}" /></div>`
+        ? `<div class="fact-flag-image"><img class="flag-image" src="${flagUrl}" data-large-url="https://flagcdn.com/w1280/${card.iso2.toLowerCase()}.png" alt="Flag of ${escapeHtml(displayCountryName(card.name))}. Select to enlarge." tabindex="0" role="button" aria-label="Open a large image of the flag of ${escapeHtml(displayCountryName(card.name))}" /></div>`
         : '<div class="fact-flag-text"><span>Image</span><strong>Flag image not available offline.</strong></div>';
       const label = fact === 'description' ? 'Text description' : 'Symbology';
       const value = sourceText[fact] || 'A sourced flag detail is not available for this card.';
       return `<div class="fact-flag-text"><span>${label}</span><strong>${escapeHtml(value)}</strong></div>`;
     }).join('');
-    window.requestAnimationFrame(sizeFlashcardToAnswer);
+    window.requestAnimationFrame(() => {
+      sizeFlashcardToAnswer();
+      document.querySelectorAll('.flag-image').forEach(image => {
+        const resize = () => sizeFlashcardToAnswer();
+        if (image.complete) resize();
+        else image.addEventListener('load', resize, { once: true });
+      });
+    });
     return;
   }
   if (card.knowledgeDeck) {
@@ -1984,6 +2000,7 @@ function sizeFlashcardToAnswer() {
   const requiredHeight = Math.max(minimumHeight, facts.scrollHeight + verticalSpace);
 
   flashcard.style.height = `${requiredHeight}px`;
+  stage.style.height = `${requiredHeight}px`;
   stage.style.minHeight = `${requiredHeight}px`;
 }
 
@@ -2153,6 +2170,10 @@ $('countries-deck').addEventListener('click', () => {
   renderCountryScopeSelection();
   show('country-selection');
 });
+document.querySelector('.brand').addEventListener('click', event => {
+  event.preventDefault();
+  show('library');
+});
 $('flags-deck').addEventListener('click', async () => {
   show('flags-setup');
   $('flags-begin').disabled = true;
@@ -2268,6 +2289,24 @@ $('flashcard').addEventListener('click', () => {
   isFlipped = !isFlipped;
   $('flashcard').classList.toggle('flipped', isFlipped);
   $('answer-controls').classList.toggle('hidden', !isFlipped);
+});
+$('fact-list').addEventListener('click', event => {
+  const image = event.target.closest('.flag-image');
+  if (!image) return;
+  event.preventDefault();
+  event.stopPropagation();
+  openFlagPreview(image);
+});
+$('fact-list').addEventListener('keydown', event => {
+  const image = event.target.closest('.flag-image');
+  if (!image || (event.key !== 'Enter' && event.key !== ' ')) return;
+  event.preventDefault();
+  event.stopPropagation();
+  openFlagPreview(image);
+});
+$('close-flag-preview').addEventListener('click', () => $('flag-preview').close());
+$('flag-preview').addEventListener('click', event => {
+  if (event.target === $('flag-preview')) $('flag-preview').close();
 });
 $('correct').addEventListener('click', () => finishCurrentCard('known'));
 $('needs-work').addEventListener('click', () => finishCurrentCard('needs'));

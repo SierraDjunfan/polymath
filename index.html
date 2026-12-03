@@ -226,6 +226,10 @@
         <div class="result-actions"><button id="revise-button" class="primary-button" type="button">Revise needs-work cards</button><button id="new-session-button" class="secondary-button" type="button">Start a new session</button><button class="text-button" data-go="library" type="button">Return to decks</button></div>
       </section>
     </main>
-    <script src="app.js?v=20261203-flags"></script>
+    <dialog id="flag-preview" class="flag-preview" aria-labelledby="flag-preview-title">
+      <div class="flag-preview-bar"><strong id="flag-preview-title">Flag preview</strong><button id="close-flag-preview" class="secondary-button" type="button">Close</button></div>
+      <img id="flag-preview-image" alt="" />
+    </dialog>
+    <script src="app.js?v=20261203-flag-preview"></script>
   </body>
 </html>
