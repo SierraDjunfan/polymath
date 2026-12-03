@@ -1677,9 +1677,10 @@ function show(name) {
 
 function openFlagPreview(image) {
   const dialog = $('flag-preview');
-  $('flag-preview-title').textContent = image.alt.replace(/\. Select to enlarge\.$/, '');
+  const label = image.alt.replace(/\. Select to enlarge\.$/, '') || 'Flag preview';
+  $('flag-preview-title').textContent = label;
   $('flag-preview-image').src = image.dataset.largeUrl || image.src;
-  $('flag-preview-image').alt = image.alt.replace(/\. Select to enlarge\.$/, '');
+  $('flag-preview-image').alt = label === 'Flag preview' ? '' : label;
   if (!dialog.open) dialog.showModal();
   $('close-flag-preview').focus();
 }
@@ -1846,18 +1847,19 @@ function updateStudyStatus() {
 function renderFront(card) {
   $('card-kicker').textContent = card.cardKicker || (card.characteristics ? 'Government system' : 'Country');
   $('country-name').textContent = card.logic ? `${titleCase(card.conceptType)} - ${card.name}` : (card.element || card.characteristics || card.meaning ? card.name : displayCountryName(card.name));
+  $('country-name').classList.remove('hidden');
   const pronunciation = isCountryCard(card) ? countryPronunciation(card) : '';
   $('country-pronunciation').textContent = pronunciation;
   $('country-pronunciation').classList.toggle('hidden', !pronunciation);
   const frontFlagContent = $('front-flag-content');
   const flagFirst = card.flag && flagPromptMode === 'flag-first';
-  $('country-name').classList.toggle('hidden', flagFirst);
   if (flagFirst) {
     const details = flagDetailsByName[card.name];
     const description = details?.description || 'Flag details are loading from the World Factbook.';
     const flagUrl = card.iso2 ? `https://flagcdn.com/w640/${card.iso2.toLowerCase()}.png` : '';
     $('card-kicker').textContent = 'Name this country';
-    frontFlagContent.innerHTML = `${flagUrl ? `<img class="front-flag-image" src="${flagUrl}" alt="" />` : ''}<span>Text description</span><strong>${escapeHtml(description)}</strong>`;
+    $('country-name').classList.add('hidden');
+    frontFlagContent.innerHTML = `${flagUrl ? `<img class="flag-image front-flag-image" src="${flagUrl}" data-large-url="https://flagcdn.com/w1280/${card.iso2.toLowerCase()}.png" alt="" tabindex="0" role="button" aria-label="Open a large version of this flag" />` : ''}<span>Text description</span><strong>${escapeHtml(description)}</strong>`;
     frontFlagContent.classList.remove('hidden');
     window.requestAnimationFrame(() => {
       const image = frontFlagContent.querySelector('img');
@@ -2336,20 +2338,21 @@ $('flashcard').addEventListener('click', () => {
   $('flashcard').classList.toggle('flipped', isFlipped);
   $('answer-controls').classList.toggle('hidden', !isFlipped);
 });
-$('fact-list').addEventListener('click', event => {
+function previewFlagFromEvent(event) {
   const image = event.target.closest('.flag-image');
-  if (!image) return;
+  if (!image) return false;
   event.preventDefault();
   event.stopPropagation();
   openFlagPreview(image);
-});
-$('fact-list').addEventListener('keydown', event => {
+  return true;
+}
+
+['fact-list', 'front-flag-content'].forEach(id => $(id).addEventListener('click', event => previewFlagFromEvent(event)));
+['fact-list', 'front-flag-content'].forEach(id => $(id).addEventListener('keydown', event => {
   const image = event.target.closest('.flag-image');
   if (!image || (event.key !== 'Enter' && event.key !== ' ')) return;
-  event.preventDefault();
-  event.stopPropagation();
-  openFlagPreview(image);
-});
+  previewFlagFromEvent(event);
+}));
 $('close-flag-preview').addEventListener('click', () => $('flag-preview').close());
 $('flag-preview').addEventListener('click', event => {
   if (event.target === $('flag-preview')) $('flag-preview').close();
