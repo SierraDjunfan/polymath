@@ -776,6 +776,84 @@ const mathsConceptsDeck = [
   ['Matrices', ['Matrices are rectangular arrays of numbers representing transformations, systems, or data.', 'Matrix multiplication composes linear transformations and solves systems of equations.', 'They are central to graphics, physics, statistics, and machine learning.']]
 ].map(([name, traits]) => ({ name, traits, knowledgeDeck: true, cardKicker: 'Maths concept', deckName: 'Maths Concepts' }));
 
+const vocabularyWords = [
+  ['abate', 'To become less intense, widespread, or severe.', 'diminish, subside, ease', 'intensify, worsen, increase', 'After midnight, the storm began to abate.'],
+  ['alleviate', 'To make pain, difficulty, or a problem less severe.', 'ease, relieve, lessen', 'aggravate, worsen, intensify', 'The new medication helped alleviate her symptoms.'],
+  ['ambivalent', 'Having mixed or opposing feelings about something.', 'uncertain, conflicted, torn', 'certain, decisive, unreserved', 'He felt ambivalent about moving away from his friends.'],
+  ['anachronism', 'A person, object, or idea that is out of its proper historical time.', 'historical mismatch, throwback', 'timely detail, contemporary feature', 'A wristwatch in a medieval film would be an anachronism.'],
+  ['ardent', 'Showing strong enthusiasm, passion, or devotion.', 'passionate, fervent, eager', 'apathetic, indifferent, lukewarm', 'She is an ardent supporter of public libraries.'],
+  ['arbitrary', 'Based on personal choice rather than a clear reason, rule, or system.', 'random, capricious, unreasoned', 'reasoned, systematic, justified', 'The deadline felt arbitrary because nobody explained it.'],
+  ['austere', 'Plain and simple in style; sometimes strict or severe.', 'spartan, severe, unadorned', 'luxurious, ornate, indulgent', 'The room was austere, with bare walls and simple furniture.'],
+  ['benevolent', 'Kind and well meaning; intended to help others.', 'kind, charitable, compassionate', 'cruel, malicious, hostile', 'The benevolent donor funded scholarships for local students.'],
+  ['candid', 'Truthful and direct, especially about a difficult subject.', 'frank, open, forthright', 'evasive, guarded, dishonest', 'They had a candid conversation about the project risks.'],
+  ['capricious', 'Changing suddenly and unpredictably in mood or behaviour.', 'fickle, impulsive, erratic', 'steady, predictable, consistent', 'The capricious weather changed from sunshine to hail within an hour.'],
+  ['clandestine', 'Kept secret, often because it is not permitted or is sensitive.', 'secret, covert, concealed', 'open, public, overt', 'The journalists met in a clandestine location.'],
+  ['coherent', 'Logical, clear, and forming a connected whole.', 'clear, logical, consistent', 'confused, disjointed, incoherent', 'Her proposal was coherent and easy to follow.'],
+  ['complacent', 'Too satisfied with a situation to notice possible problems or need for improvement.', 'self-satisfied, smug, uncritical', 'vigilant, alert, self-critical', 'The company became complacent and lost ground to competitors.'],
+  ['concise', 'Giving much information clearly in few words.', 'brief, succinct, compact', 'wordy, rambling, verbose', 'Write a concise summary of the article.'],
+  ['conundrum', 'A confusing and difficult problem or question.', 'puzzle, dilemma, predicament', 'solution, certainty, clarity', 'Choosing between two excellent job offers was a conundrum.'],
+  ['copious', 'Existing or produced in large amounts.', 'abundant, plentiful, profuse', 'scant, sparse, limited', 'The researcher kept copious notes during the interviews.'],
+  ['credulous', 'Too ready to believe things, especially without enough evidence.', 'gullible, trusting, naive', 'sceptical, discerning, doubtful', 'A credulous reader may share a false headline without checking it.'],
+  ['cursory', 'Done quickly and without careful attention to detail.', 'hasty, superficial, perfunctory', 'thorough, careful, meticulous', 'A cursory inspection missed the crack in the bridge.'],
+  ['dearth', 'A lack or shortage of something.', 'scarcity, shortage, absence', 'abundance, surplus, plenty', 'There is a dearth of reliable data on the issue.'],
+  ['deference', 'Respectful submission to another persons judgement or authority.', 'respect, regard, consideration', 'defiance, disrespect, insolence', 'Out of deference to the chair, the group waited to speak.'],
+  ['diligent', 'Showing steady, careful effort in work or study.', 'hardworking, conscientious, assiduous', 'lazy, careless, negligent', 'Her diligent preparation made the presentation look effortless.'],
+  ['discern', 'To recognise or understand something that is not obvious.', 'detect, distinguish, perceive', 'overlook, miss, confuse', 'It can be hard to discern a pattern in noisy data.'],
+  ['dissonance', 'A lack of harmony or agreement; a clash between ideas, sounds, or beliefs.', 'discord, conflict, inconsistency', 'harmony, agreement, consonance', 'There was dissonance between the companys promises and its actions.'],
+  ['eclectic', 'Drawing ideas, styles, or tastes from many different sources.', 'diverse, varied, wide-ranging', 'narrow, uniform, limited', 'Her music taste is eclectic, ranging from jazz to electronic music.'],
+  ['eloquent', 'Fluent, persuasive, and effective in speaking or writing.', 'articulate, expressive, persuasive', 'inarticulate, clumsy, tongue-tied', 'His eloquent speech made a strong case for reform.'],
+  ['enigmatic', 'Difficult to understand or interpret; mysterious.', 'mysterious, puzzling, cryptic', 'clear, obvious, transparent', 'The painting has an enigmatic smile.'],
+  ['ephemeral', 'Lasting for a very short time.', 'fleeting, transient, short-lived', 'lasting, enduring, permanent', 'Internet trends can be remarkably ephemeral.'],
+  ['equivocal', 'Open to more than one interpretation; deliberately unclear.', 'ambiguous, vague, noncommittal', 'clear, definite, unambiguous', 'The minister gave an equivocal answer to the question.'],
+  ['fastidious', 'Very attentive to accuracy, detail, and cleanliness.', 'meticulous, exacting, careful', 'careless, sloppy, lax', 'The editor was fastidious about punctuation.'],
+  ['feasible', 'Possible and practical to do successfully.', 'workable, achievable, practicable', 'impractical, impossible, unworkable', 'The engineers decided the plan was feasible within the budget.'],
+  ['fervent', 'Having or showing intense feeling or enthusiasm.', 'passionate, ardent, zealous', 'apathetic, indifferent, tepid', 'He gave a fervent defence of free expression.'],
+  ['frugal', 'Careful not to waste money or resources.', 'thrifty, economical, sparing', 'wasteful, extravagant, lavish', 'They were frugal and repaired things instead of replacing them.'],
+  ['gregarious', 'Fond of company; sociable.', 'outgoing, sociable, convivial', 'reserved, solitary, withdrawn', 'Her gregarious nature made her a natural host.'],
+  ['hinder', 'To create difficulties for someone or something; to slow progress.', 'impede, obstruct, hamper', 'help, assist, facilitate', 'Poor visibility can hinder a rescue operation.'],
+  ['immutable', 'Unable to be changed.', 'fixed, unchanging, permanent', 'changeable, flexible, mutable', 'The law was not immutable; parliament could amend it.'],
+  ['impartial', 'Treating all people or sides fairly and without favouritism.', 'fair, neutral, unbiased', 'biased, partial, prejudiced', 'An impartial referee is essential to a fair match.'],
+  ['implicit', 'Suggested or understood without being directly stated.', 'implied, unstated, indirect', 'explicit, stated, direct', 'There was an implicit promise that the information would remain private.'],
+  ['incipient', 'Beginning to happen or develop.', 'emerging, early, budding', 'mature, established, developed', 'The report identified an incipient shortage of housing.'],
+  ['inevitable', 'Certain to happen and unable to be avoided.', 'unavoidable, inescapable, certain', 'avoidable, uncertain, preventable', 'Some change is inevitable as technology develops.'],
+  ['ingenious', 'Clever, original, and inventive.', 'inventive, resourceful, clever', 'unimaginative, clumsy, ordinary', 'The device uses an ingenious way to filter water.'],
+  ['judicious', 'Showing good judgement and careful thought.', 'wise, sensible, prudent', 'reckless, foolish, unwise', 'A judicious pause prevented the argument from escalating.'],
+  ['lucid', 'Clear and easy to understand.', 'clear, intelligible, coherent', 'confusing, obscure, muddled', 'Her lucid explanation made the theory accessible.'],
+  ['meticulous', 'Very careful and precise about details.', 'thorough, exact, fastidious', 'careless, rough, imprecise', 'He kept meticulous records of every expense.'],
+  ['mitigate', 'To make something harmful, serious, or painful less severe.', 'lessen, reduce, alleviate', 'intensify, worsen, aggravate', 'Planting trees can help mitigate urban heat.'],
+  ['novice', 'A person new to a field or activity.', 'beginner, learner, newcomer', 'expert, veteran, specialist', 'The course is designed for novices as well as experienced users.'],
+  ['obsolete', 'No longer used because something newer or better has replaced it.', 'outdated, superseded, antiquated', 'current, modern, up-to-date', 'Many phones no longer include technology that is now obsolete.'],
+  ['obstinate', 'Stubbornly refusing to change an opinion or action.', 'stubborn, inflexible, headstrong', 'flexible, cooperative, yielding', 'The obstinate stain would not come out.'],
+  ['paradox', 'A statement or situation that seems self-contradictory but may reveal a truth.', 'contradiction, puzzle, irony', 'certainty, straightforwardness, consistency', 'The more choices we have, the harder choosing can become: a paradox of choice.'],
+  ['pragmatic', 'Focused on practical results rather than theory or ideals alone.', 'practical, realistic, sensible', 'idealistic, impractical, theoretical', 'They took a pragmatic approach and fixed the most urgent problem first.'],
+  ['precarious', 'Not securely held or in a safe, stable position.', 'unstable, risky, uncertain', 'secure, stable, safe', 'The climber was in a precarious position on the ledge.'],
+  ['prolific', 'Producing many works, results, or offspring.', 'productive, fruitful, abundant', 'unproductive, barren, sparse', 'She was a prolific writer, publishing several books each year.'],
+  ['prudent', 'Acting with care and thought for the future.', 'wise, cautious, judicious', 'reckless, rash, imprudent', 'Saving part of each pay cheque is a prudent habit.'],
+  ['resilient', 'Able to recover quickly from difficulty or change.', 'adaptable, tough, robust', 'fragile, vulnerable, brittle', 'The community proved resilient after the flood.'],
+  ['reticent', 'Not revealing thoughts or feelings readily; reserved.', 'reserved, quiet, restrained', 'talkative, outspoken, forthcoming', 'She was reticent about her plans until they were final.'],
+  ['scrupulous', 'Very careful to do what is right and to attend to detail.', 'ethical, meticulous, conscientious', 'careless, dishonest, negligent', 'The auditor was scrupulous in checking every figure.'],
+  ['sporadic', 'Occurring at irregular intervals; not frequent or continuous.', 'occasional, intermittent, scattered', 'constant, regular, continuous', 'Sporadic rain interrupted the game.'],
+  ['substantive', 'Important, meaningful, and based on real content rather than appearance.', 'substantial, significant, meaningful', 'trivial, superficial, insignificant', 'The meeting produced a substantive discussion of the policy.'],
+  ['tenuous', 'Very weak, slight, or uncertain.', 'fragile, weak, flimsy', 'strong, solid, secure', 'The link between the two events was tenuous.'],
+  ['ubiquitous', 'Present, appearing, or found everywhere.', 'widespread, universal, pervasive', 'rare, scarce, limited', 'Smartphones have become ubiquitous in daily life.'],
+  ['vacillate', 'To keep changing between different opinions or actions.', 'waver, hesitate, dither', 'decide, commit, resolve', 'Do not vacillate so long that the opportunity disappears.'],
+  ['vehement', 'Showing strong feeling; forceful or passionate.', 'intense, forceful, fervent', 'mild, gentle, restrained', 'She gave a vehement denial of the accusation.'],
+  ['wary', 'Feeling or showing caution about possible dangers or problems.', 'cautious, watchful, alert', 'trusting, careless, unwary', 'Be wary of claims that sound too good to be true.']
+];
+
+function vocabularyDeckForPrompts(promptTypes = ['definition', 'antonym', 'synonym', 'usage']) {
+  return vocabularyWords.flatMap(([word, definition, synonyms, antonyms, usage]) => promptTypes.map(promptType => {
+    const prompts = {
+      definition: [`Define “${word}”.`, 'Definition', definition],
+      antonym: [`Think of an antonym for “${word}”.`, 'Possible antonyms', antonyms],
+      synonym: [`Think of a synonym for “${word}”.`, 'Possible synonyms', synonyms],
+      usage: [`Complete the sentence: “${usage.replace(word, '_____')}”`, 'Word', word]
+    };
+    const [question, answerLabel, answer] = prompts[promptType];
+    return { name: question, question, answerLabel, answer, word, definition, synonyms, antonyms, usage, promptType, vocabulary: true, cardKicker: promptType === 'usage' ? 'Use in context' : `${promptType[0].toUpperCase()}${promptType.slice(1)} practice`, deckName: 'Vocabulary' };
+  }));
+}
+
 const arithmeticAdditionPairs = [[47,38],[68,57],[125,79],[246,158],[375,286],[489,127],[725,168],[840,275],[193,408],[356,469],[612,288],[745,156],[999,101],[1_250,375],[2_480,620],[3_675,425],[5_090,910],[7_250,1_750],[8_888,1_112],[9_675,2_325]];
 const arithmeticSubtractionPairs = [[93,47],[164,78],[250,136],[403,178],[600,275],[724,389],[850,476],[1_000,348],[1_250,675],[1_408,729],[2_000,856],[2_475,986],[3_600,1_475],[4_321,1_999],[5_000,2_375],[6_480,2_960],[7_777,3_333],[8_400,4_275],[9_999,5_432],[12_500,6_875]];
 const arithmeticMultiplicationPairs = [[12,15],[14,16],[18,25],[24,35],[27,12],[32,18],[45,14],[48,25],[56,15],[64,12],[75,16],[84,15],[96,25],[125,8],[144,12],[225,4],[35,28],[42,24],[55,36],[72,18]];
@@ -830,7 +908,7 @@ const capitalDetails = {
 };
 
 const $ = id => document.getElementById(id);
-const screens = ['library', 'country-selection', 'flags-selection', 'setup', 'flags-setup', 'elements-setup', 'dinosaurs-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'study', 'results'];
+const screens = ['library', 'country-selection', 'flags-selection', 'setup', 'flags-setup', 'elements-setup', 'dinosaurs-setup', 'vocabulary-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'study', 'results'];
 const shuffle = items => [...items].sort(() => Math.random() - .5);
 const number = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(value);
 const decimal = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 }).format(value);
@@ -2057,7 +2135,7 @@ function renderElementPeriodSelection() {
 }
 
 function isCountryCard(card) {
-  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState && !card.ism && !card.knowledgeDeck && !card.advancement && !card.dinosaur && !card.dinosaurTerm && !card.worldCapital && !card.flag;
+  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState && !card.ism && !card.knowledgeDeck && !card.advancement && !card.dinosaur && !card.dinosaurTerm && !card.worldCapital && !card.flag && !card.vocabulary;
 }
 
 const flagFactNameAliases = {
@@ -2231,7 +2309,7 @@ function dinosaurFactsMarkup(card, facts = selectedFacts, className = 'fact-dino
 
 function renderFront(card) {
   $('card-kicker').textContent = card.cardKicker || (card.characteristics ? 'Government system' : 'Country');
-  $('country-name').textContent = card.logic ? `${titleCase(card.conceptType)} - ${card.name}` : (card.element || card.characteristics || card.meaning ? card.name : displayCountryName(card.name));
+  $('country-name').textContent = card.vocabulary ? card.question : (card.logic ? `${titleCase(card.conceptType)} - ${card.name}` : (card.element || card.characteristics || card.meaning ? card.name : displayCountryName(card.name)));
   $('country-name').classList.remove('hidden');
   const pronunciation = card.worldCapital
     ? (capitalCityPronunciations[card.name] || '')
@@ -2303,6 +2381,13 @@ function renderBack(card) {
   if (card.worldCapital) {
     $('flashcard').classList.remove('fact-heavy');
     $('fact-list').innerHTML = `<div class="fact-world-capital"><span>Country</span><strong>${countryNameWithPronunciation({ name: card.countryName })}</strong></div>`;
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
+    return;
+  }
+  if (card.vocabulary) {
+    $('flashcard').classList.add('fact-heavy');
+    const definition = card.promptType === 'definition' ? '' : `<div class="fact-vocabulary"><span>Definition</span><strong>${escapeHtml(card.definition)}</strong></div>`;
+    $('fact-list').innerHTML = `<div class="fact-vocabulary"><span>${escapeHtml(card.answerLabel)}</span><strong>${escapeHtml(card.answer)}</strong></div>${definition}<div class="fact-vocabulary"><span>In context</span><strong>${escapeHtml(card.usage)}</strong></div>`;
     window.requestAnimationFrame(sizeFlashcardToAnswer);
     return;
   }
@@ -2521,7 +2606,7 @@ function startSession(cards = deck, revision = false, keepPiles = false) {
   }
   $('revision-badge').classList.toggle('hidden', !revision);
   $('study-mode').textContent = revision ? 'Revision round' : (cards[0]?.deckName || 'Countries');
-  document.querySelector('.exit-button').dataset.go = cards[0]?.element ? 'elements-setup' : (cards[0]?.dinosaur ? 'dinosaurs-setup' : (cards[0]?.flag ? 'flags-selection' : (isCountryCard(cards[0]) ? 'setup' : 'library')));
+  document.querySelector('.exit-button').dataset.go = cards[0]?.element ? 'elements-setup' : (cards[0]?.dinosaur ? 'dinosaurs-setup' : (cards[0]?.vocabulary ? 'vocabulary-setup' : (cards[0]?.flag ? 'flags-selection' : (isCountryCard(cards[0]) ? 'setup' : 'library'))));
   renderPiles();
   show('study');
   drawNextCard();
@@ -2707,6 +2792,7 @@ $('linguistics-deck').addEventListener('click', () => {
   selectedFacts = [];
   startSession(linguisticsDeck);
 });
+$('vocabulary-deck').addEventListener('click', () => show('vocabulary-setup'));
 $('elements-deck').addEventListener('click', () => {
   renderElementPeriodSelection();
   show('elements-setup');
@@ -2826,6 +2912,15 @@ $('dinosaurs-setup-form').addEventListener('submit', event => {
   selectedFacts = ['image', 'diet', 'bodyType', 'period', 'size', 'location', 'feature'].filter(fact => formData.has(fact));
   $('dinosaurs-selection-warning').classList.toggle('hidden', selectedFacts.length > 0);
   if (selectedFacts.length) startSession(dinosaurDeck);
+});
+$('vocabulary-setup-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const promptTypes = [...new FormData(event.currentTarget).keys()];
+  $('vocabulary-selection-warning').classList.toggle('hidden', promptTypes.length > 0);
+  if (promptTypes.length) {
+    selectedFacts = [];
+    startSession(vocabularyDeckForPrompts(promptTypes));
+  }
 });
 $('logic-setup-form').addEventListener('submit', event => {
   event.preventDefault();
