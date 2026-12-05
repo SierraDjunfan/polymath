@@ -36,6 +36,7 @@ fallbackDeck.forEach(card => { card.area = fallbackLandAreas[card.name]; card.de
 
 let deck = fallbackDeck;
 let flagsDeck = [];
+let worldCapitalsDeck = [];
 let flagDetailsByName = {};
 let flagDetailsPromise = null;
 let flagPromptMode = 'country-first';
@@ -630,6 +631,92 @@ const dinosaurDeck = [
   ['Plateosaurus', 'Herbivore', 'Early sauropodomorph; bipedal or quadrupedal', 'Late Triassic, about 214-204 million years ago', 'About 7-10 m long', 'Europe', 'One of the earliest well-known large herbivorous dinosaurs.'],
   ['Utahraptor', 'Carnivore', 'Dromaeosaurid theropod; feathered and bipedal', 'Early Cretaceous, about 135-130 million years ago', 'About 5-7 m long', 'North America', 'A very large relative of Velociraptor with a formidable sickle claw.']
 ].map(([name, diet, bodyType, period, size, location, feature]) => ({ name, diet, bodyType, period, size, location, feature, dinosaur: true, cardKicker: 'Dinosaur', deckName: 'Dinosaurs' }));
+
+const basicPhysicsDeck = [
+  ['Motion', ['Describes a change in position over time relative to a chosen reference frame.', 'Distance is how much ground is covered; displacement includes direction.', 'A moving object can be at rest relative to one observer and moving relative to another.']],
+  ['Speed and velocity', ['Speed is distance travelled per unit time and has no direction.', 'Velocity is displacement per unit time and includes direction.', 'An object can keep the same speed while changing velocity by turning.']],
+  ['Acceleration', ['Acceleration is the rate at which velocity changes.', 'It can result from speeding up, slowing down, or changing direction.', 'Its SI unit is metres per second squared (m/s²).']],
+  ['Force', ['A force is a push or pull that can change an object’s motion or shape.', 'Net force is the combined effect of all forces acting on an object.', 'The SI unit of force is the newton (N).']],
+  ['Inertia', ['Inertia is an object’s tendency to resist a change in its motion.', 'More massive objects have greater inertia.', 'It explains why passengers lurch forward when a car stops suddenly.']],
+  ['Newton’s first law', ['An object remains at rest or in uniform straight-line motion unless acted on by a net external force.', 'This is also called the law of inertia.', 'It applies when forces are balanced, not when no forces exist.']],
+  ['Newton’s second law', ['Net force equals mass times acceleration: F = ma.', 'For the same force, a larger mass accelerates less.', 'For the same mass, a larger net force produces more acceleration.']],
+  ['Newton’s third law', ['For every force, there is an equal and opposite force on another object.', 'The paired forces act on different objects, so they do not cancel each other.', 'Walking works because your foot pushes the ground backward and the ground pushes you forward.']],
+  ['Mass and weight', ['Mass measures the amount of matter and is measured in kilograms.', 'Weight is the gravitational force on a mass and is measured in newtons.', 'Mass stays essentially the same from place to place; weight changes with gravity.']],
+  ['Momentum', ['Momentum equals mass times velocity: p = mv.', 'It is conserved in a closed system when external forces are negligible.', 'A small fast object and a large slow object can have the same momentum.']],
+  ['Work', ['Work is done when a force causes displacement in its direction.', 'Work equals force times distance moved in the force direction.', 'Its SI unit is the joule (J).']],
+  ['Energy', ['Energy is the capacity to do work or bring about change.', 'Forms include kinetic, gravitational potential, chemical, thermal, and electrical energy.', 'Energy can change form but is conserved in a closed system.']],
+  ['Power', ['Power is the rate at which energy is transferred or work is done.', 'Power equals energy divided by time.', 'Its SI unit is the watt (W), equal to one joule per second.']],
+  ['Heat and temperature', ['Temperature measures the average kinetic energy of particles.', 'Heat is energy transferred because of a temperature difference.', 'Heat flows spontaneously from warmer to cooler objects.']],
+  ['Waves', ['A wave transfers energy and information without requiring matter to travel with it overall.', 'Mechanical waves need a medium; electromagnetic waves can travel through vacuum.', 'Amplitude, wavelength, frequency, and speed describe a wave.']],
+  ['Frequency and wavelength', ['Frequency is the number of wave cycles each second, measured in hertz.', 'Wavelength is the distance between matching points on successive cycles.', 'Wave speed equals frequency times wavelength.']],
+  ['Sound', ['Sound is a mechanical pressure wave and needs a material medium.', 'Pitch is mainly related to frequency; loudness relates to amplitude.', 'Sound travels faster in most solids and liquids than in air.']],
+  ['Light', ['Visible light is electromagnetic radiation.', 'It can be reflected, refracted, diffracted, and absorbed.', 'In a vacuum, light travels at about 300,000 kilometres per second.']],
+  ['Electric charge', ['Electric charge is a property that causes electric forces.', 'Like charges repel and unlike charges attract.', 'Charge is measured in coulombs and is conserved.']],
+  ['Electric circuits', ['A circuit provides a closed path for electric charge to move.', 'Current is the rate of charge flow; voltage is energy transferred per unit charge.', 'Resistance opposes current, described by Ohm’s law: V = IR.']]
+].map(([name, traits]) => ({ name, traits, knowledgeDeck: true, cardKicker: 'Basic physics', deckName: 'Basic Physics' }));
+
+const intermediatePhysicsDeck = [
+  ['Kinematic equations', ['Relate displacement, velocity, acceleration, and time for constant-acceleration motion.', 'Examples include v = u + at and s = ut + ½at².', 'They are not valid without adjustment when acceleration changes significantly.']],
+  ['Projectile motion', ['Treats horizontal and vertical motion independently when air resistance is neglected.', 'Gravity accelerates the object downward while horizontal velocity remains constant.', 'At the highest point, vertical velocity is zero but horizontal velocity remains.']],
+  ['Circular motion', ['An object moving in a circle changes velocity continuously because its direction changes.', 'It needs a net inward force called centripetal force.', 'Without that inward force, it would continue tangentially in a straight line.']],
+  ['Torque', ['Torque is the turning effect of a force about an axis.', 'It depends on force and perpendicular lever-arm distance.', 'Balanced rotational systems have zero net torque.']],
+  ['Angular momentum', ['Angular momentum describes rotational motion and depends on mass distribution and angular speed.', 'It is conserved when external torque is zero.', 'Figure skaters spin faster by drawing their arms inward.']],
+  ['Gravitational fields', ['A gravitational field describes the force per unit mass at each point in space.', 'Near Earth’s surface, field strength is about 9.8 N/kg.', 'Gravity follows an inverse-square relationship with distance from a mass.']],
+  ['Electric potential', ['Electric potential is electric potential energy per unit charge.', 'Voltage is a potential difference between two points.', 'Charges move spontaneously from higher to lower potential energy when allowed.']],
+  ['Capacitance', ['Capacitors store separated electric charge and energy in an electric field.', 'Capacitance is charge stored per volt.', 'They are used for timing, filtering, energy storage, and signal processing.']],
+  ['Magnetic fields', ['Moving charges and electric currents create magnetic fields.', 'Magnetic forces act on moving charges and current-carrying wires.', 'Field direction can be found with right-hand rules.']],
+  ['Electromagnetic induction', ['A changing magnetic flux can create an electromotive force.', 'Faraday’s law relates induced voltage to the rate of change of flux.', 'Generators and transformers rely on electromagnetic induction.']],
+  ['Special relativity', ['The laws of physics are the same in all inertial frames, and light speed in vacuum is invariant.', 'Time intervals and lengths depend on relative motion at high speed.', 'Mass-energy equivalence is expressed by E = mc².']],
+  ['Quantum mechanics', ['Describes physical systems at atomic and subatomic scales.', 'Outcomes are represented probabilistically rather than as fixed classical paths.', 'Measurements are associated with quantised states and observable values.']],
+  ['Wave-particle duality', ['Light and matter show both wave-like and particle-like behaviour.', 'A particle’s wavelength is related to its momentum by the de Broglie relation.', 'Which behaviour is observed depends on the experiment.']],
+  ['Photoelectric effect', ['Light can eject electrons from a material when its frequency is high enough.', 'Increasing intensity increases the number of emitted electrons, not necessarily their maximum energy.', 'It provided key evidence that light is quantised into photons.']],
+  ['First law of thermodynamics', ['Energy is conserved: a system’s internal-energy change equals heat added minus work done by the system.', 'It links thermal processes to the general conservation of energy.', 'Sign conventions should always be stated clearly.']],
+  ['Second law of thermodynamics', ['Total entropy of an isolated system tends not to decrease.', 'Heat engines cannot convert all absorbed heat into useful work.', 'It explains why many processes have a preferred direction.']],
+  ['Ideal gas law', ['Relates pressure, volume, amount, and temperature: PV = nRT.', 'It is an approximation that works best for gases at low pressure and high temperature.', 'It combines several earlier gas-law relationships.']],
+  ['Radioactive decay', ['Unstable nuclei transform by emitting particles or electromagnetic radiation.', 'Decay is random for an individual nucleus but predictable statistically for a large sample.', 'Half-life is the time for half the nuclei in a sample to decay.']],
+  ['Nuclear binding energy', ['Binding energy is the energy needed to separate a nucleus into its nucleons.', 'Mass defect is converted to binding energy through E = mc².', 'Fusion of light nuclei and fission of very heavy nuclei can release energy.']],
+  ['Semiconductors', ['Semiconductors have electrical conductivity between conductors and insulators.', 'Doping creates n-type and p-type material with controlled charge carriers.', 'Transistors and diodes use semiconductor junctions to control current.']]
+].map(([name, traits]) => ({ name, traits, knowledgeDeck: true, cardKicker: 'Intermediate physics', deckName: 'Intermediate Physics' }));
+
+const mathsConceptsDeck = [
+  ['Order of operations', ['Sets a shared convention for evaluating expressions: grouping, exponents, multiplication/division, then addition/subtraction.', 'Multiplication and division have equal priority and are evaluated left to right.', 'Clear brackets prevent ambiguity.']],
+  ['Variables and expressions', ['A variable represents an unknown or changeable value.', 'An expression combines numbers, variables, and operations without an equals sign.', 'Algebra uses symbolic rules to manipulate expressions while preserving value.']],
+  ['Equations', ['An equation states that two expressions have the same value.', 'Solving an equation finds values that make the statement true.', 'The same valid operation must be applied to both sides.']],
+  ['Inequalities', ['An inequality compares quantities using signs such as <, >, ≤, or ≥.', 'Adding or subtracting the same amount preserves the comparison.', 'Multiplying or dividing by a negative number reverses the inequality sign.']],
+  ['Functions', ['A function assigns each allowed input exactly one output.', 'Inputs form the domain; resulting outputs form the range.', 'Functions can be represented by rules, tables, graphs, or mappings.']],
+  ['Linear functions', ['Have a constant rate of change and graph as straight lines.', 'In y = mx + b, m is slope and b is the vertical intercept.', 'Slope measures change in y for each one-unit change in x.']],
+  ['Quadratic functions', ['Contain a squared term and graph as parabolas.', 'They can have zero, one, or two real roots.', 'Factoring, completing the square, and the quadratic formula are common solution methods.']],
+  ['Exponents', ['An exponent indicates repeated multiplication of a base.', 'Exponent laws simplify products, quotients, and powers of powers.', 'Negative exponents represent reciprocals and fractional exponents represent roots.']],
+  ['Logarithms', ['A logarithm asks which exponent produces a given value.', 'They turn multiplication into addition and powers into products.', 'They are useful for scales spanning large ranges, such as pH and decibels.']],
+  ['Ratios and proportions', ['A ratio compares quantities by division.', 'A proportion states that two ratios are equal.', 'Scaling a recipe or map uses proportional reasoning.']],
+  ['Percentages', ['A percentage expresses a quantity out of 100.', 'Percentage change is measured relative to the original amount.', 'Successive percentage changes do not usually cancel by simple subtraction.']],
+  ['Sequences', ['A sequence is an ordered list generated by a rule.', 'Arithmetic sequences have constant differences; geometric sequences have constant ratios.', 'A recurrence defines each term from earlier terms.']],
+  ['Probability', ['Probability quantifies uncertainty on a scale from 0 to 1.', 'For equally likely outcomes, it is favourable outcomes divided by total outcomes.', 'Independent events multiply; mutually exclusive events add.']],
+  ['Mean, median, and mode', ['Mean is the arithmetic average; median is the middle ordered value; mode is the most frequent value.', 'The mean is sensitive to extreme values, while the median is more robust.', 'Different summaries can be appropriate for the same data set.']],
+  ['Standard deviation', ['Measures how spread values are around their mean.', 'A small standard deviation indicates values are clustered; a large one indicates greater spread.', 'It has the same units as the data, unlike variance.']],
+  ['Coordinate geometry', ['Represents points with numerical coordinates on axes.', 'Distance, slope, midpoint, and equations can describe geometric relationships.', 'It connects algebraic methods to geometric problems.']],
+  ['Transformations', ['Translations shift figures, rotations turn them, reflections flip them, and dilations resize them.', 'Rigid transformations preserve distances and angles.', 'Coordinates make transformation rules precise.']],
+  ['Area and volume', ['Area measures two-dimensional coverage; volume measures three-dimensional space.', 'Units must be squared for area and cubed for volume.', 'Decomposing complex shapes into simpler ones is often useful.']],
+  ['Pythagorean theorem', ['For a right triangle, a² + b² = c², where c is the hypotenuse.', 'It calculates missing side lengths and underlies the distance formula.', 'Its converse can test whether a triangle is right-angled.']],
+  ['Trigonometry', ['Relates angles and side ratios in triangles using sine, cosine, and tangent.', 'The unit circle extends these functions beyond right triangles.', 'It models periodic phenomena such as waves and rotations.']],
+  ['Limits', ['A limit describes the value a function approaches as its input approaches a point.', 'It provides the foundation for derivatives and integrals.', 'A limit can exist even when a function is undefined at that point.']],
+  ['Derivatives', ['A derivative measures instantaneous rate of change or slope of a curve.', 'It is used to model velocity, growth, optimisation, and sensitivity.', 'Differentiation rules make derivatives of many functions efficient to calculate.']],
+  ['Integrals', ['An integral accumulates quantities, often represented as area under a curve.', 'Definite integrals produce totals over an interval; indefinite integrals describe antiderivatives.', 'The fundamental theorem of calculus connects integration and differentiation.']],
+  ['Matrices', ['Matrices are rectangular arrays of numbers representing transformations, systems, or data.', 'Matrix multiplication composes linear transformations and solves systems of equations.', 'They are central to graphics, physics, statistics, and machine learning.']]
+].map(([name, traits]) => ({ name, traits, knowledgeDeck: true, cardKicker: 'Maths concept', deckName: 'Maths Concepts' }));
+
+const arithmeticAdditionPairs = [[47,38],[68,57],[125,79],[246,158],[375,286],[489,127],[725,168],[840,275],[193,408],[356,469],[612,288],[745,156],[999,101],[1_250,375],[2_480,620],[3_675,425],[5_090,910],[7_250,1_750],[8_888,1_112],[9_675,2_325]];
+const arithmeticSubtractionPairs = [[93,47],[164,78],[250,136],[403,178],[600,275],[724,389],[850,476],[1_000,348],[1_250,675],[1_408,729],[2_000,856],[2_475,986],[3_600,1_475],[4_321,1_999],[5_000,2_375],[6_480,2_960],[7_777,3_333],[8_400,4_275],[9_999,5_432],[12_500,6_875]];
+const arithmeticMultiplicationPairs = [[12,15],[14,16],[18,25],[24,35],[27,12],[32,18],[45,14],[48,25],[56,15],[64,12],[75,16],[84,15],[96,25],[125,8],[144,12],[225,4],[35,28],[42,24],[55,36],[72,18]];
+const arithmeticDivisionPairs = [[144,12],[288,16],[450,18],[625,25],[720,24],[864,27],[900,36],[1_008,28],[1_200,48],[1_440,32],[1_575,35],[1_800,45],[2_016,56],[2_250,75],[2_520,72],[2_880,96],[3_600,120],[4_200,140],[5_040,144],[6_300,175]];
+const arithmeticPercentPairs = [[10,340],[15,240],[20,375],[25,680],[30,450],[35,200],[40,725],[45,160],[50,1_250],[12,600],[18,250],[24,350],[32,125],[5,860],[8,475],[16,625],[60,340],[75,280],[125,96],[150,84]];
+const intermediateArithmeticDeck = [
+  ...arithmeticAdditionPairs.map(([left, right]) => ({ name: `${left.toLocaleString()} + ${right.toLocaleString()}`, answer: (left + right).toLocaleString(), category: 'Addition' })),
+  ...arithmeticSubtractionPairs.map(([left, right]) => ({ name: `${left.toLocaleString()} − ${right.toLocaleString()}`, answer: (left - right).toLocaleString(), category: 'Subtraction' })),
+  ...arithmeticMultiplicationPairs.map(([left, right]) => ({ name: `${left} × ${right}`, answer: (left * right).toLocaleString(), category: 'Multiplication' })),
+  ...arithmeticDivisionPairs.map(([left, right]) => ({ name: `${left.toLocaleString()} ÷ ${right}`, answer: (left / right).toLocaleString(), category: 'Division' })),
+  ...arithmeticPercentPairs.map(([percent, amount]) => ({ name: `${percent}% of ${amount.toLocaleString()}`, answer: (percent * amount / 100).toLocaleString(), category: 'Percentages' }))
+].map(card => ({ ...card, arithmetic: true, cardKicker: card.category, deckName: 'Intermediate Arithmetic' }));
 
 const fallbackReferenceFacts = {
   'Australia': { currency: 'Australian dollar', government: 'Federal parliamentary constitutional monarchy' },
@@ -1899,7 +1986,7 @@ function renderElementPeriodSelection() {
 }
 
 function isCountryCard(card) {
-  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState && !card.ism && !card.knowledgeDeck && !card.advancement && !card.dinosaur && !card.flag;
+  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState && !card.ism && !card.knowledgeDeck && !card.advancement && !card.dinosaur && !card.worldCapital && !card.flag;
 }
 
 const flagFactNameAliases = {
@@ -1922,6 +2009,13 @@ function buildFlagsDeck() {
   flagsDeck = deck.map(card => ({ ...card, flag: true, cardKicker: 'National flag', deckName: 'Flags' }));
   $('flags-count').textContent = `${flagsDeck.length} flags`;
   updateFlagScopeCounts();
+}
+
+function buildWorldCapitalsDeck() {
+  worldCapitalsDeck = deck
+    .filter(card => card.capital && card.capital !== 'Not available')
+    .map(card => ({ name: card.capital, countryName: card.name, worldCapital: true, cardKicker: 'World capital', deckName: 'World Capitals' }));
+  $('world-capitals-count').textContent = `${worldCapitalsDeck.length} capitals`;
 }
 
 async function loadFlagDetails() {
@@ -2022,7 +2116,7 @@ function renderFront(card) {
   $('card-kicker').textContent = card.cardKicker || (card.characteristics ? 'Government system' : 'Country');
   $('country-name').textContent = card.logic ? `${titleCase(card.conceptType)} - ${card.name}` : (card.element || card.characteristics || card.meaning ? card.name : displayCountryName(card.name));
   $('country-name').classList.remove('hidden');
-  const pronunciation = isCountryCard(card) || card.flag ? countryPronunciation(card) : '';
+  const pronunciation = card.worldCapital ? (capitalCityPronunciations[card.name] || '') : (isCountryCard(card) || card.flag ? countryPronunciation(card) : '');
   $('country-pronunciation').textContent = pronunciation;
   $('country-pronunciation').classList.toggle('hidden', !pronunciation);
   const frontFlagContent = $('front-flag-content');
@@ -2081,6 +2175,18 @@ function renderBack(card) {
         else image.addEventListener('load', resize, { once: true });
       });
     });
+    return;
+  }
+  if (card.worldCapital) {
+    $('flashcard').classList.remove('fact-heavy');
+    $('fact-list').innerHTML = `<div class="fact-world-capital"><span>Country</span><strong>${countryNameWithPronunciation({ name: card.countryName })}</strong></div>`;
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
+    return;
+  }
+  if (card.arithmetic) {
+    $('flashcard').classList.remove('fact-heavy');
+    $('fact-list').innerHTML = `<div class="fact-linguistic"><span>Answer</span><strong>${escapeHtml(card.answer)}</strong></div>`;
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
     return;
   }
   if (card.dinosaur) {
@@ -2405,6 +2511,7 @@ async function loadDeck() {
   cacheCountryDeck();
   setMedianPopulation(deck);
   buildFlagsDeck();
+  buildWorldCapitalsDeck();
   $('country-count').textContent = `${deck.length} countries`;
   updateCountryScopeCounts();
 }
@@ -2412,6 +2519,12 @@ async function loadDeck() {
 $('countries-deck').addEventListener('click', () => {
   renderCountryScopeSelection();
   show('country-selection');
+});
+$('world-capitals-deck').addEventListener('click', async () => {
+  await deckLoaded;
+  buildWorldCapitalsDeck();
+  selectedFacts = [];
+  startSession(worldCapitalsDeck);
 });
 document.querySelector('.brand').addEventListener('click', event => {
   event.preventDefault();
@@ -2493,6 +2606,22 @@ $('technology-deck').addEventListener('click', () => {
 $('industry-deck').addEventListener('click', () => {
   selectedFacts = [];
   startSession(industrialAdvancementsDeck);
+});
+$('basic-physics-deck').addEventListener('click', () => {
+  selectedFacts = [];
+  startSession(basicPhysicsDeck);
+});
+$('intermediate-physics-deck').addEventListener('click', () => {
+  selectedFacts = [];
+  startSession(intermediatePhysicsDeck);
+});
+$('maths-concepts-deck').addEventListener('click', () => {
+  selectedFacts = [];
+  startSession(mathsConceptsDeck);
+});
+$('arithmetic-deck').addEventListener('click', () => {
+  selectedFacts = [];
+  startSession(intermediateArithmeticDeck);
 });
 $('us-states-deck').addEventListener('click', () => show('us-states-setup'));
 $('isms-deck').addEventListener('click', () => {
@@ -2619,6 +2748,7 @@ $('new-session-button').addEventListener('click', () => startSession(sessionDeck
 restoreCachedCountryDeck();
 setMedianPopulation(deck);
 buildFlagsDeck();
+buildWorldCapitalsDeck();
 $('country-count').textContent = `${deck.length} countries`;
 updateCountryScopeCounts();
 const deckLoaded = loadDeck();
