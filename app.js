@@ -2259,7 +2259,7 @@ function renderFront(card) {
     $('card-kicker').textContent = 'Name this dinosaur';
     $('country-name').classList.add('hidden');
     $('country-pronunciation').classList.add('hidden');
-    frontFlagContent.innerHTML = `<div class="front-dinosaur-clues">${dinosaurImageMarkup(card, 'front-dinosaur-image')}${dinosaurFactsMarkup(card, selectedFacts, 'front-dinosaur-fact')}</div>`;
+    frontFlagContent.innerHTML = `<div class="front-dinosaur-clues">${dinosaurFactsMarkup(card, selectedFacts, 'front-dinosaur-fact')}</div>`;
     frontFlagContent.classList.remove('hidden');
     window.requestAnimationFrame(() => {
       sizeFlashcardToAnswer();
@@ -2321,7 +2321,7 @@ function renderBack(card) {
   if (card.dinosaur) {
     $('flashcard').classList.add('fact-heavy');
     $('fact-list').innerHTML = dinosaurPromptMode === 'facts-first'
-      ? `<div class="fact-dinosaur"><span>Dinosaur</span><strong>${escapeHtml(card.name)}${card.pronunciation ? `<em class="answer-pronunciation">${escapeHtml(card.pronunciation)}</em>` : ''}</strong></div>`
+      ? `<div class="fact-dinosaur"><span>Dinosaur</span><strong>${escapeHtml(card.name)}${card.pronunciation ? `<em class="answer-pronunciation">${escapeHtml(card.pronunciation)}</em>` : ''}</strong></div>${dinosaurImageMarkup(card)}`
       : `${dinosaurImageMarkup(card)}${dinosaurFactsMarkup(card)}`;
     window.requestAnimationFrame(() => {
       sizeFlashcardToAnswer();
