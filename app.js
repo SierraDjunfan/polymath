@@ -2264,7 +2264,7 @@ function renderBack(card) {
   if (card.dinosaur) {
     $('flashcard').classList.add('fact-heavy');
     $('fact-list').innerHTML = dinosaurPromptMode === 'facts-first'
-      ? `<div class="fact-dinosaur"><span>Dinosaur</span><strong>${escapeHtml(card.name)}</strong></div>`
+      ? `<div class="fact-dinosaur"><span>Dinosaur</span><strong>${escapeHtml(card.name)}${card.pronunciation ? `<em class="answer-pronunciation">${escapeHtml(card.pronunciation)}</em>` : ''}</strong></div>`
       : dinosaurFactsMarkup(card);
     window.requestAnimationFrame(sizeFlashcardToAnswer);
     return;
