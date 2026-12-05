@@ -869,6 +869,17 @@ const vocabularyUsageChoices = {
   vehement: ['vehement', 'mild', 'reticent'], wary: ['wary', 'credulous', 'complacent']
 };
 
+const vocabularyPronunciations = {
+  alleviate: 'uh-LEE-vee-ate', ambivalent: 'am-BIV-uh-lent', anachronism: 'uh-NAK-ruh-niz-um', ardent: 'AR-dent', arbitrary: 'AR-bi-trer-ee', austere: 'aw-STEER', benevolent: 'buh-NEV-uh-lent',
+  capricious: 'kuh-PRISH-us', clandestine: 'klan-DES-tin', complacent: 'kum-PLAY-sent', conundrum: 'kuh-NUN-drum', copious: 'KOH-pee-us', credulous: 'KREJ-uh-lus', cursory: 'KUR-suh-ree',
+  dearth: 'DURTH', deference: 'DEF-er-ens', diligent: 'DIL-uh-jent', discern: 'dih-SURN', dissonance: 'DIS-uh-nuns', eclectic: 'ek-LEK-tik', eloquent: 'EL-uh-kwent', enigmatic: 'en-ig-MAT-ik',
+  ephemeral: 'ih-FEM-er-ul', equivocal: 'ih-KWIV-uh-kul', fastidious: 'fa-STID-ee-us', feasible: 'FEE-zuh-bul', fervent: 'FUR-vunt', frugal: 'FROO-gul', gregarious: 'grih-GAIR-ee-us',
+  immutable: 'ih-MYOO-tuh-bul', impartial: 'im-PAR-shul', implicit: 'im-PLIS-it', incipient: 'in-SIP-ee-ent', inevitable: 'in-EV-it-uh-bul', ingenious: 'in-JEEN-yus', judicious: 'joo-DISH-us',
+  meticulous: 'muh-TIK-yuh-lus', mitigate: 'MIT-ih-gate', obsolete: 'ob-suh-LEET', obstinate: 'OB-stuh-nit', paradox: 'PAIR-uh-doks', pragmatic: 'prag-MAT-ik', precarious: 'prih-KAIR-ee-us',
+  prolific: 'pruh-LIF-ik', prudent: 'PROO-dent', resilient: 'rih-ZIL-yunt', reticent: 'RET-ih-sunt', scrupulous: 'SKROO-pyuh-lus', sporadic: 'spuh-RAD-ik', substantive: 'SUB-stun-tiv',
+  tenuous: 'TEN-yoo-us', ubiquitous: 'yoo-BIK-wi-tus', vacillate: 'VAS-uh-late', vehement: 'VEE-uh-ment'
+};
+
 function vocabularyDeckForPrompts(promptTypes = ['definition', 'antonym', 'synonym', 'usage']) {
   return vocabularyWords.flatMap(([word, definition, synonyms, antonyms, usage]) => promptTypes.map(promptType => {
     const contextChoices = shuffle(vocabularyUsageChoices[word]);
@@ -879,7 +890,7 @@ function vocabularyDeckForPrompts(promptTypes = ['definition', 'antonym', 'synon
       usage: [`Which word best completes this sentence? “${usage.replace(word, '_____')}” Options: ${contextChoices.join(' · ')}`, 'Best answer', word]
     };
     const [question, answerLabel, answer] = prompts[promptType];
-    return { name: question, question, answerLabel, answer, word, definition, synonyms, antonyms, usage, promptType, vocabulary: true, cardKicker: promptType === 'usage' ? 'Context choice' : `${promptType[0].toUpperCase()}${promptType.slice(1)} practice`, deckName: 'Vocabulary' };
+    return { name: question, question, answerLabel, answer, word, definition, synonyms, antonyms, usage, promptType, pronunciation: vocabularyPronunciations[word] || '', vocabulary: true, cardKicker: promptType === 'usage' ? 'Context choice' : `${promptType[0].toUpperCase()}${promptType.slice(1)} practice`, deckName: 'Vocabulary' };
   }));
 }
 
@@ -2343,7 +2354,7 @@ function renderFront(card) {
   $('country-name').classList.remove('hidden');
   const pronunciation = card.worldCapital
     ? (capitalCityPronunciations[card.name] || '')
-    : (card.dinosaur || card.dinosaurTerm ? card.pronunciation : (isCountryCard(card) || card.flag ? countryPronunciation(card) : ''));
+    : (card.dinosaur || card.dinosaurTerm || card.vocabulary ? card.pronunciation : (isCountryCard(card) || card.flag ? countryPronunciation(card) : ''));
   $('country-pronunciation').textContent = pronunciation;
   $('country-pronunciation').classList.toggle('hidden', !pronunciation);
   const frontFlagContent = $('front-flag-content');
@@ -2417,7 +2428,8 @@ function renderBack(card) {
   if (card.vocabulary) {
     $('flashcard').classList.add('fact-heavy');
     const definition = card.promptType === 'definition' ? '' : `<div class="fact-vocabulary"><span>Definition</span><strong>${escapeHtml(card.definition)}</strong></div>`;
-    $('fact-list').innerHTML = `<div class="fact-vocabulary"><span>${escapeHtml(card.answerLabel)}</span><strong>${escapeHtml(card.answer)}</strong></div>${definition}<div class="fact-vocabulary"><span>In context</span><strong>${escapeHtml(card.usage)}</strong></div>`;
+    const pronunciation = card.pronunciation ? `<div class="fact-vocabulary"><span>Pronunciation of ${escapeHtml(card.word)}</span><strong>${escapeHtml(card.pronunciation)}</strong></div>` : '';
+    $('fact-list').innerHTML = `<div class="fact-vocabulary"><span>${escapeHtml(card.answerLabel)}</span><strong>${escapeHtml(card.answer)}</strong></div>${definition}${pronunciation}<div class="fact-vocabulary"><span>In context</span><strong>${escapeHtml(card.usage)}</strong></div>`;
     window.requestAnimationFrame(sizeFlashcardToAnswer);
     return;
   }
