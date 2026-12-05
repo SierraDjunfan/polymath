@@ -604,6 +604,34 @@ const industrialAdvancementsDeck = [
   ['Stereolithography', '1983', 'Chuck Hull', 'Created objects layer by layer from digital designs, launching modern additive manufacturing.']
 ].map(([name, date, inventor, description]) => ({ name, date, inventor, description, advancement: true, cardKicker: 'Industrial advancement', deckName: 'Major Industrial Advancements' }));
 
+const dinosaurPronunciations = {
+  'Tyrannosaurus rex': 'tie-RAN-oh-SOR-us reks',
+  'Triceratops': 'try-SAIR-uh-tops',
+  'Velociraptor mongoliensis': 'veh-LOSS-ih-RAP-tor mon-GO-lee-EN-sis',
+  'Stegosaurus': 'steg-oh-SOR-us',
+  'Brachiosaurus': 'BRACK-ee-oh-SOR-us',
+  'Diplodocus': 'dih-PLOD-oh-kus',
+  'Allosaurus': 'AL-oh-SOR-us',
+  'Spinosaurus': 'SPY-noh-SOR-us',
+  'Ankylosaurus': 'ang-KYE-loh-SOR-us',
+  'Iguanodon': 'ih-GWAH-noh-don',
+  'Parasaurolophus': 'par-uh-saw-ROL-oh-fus',
+  'Pachycephalosaurus': 'pack-ee-SEF-uh-loh-SOR-us',
+  'Archaeopteryx': 'ar-kee-OP-tuh-riks',
+  'Deinonychus': 'dye-NON-ih-kus',
+  'Carnotaurus': 'car-NO-tor-us',
+  'Apatosaurus': 'uh-PAT-oh-SOR-us',
+  'Giganotosaurus': 'jig-uh-NOH-toh-SOR-us',
+  'Microraptor': 'MY-kroh-RAP-tor',
+  'Gallimimus': 'GAL-ih-MY-mus',
+  'Oviraptor': 'OH-vee-RAP-tor',
+  'Therizinosaurus': 'ther-ih-ZIN-oh-SOR-us',
+  'Maiasaura': 'MY-uh-SOR-uh',
+  'Coelophysis': 'see-LOH-fy-sis',
+  'Plateosaurus': 'PLAT-ee-oh-SOR-us',
+  'Utahraptor': 'YOO-tah-RAP-tor'
+};
+
 const dinosaurDeck = [
   ['Tyrannosaurus rex', 'Carnivore', 'Theropod; bipedal', 'Late Cretaceous, about 68-66 million years ago', 'About 12-13 m long', 'Western North America', 'One of the largest known terrestrial predators, with a deep skull and powerful bite.'],
   ['Triceratops', 'Herbivore', 'Ceratopsian; quadrupedal', 'Late Cretaceous, about 68-66 million years ago', 'About 8-9 m long', 'Western North America', 'Recognisable for three facial horns and a large bony neck frill.'],
@@ -630,7 +658,43 @@ const dinosaurDeck = [
   ['Coelophysis', 'Carnivore', 'Early theropod; bipedal', 'Late Triassic, about 216-203 million years ago', 'About 2.5-3 m long', 'North America', 'A slender early dinosaur known from large bonebeds at Ghost Ranch, New Mexico.'],
   ['Plateosaurus', 'Herbivore', 'Early sauropodomorph; bipedal or quadrupedal', 'Late Triassic, about 214-204 million years ago', 'About 7-10 m long', 'Europe', 'One of the earliest well-known large herbivorous dinosaurs.'],
   ['Utahraptor', 'Carnivore', 'Dromaeosaurid theropod; feathered and bipedal', 'Early Cretaceous, about 135-130 million years ago', 'About 5-7 m long', 'North America', 'A very large relative of Velociraptor with a formidable sickle claw.']
-].map(([name, diet, bodyType, period, size, location, feature]) => ({ name, diet, bodyType, period, size, location, feature, dinosaur: true, cardKicker: 'Dinosaur', deckName: 'Dinosaurs' }));
+].map(([name, diet, bodyType, period, size, location, feature]) => ({ name, diet, bodyType, period, size, location, feature, pronunciation: dinosaurPronunciations[name] || '', dinosaur: true, cardKicker: 'Dinosaur', deckName: 'Dinosaurs' }));
+
+const dinosaurTerminologyDeck = [
+  ['Dinosaur', 'DYE-noh-sor', 'A member of Dinosauria: a group of reptiles that includes extinct non-avian dinosaurs and living birds.'],
+  ['Dinosauria', 'dye-noh-SOR-ee-uh', 'The clade containing the last common ancestor of Triceratops and modern birds, plus all of its descendants.'],
+  ['Theropod', 'THEER-oh-pod', 'A mostly bipedal dinosaur group that includes Tyrannosaurus, Velociraptor, and birds.'],
+  ['Sauropod', 'SOR-oh-pod', 'A group of long-necked, long-tailed, four-legged herbivorous dinosaurs such as Diplodocus and Brachiosaurus.'],
+  ['Ornithischian', 'or-nith-ISS-kee-un', 'One of the two traditional major dinosaur branches, including stegosaurs, ankylosaurs, ceratopsians, and hadrosaurs.'],
+  ['Saurischian', 'saw-RISS-kee-un', 'The other traditional major dinosaur branch, including theropods and sauropods.'],
+  ['Ornithopod', 'or-NITH-oh-pod', 'A mostly herbivorous group that includes Iguanodon and duck-billed dinosaurs.'],
+  ['Ceratopsian', 'seh-rat-OP-see-un', 'A horned dinosaur group that includes Triceratops and its relatives.'],
+  ['Hadrosaur', 'HAD-roh-sor', 'A duck-billed herbivorous dinosaur, often adapted for efficient chewing with complex tooth batteries.'],
+  ['Ankylosaur', 'ANG-kih-loh-sor', 'An armoured, low-slung herbivorous dinosaur; some members had a tail club.'],
+  ['Stegosaur', 'STEG-oh-sor', 'A plated thyreophoran dinosaur, typically with spikes on the tail.'],
+  ['Thyreophora', 'thy-ree-OF-or-uh', 'The dinosaur group that includes stegosaurs and ankylosaurs, many of which had armour or plates.'],
+  ['Titanosaur', 'tie-TAN-oh-sor', 'A diverse group of sauropods, including many of the largest land animals known.'],
+  ['Dromaeosaurid', 'drom-ee-oh-SOR-id', 'A family of feathered theropods, often called raptors, with an enlarged sickle claw on the foot.'],
+  ['Oviraptorosaur', 'oh-vee-RAP-tor-oh-sor', 'A group of feathered theropods with beaks, commonly found in Asian Cretaceous deposits.'],
+  ['Abelisaurid', 'uh-BELL-ih-sor-id', 'A group of theropods common in southern continents, often with short deep skulls and reduced arms.'],
+  ['Carcharodontosaurid', 'car-car-oh-DON-toh-SOR-id', 'A group of large theropods named for their shark-like teeth; Giganotosaurus is a member.'],
+  ['Therizinosaur', 'ther-ih-ZIN-oh-sor', 'A group of unusual theropods that evolved long claws, long necks, and mostly herbivorous diets.'],
+  ['Avialan', 'ay-vee-AY-lun', 'A bird-line theropod; this group includes modern birds and close extinct relatives such as Archaeopteryx.'],
+  ['Pterosaur', 'TAIR-oh-sor', 'A flying reptile that lived alongside dinosaurs but was not itself a dinosaur.'],
+  ['Synapsid', 'SIN-ap-sid', 'A branch of amniotes that includes mammals and their extinct relatives; it is not a dinosaur group.'],
+  ['Non-avian dinosaur', 'non-AY-vee-un DYE-noh-sor', 'Any dinosaur outside the bird lineage; all non-avian dinosaurs died out at the end of the Cretaceous.'],
+  ['Clade', 'klayd', 'A group consisting of a common ancestor and every descendant of that ancestor.'],
+  ['Taxonomy', 'tak-SON-uh-mee', 'The scientific practice of naming and classifying organisms by their relationships.'],
+  ['Fossil', 'FOSS-il', 'Preserved remains, traces, or impressions of ancient life, usually found in sedimentary rock.'],
+  ['Palaeontologist', 'pay-lee-on-TOL-oh-jist', 'A scientist who studies ancient life through fossils and geological evidence.'],
+  ['Holotype', 'HOH-loh-type', 'The single specimen designated as the reference example when a new species is formally named.'],
+  ['Mesozoic Era', 'mez-oh-ZOH-ik EER-uh', 'The era from about 252 to 66 million years ago, encompassing the Triassic, Jurassic, and Cretaceous periods.'],
+  ['Triassic Period', 'try-ASS-ik', 'The first period of the Mesozoic Era, about 252 to 201 million years ago, when dinosaurs first appeared.'],
+  ['Jurassic Period', 'joo-RASS-ik', 'The middle Mesozoic period, about 201 to 145 million years ago, known for many large sauropods and theropods.'],
+  ['Cretaceous Period', 'kreh-TAY-shus', 'The final Mesozoic period, about 145 to 66 million years ago, ending with the mass extinction of non-avian dinosaurs.'],
+  ['Mass extinction', 'mass ik-STINK-shun', 'A geologically rapid loss of a large fraction of species worldwide; the end-Cretaceous event ended non-avian dinosaurs.'],
+  ['K–Pg boundary', 'KAY PEE-JEE BOWN-duh-ree', 'The rock-layer boundary marking the end of the Cretaceous and start of the Paleogene, about 66 million years ago.']
+].map(([name, pronunciation, definition]) => ({ name, pronunciation, definition, dinosaurTerm: true, cardKicker: 'Dinosaur term', deckName: 'Dinosaur Terminology' }));
 
 const basicPhysicsDeck = [
   ['Motion', ['Describes a change in position over time relative to a chosen reference frame.', 'Distance is how much ground is covered; displacement includes direction.', 'A moving object can be at rest relative to one observer and moving relative to another.']],
@@ -1986,7 +2050,7 @@ function renderElementPeriodSelection() {
 }
 
 function isCountryCard(card) {
-  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState && !card.ism && !card.knowledgeDeck && !card.advancement && !card.dinosaur && !card.worldCapital && !card.flag;
+  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState && !card.ism && !card.knowledgeDeck && !card.advancement && !card.dinosaur && !card.dinosaurTerm && !card.worldCapital && !card.flag;
 }
 
 const flagFactNameAliases = {
@@ -2116,7 +2180,9 @@ function renderFront(card) {
   $('card-kicker').textContent = card.cardKicker || (card.characteristics ? 'Government system' : 'Country');
   $('country-name').textContent = card.logic ? `${titleCase(card.conceptType)} - ${card.name}` : (card.element || card.characteristics || card.meaning ? card.name : displayCountryName(card.name));
   $('country-name').classList.remove('hidden');
-  const pronunciation = card.worldCapital ? (capitalCityPronunciations[card.name] || '') : (isCountryCard(card) || card.flag ? countryPronunciation(card) : '');
+  const pronunciation = card.worldCapital
+    ? (capitalCityPronunciations[card.name] || '')
+    : (card.dinosaur || card.dinosaurTerm ? card.pronunciation : (isCountryCard(card) || card.flag ? countryPronunciation(card) : ''));
   $('country-pronunciation').textContent = pronunciation;
   $('country-pronunciation').classList.toggle('hidden', !pronunciation);
   const frontFlagContent = $('front-flag-content');
@@ -2186,6 +2252,12 @@ function renderBack(card) {
   if (card.arithmetic) {
     $('flashcard').classList.remove('fact-heavy');
     $('fact-list').innerHTML = `<div class="fact-linguistic"><span>Answer</span><strong>${escapeHtml(card.answer)}</strong></div>`;
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
+    return;
+  }
+  if (card.dinosaurTerm) {
+    $('flashcard').classList.remove('fact-heavy');
+    $('fact-list').innerHTML = `<div class="fact-linguistic"><span>Meaning</span><strong>${escapeHtml(card.definition)}</strong></div>`;
     window.requestAnimationFrame(sizeFlashcardToAnswer);
     return;
   }
@@ -2579,6 +2651,10 @@ $('elements-deck').addEventListener('click', () => {
   show('elements-setup');
 });
 $('dinosaurs-deck').addEventListener('click', () => show('dinosaurs-setup'));
+$('dinosaur-terminology-deck').addEventListener('click', () => {
+  selectedFacts = [];
+  startSession(dinosaurTerminologyDeck);
+});
 document.querySelectorAll('[data-element-period]').forEach(button => button.addEventListener('click', () => {
   const period = Number(button.dataset.elementPeriod);
   if (selectedElementPeriods.has(period)) selectedElementPeriods.delete(period);
