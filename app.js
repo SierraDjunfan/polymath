@@ -39,6 +39,8 @@ let flagsDeck = [];
 let worldCapitalsDeck = [];
 let flagDetailsByName = {};
 let flagDetailsPromise = null;
+let dinosaurImagesByName = {};
+let dinosaurImagesPromise = null;
 let flagPromptMode = 'country-first';
 let dinosaurPromptMode = 'name-first';
 let remaining = [];
@@ -695,6 +697,11 @@ const dinosaurTerminologyDeck = [
   ['Mass extinction', 'mass ik-STINK-shun', 'A geologically rapid loss of a large fraction of species worldwide; the end-Cretaceous event ended non-avian dinosaurs.'],
   ['K–Pg boundary', 'KAY PEE-JEE BOWN-duh-ree', 'The rock-layer boundary marking the end of the Cretaceous and start of the Paleogene, about 66 million years ago.']
 ].map(([name, pronunciation, definition]) => ({ name, pronunciation, definition, dinosaurTerm: true, cardKicker: 'Dinosaur term', deckName: 'Dinosaur Terminology' }));
+
+const dinosaurImageArticleTitles = {
+  'Tyrannosaurus rex': 'Tyrannosaurus',
+  'Velociraptor mongoliensis': 'Velociraptor'
+};
 
 const basicPhysicsDeck = [
   ['Motion', ['Describes a change in position over time relative to a chosen reference frame.', 'Distance is how much ground is covered; displacement includes direction.', 'A moving object can be at rest relative to one observer and moving relative to another.']],
@@ -2122,6 +2129,42 @@ async function loadFlagDetails() {
   return flagDetailsPromise;
 }
 
+async function loadDinosaurImages() {
+  if (dinosaurImagesPromise) return dinosaurImagesPromise;
+  dinosaurImagesPromise = (async () => {
+    try {
+      const cached = JSON.parse(localStorage.getItem('polymath-dinosaur-images-v1'));
+      if (cached && Object.keys(cached).length === dinosaurDeck.length) {
+        dinosaurImagesByName = cached;
+        return;
+      }
+    } catch (_) { /* Fresh images can still be requested. */ }
+
+    const entries = [];
+    for (let index = 0; index < dinosaurDeck.length; index += 5) {
+      const batch = await Promise.all(dinosaurDeck.slice(index, index + 5).map(async card => {
+        const article = dinosaurImageArticleTitles[card.name] || card.name;
+        try {
+          const response = await fetchWithTimeout(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(article.replaceAll(' ', '_'))}`);
+          if (!response.ok) return [card.name, null];
+          const summary = await response.json();
+          return [card.name, summary.thumbnail?.source && summary.content_urls?.desktop?.page
+            ? { source: summary.thumbnail.source, page: summary.content_urls.desktop.page }
+            : null];
+        } catch (_) { return [card.name, null]; }
+      }));
+      entries.push(...batch);
+    }
+    dinosaurImagesByName = Object.fromEntries(entries);
+    try { localStorage.setItem('polymath-dinosaur-images-v1', JSON.stringify(dinosaurImagesByName)); } catch (_) { /* Browser storage is optional. */ }
+    if (currentCard?.dinosaur) {
+      renderFront(currentCard);
+      renderBack(currentCard);
+    }
+  })();
+  return dinosaurImagesPromise;
+}
+
 function removeCard(list, card) {
   const cardIndex = list.findIndex(item => sameCard(item, card));
   if (cardIndex !== -1) list.splice(cardIndex, 1);
@@ -2170,6 +2213,16 @@ function dinosaurFactEntries(card, facts = selectedFacts) {
   return facts.map(fact => ({ label: labels[fact], value: card[fact] })).filter(entry => entry.label && entry.value);
 }
 
+function dinosaurImageMarkup(card, className = 'fact-dinosaur-image') {
+  if (!selectedFacts.includes('image')) return '';
+  const image = dinosaurImagesByName[card.name];
+  if (image?.source && image?.page) {
+    return `<div class="${className}"><span>Image</span><img src="${escapeHtml(image.source)}" alt="Image of ${escapeHtml(card.name)}" loading="lazy" /><a href="${escapeHtml(image.page)}" target="_blank" rel="noreferrer">Image source</a></div>`;
+  }
+  const message = dinosaurImagesPromise ? 'Loading an open-source image…' : 'Image will load when this deck opens.';
+  return `<div class="${className} dinosaur-image-status"><span>Image</span><strong>${message}</strong></div>`;
+}
+
 function dinosaurFactsMarkup(card, facts = selectedFacts, className = 'fact-dinosaur') {
   return dinosaurFactEntries(card, facts)
     .map(({ label, value }) => `<div class="${className}"><span>${label}</span><strong>${escapeHtml(value)}</strong></div>`)
@@ -2206,9 +2259,13 @@ function renderFront(card) {
     $('card-kicker').textContent = 'Name this dinosaur';
     $('country-name').classList.add('hidden');
     $('country-pronunciation').classList.add('hidden');
-    frontFlagContent.innerHTML = `<div class="front-dinosaur-clues">${dinosaurFactsMarkup(card, selectedFacts, 'front-dinosaur-fact')}</div>`;
+    frontFlagContent.innerHTML = `<div class="front-dinosaur-clues">${dinosaurImageMarkup(card, 'front-dinosaur-image')}${dinosaurFactsMarkup(card, selectedFacts, 'front-dinosaur-fact')}</div>`;
     frontFlagContent.classList.remove('hidden');
-    window.requestAnimationFrame(sizeFlashcardToAnswer);
+    window.requestAnimationFrame(() => {
+      sizeFlashcardToAnswer();
+      const image = frontFlagContent.querySelector('img');
+      if (image && !image.complete) image.addEventListener('load', sizeFlashcardToAnswer, { once: true });
+    });
   } else {
     frontFlagContent.innerHTML = '';
     frontFlagContent.classList.add('hidden');
@@ -2265,8 +2322,12 @@ function renderBack(card) {
     $('flashcard').classList.add('fact-heavy');
     $('fact-list').innerHTML = dinosaurPromptMode === 'facts-first'
       ? `<div class="fact-dinosaur"><span>Dinosaur</span><strong>${escapeHtml(card.name)}${card.pronunciation ? `<em class="answer-pronunciation">${escapeHtml(card.pronunciation)}</em>` : ''}</strong></div>`
-      : dinosaurFactsMarkup(card);
-    window.requestAnimationFrame(sizeFlashcardToAnswer);
+      : `${dinosaurImageMarkup(card)}${dinosaurFactsMarkup(card)}`;
+    window.requestAnimationFrame(() => {
+      sizeFlashcardToAnswer();
+      const image = $('fact-list').querySelector('img');
+      if (image && !image.complete) image.addEventListener('load', sizeFlashcardToAnswer, { once: true });
+    });
     return;
   }
   if (card.advancement) {
@@ -2650,7 +2711,10 @@ $('elements-deck').addEventListener('click', () => {
   renderElementPeriodSelection();
   show('elements-setup');
 });
-$('dinosaurs-deck').addEventListener('click', () => show('dinosaurs-setup'));
+$('dinosaurs-deck').addEventListener('click', () => {
+  show('dinosaurs-setup');
+  loadDinosaurImages();
+});
 $('dinosaur-terminology-deck').addEventListener('click', () => {
   selectedFacts = [];
   startSession(dinosaurTerminologyDeck);
@@ -2759,7 +2823,7 @@ $('dinosaurs-setup-form').addEventListener('submit', event => {
   event.preventDefault();
   const formData = new FormData(event.currentTarget);
   dinosaurPromptMode = formData.get('dinosaurPrompt');
-  selectedFacts = ['diet', 'bodyType', 'period', 'size', 'location', 'feature'].filter(fact => formData.has(fact));
+  selectedFacts = ['image', 'diet', 'bodyType', 'period', 'size', 'location', 'feature'].filter(fact => formData.has(fact));
   $('dinosaurs-selection-warning').classList.toggle('hidden', selectedFacts.length > 0);
   if (selectedFacts.length) startSession(dinosaurDeck);
 });
