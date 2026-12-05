@@ -76,12 +76,21 @@ const governmentDeck = [
   characteristics: characteristics.map((fact, index) => ['Who is in charge: ', 'How it works: ', 'What this means: '][index] + fact),
   deckName: 'Systems of Government'
 }));
-const linguisticsDeck = [
+const affixes = [
   ['pre-', 'Prefix', 'Before; earlier.'], ['re-', 'Prefix', 'Again; back.'], ['un-', 'Prefix', 'Not; the opposite of.'], ['mis-', 'Prefix', 'Wrongly; badly.'], ['anti-', 'Prefix', 'Against; opposed to.'], ['inter-', 'Prefix', 'Between; among.'], ['trans-', 'Prefix', 'Across; beyond; through.'], ['sub-', 'Prefix', 'Under; below.'], ['bio-', 'Prefix', 'Life; living things.'], ['geo-', 'Prefix', 'Earth; land.'],
   ['-able', 'Suffix', 'Capable of; able to be.'], ['-less', 'Suffix', 'Without.'], ['-ment', 'Suffix', 'An action, process, or result.'], ['-tion', 'Suffix', 'An action, process, or state.'], ['-ist', 'Suffix', 'A person connected with a practice or belief.'], ['-ize', 'Suffix', 'To make; to become.'], ['-ology', 'Suffix', 'The study of a subject.'], ['-phobia', 'Suffix', 'Fear of something.'], ['-scope', 'Suffix', 'An instrument for seeing or examining.'], ['-ful', 'Suffix', 'Full of; having.']
   ,['a-', 'Prefix', 'Not; without.'], ['ab-', 'Prefix', 'Away from.'], ['ad-', 'Prefix', 'Toward.'], ['auto-', 'Prefix', 'Self.'], ['bene-', 'Prefix', 'Good; well.'], ['bi-', 'Prefix', 'Two.'], ['circum-', 'Prefix', 'Around.'], ['co-', 'Prefix', 'Together; with.'], ['contra-', 'Prefix', 'Against.'], ['de-', 'Prefix', 'Down; away; remove.'], ['dis-', 'Prefix', 'Apart; not; opposite of.'], ['en-', 'Prefix', 'Put into; make.'], ['ex-', 'Prefix', 'Out of; former.'], ['extra-', 'Prefix', 'Outside; beyond.'], ['fore-', 'Prefix', 'Before; in front.'], ['hetero-', 'Prefix', 'Different.'], ['homo-', 'Prefix', 'Same.'], ['hyper-', 'Prefix', 'Over; excessive.'], ['hypo-', 'Prefix', 'Under; below normal.'], ['il-', 'Prefix', 'Not.'], ['im-', 'Prefix', 'Not; into.'], ['in-', 'Prefix', 'Not; in.'], ['infra-', 'Prefix', 'Below.'], ['macro-', 'Prefix', 'Large.'], ['mal-', 'Prefix', 'Badly; wrong.'], ['micro-', 'Prefix', 'Small.'], ['mid-', 'Prefix', 'Middle.'], ['mono-', 'Prefix', 'One.'], ['multi-', 'Prefix', 'Many.'], ['non-', 'Prefix', 'Not.'], ['over-', 'Prefix', 'Too much; above.'], ['para-', 'Prefix', 'Beside; beyond.'], ['post-', 'Prefix', 'After.'], ['pro-', 'Prefix', 'For; forward.'], ['pseudo-', 'Prefix', 'False.'], ['semi-', 'Prefix', 'Half; partly.'], ['super-', 'Prefix', 'Above; beyond.'], ['tele-', 'Prefix', 'Far; at a distance.'], ['tri-', 'Prefix', 'Three.'], ['ultra-', 'Prefix', 'Beyond; extreme.'], ['under-', 'Prefix', 'Below; too little.'], ['uni-', 'Prefix', 'One.'],
   ['-acy', 'Suffix', 'A state or quality.'], ['-al', 'Suffix', 'Relating to.'], ['-ance', 'Suffix', 'A state or action.'], ['-ant', 'Suffix', 'A person or thing that does.'], ['-ary', 'Suffix', 'Relating to; a place for.'], ['-ate', 'Suffix', 'To make; to become.'], ['-dom', 'Suffix', 'A state, condition, or domain.'], ['-ed', 'Suffix', 'In a completed state.'], ['-eer', 'Suffix', 'A person involved in.'], ['-ence', 'Suffix', 'A state or quality.'], ['-er', 'Suffix', 'A person or thing that does.'], ['-ery', 'Suffix', 'A place or collection.'], ['-esque', 'Suffix', 'In the style of.'], ['-ess', 'Suffix', 'Female person.'], ['-hood', 'Suffix', 'A state or relationship.'], ['-ic', 'Suffix', 'Relating to.'], ['-ify', 'Suffix', 'To make; to cause to become.'], ['-ing', 'Suffix', 'An action or process.'], ['-ion', 'Suffix', 'An action or condition.'], ['-ish', 'Suffix', 'Somewhat like.'], ['-ism', 'Suffix', 'A belief, practice, or system.'], ['-ity', 'Suffix', 'A state or quality.'], ['-ive', 'Suffix', 'Tending to; having the nature of.'], ['-ize', 'Suffix', 'To make or become.'], ['-let', 'Suffix', 'Small.'], ['-ling', 'Suffix', 'Small; young.'], ['-ly', 'Suffix', 'In a manner.'], ['-ness', 'Suffix', 'A state or quality.'], ['-or', 'Suffix', 'A person or thing that does.'], ['-ory', 'Suffix', 'Relating to; a place for.'], ['-ous', 'Suffix', 'Full of; having.'], ['-ship', 'Suffix', 'A condition, skill, or relationship.'], ['-some', 'Suffix', 'Likely to cause; characterised by.'], ['-th', 'Suffix', 'A state or quality.'], ['-ty', 'Suffix', 'A state or quality.'], ['-ward', 'Suffix', 'In a direction.'], ['-wise', 'Suffix', 'In relation to; in a direction.'], ['-y', 'Suffix', 'Characterised by; full of.']
-].map(([name, cardKicker, meaning]) => ({ name, cardKicker, meaning, deckName: 'Prefixes and Suffixes' }));
+];
+
+const affixExamples = {
+  'pre-': 'preview, prehistoric, preheat', 're-': 'rewrite, return, reconsider', 'un-': 'unfair, unhappy, unlock', 'mis-': 'misread, misuse, misunderstand', 'anti-': 'antibiotic, antisocial, anticlimax', 'inter-': 'international, interact, interconnect', 'trans-': 'transport, transform, transatlantic', 'sub-': 'submarine, subset, substandard', 'bio-': 'biology, biography, biodegradable', 'geo-': 'geography, geology, geocentric',
+  '-able': 'readable, portable, reliable', '-less': 'fearless, powerless, careless', '-ment': 'development, enjoyment, movement', '-tion': 'action, invention, education', '-ist': 'artist, scientist, pianist', '-ize': 'organize, modernize, realize', '-ology': 'biology, geology, psychology', '-phobia': 'arachnophobia, claustrophobia, xenophobia', '-scope': 'microscope, telescope, periscope', '-ful': 'helpful, beautiful, thoughtful',
+  'a-': 'amoral, atypical, atheist', 'ab-': 'absent, abstain, abduct', 'ad-': 'adapt, adhere, advance', 'auto-': 'autobiography, automobile, autopilot', 'bene-': 'benefit, benevolent, benefactor', 'bi-': 'bicycle, bilingual, bipartisan', 'circum-': 'circumnavigate, circumference, circumstance', 'co-': 'cooperate, coauthor, coexist', 'contra-': 'contradict, contrast, contraceptive', 'de-': 'devalue, defrost, decentralize', 'dis-': 'disagree, disconnect, dishonest', 'en-': 'enable, enrich, enlarge', 'ex-': 'export, exclude, ex-president', 'extra-': 'extraordinary, extracurricular, extraterrestrial', 'fore-': 'forecast, foretell, foreground', 'hetero-': 'heterogeneous, heterosexual, heterodox', 'homo-': 'homogeneous, homophone, homonym', 'hyper-': 'hyperactive, hypersensitive, hypertension', 'hypo-': 'hypothermia, hypoglycaemia, hypothesis', 'il-': 'illegal, illogical, illiterate', 'im-': 'impossible, impatient, imperfect', 'in-': 'inactive, invisible, inaccurate', 'infra-': 'infrastructure, infrared, infrasonic', 'macro-': 'macroeconomics, macrocosm, macrostructure', 'mal-': 'malfunction, malpractice, malnutrition', 'micro-': 'microscope, microchip, microorganism', 'mid-': 'midday, midpoint, midterm', 'mono-': 'monologue, monorail, monochrome', 'multi-': 'multicultural, multimedia, multitask', 'non-': 'nonfiction, nonstop, nonverbal', 'over-': 'overcook, overestimate, overconfident', 'para-': 'paralegal, paranormal, parallel', 'post-': 'postwar, postgraduate, postpone', 'pro-': 'promote, progress, pro-democracy', 'pseudo-': 'pseudoscience, pseudonym, pseudo-intellectual', 'semi-': 'semicircle, semicolon, semiannual', 'super-': 'superhuman, supermarket, superpower', 'tele-': 'telephone, television, telecommute', 'tri-': 'triangle, tricycle, trilingual', 'ultra-': 'ultraviolet, ultramodern, ultralight', 'under-': 'underestimate, undercook, underground', 'uni-': 'unicorn, unilateral, uniform',
+  '-acy': 'privacy, accuracy, democracy', '-al': 'national, musical, personal', '-ance': 'attendance, resistance, importance', '-ant': 'assistant, participant, inhabitant', '-ary': 'library, vocabulary, planetary', '-ate': 'activate, separate, create', '-dom': 'freedom, kingdom, wisdom', '-ed': 'walked, painted, baked', '-eer': 'engineer, volunteer, mountaineer', '-ence': 'difference, patience, evidence', '-er': 'teacher, runner, builder', '-ery': 'bakery, machinery, jewellery', '-esque': 'picturesque, statuesque, Kafkaesque', '-ess': 'actress, hostess, lioness', '-hood': 'childhood, neighbourhood, brotherhood', '-ic': 'poetic, historic, scientific', '-ify': 'clarify, simplify, beautify', '-ing': 'reading, swimming, building', '-ion': 'decision, expansion, celebration', '-ish': 'greenish, childish, foolish', '-ism': 'realism, capitalism, tourism', '-ity': 'clarity, equality, possibility', '-ive': 'creative, persuasive, defensive', '-let': 'booklet, droplet, piglet', '-ling': 'duckling, seedling, underling', '-ly': 'quickly, carefully, happily', '-ness': 'kindness, darkness, happiness', '-or': 'actor, creator, conductor', '-ory': 'factory, laboratory, advisory', '-ous': 'dangerous, curious, famous', '-ship': 'friendship, leadership, membership', '-some': 'troublesome, wholesome, fearsome', '-th': 'warmth, growth, depth', '-ty': 'safety, loyalty, variety', '-ward': 'forward, homeward, eastward', '-wise': 'clockwise, otherwise, lengthwise', '-y': 'rainy, messy, healthy'
+};
+
+const linguisticsDeck = affixes.map(([name, cardKicker, meaning]) => ({ name, cardKicker, meaning, examples: affixExamples[name], deckName: 'Prefixes and Suffixes' }));
 
 // A complete, curated periodic-table deck. Rarity describes how practical it
 // is to obtain or make the element on Earth, rather than its abundance in space.
@@ -821,7 +830,7 @@ const vocabularyWords = [
   ['lucid', 'Clear and easy to understand.', 'clear, intelligible, coherent', 'confusing, obscure, muddled', 'Her lucid explanation made the theory accessible.'],
   ['meticulous', 'Very careful and precise about details.', 'thorough, exact, fastidious', 'careless, rough, imprecise', 'He kept meticulous records of every expense.'],
   ['mitigate', 'To make something harmful, serious, or painful less severe.', 'lessen, reduce, alleviate', 'intensify, worsen, aggravate', 'Planting trees can help mitigate urban heat.'],
-  ['novice', 'A person new to a field or activity.', 'beginner, learner, newcomer', 'expert, veteran, specialist', 'The course is designed for novices as well as experienced users.'],
+  ['novice', 'A person new to a field or activity.', 'beginner, learner, newcomer', 'expert, veteran, specialist', 'The course is designed for a novice who is new to the field.'],
   ['obsolete', 'No longer used because something newer or better has replaced it.', 'outdated, superseded, antiquated', 'current, modern, up-to-date', 'Many phones no longer include technology that is now obsolete.'],
   ['obstinate', 'Stubbornly refusing to change an opinion or action.', 'stubborn, inflexible, headstrong', 'flexible, cooperative, yielding', 'The obstinate stain would not come out.'],
   ['paradox', 'A statement or situation that seems self-contradictory but may reveal a truth.', 'contradiction, puzzle, irony', 'certainty, straightforwardness, consistency', 'The more choices we have, the harder choosing can become: a paradox of choice.'],
@@ -832,7 +841,7 @@ const vocabularyWords = [
   ['resilient', 'Able to recover quickly from difficulty or change.', 'adaptable, tough, robust', 'fragile, vulnerable, brittle', 'The community proved resilient after the flood.'],
   ['reticent', 'Not revealing thoughts or feelings readily; reserved.', 'reserved, quiet, restrained', 'talkative, outspoken, forthcoming', 'She was reticent about her plans until they were final.'],
   ['scrupulous', 'Very careful to do what is right and to attend to detail.', 'ethical, meticulous, conscientious', 'careless, dishonest, negligent', 'The auditor was scrupulous in checking every figure.'],
-  ['sporadic', 'Occurring at irregular intervals; not frequent or continuous.', 'occasional, intermittent, scattered', 'constant, regular, continuous', 'Sporadic rain interrupted the game.'],
+  ['sporadic', 'Occurring at irregular intervals; not frequent or continuous.', 'occasional, intermittent, scattered', 'constant, regular, continuous', 'The interruptions were sporadic rather than constant.'],
   ['substantive', 'Important, meaningful, and based on real content rather than appearance.', 'substantial, significant, meaningful', 'trivial, superficial, insignificant', 'The meeting produced a substantive discussion of the policy.'],
   ['tenuous', 'Very weak, slight, or uncertain.', 'fragile, weak, flimsy', 'strong, solid, secure', 'The link between the two events was tenuous.'],
   ['ubiquitous', 'Present, appearing, or found everywhere.', 'widespread, universal, pervasive', 'rare, scarce, limited', 'Smartphones have become ubiquitous in daily life.'],
@@ -841,16 +850,36 @@ const vocabularyWords = [
   ['wary', 'Feeling or showing caution about possible dangers or problems.', 'cautious, watchful, alert', 'trusting, careless, unwary', 'Be wary of claims that sound too good to be true.']
 ];
 
+const vocabularyUsageChoices = {
+  abate: ['abate', 'intensify', 'hinder'], alleviate: ['alleviate', 'hinder', 'vacillate'], ambivalent: ['ambivalent', 'diligent', 'lucid'], anachronism: ['anachronism', 'paradox', 'conundrum'],
+  ardent: ['ardent', 'cursory', 'reticent'], arbitrary: ['arbitrary', 'coherent', 'judicious'], austere: ['austere', 'copious', 'gregarious'], benevolent: ['benevolent', 'capricious', 'obstinate'],
+  candid: ['candid', 'equivocal', 'clandestine'], capricious: ['capricious', 'prudent', 'immutable'], clandestine: ['clandestine', 'candid', 'ubiquitous'], coherent: ['coherent', 'dissonant', 'arbitrary'],
+  complacent: ['complacent', 'vigilant', 'diligent'], concise: ['concise', 'copious', 'verbose'], conundrum: ['conundrum', 'solution', 'anachronism'], copious: ['copious', 'tenuous', 'cursory'],
+  credulous: ['credulous', 'sceptical', 'meticulous'], cursory: ['cursory', 'meticulous', 'substantive'], dearth: ['dearth', 'abundance', 'copious'], deference: ['deference', 'defiance', 'impartiality'],
+  diligent: ['diligent', 'capricious', 'cursory'], discern: ['discern', 'overlook', 'vacillate'], dissonance: ['dissonance', 'coherence', 'deference'], eclectic: ['eclectic', 'uniform', 'austere'],
+  eloquent: ['eloquent', 'inarticulate', 'reticent'], enigmatic: ['enigmatic', 'lucid', 'candid'], ephemeral: ['ephemeral', 'immutable', 'ubiquitous'], equivocal: ['equivocal', 'candid', 'coherent'],
+  fastidious: ['fastidious', 'cursory', 'complacent'], feasible: ['feasible', 'tenuous', 'obsolete'], fervent: ['fervent', 'ambivalent', 'cursory'], frugal: ['frugal', 'copious', 'capricious'],
+  gregarious: ['gregarious', 'reticent', 'austere'], hinder: ['hinder', 'alleviate', 'facilitate'], immutable: ['immutable', 'capricious', 'ephemeral'], impartial: ['impartial', 'biased', 'gregarious'],
+  implicit: ['implicit', 'explicit', 'candid'], incipient: ['incipient', 'obsolete', 'ubiquitous'], inevitable: ['inevitable', 'feasible', 'arbitrary'], ingenious: ['ingenious', 'obsolete', 'cursory'],
+  judicious: ['judicious', 'capricious', 'arbitrary'], lucid: ['lucid', 'enigmatic', 'dissonant'], meticulous: ['meticulous', 'cursory', 'arbitrary'], mitigate: ['mitigate', 'aggravate', 'hinder'],
+  novice: ['novice', 'expert', 'virtuoso'], obsolete: ['obsolete', 'current', 'innovative'], obstinate: ['obstinate', 'flexible', 'impartial'], paradox: ['paradox', 'certainty', 'conundrum'],
+  pragmatic: ['pragmatic', 'idealistic', 'capricious'], precarious: ['precarious', 'secure', 'copious'], prolific: ['prolific', 'barren', 'sporadic'], prudent: ['prudent', 'reckless', 'capricious'],
+  resilient: ['resilient', 'fragile', 'tenuous'], reticent: ['reticent', 'gregarious', 'candid'], scrupulous: ['scrupulous', 'careless', 'credulous'], sporadic: ['sporadic', 'constant', 'ubiquitous'],
+  substantive: ['substantive', 'trivial', 'cursory'], tenuous: ['tenuous', 'solid', 'resilient'], ubiquitous: ['ubiquitous', 'rare', 'sporadic'], vacillate: ['vacillate', 'decide', 'discern'],
+  vehement: ['vehement', 'mild', 'reticent'], wary: ['wary', 'credulous', 'complacent']
+};
+
 function vocabularyDeckForPrompts(promptTypes = ['definition', 'antonym', 'synonym', 'usage']) {
   return vocabularyWords.flatMap(([word, definition, synonyms, antonyms, usage]) => promptTypes.map(promptType => {
+    const contextChoices = shuffle(vocabularyUsageChoices[word]);
     const prompts = {
       definition: [`Define “${word}”.`, 'Definition', definition],
       antonym: [`Think of an antonym for “${word}”.`, 'Possible antonyms', antonyms],
       synonym: [`Think of a synonym for “${word}”.`, 'Possible synonyms', synonyms],
-      usage: [`Complete the sentence: “${usage.replace(word, '_____')}”`, 'Word', word]
+      usage: [`Which word best completes this sentence? “${usage.replace(word, '_____')}” Options: ${contextChoices.join(' · ')}`, 'Best answer', word]
     };
     const [question, answerLabel, answer] = prompts[promptType];
-    return { name: question, question, answerLabel, answer, word, definition, synonyms, antonyms, usage, promptType, vocabulary: true, cardKicker: promptType === 'usage' ? 'Use in context' : `${promptType[0].toUpperCase()}${promptType.slice(1)} practice`, deckName: 'Vocabulary' };
+    return { name: question, question, answerLabel, answer, word, definition, synonyms, antonyms, usage, promptType, vocabulary: true, cardKicker: promptType === 'usage' ? 'Context choice' : `${promptType[0].toUpperCase()}${promptType.slice(1)} practice`, deckName: 'Vocabulary' };
   }));
 }
 
@@ -2310,6 +2339,7 @@ function dinosaurFactsMarkup(card, facts = selectedFacts, className = 'fact-dino
 function renderFront(card) {
   $('card-kicker').textContent = card.cardKicker || (card.characteristics ? 'Government system' : 'Country');
   $('country-name').textContent = card.vocabulary ? card.question : (card.logic ? `${titleCase(card.conceptType)} - ${card.name}` : (card.element || card.characteristics || card.meaning ? card.name : displayCountryName(card.name)));
+  $('country-name').classList.toggle('vocabulary-question', Boolean(card.vocabulary && card.promptType === 'usage'));
   $('country-name').classList.remove('hidden');
   const pronunciation = card.worldCapital
     ? (capitalCityPronunciations[card.name] || '')
@@ -2510,8 +2540,8 @@ function renderBack(card) {
     return;
   }
   if (card.meaning) {
-    $('flashcard').classList.remove('fact-heavy');
-    $('fact-list').innerHTML = '<div class="fact-linguistic"><span>Meaning</span><strong>' + card.meaning + '</strong></div>';
+    $('flashcard').classList.toggle('fact-heavy', Boolean(card.examples));
+    $('fact-list').innerHTML = `<div class="fact-affix"><span>Meaning</span><strong>${escapeHtml(card.meaning)}</strong></div>${card.examples ? `<div class="fact-affix"><span>Example words</span><strong>${escapeHtml(card.examples)}</strong></div>` : ''}`;
     window.requestAnimationFrame(sizeFlashcardToAnswer);
     return;
   }

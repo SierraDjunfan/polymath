@@ -153,6 +153,7 @@ h1, h2 {
 .card-kicker { position: absolute; top: 26px; color: var(--muted); font-size: .875rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .card-back .card-kicker { color: var(--accent); }
 #country-name { color: var(--text); font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.15; text-align: center; }
+#country-name.vocabulary-question { width: min(540px, 100%); font-size: clamp(1.35rem, 3.2vw, 2rem); line-height: 1.35; }
 .country-pronunciation { margin-top: .7rem; color: var(--accent); font-size: 1.05rem; font-weight: 700; letter-spacing: .04em; }
 .inline-country-pronunciation { display: block; margin-top: .35rem; color: var(--accent); font-size: .78em; font-weight: 700; letter-spacing: .04em; }
 .front-flag-content { width: min(430px, 100%); text-align: left; }
@@ -194,6 +195,8 @@ h1, h2 {
 .fact-list .fact-knowledge strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.45; text-align: left; }
 .fact-list .fact-vocabulary { display: block; }
 .fact-list .fact-vocabulary strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.45; text-align: left; }
+.fact-list .fact-affix { display: block; }
+.fact-list .fact-affix strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.45; text-align: left; }
 .fact-list .fact-dinosaur, .fact-list .fact-advancement-description { display: block; }
 .fact-list .fact-dinosaur strong, .fact-list .fact-advancement-description strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.4; text-align: left; }
 .fact-list .fact-flag-image, .fact-list .fact-flag-text { display: block; }
