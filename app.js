@@ -44,6 +44,7 @@ let dinosaurImagesPromise = null;
 let flagPromptMode = 'country-first';
 let dinosaurPromptMode = 'name-first';
 let presidentPromptMode = 'name-first';
+let primeMinisterPromptMode = 'name-first';
 let remaining = [];
 let knownCards = [];
 let needsWork = [];
@@ -125,6 +126,40 @@ const usPresidentsDeck = [
   ['45th & 47th','Donald J. Trump','Republican','20 Jan 2017 – 20 Jan 2021; 20 Jan 2025 – present','Born 14 Jun 1946','The second president to serve non-consecutive terms and the first since Grover Cleveland.'],
   ['46th','Joe Biden','Democratic','20 Jan 2021 – 20 Jan 2025','Born 20 Nov 1942','Previously served as vice president from 2009 to 2017; signed the Bipartisan Infrastructure Law.']
 ].map(([number, name, affiliation, term, lifespan, fact]) => ({ number, name, affiliation, term, lifespan, facts: [fact], usPresident: true, cardKicker: 'U.S. President', deckName: 'U.S. Presidents' }));
+
+const australianPrimeMinistersDeck = [
+  ['1st','Edmund Barton','Protectionist','1 Jan 1901 – 24 Sep 1903','18 Jan 1849 – 7 Jan 1920','Australias first prime minister; later served as a founding justice of the High Court.'],
+  ['2nd','Alfred Deakin','Protectionist','24 Sep 1903 – 27 Apr 1904; 5 Jul 1905 – 13 Nov 1908; 2 Jun 1909 – 29 Apr 1910','3 Aug 1856 – 7 Oct 1919','A leading figure in Federation who served three non-consecutive terms.'],
+  ['3rd','Chris Watson','Australian Labor Party','27 Apr 1904 – 18 Aug 1904','9 Apr 1867 – 18 Nov 1941','Became prime minister at age 37, making him Australias youngest prime minister.'],
+  ['4th','George Reid','Free Trade Party','18 Aug 1904 – 5 Jul 1905','25 Feb 1845 – 12 Sep 1918','A prominent free-trade advocate and later Australian High Commissioner to the United Kingdom.'],
+  ['5th','Andrew Fisher','Australian Labor Party','13 Nov 1908 – 2 Jun 1909; 29 Apr 1910 – 24 Jun 1913; 17 Sep 1914 – 27 Oct 1915','29 Aug 1862 – 22 Oct 1928','His government introduced major reforms including the first national bank and Commonwealth notes.'],
+  ['6th','Joseph Cook','Commonwealth Liberal Party','24 Jun 1913 – 17 Sep 1914','7 Dec 1860 – 30 Jul 1947','His governments double dissolution election in 1914 was the first under the Australian Constitution.'],
+  ['7th','Billy Hughes','Australian Labor Party; Nationalist','27 Oct 1915 – 9 Feb 1923','25 Sep 1862 – 28 Oct 1952','Led Australia through most of World War I and campaigned unsuccessfully for conscription.'],
+  ['8th','Stanley Bruce','Nationalist','9 Feb 1923 – 22 Oct 1929','15 Apr 1883 – 25 Aug 1967','Was the first sitting prime minister to lose his own seat at a federal election.'],
+  ['9th','James Scullin','Australian Labor Party','22 Oct 1929 – 6 Jan 1932','18 Sep 1876 – 28 Jan 1953','Took office just before the Great Depression and faced its most severe Australian economic effects.'],
+  ['10th','Joseph Lyons','United Australia Party','6 Jan 1932 – 7 Apr 1939','15 Sep 1879 – 7 Apr 1939','Died in office, the first Australian prime minister to do so.'],
+  ['11th','Earle Page','Country Party','7 Apr 1939 – 26 Apr 1939','8 Aug 1880 – 20 Dec 1961','Served as a caretaker prime minister for 20 days after Lyons died.'],
+  ['12th','Robert Menzies','United Australia Party; Liberal Party','26 Apr 1939 – 29 Aug 1941; 19 Dec 1949 – 26 Jan 1966','20 Dec 1894 – 15 May 1978','Australias longest-serving prime minister, serving more than 18 years in total.'],
+  ['13th','Arthur Fadden','Country Party','29 Aug 1941 – 7 Oct 1941','13 Apr 1894 – 21 Apr 1973','Held office for 40 days before losing the confidence of the House of Representatives.'],
+  ['14th','John Curtin','Australian Labor Party','7 Oct 1941 – 5 Jul 1945','8 Jan 1885 – 5 Jul 1945','Led Australia through much of World War II and died while still prime minister.'],
+  ['15th','Frank Forde','Australian Labor Party','6 Jul 1945 – 13 Jul 1945','18 Jul 1890 – 28 Jan 1983','Served for eight days after Curtins death, Australias shortest prime ministerial term.'],
+  ['16th','Ben Chifley','Australian Labor Party','13 Jul 1945 – 19 Dec 1949','22 Sep 1885 – 13 Jun 1951','His post-war government established Australian citizenship and the Snowy Mountains Scheme.'],
+  ['17th','Harold Holt','Liberal Party','26 Jan 1966 – 19 Dec 1967','5 Aug 1908 – 17 Dec 1967','Disappeared while swimming near Portsea in 1967 and was presumed drowned.'],
+  ['18th','John McEwen','Country Party','19 Dec 1967 – 10 Jan 1968','29 Mar 1900 – 20 Nov 1980','Served as caretaker prime minister while the Liberal Party chose a new leader.'],
+  ['19th','John Gorton','Liberal Party','10 Jan 1968 – 10 Mar 1971','9 Sep 1911 – 19 May 2002','The only Australian prime minister to have been a senator while holding the office.'],
+  ['20th','William McMahon','Liberal Party','10 Mar 1971 – 5 Dec 1972','23 Feb 1908 – 31 Mar 1988','His government was defeated by Labor under Gough Whitlam in the 1972 election.'],
+  ['21st','Gough Whitlam','Australian Labor Party','5 Dec 1972 – 11 Nov 1975','11 Jul 1916 – 21 Oct 2014','His government expanded social programs and was dismissed by the Governor-General during the 1975 constitutional crisis.'],
+  ['22nd','Malcolm Fraser','Liberal Party','11 Nov 1975 – 11 Mar 1983','21 May 1930 – 20 Mar 2015','His government accepted large numbers of Vietnamese refugees and pursued economic deregulation.'],
+  ['23rd','Bob Hawke','Australian Labor Party','11 Mar 1983 – 20 Dec 1991','9 Dec 1929 – 16 May 2019','A former ACTU president whose government introduced Medicare and floated the Australian dollar.'],
+  ['24th','Paul Keating','Australian Labor Party','20 Dec 1991 – 11 Mar 1996','Born 18 Jan 1944','His government introduced compulsory superannuation and the Native Title Act 1993.'],
+  ['25th','John Howard','Liberal Party','11 Mar 1996 – 3 Dec 2007','Born 26 Jul 1939','His government introduced the Goods and Services Tax and led Australia into the Iraq War.'],
+  ['26th','Kevin Rudd','Australian Labor Party','3 Dec 2007 – 24 Jun 2010; 27 Jun 2013 – 18 Sep 2013','Born 21 Sep 1957','Delivered the 2008 National Apology to the Stolen Generations and served two non-consecutive terms.'],
+  ['27th','Julia Gillard','Australian Labor Party','24 Jun 2010 – 27 Jun 2013','Born 29 Sep 1961','Australias first woman prime minister; her minority government introduced the National Disability Insurance Scheme.'],
+  ['28th','Tony Abbott','Liberal Party','18 Sep 2013 – 15 Sep 2015','Born 4 Nov 1957','His government repealed Australias carbon pricing scheme.'],
+  ['29th','Malcolm Turnbull','Liberal Party','15 Sep 2015 – 24 Aug 2018','Born 24 Oct 1954','His government legislated marriage equality following the 2017 postal survey.'],
+  ['30th','Scott Morrison','Liberal Party','24 Aug 2018 – 23 May 2022','Born 13 May 1968','Led the federal response to the COVID-19 pandemic and the 2019–20 bushfire season.'],
+  ['31st','Anthony Albanese','Australian Labor Party','23 May 2022 – present','Born 2 Mar 1963','Led the successful 2022 federal election campaign and his government passed a national climate-target law.']
+].map(([number, name, affiliation, term, lifespan, fact]) => ({ number, name, affiliation, term, lifespan, facts: [fact], australianPrimeMinister: true, cardKicker: 'Australian Prime Minister', deckName: 'Australian Prime Ministers' }));
 const affixes = [
   ['pre-', 'Prefix', 'Before; earlier.'], ['re-', 'Prefix', 'Again; back.'], ['un-', 'Prefix', 'Not; the opposite of.'], ['mis-', 'Prefix', 'Wrongly; badly.'], ['anti-', 'Prefix', 'Against; opposed to.'], ['inter-', 'Prefix', 'Between; among.'], ['trans-', 'Prefix', 'Across; beyond; through.'], ['sub-', 'Prefix', 'Under; below.'], ['bio-', 'Prefix', 'Life; living things.'], ['geo-', 'Prefix', 'Earth; land.'],
   ['-able', 'Suffix', 'Capable of; able to be.'], ['-less', 'Suffix', 'Without.'], ['-ment', 'Suffix', 'An action, process, or result.'], ['-tion', 'Suffix', 'An action, process, or state.'], ['-ist', 'Suffix', 'A person connected with a practice or belief.'], ['-ize', 'Suffix', 'To make; to become.'], ['-ology', 'Suffix', 'The study of a subject.'], ['-phobia', 'Suffix', 'Fear of something.'], ['-scope', 'Suffix', 'An instrument for seeing or examining.'], ['-ful', 'Suffix', 'Full of; having.']
@@ -997,7 +1032,7 @@ const capitalDetails = {
 };
 
 const $ = id => document.getElementById(id);
-const screens = ['library', 'country-selection', 'flags-selection', 'setup', 'flags-setup', 'elements-setup', 'dinosaurs-setup', 'vocabulary-setup', 'us-presidents-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'study', 'results'];
+const screens = ['library', 'country-selection', 'flags-selection', 'setup', 'flags-setup', 'elements-setup', 'dinosaurs-setup', 'vocabulary-setup', 'us-presidents-setup', 'australian-prime-ministers-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'study', 'results'];
 const shuffle = items => [...items].sort(() => Math.random() - .5);
 const number = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(value);
 const decimal = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 }).format(value);
@@ -2224,7 +2259,7 @@ function renderElementPeriodSelection() {
 }
 
 function isCountryCard(card) {
-  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState && !card.usPresident && !card.ism && !card.knowledgeDeck && !card.advancement && !card.dinosaur && !card.dinosaurTerm && !card.worldCapital && !card.flag && !card.vocabulary;
+  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState && !card.usPresident && !card.australianPrimeMinister && !card.ism && !card.knowledgeDeck && !card.advancement && !card.dinosaur && !card.dinosaurTerm && !card.worldCapital && !card.flag && !card.vocabulary;
 }
 
 const flagFactNameAliases = {
@@ -2413,9 +2448,26 @@ function presidentFactsMarkup(card, facts = selectedFacts, className = 'fact-pre
     .join('');
 }
 
+function primeMinisterFactEntries(card, facts = selectedFacts) {
+  const values = {
+    number: ['Prime minister number', card.number],
+    affiliation: ['Political affiliation', card.affiliation],
+    term: ['Term in office', card.term],
+    lifespan: ['Lifespan', card.lifespan],
+    facts: ['Notable fact', card.facts[Math.floor(Math.random() * card.facts.length)]]
+  };
+  return facts.map(fact => ({ label: values[fact]?.[0], value: values[fact]?.[1] })).filter(entry => entry.label && entry.value);
+}
+
+function primeMinisterFactsMarkup(card, facts = selectedFacts, className = 'fact-president') {
+  return primeMinisterFactEntries(card, facts)
+    .map(({ label, value }) => `<div class="${className}"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></div>`)
+    .join('');
+}
+
 function renderFront(card) {
   $('card-kicker').textContent = card.cardKicker || (card.characteristics ? 'Government system' : 'Country');
-  $('country-name').textContent = card.vocabulary ? card.question : (card.logic ? `${titleCase(card.conceptType)} - ${card.name}` : (card.element || card.characteristics || card.meaning || card.usPresident ? card.name : displayCountryName(card.name)));
+  $('country-name').textContent = card.vocabulary ? card.question : (card.logic ? `${titleCase(card.conceptType)} - ${card.name}` : (card.element || card.characteristics || card.meaning || card.usPresident || card.australianPrimeMinister ? card.name : displayCountryName(card.name)));
   $('country-name').classList.toggle('vocabulary-question', Boolean(card.vocabulary && card.promptType === 'usage'));
   $('country-name').classList.remove('hidden');
   const pronunciation = card.worldCapital
@@ -2427,6 +2479,7 @@ function renderFront(card) {
   const flagFirst = card.flag && flagPromptMode === 'flag-first';
   const dinosaurFactsFirst = card.dinosaur && dinosaurPromptMode === 'facts-first';
   const presidentFactsFirst = card.usPresident && presidentPromptMode === 'facts-first';
+  const primeMinisterFactsFirst = card.australianPrimeMinister && primeMinisterPromptMode === 'facts-first';
   if (flagFirst) {
     const details = flagDetailsByName[card.name];
     const description = details?.description || 'Flag details are loading from the World Factbook.';
@@ -2457,6 +2510,13 @@ function renderFront(card) {
     $('country-name').classList.add('hidden');
     $('country-pronunciation').classList.add('hidden');
     frontFlagContent.innerHTML = `<div class="front-dinosaur-clues">${presidentFactsMarkup(card, selectedFacts)}</div>`;
+    frontFlagContent.classList.remove('hidden');
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
+  } else if (primeMinisterFactsFirst) {
+    $('card-kicker').textContent = 'Name this prime minister';
+    $('country-name').classList.add('hidden');
+    $('country-pronunciation').classList.add('hidden');
+    frontFlagContent.innerHTML = `<div class="front-dinosaur-clues">${primeMinisterFactsMarkup(card, selectedFacts)}</div>`;
     frontFlagContent.classList.remove('hidden');
     window.requestAnimationFrame(sizeFlashcardToAnswer);
   } else {
@@ -2508,6 +2568,18 @@ function renderBack(card) {
     }
     $('flashcard').classList.toggle('fact-heavy', selectedFacts.length > 3 || selectedFacts.includes('facts'));
     $('fact-list').innerHTML = presidentFactsMarkup(card);
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
+    return;
+  }
+  if (card.australianPrimeMinister) {
+    if (primeMinisterPromptMode === 'facts-first') {
+      $('flashcard').classList.remove('fact-heavy');
+      $('fact-list').innerHTML = `<div class="fact-linguistic"><span>Australian Prime Minister</span><strong>${escapeHtml(card.name)}</strong></div>`;
+      window.requestAnimationFrame(sizeFlashcardToAnswer);
+      return;
+    }
+    $('flashcard').classList.toggle('fact-heavy', selectedFacts.length > 3 || selectedFacts.includes('facts'));
+    $('fact-list').innerHTML = primeMinisterFactsMarkup(card);
     window.requestAnimationFrame(sizeFlashcardToAnswer);
     return;
   }
@@ -2734,7 +2806,7 @@ function startSession(cards = deck, revision = false, keepPiles = false) {
   }
   $('revision-badge').classList.toggle('hidden', !revision);
   $('study-mode').textContent = revision ? 'Revision round' : (cards[0]?.deckName || 'Countries');
-  document.querySelector('.exit-button').dataset.go = cards[0]?.element ? 'elements-setup' : (cards[0]?.dinosaur ? 'dinosaurs-setup' : (cards[0]?.vocabulary ? 'vocabulary-setup' : (cards[0]?.usPresident ? 'us-presidents-setup' : (cards[0]?.flag ? 'flags-selection' : (isCountryCard(cards[0]) ? 'setup' : 'library')))));
+  document.querySelector('.exit-button').dataset.go = cards[0]?.element ? 'elements-setup' : (cards[0]?.dinosaur ? 'dinosaurs-setup' : (cards[0]?.vocabulary ? 'vocabulary-setup' : (cards[0]?.usPresident ? 'us-presidents-setup' : (cards[0]?.australianPrimeMinister ? 'australian-prime-ministers-setup' : (cards[0]?.flag ? 'flags-selection' : (isCountryCard(cards[0]) ? 'setup' : 'library'))))));
   renderPiles();
   show('study');
   drawNextCard();
@@ -2917,6 +2989,7 @@ $('governments-deck').addEventListener('click', () => {
   startSession(governmentDeck);
 });
 $('us-presidents-deck').addEventListener('click', () => show('us-presidents-setup'));
+$('australian-prime-ministers-deck').addEventListener('click', () => show('australian-prime-ministers-setup'));
 $('linguistics-deck').addEventListener('click', () => {
   selectedFacts = [];
   startSession(linguisticsDeck);
@@ -3058,6 +3131,14 @@ $('us-presidents-setup-form').addEventListener('submit', event => {
   selectedFacts = ['number', 'affiliation', 'term', 'lifespan', 'facts'].filter(fact => formData.has(fact));
   $('us-presidents-selection-warning').classList.toggle('hidden', selectedFacts.length > 0);
   if (selectedFacts.length) startSession(usPresidentsDeck);
+});
+$('australian-prime-ministers-setup-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const formData = new FormData(event.currentTarget);
+  primeMinisterPromptMode = formData.get('primeMinisterPrompt');
+  selectedFacts = ['number', 'affiliation', 'term', 'lifespan', 'facts'].filter(fact => formData.has(fact));
+  $('australian-prime-ministers-selection-warning').classList.toggle('hidden', selectedFacts.length > 0);
+  if (selectedFacts.length) startSession(australianPrimeMinistersDeck);
 });
 $('logic-setup-form').addEventListener('submit', event => {
   event.preventDefault();
