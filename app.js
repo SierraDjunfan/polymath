@@ -85,15 +85,35 @@ const visualArtSeeds = [
   [24645, 'The Great Wave off Kanagawa', 'Hokusai', 'c. 1830–1833', 'A woodblock print from Hokusais Thirty-six Views of Mount Fuji; its dramatic wave became one of the best-known images in Japanese art.'],
   [27992, 'A Sunday on La Grande Jatte', 'Georges Seurat', '1884–1886', 'A landmark of Pointillism, built from small dots of colour that visually blend at a distance.'],
   [28560, 'The Bedroom', 'Vincent van Gogh', '1889', 'Van Gogh painted this room in Arles using expressive colour and deliberately flattened perspective.'],
-  [6565, 'American Gothic', 'Grant Wood', '1930', 'This image of a rural couple became an enduring and frequently parodied icon of American art.'],
-  [111628, 'Nighthawks', 'Edward Hopper', '1942', 'Hoppers late-night diner scene is celebrated for its cinematic composition and sense of urban isolation.']
+  [20684, 'Paris Street; Rainy Day', 'Gustave Caillebotte', '1877', 'Caillebottes broad boulevard scene captures the modernising city of Paris and an unusually photographic sense of perspective.'],
+  [64818, 'Stacks of Wheat (End of Summer)', 'Claude Monet', '1890–1891', 'One of Monets serial studies of the same motif under shifting light and seasonal conditions.'],
+  [21023, 'Buddha Shakyamuni Seated in Meditation', 'Chola period artist', 'about 12th century', 'A South Indian bronze that represents the Buddha in meditation, an important example of Chola-period metalwork.'],
+  [75644, 'Coronation Stone of Moctezuma Xocoyotzin', 'Mexica (Aztec) artist', 'c. 1503', 'A carved imperial monument associated with the Mexica ruler Moctezuma II and pre-Columbian ceremonial power.'],
+  [102611, 'Veranda Post (Òpó Ògògá)', 'Olowe of Ise', '1910–1914', 'A celebrated Yoruba carving; its dynamic figures demonstrate Olowes influential sculptural style.'],
+  [87479, 'The Assumption of the Virgin', 'El Greco', '1577–1579', 'A major early Spanish work by El Greco, combining elongated figures with dramatic spiritual movement.'],
+  [16568, 'Water Lilies', 'Claude Monet', '1906', 'Part of Monets long-running water-lily series, painted from the garden he created at Giverny.'],
+  [14655, 'Two Sisters (On the Terrace)', 'Pierre-Auguste Renoir', '1881', 'An Impressionist portrait that contrasts two young figures with a bright riverside setting.'],
+  [80607, 'Self-Portrait', 'Vincent van Gogh', '1887', 'One of Van Goghs many self-portraits, painted during his intensely productive Paris period.'],
+  [111442, 'The Childs Bath', 'Mary Cassatt', '1893', 'Cassatt uses a high viewpoint and flattened patterning influenced by Japanese prints.'],
+  [61128, 'At the Moulin Rouge', 'Henri de Toulouse-Lautrec', '1892–1895', 'A striking portrayal of Paris nightlife, using unusual cropping and acidic artificial colour.'],
+  [16571, 'Arrival of the Normandy Train, Gare Saint-Lazare', 'Claude Monet', '1877', 'Part of Monets series on the modern railway station, where steam and light become the subject.'],
+  [111436, 'The Basket of Apples', 'Paul Cezanne', 'c. 1893', 'Cezannes deliberately unstable table and tilted objects challenge conventional perspective.'],
+  [11723, 'Woman at Her Toilette', 'Berthe Morisot', '1875–1880', 'Morisots loose, luminous brushwork is central to the Impressionist treatment of domestic life.'],
+  [15468, 'Saint George and the Dragon', 'Bernat Martorell', '1434–1435', 'A Gothic panel painting that depicts the legendary saints combat with elaborate detail.'],
+  [90048, 'Distant View of Niagara Falls', 'Thomas Cole', '1830', 'A landscape by a founder of the Hudson River School, linking awe of nature with American identity.'],
+  [14598, 'The Beach at Sainte-Adresse', 'Claude Monet', '1867', 'An early Monet that combines leisure, sea air, and sharply observed modern fashion.'],
+  [80084, 'The Crucifixion', 'Francisco de Zurbarán', '1627', 'Zurbaráns spare religious image is renowned for its stark lighting and physical realism.'],
+  [8991, 'Improvisation No. 30 (Cannons)', 'Vasily Kandinsky', '1913', 'An early abstract work in which colour and form carry emotional and spiritual meaning.'],
+  [25865, 'The Herring Net', 'Winslow Homer', '1885', 'Homers painting honours the physical skill and danger of commercial fishing.'],
+  [154235, 'The Girl by the Window', 'Edvard Munch', '1893', 'Munch uses colour and isolation to evoke psychological mood, anticipating Expressionism.'],
+  [16487, 'The Bay of Marseille, Seen from LEstaque', 'Paul Cezanne', 'c. 1885', 'Cezannes structured landscape helped open the way toward twentieth-century modernism.']
 ];
 
 async function loadVisualArtDeck() {
   if (visualArtDeckPromise) return visualArtDeckPromise;
   visualArtDeckPromise = Promise.all(visualArtSeeds.map(async ([id, fallbackTitle, fallbackArtist, fallbackDate, fact]) => {
     try {
-      const response = await fetchWithTimeout(`https://api.artic.edu/api/v1/artworks/${id}?fields=id,title,artist_title,date_display,image_id,is_public_domain,api_link`, 8000);
+      const response = await fetchWithTimeout(`https://api.artic.edu/api/v1/artworks/${id}?fields=id,title,artist_title,date_display,image_id,is_public_domain`, 8000);
       const { data } = await response.json();
       if (!data?.image_id || data.is_public_domain === false) throw new Error('Public-domain image unavailable');
       return { name: data.title || fallbackTitle, artist: data.artist_title || fallbackArtist, date: data.date_display || fallbackDate, fact, imageUrl: `https://www.artic.edu/iiif/2/${data.image_id}/full/843,/0/default.jpg`, sourceUrl: `https://www.artic.edu/artworks/${id}`, visualArt: true, cardKicker: 'Identify this artwork', deckName: 'Visual Art' };
@@ -2609,7 +2629,7 @@ function renderFront(card) {
   } else if (visualArtQuestion) {
     $('country-name').classList.add('hidden');
     frontFlagContent.innerHTML = card.imageUrl
-      ? `<img class="artwork-image" src="${escapeHtml(card.imageUrl)}" alt="Artwork to identify" loading="lazy" />`
+      ? `<img class="artwork-image" src="${escapeHtml(card.imageUrl)}" data-large-url="${escapeHtml(card.imageUrl.replace('/843,/', '/1200,/'))}" alt="Artwork to identify. Select to enlarge." tabindex="0" role="button" aria-label="Open a large version of this artwork" loading="lazy" />`
       : '<strong>Artwork image could not be loaded. Use the source link after flipping.</strong>';
     frontFlagContent.classList.remove('hidden');
     window.requestAnimationFrame(() => {
@@ -3283,7 +3303,7 @@ $('flashcard').addEventListener('click', () => {
   $('answer-controls').classList.toggle('hidden', !isFlipped);
 });
 function previewFlagFromEvent(event) {
-  const image = event.target.closest('.flag-image');
+  const image = event.target.closest('.flag-image, .artwork-image');
   if (!image) return false;
   event.preventDefault();
   event.stopPropagation();
@@ -3293,7 +3313,7 @@ function previewFlagFromEvent(event) {
 
 ['fact-list', 'front-flag-content'].forEach(id => $(id).addEventListener('click', event => previewFlagFromEvent(event)));
 ['fact-list', 'front-flag-content'].forEach(id => $(id).addEventListener('keydown', event => {
-  const image = event.target.closest('.flag-image');
+  const image = event.target.closest('.flag-image, .artwork-image');
   if (!image || (event.key !== 'Enter' && event.key !== ' ')) return;
   previewFlagFromEvent(event);
 }));
