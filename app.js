@@ -934,6 +934,10 @@ const vocabularyWords = [
   ['wary', 'Feeling or showing caution about possible dangers or problems.', 'cautious, watchful, alert', 'trusting, careless, unwary', 'Be wary of claims that sound too good to be true.']
 ];
 
+const vocabularyExpansionDeck = [
+  ['aberration','A departure from what is normal or expected.'],['abhor','To hate deeply.'],['abstain','To deliberately refrain from doing something.'],['acumen','The ability to make good judgements quickly.'],['admonish','To warn or rebuke firmly.'],['adversity','A difficult or unfortunate situation.'],['advocate','To publicly support a cause or proposal.'],['affluent','Having a great deal of money or wealth.'],['aggregate','A total formed by combining separate parts.'],['agile','Quick and nimble in movement or thought.'],['altruism','Selfless concern for the wellbeing of others.'],['ambiguous','Open to more than one meaning.'],['ameliorate','To make a problem or condition better.'],['amicable','Friendly and peaceable.'],['anomaly','Something unusual that does not fit a pattern.'],['antagonize','To cause someone to become hostile.'],['apathy','A lack of interest, enthusiasm, or concern.'],['appease','To calm someone by meeting demands or making concessions.'],['apprehensive','Anxious or fearful about the future.'],['aptitude','A natural ability to learn or do something.'],['archetype','A very typical example or original model.'],['arduous','Requiring great effort and determination.'],['articulate','Able to express ideas clearly and effectively.'],['ascetic','Practising severe self-discipline and avoiding indulgence.'],['assiduous','Showing great care and persistent effort.'],['assimilate','To absorb and adapt to new information or culture.'],['astute','Having sharp judgement and practical intelligence.'],['audacious','Willing to take bold and surprising risks.'],['autonomy','The right or ability to govern oneself.'],['averse','Strongly disliking or opposed to something.'],['banal','So common that it lacks originality or interest.'],['belligerent','Hostile and ready to fight or argue.'],['bolster','To support or strengthen something.'],['brevity','Shortness of time or expression.'],['cacophony','A harsh mixture of loud, unpleasant sounds.'],['catalyst','Something that speeds up change or action.'],['censure','Strong official criticism or disapproval.'],['circuitous','Longer than necessary and not direct.'],['coerce','To force someone to act by pressure or threats.'],['collaborate','To work jointly with others.'],['commence','To begin.'],['compassion','Sympathetic concern and a wish to help.'],['compelling','Very persuasive or interesting.'],['concede','To admit something is true, often reluctantly.'],['conducive','Making a result or situation likely.'],['conspicuous','Clearly visible or attracting attention.'],['constrain','To limit or restrict.'],['contemplate','To think about deeply and carefully.'],['contentious','Likely to cause disagreement or argument.'],['corroborate','To confirm with supporting evidence.'],['credence','Belief that something is true.'],['criterion','A standard used for judgement or decision.'],['culpable','Deserving blame for a wrongdoing.'],['daunting','Seeming difficult enough to discourage someone.'],['debunk','To expose a claim as false.'],['debilitate','To make someone or something weak.'],['decorum','Behaviour that is proper and polite.'],['deduce','To reach a conclusion using evidence.'],['defer','To postpone or yield to another person.'],['deficit','A shortfall between what is needed and available.'],['deliberate','Done carefully and intentionally.'],['demean','To lower the dignity or status of someone.'],['denote','To indicate or be a sign of.'],['deplete','To use up most or all of something.'],['derivative','Copied from another source and lacking originality.'],['desolate','Empty, bleak, and without life or comfort.'],['deter','To discourage someone from acting.'],['detrimental','Causing harm or damage.'],['deviate','To depart from an established course or norm.'],['dexterous','Skillful with the hands or in thinking.'],['diffuse','To spread over a wide area.'],['dilemma','A difficult choice between undesirable options.'],['diminish','To make or become smaller or less important.'],['disclose','To reveal previously hidden information.'],['disparate','Fundamentally different in kind.'],['dispel','To make a feeling, belief, or doubt disappear.'],['disposition','A persons usual mood or temperament.'],['doctrine','A set of beliefs taught by a group.'],['dormant','Temporarily inactive but able to become active.'],['dubious','Hesitant to believe; doubtful.'],['elaborate','Detailed and carefully arranged.'],['elicit','To draw out a response or information.'],['elusive','Difficult to find, catch, or understand.'],['empathy','The ability to understand another persons feelings.'],['emulate','To imitate in order to equal or surpass.'],['endure','To last through hardship or continue over time.'],['enhance','To improve the quality or value of something.'],['erratic','Unpredictable and irregular.'],['ethical','Morally right according to accepted principles.'],['evoke','To bring a feeling, image, or memory to mind.'],['exacerbate','To make a problem worse.'],['exemplary','Serving as an excellent example.'],['expedient','Convenient and practical, though not always ideal.'],['explicit','Stated clearly and directly.'],['facilitate','To make an action or process easier.'],['fallacious','Based on a mistaken belief or invalid reasoning.'],['fluctuate','To change irregularly in level or amount.'],['formidable','Inspiring fear or respect because of difficulty.'],['frivolous','Not having a serious or useful purpose.'],['futile','Incapable of producing a useful result.']
+].map(([name, definition]) => ({ name, definition, vocabularyExpansion: true, vocabulary: true, cardKicker: 'Vocabulary', deckName: 'Vocabulary' }));
+
 const vocabularyUsageChoices = {
   abate: ['abate', 'intensify', 'hinder'], alleviate: ['alleviate', 'hinder', 'vacillate'], ambivalent: ['ambivalent', 'diligent', 'lucid'], anachronism: ['anachronism', 'paradox', 'conundrum'],
   ardent: ['ardent', 'cursory', 'reticent'], arbitrary: ['arbitrary', 'coherent', 'judicious'], austere: ['austere', 'copious', 'gregarious'], benevolent: ['benevolent', 'capricious', 'obstinate'],
@@ -965,7 +969,7 @@ const vocabularyPronunciations = {
 };
 
 function vocabularyDeckForPrompts(promptTypes = ['definition', 'antonym', 'synonym', 'usage']) {
-  return vocabularyWords.flatMap(([word, definition, synonyms, antonyms, usage]) => promptTypes.map(promptType => {
+  const recallCards = vocabularyWords.flatMap(([word, definition, synonyms, antonyms, usage]) => promptTypes.filter(promptType => ['definition', 'antonym', 'synonym', 'usage'].includes(promptType)).map(promptType => {
     const contextChoices = shuffle(vocabularyUsageChoices[word]);
     const prompts = {
       definition: [`Define “${word}”.`, 'Definition', definition],
@@ -976,6 +980,7 @@ function vocabularyDeckForPrompts(promptTypes = ['definition', 'antonym', 'synon
     const [question, answerLabel, answer] = prompts[promptType];
     return { name: question, question, answerLabel, answer, word, definition, synonyms, antonyms, usage, promptType, pronunciation: vocabularyPronunciations[word] || '', vocabulary: true, cardKicker: promptType === 'usage' ? 'Context choice' : `${promptType[0].toUpperCase()}${promptType.slice(1)} practice`, deckName: 'Vocabulary' };
   }));
+  return [...recallCards, ...vocabularyExpansionDeck];
 }
 
 const arithmeticAdditionPairs = [[47,38],[68,57],[125,79],[246,158],[375,286],[489,127],[725,168],[840,275],[193,408],[356,469],[612,288],[745,156],[999,101],[1_250,375],[2_480,620],[3_675,425],[5_090,910],[7_250,1_750],[8_888,1_112],[9_675,2_325]];
@@ -2467,7 +2472,7 @@ function primeMinisterFactsMarkup(card, facts = selectedFacts, className = 'fact
 
 function renderFront(card) {
   $('card-kicker').textContent = card.cardKicker || (card.characteristics ? 'Government system' : 'Country');
-  $('country-name').textContent = card.vocabulary ? card.question : (card.logic ? `${titleCase(card.conceptType)} - ${card.name}` : (card.element || card.characteristics || card.meaning || card.usPresident || card.australianPrimeMinister ? card.name : displayCountryName(card.name)));
+  $('country-name').textContent = card.vocabulary ? (card.question || card.name) : (card.logic ? `${titleCase(card.conceptType)} - ${card.name}` : (card.element || card.characteristics || card.meaning || card.usPresident || card.australianPrimeMinister ? card.name : displayCountryName(card.name)));
   $('country-name').classList.toggle('vocabulary-question', Boolean(card.vocabulary && card.promptType === 'usage'));
   $('country-name').classList.remove('hidden');
   const pronunciation = card.worldCapital
@@ -2584,6 +2589,12 @@ function renderBack(card) {
     return;
   }
   if (card.vocabulary) {
+    if (card.vocabularyExpansion) {
+      $('flashcard').classList.remove('fact-heavy');
+      $('fact-list').innerHTML = `<div class="fact-linguistic"><span>Definition</span><strong>${escapeHtml(card.definition)}</strong></div>`;
+      window.requestAnimationFrame(sizeFlashcardToAnswer);
+      return;
+    }
     $('flashcard').classList.add('fact-heavy');
     const definition = card.promptType === 'definition' ? '' : `<div class="fact-vocabulary"><span>Definition</span><strong>${escapeHtml(card.definition)}</strong></div>`;
     const pronunciation = card.pronunciation ? `<div class="fact-vocabulary"><span>Pronunciation of ${escapeHtml(card.word)}</span><strong>${escapeHtml(card.pronunciation)}</strong></div>` : '';
