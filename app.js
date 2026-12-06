@@ -180,6 +180,59 @@ const famousQuotesDeck = [
   ['The secret of getting ahead is getting started.', 'The secret of getting ahead is getting _____.', 'Often attributed to Mark Twain', 'A widely circulated saying often attributed to Twain, though its original source is uncertain.']
 ].map(([quote, prompt, speaker, context]) => ({ name: prompt, quote, speaker, context, famousQuote: true, cardKicker: 'Complete the quote', deckName: 'Famous Quotes' }));
 
+const classicLiteratureDeck = [
+  ['Epic of Gilgamesh', 'Anonymous; compiled from ancient Mesopotamian traditions', 'Epic poetry', 'c. 2100–1200 BCE', 'A powerful king is shaken by the death of his closest friend and sets out to seek an answer to mortality.'],
+  ['The Odyssey', 'Homer', 'Epic poetry / adventure', 'c. 8th century BCE', 'After the Trojan War, a resourceful hero faces monsters, gods, and temptations on a long journey home to his family.'],
+  ['The Iliad', 'Homer', 'Epic poetry / war', 'c. 8th century BCE', 'In the final year of the Trojan War, a warrior’s wounded pride unleashes grief, vengeance, and disaster among the Greeks.'],
+  ['The Aeneid', 'Virgil', 'Epic poetry', '29–19 BCE', 'A Trojan survivor flees his fallen city and endures divine obstacles while pursuing a destiny linked to the founding of Rome.'],
+  ['The Tale of Genji', 'Murasaki Shikibu', 'Courtly novel / psychological fiction', 'c. 1008', 'A gifted courtier navigates love, status, beauty, and loss in the refined but fragile world of Heian-era Japan.'],
+  ['The Shahnameh', 'Ferdowsi', 'Epic poetry / mythic history', 'c. 1010', 'Kings, heroes, and tragic families shape a sweeping Persian story of power, loyalty, identity, and fate.'],
+  ['The Divine Comedy', 'Dante Alighieri', 'Allegorical epic poem', 'c. 1308–1321', 'Guided through Hell, Purgatory, and Paradise, a lost traveller confronts sin, justice, love, and salvation.'],
+  ['The Decameron', 'Giovanni Boccaccio', 'Frame narrative / short fiction', 'c. 1353', 'Ten young Florentines shelter from the plague and pass the time telling stories of love, luck, wit, and folly.'],
+  ['The Canterbury Tales', 'Geoffrey Chaucer', 'Frame narrative / poetry', 'c. 1387–1400', 'Pilgrims travelling to Canterbury entertain one another with stories that reveal medieval life, rivalry, desire, and hypocrisy.'],
+  ['The Prince', 'Niccolò Machiavelli', 'Political philosophy', '1532', 'A practical guide asks how rulers gain, keep, and lose power in a dangerous world where ideal conduct may not be enough.'],
+  ['Don Quixote', 'Miguel de Cervantes', 'Satirical novel', '1605 and 1615', 'A country gentleman reads so many romances that he sets out as a knight, seeing heroic adventures where others see ordinary life.'],
+  ['Paradise Lost', 'John Milton', 'Epic poem', '1667', 'A vast retelling of humankind’s fall explores rebellion, temptation, free will, and the cost of disobedience.'],
+  ['Robinson Crusoe', 'Daniel Defoe', 'Adventure novel', '1719', 'A shipwrecked sailor survives alone on an island, building a life while confronting isolation, colonialism, and faith.'],
+  ['Gulliver’s Travels', 'Jonathan Swift', 'Satirical adventure novel', '1726', 'A ship’s surgeon visits lands of tiny people, giants, philosophers, and horses, exposing human vanity and political absurdity.'],
+  ['Candide', 'Voltaire', 'Satirical novella', '1759', 'An optimistic young man is battered by war, disaster, and cruelty while testing whether this can truly be the best of all worlds.'],
+  ['The Sorrows of Young Werther', 'Johann Wolfgang von Goethe', 'Epistolary / Romantic novel', '1774', 'An intense young artist’s unreturned love leads him to question social convention, feeling, and the limits of self-control.'],
+  ['Pride and Prejudice', 'Jane Austen', 'Comedy of manners / romance', '1813', 'A sharp-witted young woman and a reserved wealthy man must overcome first impressions, family pressure, and pride.'],
+  ['Frankenstein', 'Mary Shelley', 'Gothic science fiction', '1818', 'A driven scientist creates life, then abandons his intelligent creation, with devastating consequences for both.'],
+  ['The Last of the Mohicans', 'James Fenimore Cooper', 'Historical adventure', '1826', 'During the French and Indian War, travellers caught between rival armies rely on frontier guides to survive.'],
+  ['The Hunchback of Notre-Dame', 'Victor Hugo', 'Gothic historical novel', '1831', 'In medieval Paris, the lives of an outcast bell-ringer, a dancer, and a conflicted archdeacon collide around Notre-Dame.'],
+  ['Jane Eyre', 'Charlotte Brontë', 'Gothic Bildungsroman', '1847', 'An orphaned governess seeks independence and love while uncovering a dangerous secret at a remote country house.'],
+  ['Wuthering Heights', 'Emily Brontë', 'Gothic tragedy', '1847', 'A destructive bond between two childhood companions scars two generations on a bleak Yorkshire moor.'],
+  ['The Count of Monte Cristo', 'Alexandre Dumas', 'Adventure / revenge novel', '1844–1846', 'Wrongly imprisoned, a man escapes, finds a fortune, and patiently engineers revenge against those who betrayed him.'],
+  ['Moby-Dick', 'Herman Melville', 'Adventure / philosophical novel', '1851', 'A sailor joins a whaling voyage commanded by a captain whose obsession with a white whale endangers everyone aboard.'],
+  ['The Scarlet Letter', 'Nathaniel Hawthorne', 'Historical romance', '1850', 'In Puritan New England, a woman publicly punished for adultery refuses to name the father of her child.'],
+  ['Madame Bovary', 'Gustave Flaubert', 'Realist novel', '1857', 'Dissatisfied with provincial marriage, a woman pursues romance and luxury, with ruinous consequences.'],
+  ['A Tale of Two Cities', 'Charles Dickens', 'Historical novel', '1859', 'Lives in London and revolutionary Paris become intertwined through sacrifice, imprisonment, and the violence of social upheaval.'],
+  ['Great Expectations', 'Charles Dickens', 'Bildungsroman', '1861', 'An orphan unexpectedly gains money and education, only to learn that status and gentility are not what he imagined.'],
+  ['Crime and Punishment', 'Fyodor Dostoevsky', 'Psychological crime novel', '1866', 'A poor former student commits murder to test an idea, then faces guilt, fear, and a battle for redemption.'],
+  ['War and Peace', 'Leo Tolstoy', 'Historical epic novel', '1865–1869', 'Russian families live through love, loss, and Napoleon’s invasion in a vast meditation on history and ordinary lives.'],
+  ['Anna Karenina', 'Leo Tolstoy', 'Realist novel', '1878', 'An aristocratic woman’s affair unfolds alongside a landowner’s search for meaningful work, family life, and faith.'],
+  ['Middlemarch', 'George Eliot', 'Realist social novel', '1871–1872', 'Ambitious people in an English provincial town discover how ideals, marriage, money, and social expectations limit one another.'],
+  ['The Adventures of Huckleberry Finn', 'Mark Twain', 'Picaresque / coming-of-age novel', '1884', 'A boy travels down the Mississippi with an escaped enslaved man, confronting the moral failures of the society around them.'],
+  ['The Strange Case of Dr Jekyll and Mr Hyde', 'Robert Louis Stevenson', 'Gothic novella', '1886', 'A doctor’s experiment separates his respectable self from a violent alter ego that grows harder to control.'],
+  ['The Picture of Dorian Gray', 'Oscar Wilde', 'Gothic philosophical novel', '1890', 'A beautiful young man remains outwardly unchanged while a portrait bears the hidden cost of his corruption.'],
+  ['Dracula', 'Bram Stoker', 'Gothic horror', '1897', 'A group of friends confronts an ancient vampire who brings terror from Transylvania to Victorian England.'],
+  ['Heart of Darkness', 'Joseph Conrad', 'Novella / colonial fiction', '1899', 'A river journey into the Congo becomes a confrontation with exploitation, violence, and the fragility of civilisation.'],
+  ['The Awakening', 'Kate Chopin', 'Literary realism', '1899', 'A married woman begins to question the roles that family and society have assigned to her.'],
+  ['The Metamorphosis', 'Franz Kafka', 'Modernist novella', '1915', 'A travelling salesman wakes to find he has become an insect, exposing isolation and conditional family affection.'],
+  ['The Trial', 'Franz Kafka', 'Modernist novel', '1925', 'A bank clerk is arrested by an opaque authority and struggles to understand a charge that is never explained.'],
+  ['Ulysses', 'James Joyce', 'Modernist novel', '1922', 'Over one day in Dublin, an ordinary man’s wanderings echo an ancient journey through a richly experimental stream of thought.'],
+  ['Mrs Dalloway', 'Virginia Woolf', 'Modernist novel', '1925', 'As she prepares for a party in London, a woman reflects on the paths her life took and the lives around her.'],
+  ['The Great Gatsby', 'F. Scott Fitzgerald', 'Tragedy / Jazz Age novel', '1925', 'A mysterious millionaire pursues a lost love amid wealth, ambition, and disillusionment on Long Island.'],
+  ['Brave New World', 'Aldous Huxley', 'Dystopian science fiction', '1932', 'In a tightly controlled future, comfort, conditioning, and pleasure are used to keep people from seeking freedom or depth.'],
+  ['Their Eyes Were Watching God', 'Zora Neale Hurston', 'Coming-of-age novel', '1937', 'A woman’s three marriages become part of her search for love, voice, independence, and a life on her own terms.'],
+  ['The Master and Margarita', 'Mikhail Bulgakov', 'Satirical fantasy', '1967', 'The Devil visits Soviet Moscow while a separate story of a writer and Pontius Pilate explores truth, art, and power.'],
+  ['Things Fall Apart', 'Chinua Achebe', 'Historical / postcolonial novel', '1958', 'A respected Igbo man struggles as British colonialism and Christian missions transform his community.'],
+  ['One Hundred Years of Solitude', 'Gabriel García Márquez', 'Magical realism', '1967', 'Generations of one family live through love, war, invention, and repetition in the imagined town of Macondo.'],
+  ['Beloved', 'Toni Morrison', 'Historical / literary fiction', '1987', 'After escaping slavery, a mother is forced to confront memory, grief, and a past that refuses to stay buried.'],
+  ['The Handmaid’s Tale', 'Margaret Atwood', 'Dystopian fiction', '1985', 'In a theocratic future state, a woman tells of life under a regime that controls reproduction, identity, and speech.']
+].map(([name, author, genre, date, blurb]) => ({ name, author, genre, date, blurb, classicLiterature: true, cardKicker: 'Identify this book', deckName: 'Classic Literature' }));
+
 const usPresidentsDeck = [
   ['1st','George Washington','Unaffiliated','30 Apr 1789 – 4 Mar 1797','22 Feb 1732 – 14 Dec 1799','Commanded the Continental Army during the American Revolution and set the two-term precedent by leaving office voluntarily.'],
   ['2nd','John Adams','Federalist','4 Mar 1797 – 4 Mar 1801','30 Oct 1735 – 4 Jul 1826','The first president to live in the White House; he died on the same day as Thomas Jefferson, the 50th anniversary of independence.'],
@@ -2365,7 +2418,7 @@ function renderElementPeriodSelection() {
 }
 
 function isCountryCard(card) {
-  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState && !card.usPresident && !card.australianPrimeMinister && !card.ism && !card.knowledgeDeck && !card.advancement && !card.dinosaur && !card.dinosaurTerm && !card.worldCapital && !card.flag && !card.vocabulary && !card.famousQuote && !card.visualArt;
+  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState && !card.usPresident && !card.australianPrimeMinister && !card.ism && !card.knowledgeDeck && !card.advancement && !card.dinosaur && !card.dinosaurTerm && !card.worldCapital && !card.flag && !card.vocabulary && !card.famousQuote && !card.visualArt && !card.classicLiterature;
 }
 
 const flagFactNameAliases = {
@@ -2573,7 +2626,7 @@ function primeMinisterFactsMarkup(card, facts = selectedFacts, className = 'fact
 
 function renderFront(card) {
   $('card-kicker').textContent = card.cardKicker || (card.characteristics ? 'Government system' : 'Country');
-  $('country-name').textContent = card.vocabulary ? (card.question || card.name) : (card.logic ? `${titleCase(card.conceptType)} - ${card.name}` : (card.element || card.characteristics || card.meaning || card.usPresident || card.australianPrimeMinister || card.famousQuote || card.visualArt ? card.name : displayCountryName(card.name)));
+  $('country-name').textContent = card.vocabulary ? (card.question || card.name) : (card.logic ? `${titleCase(card.conceptType)} - ${card.name}` : (card.element || card.characteristics || card.meaning || card.usPresident || card.australianPrimeMinister || card.famousQuote || card.visualArt || card.classicLiterature ? card.name : displayCountryName(card.name)));
   $('country-name').classList.toggle('vocabulary-question', Boolean(card.vocabulary && card.promptType === 'usage'));
   $('country-name').classList.remove('hidden');
   const pronunciation = card.worldCapital
@@ -2587,6 +2640,7 @@ function renderFront(card) {
   const presidentFactsFirst = card.usPresident && presidentPromptMode === 'facts-first';
   const primeMinisterFactsFirst = card.australianPrimeMinister && primeMinisterPromptMode === 'facts-first';
   const visualArtQuestion = card.visualArt;
+  const classicLiteratureQuestion = card.classicLiterature;
   if (flagFirst) {
     const details = flagDetailsByName[card.name];
     const description = details?.description || 'Flag details are loading from the World Factbook.';
@@ -2637,6 +2691,12 @@ function renderFront(card) {
       if (image?.complete) sizeFlashcardToAnswer();
       else image?.addEventListener('load', sizeFlashcardToAnswer, { once: true });
     });
+  } else if (classicLiteratureQuestion) {
+    $('country-name').classList.add('hidden');
+    $('country-pronunciation').classList.add('hidden');
+    frontFlagContent.innerHTML = `<div class="front-literature-blurb"><span>Which classic is this?</span><strong>${escapeHtml(card.blurb)}</strong></div>`;
+    frontFlagContent.classList.remove('hidden');
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
   } else {
     frontFlagContent.innerHTML = '';
     frontFlagContent.classList.add('hidden');
@@ -2686,6 +2746,12 @@ function renderBack(card) {
   if (card.visualArt) {
     $('flashcard').classList.add('fact-heavy');
     $('fact-list').innerHTML = `<div class="fact-quote"><span>Artwork</span><strong>${escapeHtml(card.name)}</strong></div><div class="fact-quote"><span>Artist</span><strong>${escapeHtml(card.artist)}</strong></div><div class="fact-quote"><span>Date</span><strong>${escapeHtml(card.date)}</strong></div><div class="fact-quote"><span>Why it matters</span><strong>${escapeHtml(card.fact)}</strong></div><a class="image-source-link" href="${escapeHtml(card.sourceUrl)}" target="_blank" rel="noreferrer">Image and collection source</a>`;
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
+    return;
+  }
+  if (card.classicLiterature) {
+    $('flashcard').classList.add('fact-heavy');
+    $('fact-list').innerHTML = `<div class="fact-literature"><span>Book</span><strong>${escapeHtml(card.name)}</strong></div><div class="fact-literature"><span>Author</span><strong>${escapeHtml(card.author)}</strong></div><div class="fact-literature"><span>Genre</span><strong>${escapeHtml(card.genre)}</strong></div><div class="fact-literature"><span>First published</span><strong>${escapeHtml(card.date)}</strong></div>`;
     window.requestAnimationFrame(sizeFlashcardToAnswer);
     return;
   }
@@ -3125,6 +3191,7 @@ $('governments-deck').addEventListener('click', () => {
   startSession(governmentDeck);
 });
 $('famous-quotes-deck').addEventListener('click', () => { selectedFacts = []; startSession(famousQuotesDeck); });
+$('classic-literature-deck').addEventListener('click', () => { selectedFacts = []; startSession(classicLiteratureDeck); });
 $('visual-art-deck').addEventListener('click', async () => { selectedFacts = []; const cards = await loadVisualArtDeck(); startSession(cards); });
 $('us-presidents-deck').addEventListener('click', () => show('us-presidents-setup'));
 $('australian-prime-ministers-deck').addEventListener('click', () => show('australian-prime-ministers-setup'));
