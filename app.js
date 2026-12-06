@@ -2477,7 +2477,7 @@ function renderFront(card) {
   $('country-name').classList.remove('hidden');
   const pronunciation = card.worldCapital
     ? (capitalCityPronunciations[card.name] || '')
-    : (card.dinosaur || card.dinosaurTerm ? card.pronunciation : (isCountryCard(card) || card.flag ? countryPronunciation(card) : ''));
+    : (card.vocabulary ? (card.promptType === 'usage' ? '' : card.pronunciation) : (card.dinosaur || card.dinosaurTerm ? card.pronunciation : (isCountryCard(card) || card.flag ? countryPronunciation(card) : '')));
   $('country-pronunciation').textContent = pronunciation;
   $('country-pronunciation').classList.toggle('hidden', !pronunciation);
   const frontFlagContent = $('front-flag-content');
