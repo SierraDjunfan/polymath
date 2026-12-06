@@ -79,6 +79,29 @@ const governmentDeck = [
   deckName: 'Systems of Government'
 }));
 
+const famousQuotesDeck = [
+  ['The unexamined life is not worth living.', 'The unexamined _____ is not worth living.', 'Socrates', 'Reported in Platos Apology, during Socrates defence at his trial in Athens.'],
+  ['Veni, vidi, vici.', 'Veni, vidi, _____.', 'Julius Caesar', 'Latin for “I came, I saw, I conquered”; Caesar used it after a swift victory in 47 BCE.'],
+  ['To be, or not to be: that is the question.', 'To be, or not to be: that is the _____.', 'William Shakespeare', 'Hamlets famous soliloquy considers existence, suffering, and death.'],
+  ['All the worlds a stage, and all the men and women merely players.', 'All the worlds a stage, and all the men and women merely _____.', 'William Shakespeare', 'From As You Like It; Jacques compares the stages of life to a performance.'],
+  ['Brevity is the soul of wit.', 'Brevity is the soul of _____.', 'William Shakespeare', 'From Hamlet; Polonius says this while delivering a notably long speech.'],
+  ['The lady doth protest too much, methinks.', 'The lady doth protest too much, _____.', 'William Shakespeare', 'From Hamlet; Queen Gertrude doubts the sincerity of a players exaggerated vow.'],
+  ['I think, therefore I am.', 'I think, therefore I _____.', 'René Descartes', 'A foundational statement of Descartes method of doubt and his search for certain knowledge.'],
+  ['Knowledge is power.', 'Knowledge is _____.', 'Francis Bacon', 'A maxim associated with Bacons argument that understanding nature expands human capability.'],
+  ['If I have seen further it is by standing on the shoulders of giants.', 'If I have seen further it is by standing on the shoulders of _____.', 'Isaac Newton', 'From a 1675 letter; Newton acknowledged the work of earlier thinkers.'],
+  ['Give me liberty, or give me death!', 'Give me liberty, or give me _____!', 'Patrick Henry', 'Attributed to Henrys 1775 speech urging resistance to British rule in Virginia.'],
+  ['These are the times that try mens souls.', 'These are the times that try mens _____.', 'Thomas Paine', 'Opening line of The American Crisis, published during the American Revolutionary War.'],
+  ['We hold these truths to be self-evident, that all men are created equal.', 'We hold these truths to be self-evident, that all men are created _____.', 'Thomas Jefferson', 'From the U.S. Declaration of Independence, drafted principally by Jefferson.'],
+  ['A house divided against itself cannot stand.', 'A house divided against itself cannot _____.', 'Abraham Lincoln', 'From Lincolns 1858 speech on sectional division and slavery.'],
+  ['Government of the people, by the people, for the people, shall not perish from the earth.', 'Government of the people, by the people, for the people, shall not _____ from the earth.', 'Abraham Lincoln', 'From the Gettysburg Address, delivered during the U.S. Civil War.'],
+  ['Power concedes nothing without a demand.', 'Power concedes nothing without a _____.', 'Frederick Douglass', 'From Douglasss 1857 speech on the necessity of sustained struggle for reform.'],
+  ['The only thing we have to fear is fear itself.', 'The only thing we have to fear is fear _____.', 'Franklin D. Roosevelt', 'From FDRs first inaugural address in 1933, during the Great Depression.'],
+  ['The journey of a thousand miles begins with one step.', 'The journey of a thousand miles begins with one _____.', 'Laozi', 'A line from the Tao Te Ching, traditionally attributed to Laozi.'],
+  ['In the middle of difficulty lies opportunity.', 'In the middle of difficulty lies _____.', 'Albert Einstein', 'A widely circulated aphorism expressing the idea that hardship can create possibility.'],
+  ['Not all those who wander are lost.', 'Not all those who wander are _____.', 'J. R. R. Tolkien', 'From Tolkiens poem “All that is gold does not glitter” in The Fellowship of the Ring.'],
+  ['The truth is rarely pure and never simple.', 'The truth is rarely pure and never _____.', 'Oscar Wilde', 'From The Importance of Being Earnest, a comedy satirising Victorian social conventions.']
+].map(([quote, prompt, speaker, context]) => ({ name: prompt, quote, speaker, context, famousQuote: true, cardKicker: 'Complete the quote', deckName: 'Famous Quotes' }));
+
 const usPresidentsDeck = [
   ['1st','George Washington','Unaffiliated','30 Apr 1789 – 4 Mar 1797','22 Feb 1732 – 14 Dec 1799','Commanded the Continental Army during the American Revolution and set the two-term precedent by leaving office voluntarily.'],
   ['2nd','John Adams','Federalist','4 Mar 1797 – 4 Mar 1801','30 Oct 1735 – 4 Jul 1826','The first president to live in the White House; he died on the same day as Thomas Jefferson, the 50th anniversary of independence.'],
@@ -2264,7 +2287,7 @@ function renderElementPeriodSelection() {
 }
 
 function isCountryCard(card) {
-  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState && !card.usPresident && !card.australianPrimeMinister && !card.ism && !card.knowledgeDeck && !card.advancement && !card.dinosaur && !card.dinosaurTerm && !card.worldCapital && !card.flag && !card.vocabulary;
+  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState && !card.usPresident && !card.australianPrimeMinister && !card.ism && !card.knowledgeDeck && !card.advancement && !card.dinosaur && !card.dinosaurTerm && !card.worldCapital && !card.flag && !card.vocabulary && !card.famousQuote;
 }
 
 const flagFactNameAliases = {
@@ -2472,7 +2495,7 @@ function primeMinisterFactsMarkup(card, facts = selectedFacts, className = 'fact
 
 function renderFront(card) {
   $('card-kicker').textContent = card.cardKicker || (card.characteristics ? 'Government system' : 'Country');
-  $('country-name').textContent = card.vocabulary ? (card.question || card.name) : (card.logic ? `${titleCase(card.conceptType)} - ${card.name}` : (card.element || card.characteristics || card.meaning || card.usPresident || card.australianPrimeMinister ? card.name : displayCountryName(card.name)));
+  $('country-name').textContent = card.vocabulary ? (card.question || card.name) : (card.logic ? `${titleCase(card.conceptType)} - ${card.name}` : (card.element || card.characteristics || card.meaning || card.usPresident || card.australianPrimeMinister || card.famousQuote ? card.name : displayCountryName(card.name)));
   $('country-name').classList.toggle('vocabulary-question', Boolean(card.vocabulary && card.promptType === 'usage'));
   $('country-name').classList.remove('hidden');
   const pronunciation = card.worldCapital
@@ -2561,6 +2584,12 @@ function renderBack(card) {
   if (card.worldCapital) {
     $('flashcard').classList.remove('fact-heavy');
     $('fact-list').innerHTML = `<div class="fact-world-capital"><span>Country</span><strong>${countryNameWithPronunciation({ name: card.countryName })}</strong></div>`;
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
+    return;
+  }
+  if (card.famousQuote) {
+    $('flashcard').classList.add('fact-heavy');
+    $('fact-list').innerHTML = `<div class="fact-quote"><span>Complete quote</span><strong>“${escapeHtml(card.quote)}”</strong></div><div class="fact-quote"><span>Said by</span><strong>${escapeHtml(card.speaker)}</strong></div><div class="fact-quote"><span>Context</span><strong>${escapeHtml(card.context)}</strong></div>`;
     window.requestAnimationFrame(sizeFlashcardToAnswer);
     return;
   }
@@ -2999,6 +3028,7 @@ $('governments-deck').addEventListener('click', () => {
   selectedFacts = [];
   startSession(governmentDeck);
 });
+$('famous-quotes-deck').addEventListener('click', () => { selectedFacts = []; startSession(famousQuotesDeck); });
 $('us-presidents-deck').addEventListener('click', () => show('us-presidents-setup'));
 $('australian-prime-ministers-deck').addEventListener('click', () => show('australian-prime-ministers-setup'));
 $('linguistics-deck').addEventListener('click', () => {
