@@ -197,6 +197,8 @@ h1, h2 {
 .fact-list .fact-vocabulary strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.45; text-align: left; }
 .fact-list .fact-affix { display: block; }
 .fact-list .fact-affix strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.45; text-align: left; }
+.fact-list .fact-president { display: block; }
+.fact-list .fact-president strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.45; text-align: left; }
 .fact-list .fact-dinosaur, .fact-list .fact-advancement-description { display: block; }
 .fact-list .fact-dinosaur strong, .fact-list .fact-advancement-description strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.4; text-align: left; }
 .fact-list .fact-flag-image, .fact-list .fact-flag-text { display: block; }

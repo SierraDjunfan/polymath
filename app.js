@@ -76,6 +76,54 @@ const governmentDeck = [
   characteristics: characteristics.map((fact, index) => ['Who is in charge: ', 'How it works: ', 'What this means: '][index] + fact),
   deckName: 'Systems of Government'
 }));
+
+const usPresidentsDeck = [
+  ['1st','George Washington','Unaffiliated','30 Apr 1789 – 4 Mar 1797','22 Feb 1732 – 14 Dec 1799','Commanded the Continental Army during the American Revolution and set the two-term precedent by leaving office voluntarily.'],
+  ['2nd','John Adams','Federalist','4 Mar 1797 – 4 Mar 1801','30 Oct 1735 – 4 Jul 1826','The first president to live in the White House; he died on the same day as Thomas Jefferson, the 50th anniversary of independence.'],
+  ['3rd','Thomas Jefferson','Democratic-Republican','4 Mar 1801 – 4 Mar 1809','13 Apr 1743 – 4 Jul 1826','Principal author of the Declaration of Independence; his administration completed the Louisiana Purchase.'],
+  ['4th','James Madison','Democratic-Republican','4 Mar 1809 – 4 Mar 1817','16 Mar 1751 – 28 Jun 1836','Often called the Father of the Constitution; he led the United States during the War of 1812.'],
+  ['5th','James Monroe','Democratic-Republican','4 Mar 1817 – 4 Mar 1825','28 Apr 1758 – 4 Jul 1831','His Monroe Doctrine opposed further European colonisation in the Americas.'],
+  ['6th','John Quincy Adams','Democratic-Republican','4 Mar 1825 – 4 Mar 1829','11 Jul 1767 – 23 Feb 1848','Chosen by the House of Representatives after the disputed 1824 election; later served in the House and opposed slavery.'],
+  ['7th','Andrew Jackson','Democratic','4 Mar 1829 – 4 Mar 1837','15 Mar 1767 – 8 Jun 1845','Expanded the political power of the presidency and signed the Indian Removal Act, with devastating consequences for Indigenous peoples.'],
+  ['8th','Martin Van Buren','Democratic','4 Mar 1837 – 4 Mar 1841','5 Dec 1782 – 24 Jul 1862','The first president born after U.S. independence; his term began with the Panic of 1837.'],
+  ['9th','William Henry Harrison','Whig','4 Mar 1841 – 4 Apr 1841','9 Feb 1773 – 4 Apr 1841','Died 31 days after inauguration, the shortest presidential term in U.S. history.'],
+  ['10th','John Tyler','Whig','4 Apr 1841 – 4 Mar 1845','29 Mar 1790 – 18 Jan 1862','The first vice president to assume the presidency after a president died, establishing an important succession precedent.'],
+  ['11th','James K. Polk','Democratic','4 Mar 1845 – 4 Mar 1849','2 Nov 1795 – 15 Jun 1849','Oversaw major territorial expansion after the annexation of Texas and the Mexican-American War.'],
+  ['12th','Zachary Taylor','Whig','4 Mar 1849 – 9 Jul 1850','24 Nov 1784 – 9 Jul 1850','A celebrated general in the Mexican-American War who died while in office.'],
+  ['13th','Millard Fillmore','Whig','9 Jul 1850 – 4 Mar 1853','7 Jan 1800 – 8 Mar 1874','Supported the Compromise of 1850, including the strengthened Fugitive Slave Act.'],
+  ['14th','Franklin Pierce','Democratic','4 Mar 1853 – 4 Mar 1857','23 Nov 1804 – 8 Oct 1869','Signed the Kansas-Nebraska Act, which intensified conflict over slavery in U.S. territories.'],
+  ['15th','James Buchanan','Democratic','4 Mar 1857 – 4 Mar 1861','23 Apr 1791 – 1 Jun 1868','His final months were dominated by the secession crisis that preceded the Civil War.'],
+  ['16th','Abraham Lincoln','Republican','4 Mar 1861 – 15 Apr 1865','12 Feb 1809 – 15 Apr 1865','Led the Union through the Civil War, issued the Emancipation Proclamation, and was assassinated days after Confederate surrender.'],
+  ['17th','Andrew Johnson','Democratic','15 Apr 1865 – 4 Mar 1869','29 Dec 1808 – 31 Jul 1875','Impeached by the House during Reconstruction and acquitted in the Senate by one vote.'],
+  ['18th','Ulysses S. Grant','Republican','4 Mar 1869 – 4 Mar 1877','27 Apr 1822 – 23 Jul 1885','A Union commanding general during the Civil War; his presidency supported Reconstruction but was marked by major scandals among officials.'],
+  ['19th','Rutherford B. Hayes','Republican','4 Mar 1877 – 4 Mar 1881','4 Oct 1822 – 17 Jan 1893','His disputed election was resolved by the Compromise of 1877, after which federal Reconstruction ended.'],
+  ['20th','James A. Garfield','Republican','4 Mar 1881 – 19 Sep 1881','19 Nov 1831 – 19 Sep 1881','Was shot four months into office and died after prolonged medical treatment.'],
+  ['21st','Chester A. Arthur','Republican','19 Sep 1881 – 4 Mar 1885','5 Oct 1829 – 18 Nov 1886','Despite ties to patronage politics, he signed the Pendleton Civil Service Reform Act.'],
+  ['22nd & 24th','Grover Cleveland','Democratic','4 Mar 1885 – 4 Mar 1889; 4 Mar 1893 – 4 Mar 1897','18 Mar 1837 – 24 Jun 1908','The only president to serve non-consecutive terms, creating two separate presidential numbers.'],
+  ['23rd','Benjamin Harrison','Republican','4 Mar 1889 – 4 Mar 1893','20 Aug 1833 – 13 Mar 1901','Signed the Sherman Antitrust Act, an early federal law aimed at curbing monopolies.'],
+  ['25th','William McKinley','Republican','4 Mar 1897 – 14 Sep 1901','29 Jan 1843 – 14 Sep 1901','Led the country during the Spanish-American War and was assassinated in 1901.'],
+  ['26th','Theodore Roosevelt','Republican','14 Sep 1901 – 4 Mar 1909','27 Oct 1858 – 6 Jan 1919','Advanced conservation, trust-busting, and the Panama Canal; he became president at age 42.'],
+  ['27th','William Howard Taft','Republican','4 Mar 1909 – 4 Mar 1913','15 Sep 1857 – 8 Mar 1930','Later became Chief Justice of the United States, the only person to hold both offices.'],
+  ['28th','Woodrow Wilson','Democratic','4 Mar 1913 – 4 Mar 1921','28 Dec 1856 – 3 Feb 1924','Led the United States through World War I and promoted the League of Nations.'],
+  ['29th','Warren G. Harding','Republican','4 Mar 1921 – 2 Aug 1923','2 Nov 1865 – 2 Aug 1923','Died in office; scandals in his administration, including Teapot Dome, emerged soon afterward.'],
+  ['30th','Calvin Coolidge','Republican','2 Aug 1923 – 4 Mar 1929','4 Jul 1872 – 5 Jan 1933','Known for limited-government views and for succeeding Harding after his death.'],
+  ['31st','Herbert Hoover','Republican','4 Mar 1929 – 4 Mar 1933','10 Aug 1874 – 20 Oct 1964','His administration was overwhelmed by the onset of the Great Depression.'],
+  ['32nd','Franklin D. Roosevelt','Democratic','4 Mar 1933 – 12 Apr 1945','30 Jan 1882 – 12 Apr 1945','Led the New Deal and most of World War II; he was elected to four terms.'],
+  ['33rd','Harry S. Truman','Democratic','12 Apr 1945 – 20 Jan 1953','8 May 1884 – 26 Dec 1972','Authorized the use of atomic bombs against Hiroshima and Nagasaki and supported the Marshall Plan.'],
+  ['34th','Dwight D. Eisenhower','Republican','20 Jan 1953 – 20 Jan 1961','14 Oct 1890 – 28 Mar 1969','Supreme Allied Commander in Europe during World War II; signed the Federal-Aid Highway Act.'],
+  ['35th','John F. Kennedy','Democratic','20 Jan 1961 – 22 Nov 1963','29 May 1917 – 22 Nov 1963','Managed the Cuban Missile Crisis and set the goal of landing a person on the Moon; assassinated in Dallas.'],
+  ['36th','Lyndon B. Johnson','Democratic','22 Nov 1963 – 20 Jan 1969','27 Aug 1908 – 22 Jan 1973','Signed landmark civil-rights legislation and pursued Great Society social programs while escalating the Vietnam War.'],
+  ['37th','Richard Nixon','Republican','20 Jan 1969 – 9 Aug 1974','9 Jan 1913 – 22 Apr 1994','Opened diplomatic relations with the Peoples Republic of China and resigned amid the Watergate scandal.'],
+  ['38th','Gerald Ford','Republican','9 Aug 1974 – 20 Jan 1977','14 Jul 1913 – 26 Dec 2006','The only president never elected president or vice president; he pardoned Nixon.'],
+  ['39th','Jimmy Carter','Democratic','20 Jan 1977 – 20 Jan 1981','1 Oct 1924 – 29 Dec 2024','Brokered the Camp David Accords between Egypt and Israel and later received the Nobel Peace Prize.'],
+  ['40th','Ronald Reagan','Republican','20 Jan 1981 – 20 Jan 1989','6 Feb 1911 – 5 Jun 2004','A former actor and California governor whose presidency shaped late Cold War politics.'],
+  ['41st','George H. W. Bush','Republican','20 Jan 1989 – 20 Jan 1993','12 Jun 1924 – 30 Nov 2018','Led the U.S.-led coalition in the Gulf War as the Soviet Union dissolved.'],
+  ['42nd','Bill Clinton','Democratic','20 Jan 1993 – 20 Jan 2001','Born 19 Aug 1946','His administration saw a late-1990s federal budget surplus; he was impeached by the House and acquitted by the Senate.'],
+  ['43rd','George W. Bush','Republican','20 Jan 2001 – 20 Jan 2009','Born 6 Jul 1946','His presidency was defined by the September 11 attacks and wars in Afghanistan and Iraq.'],
+  ['44th','Barack Obama','Democratic','20 Jan 2009 – 20 Jan 2017','Born 4 Aug 1961','The first African American president; signed the Affordable Care Act.'],
+  ['45th & 47th','Donald J. Trump','Republican','20 Jan 2017 – 20 Jan 2021; 20 Jan 2025 – present','Born 14 Jun 1946','The second president to serve non-consecutive terms and the first since Grover Cleveland.'],
+  ['46th','Joe Biden','Democratic','20 Jan 2021 – 20 Jan 2025','Born 20 Nov 1942','Previously served as vice president from 2009 to 2017; signed the Bipartisan Infrastructure Law.']
+].map(([number, name, affiliation, term, lifespan, fact]) => ({ number, name, affiliation, term, lifespan, facts: [fact], usPresident: true, cardKicker: 'U.S. President', deckName: 'U.S. Presidents' }));
 const affixes = [
   ['pre-', 'Prefix', 'Before; earlier.'], ['re-', 'Prefix', 'Again; back.'], ['un-', 'Prefix', 'Not; the opposite of.'], ['mis-', 'Prefix', 'Wrongly; badly.'], ['anti-', 'Prefix', 'Against; opposed to.'], ['inter-', 'Prefix', 'Between; among.'], ['trans-', 'Prefix', 'Across; beyond; through.'], ['sub-', 'Prefix', 'Under; below.'], ['bio-', 'Prefix', 'Life; living things.'], ['geo-', 'Prefix', 'Earth; land.'],
   ['-able', 'Suffix', 'Capable of; able to be.'], ['-less', 'Suffix', 'Without.'], ['-ment', 'Suffix', 'An action, process, or result.'], ['-tion', 'Suffix', 'An action, process, or state.'], ['-ist', 'Suffix', 'A person connected with a practice or belief.'], ['-ize', 'Suffix', 'To make; to become.'], ['-ology', 'Suffix', 'The study of a subject.'], ['-phobia', 'Suffix', 'Fear of something.'], ['-scope', 'Suffix', 'An instrument for seeing or examining.'], ['-ful', 'Suffix', 'Full of; having.']
@@ -786,7 +834,7 @@ const mathsConceptsDeck = [
 ].map(([name, traits]) => ({ name, traits, knowledgeDeck: true, cardKicker: 'Maths concept', deckName: 'Maths Concepts' }));
 
 const vocabularyWords = [
-  ['abate', 'To become less intense, widespread, or severe.', 'diminish, subside, ease', 'intensify, worsen, increase', 'After midnight, the storm began to abate.'],
+  ['abate', 'To become less intense, widespread, or severe.', 'diminish, subside, ease', 'intensify, worsen, increase', 'After the medicine took effect, the severe pain began to abate.'],
   ['alleviate', 'To make pain, difficulty, or a problem less severe.', 'ease, relieve, lessen', 'aggravate, worsen, intensify', 'The new medication helped alleviate her symptoms.'],
   ['ambivalent', 'Having mixed or opposing feelings about something.', 'uncertain, conflicted, torn', 'certain, decisive, unreserved', 'He felt ambivalent about moving away from his friends.'],
   ['anachronism', 'A person, object, or idea that is out of its proper historical time.', 'historical mismatch, throwback', 'timely detail, contemporary feature', 'A wristwatch in a medieval film would be an anachronism.'],
@@ -948,7 +996,7 @@ const capitalDetails = {
 };
 
 const $ = id => document.getElementById(id);
-const screens = ['library', 'country-selection', 'flags-selection', 'setup', 'flags-setup', 'elements-setup', 'dinosaurs-setup', 'vocabulary-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'study', 'results'];
+const screens = ['library', 'country-selection', 'flags-selection', 'setup', 'flags-setup', 'elements-setup', 'dinosaurs-setup', 'vocabulary-setup', 'us-presidents-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'study', 'results'];
 const shuffle = items => [...items].sort(() => Math.random() - .5);
 const number = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(value);
 const decimal = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 }).format(value);
@@ -2175,7 +2223,7 @@ function renderElementPeriodSelection() {
 }
 
 function isCountryCard(card) {
-  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState && !card.ism && !card.knowledgeDeck && !card.advancement && !card.dinosaur && !card.dinosaurTerm && !card.worldCapital && !card.flag && !card.vocabulary;
+  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState && !card.usPresident && !card.ism && !card.knowledgeDeck && !card.advancement && !card.dinosaur && !card.dinosaurTerm && !card.worldCapital && !card.flag && !card.vocabulary;
 }
 
 const flagFactNameAliases = {
@@ -2349,7 +2397,7 @@ function dinosaurFactsMarkup(card, facts = selectedFacts, className = 'fact-dino
 
 function renderFront(card) {
   $('card-kicker').textContent = card.cardKicker || (card.characteristics ? 'Government system' : 'Country');
-  $('country-name').textContent = card.vocabulary ? card.question : (card.logic ? `${titleCase(card.conceptType)} - ${card.name}` : (card.element || card.characteristics || card.meaning ? card.name : displayCountryName(card.name)));
+  $('country-name').textContent = card.vocabulary ? card.question : (card.logic ? `${titleCase(card.conceptType)} - ${card.name}` : (card.element || card.characteristics || card.meaning || card.usPresident ? card.name : displayCountryName(card.name)));
   $('country-name').classList.toggle('vocabulary-question', Boolean(card.vocabulary && card.promptType === 'usage'));
   $('country-name').classList.remove('hidden');
   const pronunciation = card.worldCapital
@@ -2422,6 +2470,22 @@ function renderBack(card) {
   if (card.worldCapital) {
     $('flashcard').classList.remove('fact-heavy');
     $('fact-list').innerHTML = `<div class="fact-world-capital"><span>Country</span><strong>${countryNameWithPronunciation({ name: card.countryName })}</strong></div>`;
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
+    return;
+  }
+  if (card.usPresident) {
+    const presidentFacts = {
+      number: ['Presidential number', card.number],
+      affiliation: ['Political affiliation', card.affiliation],
+      term: ['Term in office', card.term],
+      lifespan: ['Lifespan', card.lifespan],
+      facts: ['Notable fact', card.facts[Math.floor(Math.random() * card.facts.length)]]
+    };
+    $('flashcard').classList.toggle('fact-heavy', selectedFacts.length > 3 || selectedFacts.includes('facts'));
+    $('fact-list').innerHTML = selectedFacts.map(fact => {
+      const [label, value] = presidentFacts[fact];
+      return `<div class="fact-president"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></div>`;
+    }).join('');
     window.requestAnimationFrame(sizeFlashcardToAnswer);
     return;
   }
@@ -2648,7 +2712,7 @@ function startSession(cards = deck, revision = false, keepPiles = false) {
   }
   $('revision-badge').classList.toggle('hidden', !revision);
   $('study-mode').textContent = revision ? 'Revision round' : (cards[0]?.deckName || 'Countries');
-  document.querySelector('.exit-button').dataset.go = cards[0]?.element ? 'elements-setup' : (cards[0]?.dinosaur ? 'dinosaurs-setup' : (cards[0]?.vocabulary ? 'vocabulary-setup' : (cards[0]?.flag ? 'flags-selection' : (isCountryCard(cards[0]) ? 'setup' : 'library'))));
+  document.querySelector('.exit-button').dataset.go = cards[0]?.element ? 'elements-setup' : (cards[0]?.dinosaur ? 'dinosaurs-setup' : (cards[0]?.vocabulary ? 'vocabulary-setup' : (cards[0]?.usPresident ? 'us-presidents-setup' : (cards[0]?.flag ? 'flags-selection' : (isCountryCard(cards[0]) ? 'setup' : 'library')))));
   renderPiles();
   show('study');
   drawNextCard();
@@ -2830,6 +2894,7 @@ $('governments-deck').addEventListener('click', () => {
   selectedFacts = [];
   startSession(governmentDeck);
 });
+$('us-presidents-deck').addEventListener('click', () => show('us-presidents-setup'));
 $('linguistics-deck').addEventListener('click', () => {
   selectedFacts = [];
   startSession(linguisticsDeck);
@@ -2963,6 +3028,12 @@ $('vocabulary-setup-form').addEventListener('submit', event => {
     selectedFacts = [];
     startSession(vocabularyDeckForPrompts(promptTypes));
   }
+});
+$('us-presidents-setup-form').addEventListener('submit', event => {
+  event.preventDefault();
+  selectedFacts = [...new FormData(event.currentTarget).keys()];
+  $('us-presidents-selection-warning').classList.toggle('hidden', selectedFacts.length > 0);
+  if (selectedFacts.length) startSession(usPresidentsDeck);
 });
 $('logic-setup-form').addEventListener('submit', event => {
   event.preventDefault();
