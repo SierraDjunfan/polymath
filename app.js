@@ -43,6 +43,7 @@ let dinosaurImagesByName = {};
 let dinosaurImagesPromise = null;
 let flagPromptMode = 'country-first';
 let dinosaurPromptMode = 'name-first';
+let presidentPromptMode = 'name-first';
 let remaining = [];
 let knownCards = [];
 let needsWork = [];
@@ -2395,6 +2396,23 @@ function dinosaurFactsMarkup(card, facts = selectedFacts, className = 'fact-dino
     .join('');
 }
 
+function presidentFactEntries(card, facts = selectedFacts) {
+  const values = {
+    number: ['Presidential number', card.number],
+    affiliation: ['Political affiliation', card.affiliation],
+    term: ['Term in office', card.term],
+    lifespan: ['Lifespan', card.lifespan],
+    facts: ['Notable fact', card.facts[Math.floor(Math.random() * card.facts.length)]]
+  };
+  return facts.map(fact => ({ label: values[fact]?.[0], value: values[fact]?.[1] })).filter(entry => entry.label && entry.value);
+}
+
+function presidentFactsMarkup(card, facts = selectedFacts, className = 'fact-president') {
+  return presidentFactEntries(card, facts)
+    .map(({ label, value }) => `<div class="${className}"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></div>`)
+    .join('');
+}
+
 function renderFront(card) {
   $('card-kicker').textContent = card.cardKicker || (card.characteristics ? 'Government system' : 'Country');
   $('country-name').textContent = card.vocabulary ? card.question : (card.logic ? `${titleCase(card.conceptType)} - ${card.name}` : (card.element || card.characteristics || card.meaning || card.usPresident ? card.name : displayCountryName(card.name)));
@@ -2408,6 +2426,7 @@ function renderFront(card) {
   const frontFlagContent = $('front-flag-content');
   const flagFirst = card.flag && flagPromptMode === 'flag-first';
   const dinosaurFactsFirst = card.dinosaur && dinosaurPromptMode === 'facts-first';
+  const presidentFactsFirst = card.usPresident && presidentPromptMode === 'facts-first';
   if (flagFirst) {
     const details = flagDetailsByName[card.name];
     const description = details?.description || 'Flag details are loading from the World Factbook.';
@@ -2433,6 +2452,13 @@ function renderFront(card) {
       const image = frontFlagContent.querySelector('img');
       if (image && !image.complete) image.addEventListener('load', sizeFlashcardToAnswer, { once: true });
     });
+  } else if (presidentFactsFirst) {
+    $('card-kicker').textContent = 'Name this president';
+    $('country-name').classList.add('hidden');
+    $('country-pronunciation').classList.add('hidden');
+    frontFlagContent.innerHTML = `<div class="front-dinosaur-clues">${presidentFactsMarkup(card, selectedFacts)}</div>`;
+    frontFlagContent.classList.remove('hidden');
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
   } else {
     frontFlagContent.innerHTML = '';
     frontFlagContent.classList.add('hidden');
@@ -2474,18 +2500,14 @@ function renderBack(card) {
     return;
   }
   if (card.usPresident) {
-    const presidentFacts = {
-      number: ['Presidential number', card.number],
-      affiliation: ['Political affiliation', card.affiliation],
-      term: ['Term in office', card.term],
-      lifespan: ['Lifespan', card.lifespan],
-      facts: ['Notable fact', card.facts[Math.floor(Math.random() * card.facts.length)]]
-    };
+    if (presidentPromptMode === 'facts-first') {
+      $('flashcard').classList.remove('fact-heavy');
+      $('fact-list').innerHTML = `<div class="fact-linguistic"><span>U.S. President</span><strong>${escapeHtml(card.name)}</strong></div>`;
+      window.requestAnimationFrame(sizeFlashcardToAnswer);
+      return;
+    }
     $('flashcard').classList.toggle('fact-heavy', selectedFacts.length > 3 || selectedFacts.includes('facts'));
-    $('fact-list').innerHTML = selectedFacts.map(fact => {
-      const [label, value] = presidentFacts[fact];
-      return `<div class="fact-president"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></div>`;
-    }).join('');
+    $('fact-list').innerHTML = presidentFactsMarkup(card);
     window.requestAnimationFrame(sizeFlashcardToAnswer);
     return;
   }
@@ -3031,7 +3053,9 @@ $('vocabulary-setup-form').addEventListener('submit', event => {
 });
 $('us-presidents-setup-form').addEventListener('submit', event => {
   event.preventDefault();
-  selectedFacts = [...new FormData(event.currentTarget).keys()];
+  const formData = new FormData(event.currentTarget);
+  presidentPromptMode = formData.get('presidentPrompt');
+  selectedFacts = ['number', 'affiliation', 'term', 'lifespan', 'facts'].filter(fact => formData.has(fact));
   $('us-presidents-selection-warning').classList.toggle('hidden', selectedFacts.length > 0);
   if (selectedFacts.length) startSession(usPresidentsDeck);
 });

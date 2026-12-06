@@ -204,6 +204,11 @@
         <div class="setup-layout">
           <div><div class="eyebrow">U.S. Presidents deck</div><h1 id="us-presidents-setup-title">Customise</h1></div>
           <form id="us-presidents-setup-form" class="setup-form">
+            <fieldset class="flag-study-direction">
+              <legend>Study direction</legend>
+              <label><input type="radio" name="presidentPrompt" value="name-first" checked /> <strong>Name first</strong><span>See the president, then reveal the selected facts.</span></label>
+              <label><input type="radio" name="presidentPrompt" value="facts-first" /> <strong>Facts first</strong><span>Use the selected clues to identify the president.</span></label>
+            </fieldset>
             <div class="fact-picker">
               <label class="fact-option"><input type="checkbox" name="number" checked /><span class="checkbox"></span><span><strong>Presidential number</strong></span></label>
               <label class="fact-option"><input type="checkbox" name="affiliation" checked /><span class="checkbox"></span><span><strong>Political affiliation</strong></span></label>
@@ -344,6 +349,6 @@
       <div class="flag-preview-bar"><strong id="flag-preview-title">Flag preview</strong><button id="close-flag-preview" class="secondary-button" type="button">Close</button></div>
       <img id="flag-preview-image" alt="" />
     </dialog>
-    <script src="app.js?v=20261206-us-presidents"></script>
+    <script src="app.js?v=20261206-presidents-study-direction"></script>
   </body>
 </html>
