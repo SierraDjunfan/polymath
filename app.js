@@ -37,6 +37,8 @@ fallbackDeck.forEach(card => { card.area = fallbackLandAreas[card.name]; card.de
 let deck = fallbackDeck;
 let flagsDeck = [];
 let worldCapitalsDeck = [];
+let visualArtDeck = [];
+let visualArtDeckPromise = null;
 let flagDetailsByName = {};
 let flagDetailsPromise = null;
 let dinosaurImagesByName = {};
@@ -78,6 +80,32 @@ const governmentDeck = [
   characteristics: characteristics.map((fact, index) => ['Who is in charge: ', 'How it works: ', 'What this means: '][index] + fact),
   deckName: 'Systems of Government'
 }));
+
+const visualArtSeeds = [
+  [24645, 'The Great Wave off Kanagawa', 'Hokusai', 'c. 1830–1833', 'A woodblock print from Hokusais Thirty-six Views of Mount Fuji; its dramatic wave became one of the best-known images in Japanese art.'],
+  [27992, 'A Sunday on La Grande Jatte', 'Georges Seurat', '1884–1886', 'A landmark of Pointillism, built from small dots of colour that visually blend at a distance.'],
+  [28560, 'The Bedroom', 'Vincent van Gogh', '1889', 'Van Gogh painted this room in Arles using expressive colour and deliberately flattened perspective.'],
+  [6565, 'American Gothic', 'Grant Wood', '1930', 'This image of a rural couple became an enduring and frequently parodied icon of American art.'],
+  [111628, 'Nighthawks', 'Edward Hopper', '1942', 'Hoppers late-night diner scene is celebrated for its cinematic composition and sense of urban isolation.']
+];
+
+async function loadVisualArtDeck() {
+  if (visualArtDeckPromise) return visualArtDeckPromise;
+  visualArtDeckPromise = Promise.all(visualArtSeeds.map(async ([id, fallbackTitle, fallbackArtist, fallbackDate, fact]) => {
+    try {
+      const response = await fetchWithTimeout(`https://api.artic.edu/api/v1/artworks/${id}?fields=id,title,artist_title,date_display,image_id,is_public_domain,api_link`, 8000);
+      const { data } = await response.json();
+      if (!data?.image_id || data.is_public_domain === false) throw new Error('Public-domain image unavailable');
+      return { name: data.title || fallbackTitle, artist: data.artist_title || fallbackArtist, date: data.date_display || fallbackDate, fact, imageUrl: `https://www.artic.edu/iiif/2/${data.image_id}/full/843,/0/default.jpg`, sourceUrl: `https://www.artic.edu/artworks/${id}`, visualArt: true, cardKicker: 'Identify this artwork', deckName: 'Visual Art' };
+    } catch (_) {
+      return { name: fallbackTitle, artist: fallbackArtist, date: fallbackDate, fact, imageUrl: '', sourceUrl: `https://www.artic.edu/artworks/${id}`, visualArt: true, cardKicker: 'Identify this artwork', deckName: 'Visual Art' };
+    }
+  })).then(cards => {
+    visualArtDeck = cards;
+    return cards;
+  });
+  return visualArtDeckPromise;
+}
 
 const famousQuotesDeck = [
   ['The unexamined life is not worth living.', 'The unexamined _____ is not worth living.', 'Socrates', 'Reported in Platos Apology, during Socrates defence at his trial in Athens.'],
@@ -2317,7 +2345,7 @@ function renderElementPeriodSelection() {
 }
 
 function isCountryCard(card) {
-  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState && !card.usPresident && !card.australianPrimeMinister && !card.ism && !card.knowledgeDeck && !card.advancement && !card.dinosaur && !card.dinosaurTerm && !card.worldCapital && !card.flag && !card.vocabulary && !card.famousQuote;
+  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState && !card.usPresident && !card.australianPrimeMinister && !card.ism && !card.knowledgeDeck && !card.advancement && !card.dinosaur && !card.dinosaurTerm && !card.worldCapital && !card.flag && !card.vocabulary && !card.famousQuote && !card.visualArt;
 }
 
 const flagFactNameAliases = {
@@ -2525,7 +2553,7 @@ function primeMinisterFactsMarkup(card, facts = selectedFacts, className = 'fact
 
 function renderFront(card) {
   $('card-kicker').textContent = card.cardKicker || (card.characteristics ? 'Government system' : 'Country');
-  $('country-name').textContent = card.vocabulary ? (card.question || card.name) : (card.logic ? `${titleCase(card.conceptType)} - ${card.name}` : (card.element || card.characteristics || card.meaning || card.usPresident || card.australianPrimeMinister || card.famousQuote ? card.name : displayCountryName(card.name)));
+  $('country-name').textContent = card.vocabulary ? (card.question || card.name) : (card.logic ? `${titleCase(card.conceptType)} - ${card.name}` : (card.element || card.characteristics || card.meaning || card.usPresident || card.australianPrimeMinister || card.famousQuote || card.visualArt ? card.name : displayCountryName(card.name)));
   $('country-name').classList.toggle('vocabulary-question', Boolean(card.vocabulary && card.promptType === 'usage'));
   $('country-name').classList.remove('hidden');
   const pronunciation = card.worldCapital
@@ -2538,6 +2566,7 @@ function renderFront(card) {
   const dinosaurFactsFirst = card.dinosaur && dinosaurPromptMode === 'facts-first';
   const presidentFactsFirst = card.usPresident && presidentPromptMode === 'facts-first';
   const primeMinisterFactsFirst = card.australianPrimeMinister && primeMinisterPromptMode === 'facts-first';
+  const visualArtQuestion = card.visualArt;
   if (flagFirst) {
     const details = flagDetailsByName[card.name];
     const description = details?.description || 'Flag details are loading from the World Factbook.';
@@ -2577,6 +2606,17 @@ function renderFront(card) {
     frontFlagContent.innerHTML = `<div class="front-dinosaur-clues">${primeMinisterFactsMarkup(card, selectedFacts)}</div>`;
     frontFlagContent.classList.remove('hidden');
     window.requestAnimationFrame(sizeFlashcardToAnswer);
+  } else if (visualArtQuestion) {
+    $('country-name').classList.add('hidden');
+    frontFlagContent.innerHTML = card.imageUrl
+      ? `<img class="artwork-image" src="${escapeHtml(card.imageUrl)}" alt="Artwork to identify" loading="lazy" />`
+      : '<strong>Artwork image could not be loaded. Use the source link after flipping.</strong>';
+    frontFlagContent.classList.remove('hidden');
+    window.requestAnimationFrame(() => {
+      const image = frontFlagContent.querySelector('img');
+      if (image?.complete) sizeFlashcardToAnswer();
+      else image?.addEventListener('load', sizeFlashcardToAnswer, { once: true });
+    });
   } else {
     frontFlagContent.innerHTML = '';
     frontFlagContent.classList.add('hidden');
@@ -2620,6 +2660,12 @@ function renderBack(card) {
   if (card.famousQuote) {
     $('flashcard').classList.add('fact-heavy');
     $('fact-list').innerHTML = `<div class="fact-quote"><span>Complete quote</span><strong>“${escapeHtml(card.quote)}”</strong></div><div class="fact-quote"><span>Said by</span><strong>${escapeHtml(card.speaker)}</strong></div><div class="fact-quote"><span>Context</span><strong>${escapeHtml(card.context)}</strong></div>`;
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
+    return;
+  }
+  if (card.visualArt) {
+    $('flashcard').classList.add('fact-heavy');
+    $('fact-list').innerHTML = `<div class="fact-quote"><span>Artwork</span><strong>${escapeHtml(card.name)}</strong></div><div class="fact-quote"><span>Artist</span><strong>${escapeHtml(card.artist)}</strong></div><div class="fact-quote"><span>Date</span><strong>${escapeHtml(card.date)}</strong></div><div class="fact-quote"><span>Why it matters</span><strong>${escapeHtml(card.fact)}</strong></div><a class="image-source-link" href="${escapeHtml(card.sourceUrl)}" target="_blank" rel="noreferrer">Image and collection source</a>`;
     window.requestAnimationFrame(sizeFlashcardToAnswer);
     return;
   }
@@ -3059,6 +3105,7 @@ $('governments-deck').addEventListener('click', () => {
   startSession(governmentDeck);
 });
 $('famous-quotes-deck').addEventListener('click', () => { selectedFacts = []; startSession(famousQuotesDeck); });
+$('visual-art-deck').addEventListener('click', async () => { selectedFacts = []; const cards = await loadVisualArtDeck(); startSession(cards); });
 $('us-presidents-deck').addEventListener('click', () => show('us-presidents-setup'));
 $('australian-prime-ministers-deck').addEventListener('click', () => show('australian-prime-ministers-setup'));
 $('linguistics-deck').addEventListener('click', () => {
