@@ -180,6 +180,59 @@ const famousQuotesDeck = [
   ['The secret of getting ahead is getting started.', 'The secret of getting ahead is getting _____.', 'Often attributed to Mark Twain', 'A widely circulated saying often attributed to Twain, though its original source is uncertain.']
 ].map(([quote, prompt, speaker, context]) => ({ name: prompt, quote, speaker, context, famousQuote: true, cardKicker: 'Complete the quote', deckName: 'Famous Quotes' }));
 
+const classicLiteratureCoverIds = {
+  'Epic of Gilgamesh': 107543,
+  'The Odyssey': 12474938,
+  'The Iliad': 12621988,
+  'The Aeneid': 6715695,
+  'The Tale of Genji': 313084,
+  'The Shahnameh': 7716410,
+  'The Divine Comedy': 120732,
+  'The Decameron': 2980638,
+  'The Canterbury Tales': 5767180,
+  'The Prince': 12726168,
+  'Don Quixote': 11510587,
+  'Paradise Lost': 5992814,
+  'Robinson Crusoe': 368541,
+  'Gulliver’s Travels': 12717083,
+  'Candide': 12736044,
+  'The Sorrows of Young Werther': 9197454,
+  'Pride and Prejudice': 14348537,
+  'Frankenstein': 12356249,
+  'The Last of the Mohicans': 8236937,
+  'The Hunchback of Notre-Dame': 8015311,
+  'Jane Eyre': 8235363,
+  'Wuthering Heights': 12818862,
+  'The Count of Monte Cristo': 8851690,
+  'Moby-Dick': 10544254,
+  'The Scarlet Letter': 5654516,
+  'Madame Bovary': 12993424,
+  'A Tale of Two Cities': 13301713,
+  'Great Expectations': 13322313,
+  'Crime and Punishment': 15183762,
+  'War and Peace': 12621906,
+  'Anna Karenina': 15310602,
+  'Middlemarch': 252882,
+  'The Adventures of Huckleberry Finn': 1237481,
+  'The Strange Case of Dr Jekyll and Mr Hyde': 295773,
+  'The Picture of Dorian Gray': 14314858,
+  'Dracula': 12216503,
+  'Heart of Darkness': 12307847,
+  'The Awakening': 8750241,
+  'The Metamorphosis': 6889547,
+  'The Trial': 14910748,
+  'Ulysses': 13136548,
+  'Mrs Dalloway': 6397580,
+  'The Great Gatsby': 10590366,
+  'Brave New World': 8231823,
+  'Their Eyes Were Watching God': 12752055,
+  'The Master and Margarita': 15013644,
+  'Things Fall Apart': 12816943,
+  'One Hundred Years of Solitude': 15332241,
+  'Beloved': 8261367,
+  'The Handmaid’s Tale': 8231851
+};
+
 const classicLiteratureDeck = [
   ['Epic of Gilgamesh', 'Anonymous; compiled from ancient Mesopotamian traditions', 'Epic poetry', 'c. 2100–1200 BCE', 'A powerful king is shaken by the death of his closest friend and sets out to seek an answer to mortality.'],
   ['The Odyssey', 'Homer', 'Epic poetry / adventure', 'c. 8th century BCE', 'After the Trojan War, a resourceful hero faces monsters, gods, and temptations on a long journey home to his family.'],
@@ -231,7 +284,7 @@ const classicLiteratureDeck = [
   ['One Hundred Years of Solitude', 'Gabriel García Márquez', 'Magical realism', '1967', 'Generations of one family live through love, war, invention, and repetition in the imagined town of Macondo.'],
   ['Beloved', 'Toni Morrison', 'Historical / literary fiction', '1987', 'After escaping slavery, a mother is forced to confront memory, grief, and a past that refuses to stay buried.'],
   ['The Handmaid’s Tale', 'Margaret Atwood', 'Dystopian fiction', '1985', 'In a theocratic future state, a woman tells of life under a regime that controls reproduction, identity, and speech.']
-].map(([name, author, genre, date, blurb]) => ({ name, author, genre, date, blurb, classicLiterature: true, cardKicker: 'Identify this book', deckName: 'Classic Literature' }));
+].map(([name, author, genre, date, blurb]) => ({ name, author, genre, date, blurb, coverId: classicLiteratureCoverIds[name] || null, classicLiterature: true, cardKicker: 'Identify this book', deckName: 'Classic Literature' }));
 
 const usPresidentsDeck = [
   ['1st','George Washington','Unaffiliated','30 Apr 1789 – 4 Mar 1797','22 Feb 1732 – 14 Dec 1799','Commanded the Continental Army during the American Revolution and set the two-term precedent by leaving office voluntarily.'],
@@ -3024,7 +3077,20 @@ function renderBack(card) {
   }
   if (card.classicLiterature) {
     $('flashcard').classList.add('fact-heavy');
-    $('fact-list').innerHTML = `<div class="fact-literature"><span>Book</span><strong>${escapeHtml(card.name)}</strong></div><div class="fact-literature"><span>Author</span><strong>${escapeHtml(card.author)}</strong></div><div class="fact-literature"><span>Genre</span><strong>${escapeHtml(card.genre)}</strong></div><div class="fact-literature"><span>First published</span><strong>${escapeHtml(card.date)}</strong></div>`;
+    const cover = card.coverId
+      ? `<div class="fact-book-cover"><img class="book-cover" src="https://covers.openlibrary.org/b/id/${card.coverId}-M.jpg?default=false" alt="Cover of ${escapeHtml(card.name)}" loading="lazy" /></div>`
+      : '';
+    const sourceUrl = `https://openlibrary.org/search?q=${encodeURIComponent(`${card.name} ${card.author}`)}`;
+    $('fact-list').innerHTML = `${cover}<div class="fact-literature"><span>Book</span><strong>${escapeHtml(card.name)}</strong></div><div class="fact-literature"><span>Author</span><strong>${escapeHtml(card.author)}</strong></div><div class="fact-literature"><span>Genre</span><strong>${escapeHtml(card.genre)}</strong></div><div class="fact-literature"><span>First published</span><strong>${escapeHtml(card.date)}</strong></div><a class="image-source-link" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noreferrer">Cover source: Open Library</a>`;
+    const coverImage = document.querySelector('.book-cover');
+    if (coverImage) {
+      const resize = () => sizeFlashcardToAnswer();
+      coverImage.addEventListener('load', resize, { once: true });
+      coverImage.addEventListener('error', () => {
+        coverImage.closest('.fact-book-cover')?.remove();
+        resize();
+      }, { once: true });
+    }
     window.requestAnimationFrame(sizeFlashcardToAnswer);
     return;
   }
