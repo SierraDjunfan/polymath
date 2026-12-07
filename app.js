@@ -1204,7 +1204,32 @@ const dinosaurPronunciations = {
   'Maiasaura': 'MY-uh-SOR-uh',
   'Coelophysis': 'see-LOH-fy-sis',
   'Plateosaurus': 'PLAT-ee-oh-SOR-us',
-  'Utahraptor': 'YOO-tah-RAP-tor'
+  'Utahraptor': 'YOO-tah-RAP-tor',
+  'Eoraptor': 'EE-oh-RAP-tor',
+  'Herrerasaurus': 'heh-RARE-uh-SOR-us',
+  'Dilophosaurus': 'dye-LOF-oh-SOR-us',
+  'Megalosaurus': 'MEG-uh-loh-SOR-us',
+  'Ceratosaurus': 'seh-RAT-oh-SOR-us',
+  'Camarasaurus': 'kam-AIR-uh-SOR-us',
+  'Mamenchisaurus': 'mah-MEN-chee-SOR-us',
+  'Shunosaurus': 'SHOO-noh-SOR-us',
+  'Kentrosaurus': 'ken-TROH-SOR-us',
+  'Heterodontosaurus': 'het-er-oh-DON-toh-SOR-us',
+  'Psittacosaurus': 'sit-uh-koh-SOR-us',
+  'Protoceratops': 'PROH-toh-SEH-ruh-tops',
+  'Styracosaurus': 'sty-RACK-oh-SOR-us',
+  'Corythosaurus': 'kor-ITH-oh-SOR-us',
+  'Edmontosaurus': 'ed-MON-toh-SOR-us',
+  'Nigersaurus': 'ny-JAIR-SOR-us',
+  'Argentinosaurus': 'ar-jen-TEE-noh-SOR-us',
+  'Saltasaurus': 'SALT-uh-SOR-us',
+  'Acrocanthosaurus': 'AK-roh-kan-THOH-SOR-us',
+  'Carcharodontosaurus': 'kar-KAR-oh-DON-toh-SOR-us',
+  'Deinocheirus': 'dye-NOH-KYE-rus',
+  'Sinosauropteryx': 'SY-noh-saw-ROP-tuh-riks',
+  'Yi qi': 'EE chee',
+  'Leaellynasaura': 'lee-EL-ih-nuh-SOR-uh',
+  'Australovenator': 'oss-TRAY-loh-VEN-uh-tor'
 };
 
 const dinosaurDeck = [
@@ -1232,6 +1257,31 @@ const dinosaurDeck = [
   ['Maiasaura', 'Herbivore', 'Hadrosaur; bipedal or quadrupedal', 'Late Cretaceous, about 76-74 million years ago', 'About 8-9 m long', 'North America', 'Nesting sites with young fossils provided strong evidence of dinosaur parental care.'],
   ['Coelophysis', 'Carnivore', 'Early theropod; bipedal', 'Late Triassic, about 216-203 million years ago', 'About 2.5-3 m long', 'North America', 'A slender early dinosaur known from large bonebeds at Ghost Ranch, New Mexico.'],
   ['Plateosaurus', 'Herbivore', 'Early sauropodomorph; bipedal or quadrupedal', 'Late Triassic, about 214-204 million years ago', 'About 7-10 m long', 'Europe', 'One of the earliest well-known large herbivorous dinosaurs.'],
+  ['Eoraptor', 'Likely omnivore', 'Early saurischian; bipedal', 'Late Triassic, about 231 million years ago', 'About 1 m long', 'Argentina', 'One of the oldest well-documented dinosaurs, from the Ischigualasto Formation.'],
+  ['Herrerasaurus', 'Carnivore', 'Early saurischian; bipedal', 'Late Triassic, about 231 million years ago', 'About 3-6 m long', 'Argentina', 'An early predator from the same ancient Argentine fossil beds that preserve Eoraptor.'],
+  ['Dilophosaurus', 'Carnivore', 'Early neotheropod; bipedal', 'Early Jurassic, about 184 million years ago', 'About 7 m long', 'North America', 'Its paired head crests were real, but there is no fossil evidence that it spat venom or had a neck frill.'],
+  ['Megalosaurus', 'Carnivore', 'Megalosaurid theropod; bipedal', 'Middle Jurassic, about 168-165 million years ago', 'About 6 m long', 'England', 'The first dinosaur to be formally named, in 1824—before the word “dinosaur” existed.'],
+  ['Ceratosaurus', 'Carnivore', 'Ceratosaur theropod; bipedal', 'Late Jurassic, about 153-148 million years ago', 'About 5-7 m long', 'North America and Portugal', 'Had a distinctive horn on its snout and smaller horns above its eyes.'],
+  ['Camarasaurus', 'Herbivore', 'Sauropod; quadrupedal', 'Late Jurassic, about 155-145 million years ago', 'About 15-18 m long', 'North America', 'One of the most common sauropods in Jurassic North American fossil beds, with a short deep skull.'],
+  ['Mamenchisaurus', 'Herbivore', 'Sauropod; quadrupedal', 'Late Jurassic, about 160-145 million years ago', 'About 20-22 m long', 'China', 'Famous for an exceptionally long neck, which made up roughly half of its body length.'],
+  ['Shunosaurus', 'Herbivore', 'Sauropod; quadrupedal', 'Middle to Late Jurassic, about 165-155 million years ago', 'About 9-10 m long', 'China', 'A sauropod with a tail club, showing that this defence was not limited to armoured dinosaurs.'],
+  ['Kentrosaurus', 'Herbivore', 'Stegosaur; quadrupedal', 'Late Jurassic, about 155-150 million years ago', 'About 4.5-5 m long', 'Tanzania', 'A smaller relative of Stegosaurus with plates near the front of its body and long tail spikes.'],
+  ['Heterodontosaurus', 'Likely herbivore or omnivore', 'Early ornithischian; bipedal', 'Early Jurassic, about 200 million years ago', 'About 1-2 m long', 'South Africa', 'Its name means “different-toothed lizard”: it had several specialised tooth shapes, including tusk-like canines.'],
+  ['Psittacosaurus', 'Herbivore', 'Early ceratopsian; bipedal', 'Early Cretaceous, about 119-98 million years ago', 'About 1.8 m long', 'Asia', 'An early relative of later horned dinosaurs, with a parrot-like beak but no large frill or facial horns.'],
+  ['Protoceratops', 'Herbivore', 'Ceratopsian; quadrupedal', 'Late Cretaceous, about 75-71 million years ago', 'About 1.8 m long', 'Mongolia', 'A small horned-dinosaur relative with a frill, illustrating an earlier stage before Triceratops-like horns evolved.'],
+  ['Styracosaurus', 'Herbivore', 'Ceratopsian; quadrupedal', 'Late Cretaceous, about 76-74 million years ago', 'About 5-5.5 m long', 'North America', 'Its dramatic frill carried several long spikes, while a large horn projected from its nose.'],
+  ['Corythosaurus', 'Herbivore', 'Hadrosaur; bipedal or quadrupedal', 'Late Cretaceous, about 77-75 million years ago', 'About 8-9 m long', 'North America', 'A duck-billed dinosaur with a tall hollow crest that may have aided display and sound production.'],
+  ['Edmontosaurus', 'Herbivore', 'Hadrosaur; bipedal or quadrupedal', 'Late Cretaceous, about 73-66 million years ago', 'About 9-12 m long', 'North America', 'A large duck-bill that lived alongside Tyrannosaurus rex near the end of the Cretaceous.'],
+  ['Nigersaurus', 'Herbivore', 'Rebbachisaurid sauropod; quadrupedal', 'Early Cretaceous, about 115-105 million years ago', 'About 9 m long', 'Niger', 'Had a broad muzzle and a jaw packed with hundreds of rapidly replaced teeth, suited to low browsing.'],
+  ['Argentinosaurus', 'Herbivore', 'Titanosaur sauropod; quadrupedal', 'Late Cretaceous, about 97-94 million years ago', 'About 30-35 m long', 'Argentina', 'Known from limited remains, but it was among the largest land animals ever to have lived.'],
+  ['Saltasaurus', 'Herbivore', 'Titanosaur sauropod; quadrupedal', 'Late Cretaceous, about 72-66 million years ago', 'About 12-13 m long', 'Argentina', 'Its fossil skin armour showed that some long-necked sauropods carried bony plates called osteoderms.'],
+  ['Acrocanthosaurus', 'Carnivore', 'Carcharodontosaurid theropod; bipedal', 'Early Cretaceous, about 113-108 million years ago', 'About 11-12 m long', 'North America', 'A large predator with tall neural spines along its neck, back, and tail.'],
+  ['Carcharodontosaurus', 'Carnivore', 'Carcharodontosaurid theropod; bipedal', 'Late Cretaceous, about 99-94 million years ago', 'At least 12.5 m long', 'North Africa', 'A huge predator named for its shark-like teeth and closely related to Giganotosaurus.'],
+  ['Deinocheirus', 'Likely omnivore', 'Ornithomimosaur theropod; bipedal', 'Late Cretaceous, about 70 million years ago', 'About 11 m long', 'Mongolia', 'Known for enormous arms and claws; later fossils revealed a giant, hump-backed, duck-billed-bodied theropod.'],
+  ['Sinosauropteryx', 'Carnivore', 'Compsognathid theropod; bipedal', 'Early Cretaceous, about 125 million years ago', 'About 1 m long', 'China', 'Its fossil preserves a feather-like covering, providing early clear evidence that some non-avian dinosaurs had feathers.'],
+  ['Yi qi', 'Likely insectivore', 'Maniraptoran theropod; tree-climbing', 'Late Jurassic, about 160 million years ago', 'About 0.4 m long', 'China', 'Had unusually long rod-like wrist bones that supported membranous wings, showing a different experiment in dinosaur flight.'],
+  ['Leaellynasaura', 'Herbivore', 'Ornithopod; bipedal', 'Early Cretaceous, about 118-110 million years ago', 'About 2-3 m long', 'Australia', 'A small dinosaur from ancient high-latitude forests, helping show that dinosaurs lived in polar environments.'],
+  ['Australovenator', 'Carnivore', 'Neovenatorid theropod; bipedal', 'Late Cretaceous, about 95 million years ago', 'About 5-6 m long', 'Australia', 'One of Australia’s best-known large predatory dinosaurs, discovered in Queensland.'],
   ['Utahraptor', 'Carnivore', 'Dromaeosaurid theropod; feathered and bipedal', 'Early Cretaceous, about 135-130 million years ago', 'About 5-7 m long', 'North America', 'A very large relative of Velociraptor with a formidable sickle claw.']
 ].map(([name, diet, bodyType, period, size, location, feature]) => ({ name, diet, bodyType, period, size, location, feature, pronunciation: dinosaurPronunciations[name] || '', dinosaur: true, cardKicker: 'Dinosaur', deckName: 'Dinosaurs' }));
 
@@ -1273,7 +1323,8 @@ const dinosaurTerminologyDeck = [
 
 const dinosaurImageArticleTitles = {
   'Tyrannosaurus rex': 'Tyrannosaurus',
-  'Velociraptor mongoliensis': 'Velociraptor'
+  'Velociraptor mongoliensis': 'Velociraptor',
+  'Yi qi': 'Yi (dinosaur)'
 };
 
 const basicPhysicsDeck = [
@@ -3078,7 +3129,7 @@ function renderBack(card) {
   if (card.classicLiterature) {
     $('flashcard').classList.add('fact-heavy');
     const cover = card.coverId
-      ? `<div class="fact-book-cover"><img class="book-cover" src="https://covers.openlibrary.org/b/id/${card.coverId}-M.jpg?default=false" alt="Cover of ${escapeHtml(card.name)}" loading="lazy" /></div>`
+      ? `<div class="fact-book-cover"><img class="book-cover" src="https://covers.openlibrary.org/b/id/${card.coverId}-M.jpg?default=false" data-large-url="https://covers.openlibrary.org/b/id/${card.coverId}-L.jpg?default=false" alt="Cover of ${escapeHtml(card.name)}. Select to enlarge." tabindex="0" role="button" aria-label="Open a large version of this book cover" loading="lazy" /></div>`
       : '';
     const sourceUrl = `https://openlibrary.org/search?q=${encodeURIComponent(`${card.name} ${card.author}`)}`;
     $('fact-list').innerHTML = `${cover}<div class="fact-literature"><span>Book</span><strong>${escapeHtml(card.name)}</strong></div><div class="fact-literature"><span>Author</span><strong>${escapeHtml(card.author)}</strong></div><div class="fact-literature"><span>Genre</span><strong>${escapeHtml(card.genre)}</strong></div><div class="fact-literature"><span>First published</span><strong>${escapeHtml(card.date)}</strong></div><a class="image-source-link" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noreferrer">Cover source: Open Library</a>`;
@@ -3713,7 +3764,7 @@ $('flashcard').addEventListener('click', () => {
   $('answer-controls').classList.toggle('hidden', !isFlipped);
 });
 function previewFlagFromEvent(event) {
-  const image = event.target.closest('.flag-image, .artwork-image');
+  const image = event.target.closest('.flag-image, .artwork-image, .book-cover');
   if (!image) return false;
   event.preventDefault();
   event.stopPropagation();
@@ -3723,7 +3774,7 @@ function previewFlagFromEvent(event) {
 
 ['fact-list', 'front-flag-content'].forEach(id => $(id).addEventListener('click', event => previewFlagFromEvent(event)));
 ['fact-list', 'front-flag-content'].forEach(id => $(id).addEventListener('keydown', event => {
-  const image = event.target.closest('.flag-image, .artwork-image');
+  const image = event.target.closest('.flag-image, .artwork-image, .book-cover');
   if (!image || (event.key !== 'Enter' && event.key !== ' ')) return;
   previewFlagFromEvent(event);
 }));
