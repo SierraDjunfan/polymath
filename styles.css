@@ -154,6 +154,7 @@ h1, h2 {
 .card-back .card-kicker { color: var(--accent); }
 #country-name { color: var(--text); font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.15; text-align: center; }
 #country-name.vocabulary-question { width: min(540px, 100%); font-size: clamp(1.35rem, 3.2vw, 2rem); line-height: 1.35; }
+#country-name.nutrition-question { width: min(520px, 100%); font-size: clamp(1.5rem, 4.2vw, 2.45rem); line-height: 1.25; }
 .country-pronunciation { margin-top: .7rem; color: var(--accent); font-size: 1.05rem; font-weight: 700; letter-spacing: .04em; }
 .inline-country-pronunciation { display: block; margin-top: .35rem; color: var(--accent); font-size: .78em; font-weight: 700; letter-spacing: .04em; }
 .front-flag-content { width: min(430px, 100%); text-align: left; }
@@ -206,6 +207,13 @@ h1, h2 {
 .fact-list .fact-quote strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.45; text-align: left; }
 .fact-list .fact-literature { display: block; }
 .fact-list .fact-literature strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.45; text-align: left; }
+.fact-list .fact-nutrition { display: block; }
+.fact-list .fact-nutrition strong { display: block; margin-top: .5rem; font-size: 1.05rem; line-height: 1.4; text-align: left; }
+.nutrition-macro { display: inline-block; padding: .26rem .5rem; border-radius: 4px; color: #081017; font-size: .88rem; letter-spacing: .04em; text-transform: uppercase; }
+.nutrition-macro-fat { background: #ffad75; }
+.nutrition-macro-protein { background: #70e4cc; }
+.nutrition-macro-carbs { background: #ffd166; }
+.nutrition-note { margin: 0; color: var(--muted); font-size: .85rem; line-height: 1.4; }
 .fact-list .fact-book-cover { display: block; padding-bottom: 0; border-bottom: 0; text-align: center; }
 .book-cover { display: block; width: min(132px, 100%); max-height: 155px; margin: 0 auto; border: 1px solid var(--muted); cursor: zoom-in; object-fit: contain; }
 .artwork-image { display: block; width: min(420px, 100%); max-height: 280px; margin: 0 auto; cursor: zoom-in; object-fit: contain; border: 1px solid var(--muted); }

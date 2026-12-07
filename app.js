@@ -286,6 +286,111 @@ const classicLiteratureDeck = [
   ['The Handmaid’s Tale', 'Margaret Atwood', 'Dystopian fiction', '1985', 'In a theocratic future state, a woman tells of life under a regime that controls reproduction, identity, and speech.']
 ].map(([name, author, genre, date, blurb]) => ({ name, author, genre, date, blurb, coverId: classicLiteratureCoverIds[name] || null, classicLiterature: true, cardKicker: 'Identify this book', deckName: 'Classic Literature' }));
 
+// Approximate values for the listed portions, curated from generic food-composition
+// records. Brand, recipe, and cooking method can materially change the result.
+const nutritionDeck = [
+  ['Apple — 1 medium (182 g)', 95, 'Carbs', 'Fibre (about 4.4 g)'],
+  ['Banana — 1 medium (118 g)', 105, 'Carbs', 'Potassium (about 420 mg)'],
+  ['Orange — 1 medium (131 g)', 62, 'Carbs', 'Vitamin C (about 70 mg)'],
+  ['Pear — 1 medium (178 g)', 101, 'Carbs', 'Fibre (about 5.5 g)'],
+  ['Peach — 1 medium (150 g)', 59, 'Carbs', 'Vitamin C (about 10 mg)'],
+  ['Kiwifruit — 1 medium (69 g)', 42, 'Carbs', 'Vitamin C (about 64 mg)'],
+  ['Mango — 1 cup sliced (165 g)', 99, 'Carbs', 'Vitamin C (about 60 mg)'],
+  ['Pineapple — 1 cup chunks (165 g)', 82, 'Carbs', 'Vitamin C (about 79 mg)'],
+  ['Watermelon — 1 cup diced (152 g)', 46, 'Carbs', 'Lycopene'],
+  ['Cantaloupe — 1 cup diced (160 g)', 54, 'Carbs', 'Vitamin A (about 270 µg RAE)'],
+  ['Strawberries — 1 cup halves (152 g)', 49, 'Carbs', 'Vitamin C (about 85 mg)'],
+  ['Blueberries — 1 cup (148 g)', 84, 'Carbs', 'Vitamin K (about 29 µg)'],
+  ['Raspberries — 1 cup (123 g)', 64, 'Carbs', 'Fibre (about 8 g)'],
+  ['Blackberries — 1 cup (144 g)', 62, 'Carbs', 'Fibre (about 8 g)'],
+  ['Grapes — 1 cup (151 g)', 104, 'Carbs', 'Vitamin K (about 23 µg)'],
+  ['Cherries — 1 cup (154 g)', 97, 'Carbs', 'Potassium (about 340 mg)'],
+  ['Dried apricots — 1/4 cup (33 g)', 78, 'Carbs', 'Potassium (about 380 mg)'],
+  ['Raisins — 1/4 cup (40 g)', 108, 'Carbs', 'Carbohydrate (about 29 g)'],
+  ['Medjool dates — 2 dates (48 g)', 133, 'Carbs', 'Potassium (about 330 mg)'],
+  ['Avocado — 1/2 medium (100 g)', 160, 'Fat', 'Monounsaturated fat (about 10 g)'],
+  ['Broccoli, cooked — 1 cup chopped (156 g)', 55, 'Carbs', 'Vitamin C (about 100 mg)'],
+  ['Spinach, cooked — 1 cup (180 g)', 41, 'Carbs', 'Vitamin K (about 890 µg)'],
+  ['Kale, cooked — 1 cup (130 g)', 36, 'Carbs', 'Vitamin K (about 1,060 µg)'],
+  ['Carrots, raw — 1 cup chopped (128 g)', 50, 'Carbs', 'Vitamin A (about 1,070 µg RAE)'],
+  ['Sweet potato, baked — 1 medium (114 g)', 112, 'Carbs', 'Vitamin A (about 1,100 µg RAE)'],
+  ['Potato, baked with skin — 1 medium (173 g)', 161, 'Carbs', 'Potassium (about 900 mg)'],
+  ['Tomato — 1 large (182 g)', 33, 'Carbs', 'Vitamin C (about 25 mg)'],
+  ['Red capsicum — 1 medium (119 g)', 37, 'Carbs', 'Vitamin C (about 150 mg)'],
+  ['Mushrooms, raw — 1 cup sliced (70 g)', 15, 'Carbs', 'Selenium (about 9 µg)'],
+  ['Zucchini, cooked — 1 cup sliced (180 g)', 27, 'Carbs', 'Vitamin C (about 18 mg)'],
+  ['Cauliflower, cooked — 1 cup (125 g)', 27, 'Carbs', 'Vitamin C (about 52 mg)'],
+  ['Green beans, cooked — 1 cup (125 g)', 44, 'Carbs', 'Vitamin K (about 20 µg)'],
+  ['Green peas, cooked — 1 cup (160 g)', 134, 'Carbs', 'Fibre (about 9 g)'],
+  ['Sweet corn, cooked — 1 cup kernels (166 g)', 143, 'Carbs', 'Fibre (about 4 g)'],
+  ['Cucumber — 1 cup sliced (104 g)', 16, 'Carbs', 'Vitamin K (about 17 µg)'],
+  ['Romaine lettuce — 2 cups shredded (94 g)', 16, 'Carbs', 'Vitamin A (about 410 µg RAE)'],
+  ['Beetroot, cooked — 1 cup (170 g)', 58, 'Carbs', 'Folate (about 150 µg)'],
+  ['Onion — 1 medium (110 g)', 44, 'Carbs', 'Vitamin C (about 12 mg)'],
+  ['Asparagus, cooked — 1 cup (180 g)', 40, 'Carbs', 'Folate (about 270 µg)'],
+  ['Brussels sprouts, cooked — 1 cup (156 g)', 56, 'Carbs', 'Vitamin C (about 97 mg)'],
+  ['Cabbage, raw — 1 cup shredded (89 g)', 22, 'Carbs', 'Vitamin C (about 33 mg)'],
+  ['Eggplant, cooked — 1 cup cubes (99 g)', 35, 'Carbs', 'Fibre (about 2.5 g)'],
+  ['Pumpkin, cooked — 1 cup mashed (245 g)', 49, 'Carbs', 'Vitamin A (about 510 µg RAE)'],
+  ['Celery — 1 cup chopped (101 g)', 16, 'Carbs', 'Vitamin K (about 29 µg)'],
+  ['Rolled oats, dry — 1/2 cup (40 g)', 150, 'Carbs', 'Fibre (about 4 g)'],
+  ['Brown rice, cooked — 1 cup (195 g)', 216, 'Carbs', 'Manganese (about 1.8 mg)'],
+  ['White rice, cooked — 1 cup (158 g)', 205, 'Carbs', 'Carbohydrate (about 45 g)'],
+  ['Quinoa, cooked — 1 cup (185 g)', 222, 'Carbs', 'Magnesium (about 118 mg)'],
+  ['Wholegrain bread — 1 slice (32 g)', 81, 'Carbs', 'Fibre (about 2 g)'],
+  ['White bread — 1 slice (30 g)', 79, 'Carbs', 'Carbohydrate (about 15 g)'],
+  ['Wholewheat pasta, cooked — 1 cup (140 g)', 174, 'Carbs', 'Carbohydrate (about 37 g)'],
+  ['White pasta, cooked — 1 cup (140 g)', 221, 'Carbs', 'Carbohydrate (about 43 g)'],
+  ['Couscous, cooked — 1 cup (157 g)', 176, 'Carbs', 'Selenium (about 43 µg)'],
+  ['Pearled barley, cooked — 1 cup (157 g)', 193, 'Carbs', 'Fibre (about 6 g)'],
+  ['Corn tortilla — 1 medium (26 g)', 52, 'Carbs', 'Carbohydrate (about 11 g)'],
+  ['Flour tortilla — 1 medium (49 g)', 140, 'Carbs', 'Carbohydrate (about 24 g)'],
+  ['Black beans, cooked — 1 cup (172 g)', 227, 'Carbs', 'Fibre (about 15 g)'],
+  ['Kidney beans, cooked — 1 cup (177 g)', 225, 'Carbs', 'Fibre (about 13 g)'],
+  ['Lentils, cooked — 1 cup (198 g)', 230, 'Carbs', 'Fibre (about 16 g)'],
+  ['Chickpeas, cooked — 1 cup (164 g)', 269, 'Carbs', 'Fibre (about 12.5 g)'],
+  ['Edamame, cooked — 1 cup (155 g)', 188, 'Protein', 'Protein (about 17 g)'],
+  ['Firm tofu — 1/2 cup (126 g)', 94, 'Protein', 'Protein (about 10 g)'],
+  ['Tempeh — 100 g', 193, 'Protein', 'Protein (about 20 g)'],
+  ['Buckwheat, cooked — 1 cup (168 g)', 155, 'Carbs', 'Magnesium (about 86 mg)'],
+  ['Hummus — 2 tablespoons (30 g)', 70, 'Fat', 'Unsaturated fat (about 5 g)'],
+  ['Chicken breast, roasted — 100 g', 165, 'Protein', 'Protein (about 31 g)'],
+  ['Chicken thigh, roasted, skinless — 100 g', 209, 'Protein', 'Protein (about 26 g)'],
+  ['Turkey breast, roasted — 100 g', 135, 'Protein', 'Protein (about 29 g)'],
+  ['Lean ground beef, cooked — 100 g', 173, 'Protein', 'Protein (about 26 g)'],
+  ['Lean sirloin steak, grilled — 100 g', 186, 'Protein', 'Protein (about 29 g)'],
+  ['Pork loin, roasted — 100 g', 196, 'Protein', 'Protein (about 29 g)'],
+  ['Salmon, cooked — 100 g', 206, 'Fat', 'Omega-3 fats (about 2 g)'],
+  ['Tuna, canned in water — 100 g drained', 116, 'Protein', 'Protein (about 26 g)'],
+  ['Sardines, canned in oil — 92 g', 191, 'Fat', 'Omega-3 fats (about 1.5 g)'],
+  ['Shrimp, cooked — 100 g', 99, 'Protein', 'Protein (about 24 g)'],
+  ['Egg — 1 large (50 g)', 72, 'Fat', 'Choline (about 150 mg)'],
+  ['Greek yogurt, plain non-fat — 170 g', 100, 'Protein', 'Protein (about 17 g)'],
+  ['Cottage cheese, low-fat — 1/2 cup (113 g)', 90, 'Protein', 'Protein (about 12 g)'],
+  ['Milk, 1% fat — 1 cup (245 ml)', 102, 'Carbs', 'Calcium (about 300 mg)'],
+  ['Whole milk — 1 cup (245 ml)', 149, 'Fat', 'Calcium (about 275 mg)'],
+  ['Cheddar cheese — 1 ounce (28 g)', 114, 'Fat', 'Calcium (about 200 mg)'],
+  ['Fresh mozzarella — 1 ounce (28 g)', 85, 'Fat', 'Calcium (about 140 mg)'],
+  ['Part-skim ricotta — 1/2 cup (124 g)', 171, 'Fat', 'Calcium (about 255 mg)'],
+  ['Parmesan — 2 tablespoons (10 g)', 44, 'Fat', 'Calcium (about 335 mg)'],
+  ['Kefir, plain low-fat — 1 cup (245 ml)', 110, 'Carbs', 'Calcium (about 300 mg)'],
+  ['Almonds — 1 ounce (28 g)', 164, 'Fat', 'Vitamin E (about 7 mg)'],
+  ['Walnuts — 1 ounce (28 g)', 185, 'Fat', 'Omega-3 fats (about 2.5 g)'],
+  ['Cashews — 1 ounce (28 g)', 157, 'Fat', 'Copper (about 0.6 mg)'],
+  ['Peanuts — 1 ounce (28 g)', 161, 'Fat', 'Unsaturated fat (about 12 g)'],
+  ['Peanut butter — 2 tablespoons (32 g)', 188, 'Fat', 'Monounsaturated fat (about 8 g)'],
+  ['Chia seeds — 2 tablespoons (28 g)', 138, 'Fat', 'Fibre (about 10 g)'],
+  ['Pumpkin seeds — 1 ounce (28 g)', 163, 'Fat', 'Magnesium (about 156 mg)'],
+  ['Sunflower seeds — 1 ounce (28 g)', 165, 'Fat', 'Vitamin E (about 7 mg)'],
+  ['Olive oil — 1 tablespoon (14 g)', 119, 'Fat', 'Monounsaturated fat (about 10 g)'],
+  ['Butter — 1 tablespoon (14 g)', 102, 'Fat', 'Saturated fat (about 7 g)'],
+  ['Dark chocolate, 70–85% cocoa — 30 g', 180, 'Fat', 'Iron (about 3 mg)'],
+  ['Potato chips — 1 ounce (28 g)', 152, 'Fat', 'Fat (about 10 g)'],
+  ['Air-popped popcorn — 3 cups (24 g)', 93, 'Carbs', 'Fibre (about 3.5 g)'],
+  ['Regular soft drink — 1 can (355 ml)', 140, 'Carbs', 'Added sugar (about 39 g)'],
+  ['Orange juice — 1 cup (248 ml)', 112, 'Carbs', 'Vitamin C (about 124 mg)']
+].map(([name, calories, primaryMacro, richIn]) => ({ name, calories, primaryMacro, richIn, nutrition: true, cardKicker: 'Common food · listed portion', deckName: 'Nutrition' }));
+
 const usPresidentsDeck = [
   ['1st','George Washington','Unaffiliated','30 Apr 1789 – 4 Mar 1797','22 Feb 1732 – 14 Dec 1799','Commanded the Continental Army during the American Revolution and set the two-term precedent by leaving office voluntarily.'],
   ['2nd','John Adams','Federalist','4 Mar 1797 – 4 Mar 1801','30 Oct 1735 – 4 Jul 1826','The first president to live in the White House; he died on the same day as Thomas Jefferson, the 50th anniversary of independence.'],
@@ -2795,7 +2900,7 @@ function renderElementPeriodSelection() {
 }
 
 function isCountryCard(card) {
-  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState && !card.usPresident && !card.australianPrimeMinister && !card.ism && !card.knowledgeDeck && !card.advancement && !card.dinosaur && !card.dinosaurTerm && !card.worldCapital && !card.flag && !card.vocabulary && !card.famousQuote && !card.visualArt && !card.classicLiterature;
+  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState && !card.usPresident && !card.australianPrimeMinister && !card.ism && !card.knowledgeDeck && !card.advancement && !card.dinosaur && !card.dinosaurTerm && !card.worldCapital && !card.flag && !card.vocabulary && !card.famousQuote && !card.visualArt && !card.classicLiterature && !card.nutrition;
 }
 
 const flagFactNameAliases = {
@@ -3003,8 +3108,9 @@ function primeMinisterFactsMarkup(card, facts = selectedFacts, className = 'fact
 
 function renderFront(card) {
   $('card-kicker').textContent = card.cardKicker || (card.characteristics ? 'Government system' : 'Country');
-  $('country-name').textContent = card.vocabulary ? (card.question || card.name) : (card.logic ? `${titleCase(card.conceptType)} - ${card.name}` : (card.element || card.characteristics || card.meaning || card.usPresident || card.australianPrimeMinister || card.famousQuote || card.visualArt || card.classicLiterature ? card.name : displayCountryName(card.name)));
+  $('country-name').textContent = card.vocabulary ? (card.question || card.name) : (card.logic ? `${titleCase(card.conceptType)} - ${card.name}` : (card.element || card.characteristics || card.meaning || card.usPresident || card.australianPrimeMinister || card.famousQuote || card.visualArt || card.classicLiterature || card.nutrition ? card.name : displayCountryName(card.name)));
   $('country-name').classList.toggle('vocabulary-question', Boolean(card.vocabulary && card.promptType === 'usage'));
+  $('country-name').classList.toggle('nutrition-question', Boolean(card.nutrition));
   $('country-name').classList.remove('hidden');
   const pronunciation = card.worldCapital
     ? (capitalCityPronunciations[card.name] || '')
@@ -3142,6 +3248,13 @@ function renderBack(card) {
         resize();
       }, { once: true });
     }
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
+    return;
+  }
+  if (card.nutrition) {
+    $('flashcard').classList.add('fact-heavy');
+    const macroClass = `nutrition-macro-${card.primaryMacro.toLowerCase()}`;
+    $('fact-list').innerHTML = `<div class="fact-nutrition"><span>Calories</span><strong>≈ ${escapeHtml(String(card.calories))} kcal</strong></div><div class="fact-nutrition"><span>Primary macro</span><strong><b class="nutrition-macro ${macroClass}">${escapeHtml(card.primaryMacro)}</b></strong></div><div class="fact-nutrition"><span>Rich in</span><strong>${escapeHtml(card.richIn)}</strong></div><p class="nutrition-note">Approximate for the listed portion. Brands, recipes, and cooking methods can change the values.</p><a class="image-source-link" href="https://fdc.nal.usda.gov/" target="_blank" rel="noreferrer">Nutrition source: USDA FoodData Central</a>`;
     window.requestAnimationFrame(sizeFlashcardToAnswer);
     return;
   }
@@ -3588,6 +3701,10 @@ $('australian-prime-ministers-deck').addEventListener('click', () => show('austr
 $('linguistics-deck').addEventListener('click', () => {
   selectedFacts = [];
   startSession(linguisticsDeck);
+});
+$('nutrition-deck').addEventListener('click', () => {
+  selectedFacts = [];
+  startSession(nutritionDeck);
 });
 $('ology-deck').addEventListener('click', () => {
   selectedFacts = [];
