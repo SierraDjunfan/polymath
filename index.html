@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261208-selection-actions" />
+    <link rel="stylesheet" href="styles.css?v=20261208-border-input-experiment" />
   </head>
   <body>
     <main class="app-shell">
@@ -159,7 +159,7 @@
       </section>
 
       <section id="country-borders-setup-screen" class="screen setup-screen hidden" aria-labelledby="country-borders-setup-title">
-        <button class="back-link" data-go="library" type="button">Back to decks</button>
+        <button class="back-link" data-go="country-borders-mode" type="button">Back to study mode</button>
         <div class="setup-layout">
           <div>
             <div class="eyebrow">Country Borders deck</div>
@@ -177,6 +177,20 @@
             <p id="country-borders-data-note" class="data-caption" aria-live="polite">Loading border data…</p>
             <button id="country-borders-begin" class="primary-button" type="submit">BEGIN STUDYING</button>
           </form>
+        </div>
+      </section>
+
+      <section id="country-borders-mode-screen" class="screen setup-screen hidden" aria-labelledby="country-borders-mode-title">
+        <button class="back-link" data-go="library" type="button">Back to decks</button>
+        <div class="setup-layout">
+          <div>
+            <div class="eyebrow">Country Borders deck</div>
+            <h1 id="country-borders-mode-title">Choose a study mode</h1>
+          </div>
+          <div class="border-mode-grid">
+            <button id="country-borders-basic" class="border-mode-choice" type="button"><strong>Basic Flash Cards</strong><span>Use the existing flip-card study flow, with your chosen direction and pronunciation guides.</span></button>
+            <button id="country-borders-input" class="border-mode-choice" type="button"><strong>User Input</strong><span>Type every neighbouring country, build an answer list, and score each response.</span></button>
+          </div>
         </div>
       </section>
 
@@ -460,6 +474,35 @@
         <button id="resume-deck" class="resume-button hidden" type="button">Resume remaining deck</button>
       </section>
 
+      <section id="country-borders-input-screen" class="screen border-input-screen hidden" aria-labelledby="border-input-title">
+        <div class="study-topbar"><button class="exit-button" data-go="country-borders-mode" type="button">Exit session</button><span id="border-input-progress-label">1 / 1</span><button id="restart-border-input" class="text-button" type="button">Restart</button></div>
+        <div class="progress-track"><div id="border-input-progress-bar" class="progress-bar"></div></div>
+        <div class="study-heading"><span class="eyebrow">Country Borders · User Input</span><span id="border-input-score" class="border-input-score">Score 0 / 0</span></div>
+        <div id="border-input-card" class="border-input-card">
+          <div class="eyebrow">Name every land neighbour</div>
+          <h1 id="border-input-title">Which countries border this country?</h1>
+          <p id="border-input-instructions" class="intro">Start typing a country, select an autocomplete option, then add it to your answer list.</p>
+          <form id="border-input-form" class="border-input-form" autocomplete="off">
+            <label for="border-input-search">Add a bordering country</label>
+            <div class="border-input-entry"><input id="border-input-search" list="border-input-options" type="text" placeholder="Start typing a country" /><button id="border-input-add" class="secondary-button" type="submit">Add</button></div>
+            <datalist id="border-input-options"></datalist>
+          </form>
+          <p id="border-input-message" class="border-input-message" aria-live="polite"></p>
+          <p id="border-input-count" class="border-input-count" aria-live="polite">0 answers added.</p>
+          <ul id="border-input-answer-list" class="border-answer-list" aria-label="Your answers"></ul>
+          <button id="border-input-submit" class="primary-button" type="button" disabled>CHECK ANSWERS</button>
+          <div id="border-input-feedback" class="border-input-feedback hidden" role="status"></div>
+          <button id="border-input-next" class="primary-button hidden" type="button">NEXT COUNTRY</button>
+        </div>
+        <div id="border-input-complete" class="border-input-complete hidden">
+          <div class="result-orbit" aria-hidden="true">✦</div>
+          <div class="eyebrow">Session complete</div>
+          <h1>Border round complete.</h1>
+          <p id="border-input-result-summary" class="intro"></p>
+          <div class="result-actions"><button id="restart-border-input-results" class="primary-button" type="button">TRY AGAIN</button><button class="secondary-button" data-go="country-borders-mode" type="button">CHOOSE A MODE</button></div>
+        </div>
+      </section>
+
       <section id="results-screen" class="screen results-screen hidden">
         <div class="result-orbit" aria-hidden="true">✦</div>
         <div class="eyebrow">Session complete</div>
@@ -478,6 +521,6 @@
       <div id="symbol-preview-glyph" class="symbol-preview-glyph" aria-hidden="true"></div>
       <p id="symbol-preview-description" class="symbol-preview-description"></p>
     </dialog>
-    <script src="app.js?v=20261208-capitals-selection"></script>
+    <script src="app.js?v=20261208-border-input-experiment"></script>
   </body>
 </html>

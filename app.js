@@ -53,6 +53,14 @@ let bodyPartPromptMode = 'part-first';
 let countryBordersPromptMode = 'country-first';
 let countryBordersPronunciationEnabled = true;
 let countryBorderDataReady = false;
+let borderInputRemaining = [];
+let borderInputCurrentCard = null;
+let borderInputAnswers = [];
+let borderInputCorrectTotal = 0;
+let borderInputPossibleTotal = 0;
+let borderInputSessionTotal = 0;
+let borderInputLocked = false;
+let borderInputCountryChoices = new Map();
 let remaining = [];
 let knownCards = [];
 let needsWork = [];
@@ -1892,7 +1900,7 @@ const capitalDetails = {
 };
 
 const $ = id => document.getElementById(id);
-const screens = ['library', 'country-selection', 'capitals-selection', 'flags-selection', 'setup', 'flags-setup', 'country-borders-setup', 'symbology-setup', 'elements-setup', 'dinosaurs-setup', 'body-parts-setup', 'vocabulary-setup', 'us-presidents-setup', 'australian-prime-ministers-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'study', 'results'];
+const screens = ['library', 'country-selection', 'capitals-selection', 'flags-selection', 'setup', 'flags-setup', 'country-borders-mode', 'country-borders-setup', 'country-borders-input', 'symbology-setup', 'elements-setup', 'dinosaurs-setup', 'body-parts-setup', 'vocabulary-setup', 'us-presidents-setup', 'australian-prime-ministers-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'study', 'results'];
 const shuffle = items => [...items].sort(() => Math.random() - .5);
 const number = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(value);
 const decimal = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 }).format(value);
@@ -3389,6 +3397,167 @@ function borderingCountriesMarkup(card) {
   }).join(', ');
 }
 
+function normaliseBorderInput(value) {
+  return String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '')
+    .replace(/^the/, '');
+}
+
+function prepareBorderInputChoices() {
+  const choices = new Map();
+  const addChoice = (value, canonical = value) => {
+    const key = normaliseBorderInput(value);
+    if (key && canonical) choices.set(key, canonical);
+  };
+
+  deck.forEach(card => {
+    const displayName = displayCountryName(card.name);
+    addChoice(displayName, displayName);
+    addChoice(card.name, displayName);
+  });
+  countryBordersDeck.forEach(card => {
+    const displayName = displayCountryName(card.name);
+    addChoice(displayName, displayName);
+    addChoice(card.name, displayName);
+    card.borderingCountries.forEach(country => {
+      addChoice(country.displayName, country.displayName);
+      addChoice(country.name, country.displayName);
+    });
+  });
+
+  borderInputCountryChoices = choices;
+  $('border-input-options').innerHTML = [...new Set(choices.values())]
+    .sort((first, second) => first.localeCompare(second))
+    .map(name => `<option value="${escapeHtml(name)}"></option>`)
+    .join('');
+}
+
+function renderBorderInputAnswers() {
+  const expectedCount = borderInputCurrentCard?.borderingCountries.length || 0;
+  $('border-input-answer-list').innerHTML = borderInputAnswers.map(answer => `<li class="border-answer-chip"><span>${escapeHtml(answer.name)}</span><button type="button" data-border-answer-key="${escapeHtml(answer.key)}" aria-label="Remove ${escapeHtml(answer.name)}"${borderInputLocked ? ' disabled' : ''}>×</button></li>`).join('');
+  $('border-input-count').textContent = `${borderInputAnswers.length} of ${expectedCount} countr${expectedCount === 1 ? 'y' : 'ies'} added.`;
+  $('border-input-submit').disabled = borderInputLocked || borderInputAnswers.length !== expectedCount;
+}
+
+function updateBorderInputScore() {
+  $('border-input-score').textContent = `Score ${borderInputCorrectTotal} / ${borderInputPossibleTotal}`;
+}
+
+function drawBorderInputQuestion() {
+  borderInputCurrentCard = borderInputRemaining.shift() || null;
+  if (!borderInputCurrentCard) {
+    $('border-input-card').classList.add('hidden');
+    $('border-input-complete').classList.remove('hidden');
+    $('border-input-progress-label').textContent = `${borderInputSessionTotal} / ${borderInputSessionTotal}`;
+    $('border-input-progress-bar').style.width = '100%';
+    $('border-input-result-summary').textContent = `You identified ${borderInputCorrectTotal} of ${borderInputPossibleTotal} land-border answers correctly across ${borderInputSessionTotal} countries.`;
+    return;
+  }
+
+  borderInputAnswers = [];
+  borderInputLocked = false;
+  const count = borderInputCurrentCard.borderingCountries.length;
+  const countryNoun = count === 1 ? 'country' : 'countries';
+  const borderVerb = count === 1 ? 'borders' : 'border';
+  const viewed = borderInputSessionTotal - borderInputRemaining.length;
+  $('border-input-title').textContent = `Which ${count} ${countryNoun} ${borderVerb} ${displayCountryName(borderInputCurrentCard.name)}?`;
+  $('border-input-progress-label').textContent = `${viewed} / ${borderInputSessionTotal}`;
+  $('border-input-progress-bar').style.width = `${(viewed / borderInputSessionTotal) * 100}%`;
+  $('border-input-search').value = '';
+  $('border-input-search').disabled = false;
+  $('border-input-add').disabled = false;
+  $('border-input-message').textContent = '';
+  $('border-input-feedback').innerHTML = '';
+  $('border-input-feedback').classList.add('hidden');
+  $('border-input-next').classList.add('hidden');
+  $('border-input-card').classList.remove('hidden');
+  renderBorderInputAnswers();
+  window.requestAnimationFrame(() => $('border-input-search').focus());
+}
+
+function startBorderInputSession() {
+  prepareBorderInputChoices();
+  borderInputRemaining = shuffle(countryBordersDeck);
+  borderInputSessionTotal = borderInputRemaining.length;
+  borderInputCorrectTotal = 0;
+  borderInputPossibleTotal = 0;
+  borderInputAnswers = [];
+  borderInputLocked = false;
+  $('border-input-complete').classList.add('hidden');
+  $('border-input-card').classList.remove('hidden');
+  updateBorderInputScore();
+  show('country-borders-input');
+  drawBorderInputQuestion();
+}
+
+function addBorderInputAnswer() {
+  if (!borderInputCurrentCard || borderInputLocked) return;
+  const input = $('border-input-search');
+  const key = normaliseBorderInput(input.value);
+  const name = borderInputCountryChoices.get(key);
+  const expectedCount = borderInputCurrentCard.borderingCountries.length;
+  if (!name) {
+    $('border-input-message').textContent = 'Choose a country from the autocomplete list.';
+    return;
+  }
+  if (borderInputAnswers.some(answer => answer.key === normaliseBorderInput(name))) {
+    $('border-input-message').textContent = 'That country is already in your answer list.';
+    return;
+  }
+  if (borderInputAnswers.length >= expectedCount) {
+    $('border-input-message').textContent = `You already have ${expectedCount} answers. Remove one to make a change.`;
+    return;
+  }
+  borderInputAnswers.push({ key: normaliseBorderInput(name), name });
+  input.value = '';
+  $('border-input-message').textContent = '';
+  renderBorderInputAnswers();
+  input.focus();
+}
+
+function removeBorderInputAnswer(key) {
+  if (borderInputLocked) return;
+  borderInputAnswers = borderInputAnswers.filter(answer => answer.key !== key);
+  $('border-input-message').textContent = '';
+  renderBorderInputAnswers();
+  $('border-input-search').focus();
+}
+
+function checkBorderInputAnswers() {
+  if (!borderInputCurrentCard || borderInputLocked) return;
+  const expectedCountries = borderInputCurrentCard.borderingCountries;
+  if (borderInputAnswers.length !== expectedCountries.length) return;
+
+  const expectedKeys = new Set(expectedCountries.map(country => normaliseBorderInput(country.displayName)));
+  const correctAnswers = borderInputAnswers.filter(answer => expectedKeys.has(answer.key));
+  const incorrectAnswers = borderInputAnswers.filter(answer => !expectedKeys.has(answer.key));
+  const suppliedKeys = new Set(borderInputAnswers.map(answer => answer.key));
+  const missingAnswers = expectedCountries.filter(country => !suppliedKeys.has(normaliseBorderInput(country.displayName))).map(country => country.displayName);
+  const score = correctAnswers.length;
+
+  borderInputCorrectTotal += score;
+  borderInputPossibleTotal += expectedCountries.length;
+  borderInputLocked = true;
+  $('border-input-search').disabled = true;
+  $('border-input-add').disabled = true;
+  $('border-input-message').textContent = '';
+  renderBorderInputAnswers();
+  updateBorderInputScore();
+
+  const feedback = [`<p><strong>${score} / ${expectedCountries.length} correct.</strong></p>`];
+  if (incorrectAnswers.length) feedback.push(`<p><strong>Not neighbours:</strong> ${incorrectAnswers.map(answer => escapeHtml(answer.name)).join(', ')}.</p>`);
+  if (missingAnswers.length) feedback.push(`<p><strong>Missing:</strong> ${missingAnswers.map(escapeHtml).join(', ')}.</p>`);
+  if (score === expectedCountries.length) feedback.push('<p>Perfect — you named every neighbouring country.</p>');
+  $('border-input-feedback').innerHTML = feedback.join('');
+  $('border-input-feedback').classList.remove('hidden');
+  $('border-input-next').textContent = borderInputRemaining.length ? 'NEXT COUNTRY' : 'FINISH SESSION';
+  $('border-input-next').classList.remove('hidden');
+  $('border-input-next').focus();
+}
+
 async function loadFlagDetails() {
   if (flagDetailsPromise) return flagDetailsPromise;
   flagDetailsPromise = (async () => {
@@ -4208,8 +4377,14 @@ $('world-capitals-deck').addEventListener('click', async () => {
 $('country-borders-deck').addEventListener('click', async () => {
   await deckLoaded;
   buildCountryBordersDeck();
+  show('country-borders-mode');
+});
+$('country-borders-basic').addEventListener('click', () => {
   renderCountryBordersSetup();
   show('country-borders-setup');
+});
+$('country-borders-input').addEventListener('click', () => {
+  if (countryBordersDeck.length) startBorderInputSession();
 });
 $('world-geography-features-deck').addEventListener('click', () => {
   selectedFacts = [];
@@ -4446,6 +4621,18 @@ $('country-borders-setup-form').addEventListener('submit', event => {
   selectedFacts = [];
   if (countryBordersDeck.length) startSession(countryBordersDeck);
 });
+$('border-input-form').addEventListener('submit', event => {
+  event.preventDefault();
+  addBorderInputAnswer();
+});
+$('border-input-answer-list').addEventListener('click', event => {
+  const button = event.target.closest('[data-border-answer-key]');
+  if (button) removeBorderInputAnswer(button.dataset.borderAnswerKey);
+});
+$('border-input-submit').addEventListener('click', checkBorderInputAnswers);
+$('border-input-next').addEventListener('click', drawBorderInputQuestion);
+$('restart-border-input').addEventListener('click', startBorderInputSession);
+$('restart-border-input-results').addEventListener('click', startBorderInputSession);
 $('symbology-setup-form').addEventListener('submit', event => {
   event.preventDefault();
   selectedFacts = new FormData(event.currentTarget).has('description') ? ['description'] : [];
