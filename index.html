@@ -102,7 +102,7 @@
             <fieldset class="flag-study-direction">
               <legend>Study direction</legend>
               <label><input type="radio" name="flagPrompt" value="country-first" checked /> <strong>Country first</strong><span>Show the country name, then reveal the flag facts.</span></label>
-              <label><input type="radio" name="flagPrompt" value="flag-first" /> <strong>Flag + description first</strong><span>Identify the country from its flag and an accessible description.</span></label>
+              <label><input type="radio" name="flagPrompt" value="flag-first" /> <strong>Flag first</strong><span>Show the flag, then reveal the selected facts.</span></label>
             </fieldset>
             <div class="fact-picker">
               <label class="fact-option"><input type="checkbox" name="image" checked /><span class="checkbox"></span><span><strong>Image</strong></span></label>
@@ -454,6 +454,6 @@
       <div id="symbol-preview-glyph" class="symbol-preview-glyph" aria-hidden="true"></div>
       <p id="symbol-preview-description" class="symbol-preview-description"></p>
     </dialog>
-    <script src="app.js?v=20261208-clear-stale-card-content"></script>
+    <script src="app.js?v=20261208-flag-description-toggle"></script>
   </body>
 </html>

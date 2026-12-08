@@ -3581,10 +3581,11 @@ function renderFront(card) {
     const details = flagDetailsByName[card.name];
     const description = details?.description || 'Flag details are loading from the World Factbook.';
     const flagUrl = card.iso2 ? `https://flagcdn.com/w640/${card.iso2.toLowerCase()}.png` : '';
+    const descriptionMarkup = selectedFacts.includes('description') ? `<span>Text description</span><strong>${escapeHtml(description)}</strong>` : '';
     $('card-kicker').textContent = 'Name this country';
     $('country-name').classList.add('hidden');
     $('country-pronunciation').classList.add('hidden');
-    frontFlagContent.innerHTML = `${flagUrl ? `<img class="flag-image front-flag-image" src="${flagUrl}" data-large-url="https://flagcdn.com/w1280/${card.iso2.toLowerCase()}.png" alt="" tabindex="0" role="button" aria-label="Open a large version of this flag" />` : ''}<span>Text description</span><strong>${escapeHtml(description)}</strong>`;
+    frontFlagContent.innerHTML = `${flagUrl ? `<img class="flag-image front-flag-image" src="${flagUrl}" data-large-url="https://flagcdn.com/w1280/${card.iso2.toLowerCase()}.png" alt="" tabindex="0" role="button" aria-label="Open a large version of this flag" />` : ''}${descriptionMarkup}`;
     frontFlagContent.classList.remove('hidden');
     window.requestAnimationFrame(() => {
       const image = frontFlagContent.querySelector('img');
