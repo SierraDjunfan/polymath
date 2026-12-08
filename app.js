@@ -3397,6 +3397,13 @@ function borderingCountriesMarkup(card) {
   }).join(', ');
 }
 
+function borderQuestionText(card) {
+  const count = card.borderingCountries.length;
+  const subject = count === 1 ? 'country or territory' : 'countries or territories';
+  const verb = count === 1 ? 'borders' : 'border';
+  return `Which ${count} ${subject} ${verb} ${displayCountryName(card.name)}?`;
+}
+
 function normaliseBorderInput(value) {
   return String(value || '')
     .normalize('NFD')
@@ -3469,11 +3476,8 @@ function drawBorderInputQuestion() {
 
   borderInputAnswers = [];
   borderInputLocked = false;
-  const count = borderInputCurrentCard.borderingCountries.length;
-  const countryNoun = count === 1 ? 'country' : 'countries';
-  const borderVerb = count === 1 ? 'borders' : 'border';
   const viewed = borderInputSessionTotal - borderInputRemaining.length;
-  $('border-input-title').textContent = `Which ${count} ${countryNoun} ${borderVerb} ${displayCountryName(borderInputCurrentCard.name)}?`;
+  $('border-input-title').textContent = borderQuestionText(borderInputCurrentCard);
   $('border-input-progress-label').textContent = `${viewed} / ${borderInputSessionTotal}`;
   $('border-input-progress-bar').style.width = `${(viewed / borderInputSessionTotal) * 100}%`;
   $('border-input-search').value = '';
@@ -3839,15 +3843,12 @@ function renderFront(card) {
     $('card-kicker').textContent = 'Name this country';
     $('country-name').classList.add('hidden');
     $('country-pronunciation').classList.add('hidden');
-    frontFlagContent.innerHTML = `<div class="front-border-clues"><span>Bordering countries</span><strong>${borderingCountriesMarkup(card)}</strong></div>`;
+    frontFlagContent.innerHTML = `<div class="front-border-clues"><span>Land-bordering countries or territories</span><strong>${borderingCountriesMarkup(card)}</strong></div>`;
     frontFlagContent.classList.remove('hidden');
     window.requestAnimationFrame(sizeFlashcardToAnswer);
   } else if (card.countryBorders) {
-    const count = card.borderingCountries.length;
     $('card-kicker').textContent = 'Country borders';
-    const countryNoun = count === 1 ? 'country' : 'countries';
-    const borderVerb = count === 1 ? 'borders' : 'border';
-    $('country-name').textContent = `Which ${count} ${countryNoun} ${borderVerb} ${displayCountryName(card.name)}?`;
+    $('country-name').textContent = borderQuestionText(card);
   } else if (visualArtQuestion) {
     $('country-name').classList.add('hidden');
     frontFlagContent.innerHTML = card.imageUrl
@@ -3918,7 +3919,8 @@ function renderBack(card) {
     } else {
       $('flashcard').classList.add('fact-heavy');
       const count = card.borderingCountries.length;
-      $('fact-list').innerHTML = `<div class="fact-borders"><span>${count} countr${count === 1 ? 'y' : 'ies'} sharing a land border</span><strong>${borderingCountriesMarkup(card)}</strong></div>`;
+      const subject = count === 1 ? 'country or territory' : 'countries or territories';
+      $('fact-list').innerHTML = `<div class="fact-borders"><span>${count} ${subject} sharing a land border</span><strong>${borderingCountriesMarkup(card)}</strong></div>`;
     }
     window.requestAnimationFrame(sizeFlashcardToAnswer);
     return;

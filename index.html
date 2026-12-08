@@ -168,8 +168,8 @@
           <form id="country-borders-setup-form" class="setup-form">
             <fieldset class="flag-study-direction">
               <legend>Study direction</legend>
-              <label><input type="radio" name="countryBordersPrompt" value="country-first" checked /> <strong>Main country first</strong><span>See the country, then reveal every country it shares a land border with.</span></label>
-              <label><input type="radio" name="countryBordersPrompt" value="borders-first" /> <strong>Bordering countries first</strong><span>See the complete group of neighbours, then name the country.</span></label>
+              <label><input type="radio" name="countryBordersPrompt" value="country-first" checked /> <strong>Main country first</strong><span>See the country, then reveal every country or territory it shares a land border with.</span></label>
+              <label><input type="radio" name="countryBordersPrompt" value="borders-first" /> <strong>Bordering countries first</strong><span>See the complete group of land neighbours, then name the country or territory.</span></label>
             </fieldset>
             <div class="fact-picker">
               <label class="fact-option"><input type="checkbox" name="pronunciation" checked /><span class="checkbox"></span><span><strong>Pronunciation guides</strong></span></label>
@@ -479,11 +479,11 @@
         <div class="progress-track"><div id="border-input-progress-bar" class="progress-bar"></div></div>
         <div class="study-heading"><span class="eyebrow">Country Borders · User Input</span><span id="border-input-score" class="border-input-score">Score 0 / 0</span></div>
         <div id="border-input-card" class="border-input-card">
-          <div class="eyebrow">Name every land neighbour</div>
+          <div class="eyebrow">Name every land-bordering country or territory</div>
           <h1 id="border-input-title">Which countries border this country?</h1>
-          <p id="border-input-instructions" class="intro">Start typing a country, select an autocomplete option, then add it to your answer list.</p>
+          <p id="border-input-instructions" class="intro">Start typing a country or territory, select an autocomplete option, then add it to your answer list.</p>
           <form id="border-input-form" class="border-input-form" autocomplete="off">
-            <label for="border-input-search">Add a bordering country</label>
+            <label for="border-input-search">Add a bordering country or territory</label>
             <div class="border-input-entry"><input id="border-input-search" list="border-input-options" type="text" placeholder="Start typing a country" /><button id="border-input-add" class="secondary-button" type="submit">Add</button></div>
             <datalist id="border-input-options"></datalist>
           </form>
@@ -521,6 +521,6 @@
       <div id="symbol-preview-glyph" class="symbol-preview-glyph" aria-hidden="true"></div>
       <p id="symbol-preview-description" class="symbol-preview-description"></p>
     </dialog>
-    <script src="app.js?v=20261208-border-input-suggestions"></script>
+    <script src="app.js?v=20261208-land-borders-wording"></script>
   </body>
 </html>
