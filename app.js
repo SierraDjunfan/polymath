@@ -1739,11 +1739,12 @@ const sameCard = (first, second) => first.name === second.name;
 
 const commonCountryNames = {
   'Bahamas, The': 'The Bahamas',
-  'Bosnia and Herzegovina': 'Bosnia',
   'Brunei Darussalam': 'Brunei',
   'Cabo Verde': 'Cape Verde',
   'Congo, Dem. Rep.': 'Democratic Republic of the Congo',
   'Congo, Rep.': 'Republic of the Congo',
+  "Cote d'Ivoire": 'Côte d’Ivoire',
+  'Curacao': 'Curaçao',
   'Czechia': 'Czech Republic',
   'Egypt, Arab Rep.': 'Egypt',
   'Gambia, The': 'The Gambia',
@@ -1756,12 +1757,17 @@ const commonCountryNames = {
   'Macao SAR, China': 'Macau',
   'Micronesia, Fed. Sts.': 'Micronesia',
   'Russian Federation': 'Russia',
+  'Sao Tome and Principe': 'São Tomé and Príncipe',
   'Slovak Republic': 'Slovakia',
+  'St. Martin (French part)': 'Saint Martin',
+  'Sint Maarten (Dutch part)': 'Sint Maarten',
   'Syrian Arab Republic': 'Syria',
   'Taiwan, China': 'Taiwan',
+  'Turkiye': 'Turkey',
   'Türkiye': 'Turkey',
   'Venezuela, RB': 'Venezuela',
   'Viet Nam': 'Vietnam',
+  'Virgin Islands (U.S.)': 'U.S. Virgin Islands',
   'West Bank and Gaza': 'Palestine',
   'Yemen, Rep.': 'Yemen'
 };
@@ -2309,10 +2315,10 @@ const countryPronunciations = {
   "Anguilla": 'an-GWEEL-uh',
   "Albania": 'al-BAY-nee-uh',
   "Andorra": 'an-DOOR-uh',
-  "United Arab Emirates": '',
+  "United Arab Emirates": 'yuh-NYE-tid ARR-ub EM-ih-ruhts',
   "Argentina": 'ar-jen-TEEN-uh',
   "Armenia": 'ar-MEAN-ee-uh',
-  "American Samoa": '',
+  "American Samoa": 'uh-MERR-ih-kuhn suh-MOH-uh',
   "Antigua and Barbuda": 'an-TEE-guh and bar-BYOO-duh',
   "Australia": 'oss-TRAY-lee-uh',
   "Austria": 'OSS-tree-uh',
@@ -2335,15 +2341,15 @@ const countryPronunciations = {
   "Brunei Darussalam": 'broon-EYE',
   "Bhutan": 'boo-TARN',
   "Botswana": 'bots-WAH-nuh',
-  "Central African Republic": '',
+  "Central African Republic": 'SEN-trul AFF-ri-kuhn ri-PUB-lik',
   "Canada": 'KANna-duh',
   "Switzerland": 'SWIT-sir-luhnd',
   "Chile": 'CHILL-ee',
   "China": 'ch-EYE-nuh',
   "Cote d'Ivoire": 'coat-deev-WAH',
   "Cameroon": 'kamma-ROON',
-  "Congo, Dem. Rep.": '',
-  "Congo, Rep.": '',
+  "Congo, Dem. Rep.": 'dem-uh-KRAT-ik ri-PUB-lik of the KONG-go',
+  "Congo, Rep.": 'ri-PUB-lik of the KONG-go',
   "Colombia": 'k-LOM-bee-uh',
   "Comoros": 'KOM-muh-rose',
   "Cabo Verde": 'CAYP verd',
@@ -2372,7 +2378,7 @@ const countryPronunciations = {
   "Faroe Islands": 'FAIR-row Islands',
   "Micronesia, Fed. Sts.": 'MY-kron-EE-zee-uh',
   "Gabon": 'ga-BONN',
-  "United Kingdom": '',
+  "United Kingdom": 'yuh-NYE-tid KING-dum',
   "Georgia": 'JAW-juh',
   "Ghana": 'GARN-uh',
   "Guinea": 'GIN-knee',
@@ -2391,7 +2397,7 @@ const countryPronunciations = {
   "Haiti": 'HATE-tea',
   "Hungary": 'HUNG-guh-ree',
   "Indonesia": 'IN-duhn-KNEE-sha',
-  "Isle of Man": '',
+  "Isle of Man": 'EYE-ul of MAN',
   "India": 'IN-dee-yuh',
   "Ireland": 'EYE-a-luhnd',
   "Iran, Islamic Rep.": 'ee-RAHN',
@@ -2420,21 +2426,21 @@ const countryPronunciations = {
   "Lithuania": 'lith-oo-WAY-knee-uh',
   "Luxembourg": 'LUX-em-burg',
   "Latvia": 'LAT-vee-uh',
-  "St. Martin (French part)": '',
+  "St. Martin (French part)": 'saynt MAR-tin',
   "Morocco": 'more-OKK-oh',
   "Monaco": 'MON-uh-ko',
   "Moldova": 'mall-DOH-vuh',
   "Madagascar": 'MAD-uh-GAS-kuh',
   "Maldives": 'MALL-deevs',
   "Mexico": 'MEX-ee-koh',
-  "Marshall Islands": '',
+  "Marshall Islands": 'MAR-shul EYE-lundz',
   "North Macedonia": 'North Mass-uh-DOH-knee-uh',
   "Mali": 'MAH-lee',
   "Malta": 'MALL-tuh',
   "Myanmar": 'mee-ANN-mar',
   "Montenegro": 'mon-tin-EE-grow',
   "Mongolia": 'mon-GOAL-ee-uh',
-  "Northern Mariana Islands": '',
+  "Northern Mariana Islands": 'NOR-thun mair-ee-AN-uh EYE-lundz',
   "Mozambique": 'mo-zam-BEAK',
   "Mauritania": 'maw-ree-TAY-knee-yuh',
   "Mauritius": 'mer-ISH-us',
@@ -2471,7 +2477,7 @@ const countryPronunciations = {
   "Sudan": 'soo-DUHN',
   "Senegal": 'seh-nuh-GULL',
   "Singapore": 'SING-uh-poor',
-  "Solomon Islands": '',
+  "Solomon Islands": 'SOL-uh-mun EYE-lundz',
   "Sierra Leone": 'see-EH-ruh lee-OWN',
   "El Salvador": 'el SAL-va-door',
   "San Marino": 'san muhr-EE-know',
@@ -2488,7 +2494,7 @@ const countryPronunciations = {
   "Seychelles": 'say-SHELLS',
   "Syrian Arab Republic": 'SI-ree-ya',
   "Turks and Caicos Islands": 'terx and kay-koss islands',
-  "Chad": '',
+  "Chad": 'CHAD',
   "Togo": 'TOE-go',
   "Thailand": 'TIE-luhnd',
   "Tajikistan": 'tuh-JEE-KI-starn',
@@ -2503,18 +2509,18 @@ const countryPronunciations = {
   "Uganda": 'yoo-GAN-duh',
   "Ukraine": 'yoo-KRANE',
   "Uruguay": 'YOO-ruh-gwhy',
-  "United States": '',
+  "United States": 'yuh-NYE-tid STAYTS',
   "Uzbekistan": 'ooz-BEK-ee-starn',
   "St. Vincent and the Grenadines": 'saynt VIN-suhnt and the GREH-nuh-deenz',
   "Venezuela, RB": 'VEN-uhz-WAY-luh',
-  "British Virgin Islands": '',
-  "Virgin Islands (U.S.)": '',
+  "British Virgin Islands": 'BRIT-ish VIR-jin EYE-lundz',
+  "Virgin Islands (U.S.)": 'VIR-jin EYE-lundz',
   "Viet Nam": 'vee-uht-NAAM',
   "Vanuatu": 'VAN-oo-WAA-too',
   "Samoa": 'suh-MOW-uh',
   "Kosovo": 'KOSS-uhv-oh',
   "Yemen, Rep.": 'YEM-uhn',
-  "South Africa": '',
+  "South Africa": 'south AFF-ri-kuh',
   "Zambia": 'ZAM-bee-uh',
   "Zimbabwe": 'zim-BUB-way',
   // Future-ready entries for countries outside the current World Bank deck.
@@ -2744,8 +2750,7 @@ const capitalCityPronunciations = {
 };
 
 function displayCountryName(name) {
-  const commonName = commonCountryNames[name];
-  return commonName && commonName !== name ? `${name} (${commonName})` : name;
+  return commonCountryNames[name] || name;
 }
 
 function countryPronunciation(card) {
@@ -2797,15 +2802,15 @@ function capitalFact(card) {
 }
 
 function factsFor(card) {
-  const displayName = commonCountryNames[card.name] || card.name;
+  const displayName = displayCountryName(card.name);
   const factAliases = { 'The Gambia': 'Gambia', 'Brunei': 'Brunei Darussalam', 'Türkiye': 'Turkey', 'Turkiye': 'Turkey', 'Cape Verde': 'Cabo Verde', 'Czech Republic': 'Czechia', 'Naoero': 'Nauru', 'Somalia, Fed. Rep.': 'Somalia' };
-  return curatedFacts[displayName] || curatedFacts[factAliases[displayName]];
+  return curatedFacts[displayName] || curatedFacts[card.name] || curatedFacts[factAliases[displayName]] || curatedFacts[factAliases[card.name]];
 }
 
 function majorEmpires(card) {
-  const displayName = commonCountryNames[card.name] || card.name;
+  const displayName = displayCountryName(card.name);
   const empireAliases = { 'The Gambia': 'Gambia, The', 'Brunei': 'Brunei Darussalam', 'Türkiye': 'Turkey', 'Turkiye': 'Turkey', 'Cape Verde': 'Cabo Verde', 'Czech Republic': 'Czechia', 'Naoero': 'Nauru', 'Somalia, Fed. Rep.': 'Somalia' };
-  return majorHistoricalEmpires[displayName] || majorHistoricalEmpires[empireAliases[displayName]] || 'Not available';
+  return majorHistoricalEmpires[displayName] || majorHistoricalEmpires[card.name] || majorHistoricalEmpires[empireAliases[displayName]] || majorHistoricalEmpires[empireAliases[card.name]] || 'Not available';
 }
 
 function randomFact(card, type) {
