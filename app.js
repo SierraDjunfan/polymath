@@ -3631,7 +3631,9 @@ function renderFront(card) {
   } else if (card.countryBorders) {
     const count = card.borderingCountries.length;
     $('card-kicker').textContent = 'Country borders';
-    $('country-name').textContent = `Which ${count} countr${count === 1 ? 'y' : 'ies'} border ${displayCountryName(card.name)}?`;
+    const countryNoun = count === 1 ? 'country' : 'countries';
+    const borderVerb = count === 1 ? 'borders' : 'border';
+    $('country-name').textContent = `Which ${count} ${countryNoun} ${borderVerb} ${displayCountryName(card.name)}?`;
   } else if (visualArtQuestion) {
     $('country-name').classList.add('hidden');
     frontFlagContent.innerHTML = card.imageUrl
