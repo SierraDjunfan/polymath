@@ -10,7 +10,10 @@ const fallbackContinents = {
   'Australia':'Oceania','Brazil':'South America','Canada':'North America','China':'Asia','Egypt':'Africa','France':'Europe','Germany':'Europe','India':'Asia','Indonesia':'Asia','Japan':'Asia','Kenya':'Africa','Mexico':'North America','New Zealand':'Oceania','Nigeria':'Africa','Norway':'Europe','South Africa':'Africa','South Korea':'Asia','Spain':'Europe','Thailand':'Asia','United Kingdom':'Europe','United States':'North America'
 };
 
-const countryDeckCacheKey = 'polymath-country-deck-v1';
+// Border relationships are geographic data, not proximity.  Version this cache
+// separately so an older browser cache can never keep serving obsolete borders.
+const countryDeckCacheKey = 'polymath-country-deck-v3';
+const countryBorderCacheVersion = 'mledoze-reciprocal-land-borders-2026-12';
 const countryGeographyDataUrl = 'https://raw.githubusercontent.com/mledoze/countries/master/countries.json';
 const continentCodes = {
   Africa: new Set('AGO BDI BEN BFA BWA CAF CIV CMR COD COG COM CPV DJI DZA EGY ERI ESH ETH GAB GHA GIN GMB GNB GNQ KEN LBR LBY LSO MAR MDG MLI MOZ MRT MUS MWI NAM NER NGA REU RWA SDN SEN SHN SLE SOM SSD STP SWZ SYC TCD TGO TUN TZA UGA ZAF ZMB ZWE'.split(' ')),
@@ -3121,7 +3124,7 @@ function continentForIso3(code) {
 function restoreCachedCountryDeck() {
   try {
     const cached = JSON.parse(localStorage.getItem(countryDeckCacheKey));
-    if (Array.isArray(cached?.cards) && cached.cards.length > 100 && cached.cards.every(card => card.continent)) {
+    if (cached?.borderCacheVersion === countryBorderCacheVersion && Array.isArray(cached.cards) && cached.cards.length > 100 && cached.cards.every(card => card.continent)) {
       deck = cached.cards;
       countryBorderDataReady = deck.some(card => Array.isArray(card.borders));
     }
@@ -3130,7 +3133,9 @@ function restoreCachedCountryDeck() {
 
 function cacheCountryDeck() {
   try {
-    if (deck.length > 100 && deck.every(card => card.continent)) localStorage.setItem(countryDeckCacheKey, JSON.stringify({ cards: deck }));
+    if (deck.length > 100 && deck.every(card => card.continent)) {
+      localStorage.setItem(countryDeckCacheKey, JSON.stringify({ borderCacheVersion: countryBorderCacheVersion, cards: deck }));
+    }
   } catch (_) { /* Browser storage is optional for this static site. */ }
 }
 
@@ -4337,14 +4342,22 @@ async function loadDeck() {
       const geographyResponse = await fetchWithTimeout(countryGeographyDataUrl, 20000);
       if (!geographyResponse.ok) throw new Error('Geographic region request failed');
       const geographyData = await geographyResponse.json();
-      const countryNamesByCode = new Map(geographyData.filter(country => country.cca3).map(country => [country.cca3, country.name?.common || country.cca3]));
-      const geographyByCode = new Map(geographyData.filter(country => country.cca3).map(country => [country.cca3, {
-        region: country.subregion || country.region,
-        continent: continentForGeography(country),
-        latitude: country.latlng?.[0],
-        borders: Array.isArray(country.borders) ? country.borders : [],
-        borderNames: Object.fromEntries((country.borders || []).map(code => [code, countryNamesByCode.get(code) || code]))
-      }]));
+      const countriesWithGeography = geographyData.filter(country => country.cca3);
+      const countryNamesByCode = new Map(countriesWithGeography.map(country => [country.cca3, country.name?.common || country.cca3]));
+      const rawBordersByCode = new Map(countriesWithGeography.map(country => [country.cca3, Array.isArray(country.borders) ? country.borders : []]));
+      const geographyByCode = new Map(countriesWithGeography.map(country => {
+        // A land border must be mutual. This filters out one-sided source entries
+        // (for example, Sri Lanka → India) rather than treating nearby countries
+        // or maritime boundaries as a shared land border.
+        const borders = (rawBordersByCode.get(country.cca3) || []).filter(code => rawBordersByCode.get(code)?.includes(country.cca3));
+        return [country.cca3, {
+          region: country.subregion || country.region,
+          continent: continentForGeography(country),
+          latitude: country.latlng?.[0],
+          borders,
+          borderNames: Object.fromEntries(borders.map(code => [code, countryNamesByCode.get(code) || code]))
+        }];
+      }));
       deck = deck.map(card => {
         const geography = geographyByCode.get(card.id);
         return {
