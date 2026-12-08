@@ -481,11 +481,10 @@
         <div id="border-input-card" class="border-input-card">
           <div class="eyebrow">Name every land-bordering country or territory</div>
           <h1 id="border-input-title">Which countries border this country?</h1>
-          <p id="border-input-instructions" class="intro">Start typing a country or territory, select an autocomplete option, then add it to your answer list.</p>
+          <p id="border-input-instructions" class="intro">Start typing a country or territory. A faded completion appears in the field; press Tab to accept it, then add it to your answer list.</p>
           <form id="border-input-form" class="border-input-form" autocomplete="off">
             <label for="border-input-search">Add a bordering country or territory</label>
-            <div class="border-input-entry"><input id="border-input-search" list="border-input-options" type="text" placeholder="Start typing a country" /><button id="border-input-add" class="secondary-button" type="submit">Add</button></div>
-            <datalist id="border-input-options"></datalist>
+            <div class="border-input-entry"><div class="border-input-control"><span id="border-input-ghost" class="border-input-ghost" aria-hidden="true"><span id="border-input-ghost-prefix"></span><span id="border-input-ghost-suffix"></span></span><input id="border-input-search" type="text" placeholder="Start typing a country" aria-autocomplete="both" /></div><button id="border-input-add" class="secondary-button" type="submit">Add</button></div>
           </form>
           <p id="border-input-message" class="border-input-message" aria-live="polite"></p>
           <p id="border-input-count" class="border-input-count" aria-live="polite">0 answers added.</p>
@@ -521,6 +520,6 @@
       <div id="symbol-preview-glyph" class="symbol-preview-glyph" aria-hidden="true"></div>
       <p id="symbol-preview-description" class="symbol-preview-description"></p>
     </dialog>
-    <script src="app.js?v=20261208-land-borders-wording"></script>
+    <script src="app.js?v=20261208-border-ghost-autocomplete"></script>
   </body>
 </html>

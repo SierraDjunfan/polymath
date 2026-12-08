@@ -3436,20 +3436,24 @@ function prepareBorderInputChoices() {
   });
 
   borderInputCountryChoices = choices;
-  renderBorderInputSuggestions('');
+  renderBorderInputGhost('');
 }
 
-function renderBorderInputSuggestions(query) {
-  const normalisedQuery = normaliseBorderInput(query);
-  const names = normalisedQuery
-    ? [...new Set(borderInputCountryChoices.values())]
-      .filter(name => normaliseBorderInput(name).includes(normalisedQuery))
-      .sort((first, second) => first.localeCompare(second))
-      .slice(0, 20)
-    : [];
-  $('border-input-options').innerHTML = names
-    .map(name => `<option value="${escapeHtml(name)}"></option>`)
-    .join('');
+function borderInputGhostSuggestion(value) {
+  const typed = String(value || '');
+  if (!typed.trim()) return '';
+  const typedLower = typed.toLocaleLowerCase();
+  return [...new Set(borderInputCountryChoices.values())]
+    .filter(name => name.toLocaleLowerCase().startsWith(typedLower))
+    .sort((first, second) => first.localeCompare(second))[0] || '';
+}
+
+function renderBorderInputGhost(value) {
+  const typed = String(value || '');
+  const suggestion = borderInputGhostSuggestion(typed);
+  $('border-input-ghost-prefix').textContent = typed;
+  $('border-input-ghost-suffix').textContent = suggestion ? suggestion.slice(typed.length) : '';
+  $('border-input-search').dataset.ghostSuggestion = suggestion;
 }
 
 function renderBorderInputAnswers() {
@@ -3481,7 +3485,7 @@ function drawBorderInputQuestion() {
   $('border-input-progress-label').textContent = `${viewed} / ${borderInputSessionTotal}`;
   $('border-input-progress-bar').style.width = `${(viewed / borderInputSessionTotal) * 100}%`;
   $('border-input-search').value = '';
-  renderBorderInputSuggestions('');
+  renderBorderInputGhost('');
   $('border-input-search').disabled = false;
   $('border-input-add').disabled = false;
   $('border-input-message').textContent = '';
@@ -3528,7 +3532,7 @@ function addBorderInputAnswer() {
   }
   borderInputAnswers.push({ key: normaliseBorderInput(name), name });
   input.value = '';
-  renderBorderInputSuggestions('');
+  renderBorderInputGhost('');
   $('border-input-message').textContent = '';
   renderBorderInputAnswers();
   input.focus();
@@ -4639,7 +4643,15 @@ $('border-input-form').addEventListener('submit', event => {
   event.preventDefault();
   addBorderInputAnswer();
 });
-$('border-input-search').addEventListener('input', event => renderBorderInputSuggestions(event.target.value));
+$('border-input-search').addEventListener('input', event => renderBorderInputGhost(event.target.value));
+$('border-input-search').addEventListener('keydown', event => {
+  if (event.key !== 'Tab') return;
+  const suggestion = event.currentTarget.dataset.ghostSuggestion;
+  if (!suggestion) return;
+  event.preventDefault();
+  event.currentTarget.value = suggestion;
+  renderBorderInputGhost(suggestion);
+});
 $('border-input-answer-list').addEventListener('click', event => {
   const button = event.target.closest('[data-border-answer-key]');
   if (button) removeBorderInputAnswer(button.dataset.borderAnswerKey);
