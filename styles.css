@@ -188,6 +188,14 @@ h1, h2 {
 .front-border-clues { width: min(430px, 100%); max-height: 245px; overflow-y: auto; text-align: left; }
 .front-border-clues span { display: block; color: var(--accent); font-size: .875rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
 .front-border-clues strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.45; }
+.symbol-question { display: grid; justify-items: center; gap: 16px; }
+.symbol-visual { display: grid; min-width: 3.1rem; min-height: 3.1rem; place-items: center; border: 2px solid var(--accent); border-radius: 50%; color: var(--text); cursor: zoom-in; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "Atkinson Hyperlegible", sans-serif; font-size: 2.2rem; font-weight: 700; line-height: 1; }
+.symbol-visual:hover, .symbol-visual:focus-visible { background: var(--panel-hover); color: var(--accent); }
+.symbol-question-visual { width: min(190px, 64vw); height: min(190px, 64vw); border-width: 3px; font-size: clamp(4rem, 15vw, 8rem); }
+.symbol-question-description { width: min(430px, 100%); text-align: left; }
+.symbol-question-description span, .symbol-question-description strong { display: block; }
+.symbol-question-description span { color: var(--accent); font-size: .875rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.symbol-question-description strong { margin-top: .5rem; font-size: 1rem; line-height: 1.45; }
 .front-dinosaur-image, .fact-dinosaur-image, .fact-list .fact-dinosaur-image { display: block; text-align: center; }
 .front-dinosaur-image span, .fact-dinosaur-image span { display: block; color: var(--accent); font-size: .8rem; font-weight: 700; letter-spacing: .07em; text-align: left; text-transform: uppercase; }
 .front-dinosaur-image img, .fact-dinosaur-image img { display: block; width: min(280px, 100%); max-height: 170px; margin: .5rem auto; border: 1px solid var(--muted); object-fit: contain; }
@@ -250,6 +258,10 @@ h1, h2 {
 .population-band { display: inline-grid; position: relative; top: -.08em; min-width: 2.35em; margin-left: .4rem; padding: .15em .36em; place-items: center; border-radius: 4px; color: #081017; font-size: .72em; font-weight: 700; letter-spacing: .04em; line-height: 1; }
 .fact-list .fact-government { display: block; }
 .fact-list .fact-government strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.55; text-align: left; }
+.fact-list .fact-symbol-visual { display: block; padding-bottom: 0; border-bottom: 0; text-align: center; }
+.fact-list .symbol-answer-visual { width: 4.2rem; height: 4.2rem; margin: 0 auto; font-size: 2.8rem; }
+.fact-list .fact-symbol-name, .fact-list .fact-symbol-meaning { display: block; }
+.fact-list .fact-symbol-name strong, .fact-list .fact-symbol-meaning strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.45; text-align: left; }
 .fact-list .fact-borders { display: block; max-height: 280px; overflow-y: auto; padding-right: .4rem; }
 .fact-list .fact-borders strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.45; text-align: left; }
 .fact-list .fact-country-government strong { text-transform: capitalize; }
@@ -301,6 +313,10 @@ h1, h2 {
 .flag-preview::backdrop { background: rgb(0 0 0 / .82); }
 .flag-preview-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
 .flag-preview img { display: block; width: 100%; max-height: calc(100dvh - 150px); margin: 0 auto; object-fit: contain; }
+.symbol-preview { width: min(560px, calc(100% - 32px)); padding: 20px; border: 2px solid var(--accent); border-radius: var(--radius); background: var(--panel); color: var(--text); }
+.symbol-preview::backdrop { background: rgb(0 0 0 / .82); }
+.symbol-preview-glyph { display: grid; width: min(320px, 72vw); aspect-ratio: 1; place-items: center; margin: 12px auto 20px; border: 3px solid var(--accent); border-radius: 50%; color: var(--text); font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "Atkinson Hyperlegible", sans-serif; font-size: clamp(8rem, 35vw, 15rem); font-weight: 700; line-height: 1; }
+.symbol-preview-description { margin: 0; color: var(--text); font-size: 1rem; line-height: 1.5; text-align: left; }
 
 :focus-visible { outline: 4px solid var(--focus); outline-offset: 4px; }
 

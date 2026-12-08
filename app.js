@@ -86,6 +86,53 @@ const governmentDeck = [
   deckName: 'Systems of Government'
 }));
 
+const symbologyDeck = [
+  ['Peace symbol', '☮', 'A circle containing a vertical line that splits into two downward-slanting lines.', 'Designed for the British nuclear-disarmament movement in 1958, it is now widely used to represent peace, anti-war action, and non-violence.'],
+  ['Yin-yang', '☯', 'A circle divided into a dark and light teardrop shape, each containing a small dot of the opposite colour.', 'In Chinese philosophy, it represents complementary forces that are interdependent and continually changing; it is not simply a symbol of good versus evil.'],
+  ['Dharma wheel', '☸', 'A wheel with eight spokes.', 'In Buddhism, the wheel represents the Buddha’s teaching. Its eight spokes commonly refer to the Noble Eightfold Path, though details vary across traditions.'],
+  ['Om', 'ॐ', 'A flowing Devanagari character often shown as a single sacred sign.', 'Om is a sacred sound and symbol in Hindu traditions, and is also important in Buddhism and Jainism. It can represent ultimate reality, sacred sound, or meditative focus.'],
+  ['Christian cross', '✝', 'A vertical line crossed by a shorter horizontal line near the top.', 'The cross is the central symbol of Christianity, referring to Jesus’ crucifixion and, for Christians, his resurrection and saving significance.'],
+  ['Star of David', '✡', 'A six-pointed star made from two overlapping triangles.', 'The Star of David is a widely recognised symbol of Jewish identity and community. It has religious, cultural, historical, and national meanings in different settings.'],
+  ['Crescent and star', '☪', 'A crescent moon accompanied by a five-pointed star.', 'Often associated with Muslim communities and used on many flags, it has a long history that includes Ottoman use. It is not a universal or required symbol of Islam.'],
+  ['Khanda', '☬', 'A double-edged central sword within a circular chakkar, flanked by two curved swords.', 'The Khanda is an important Sikh emblem. Its parts are commonly understood to express divine unity, spiritual and temporal responsibility, and the pursuit of justice.'],
+  ['Ankh', '☥', 'A cross-like form with a loop at the top.', 'In ancient Egyptian art and religion, the ankh represents life and is often shown being offered by deities. It can also suggest enduring or eternal life.'],
+  ['Hamsa', '🪬', 'A stylised open palm, often with a central eye motif.', 'The hamsa is a protective amulet used across parts of the Middle East and North Africa, including Jewish, Muslim, and other cultural traditions. Its meanings vary by community.'],
+  ['Lotus', '🪷', 'A many-petalled flower opening from a central base.', 'The lotus is associated with purity, awakening, rebirth, and spiritual development in several South and East Asian traditions, especially Hinduism and Buddhism.'],
+  ['Swastika', '卍', 'An upright cross with four arms bent at right angles.', 'This ancient symbol is auspicious in Hindu, Buddhist, Jain, and other traditions. A rotated version was appropriated by the Nazi regime, so it carries profoundly different and painful associations in many contexts.'],
+  ['Rod of Asclepius', '⚕', 'A single serpent winding around a staff.', 'Named for the Greek figure associated with healing, this is the traditional symbol of medicine and health care. It is distinct from the two-serpent caduceus.'],
+  ['Caduceus', '☤', 'Two serpents winding around a staff, often shown with wings.', 'In Greek and Roman tradition, the caduceus is linked to Hermes or Mercury and to trade, travel, and messengers. It is sometimes used for medicine in the United States, but that is historically distinct from the Rod of Asclepius.'],
+  ['Scales of justice', '⚖', 'A balanced beam holding two equal pans.', 'The scales represent weighing evidence, fairness, balance, and impartial judgement. They are widely used in legal and civic contexts.'],
+  ['Raised fist', '✊', 'A clenched fist held upright.', 'The raised fist is used to signal solidarity, resistance, labour organising, collective power, or protest. Its exact meaning depends strongly on movement and context.'],
+  ['Hammer and sickle', '☭', 'A crossed hammer and sickle.', 'The hammer and sickle represents an alliance of industrial workers and peasants. It became closely associated with communism and the Soviet Union, and remains politically charged.'],
+  ['Recycling symbol', '♻', 'Three chasing arrows arranged in a triangular loop.', 'The symbol represents recycling and the circulation of materials. On a product, it may indicate recyclability or recycled content, depending on the accompanying label and local system.'],
+  ['Biohazard', '☣', 'Three curved, interlocking shapes around a central circle.', 'This warning symbol identifies materials that may pose a biological risk, such as infectious waste or laboratory specimens. It signals that special safety procedures may be needed.'],
+  ['Radiation warning', '☢', 'Three dark wedge shapes around a central dot.', 'The trefoil warns of ionising radiation or radioactive material. It refers to hazards from radiation sources, not ordinary radio waves or wireless signals.'],
+  ['Skull and crossbones', '☠', 'A skull above two crossed bones.', 'Traditionally associated with death and piracy, it is now widely used to warn of poison, toxic substances, or severe danger.'],
+  ['Warning sign', '⚠', 'An exclamation mark inside a triangle.', 'This general warning symbol calls attention to a hazard or risk. The surrounding text or context is needed to know the specific danger.'],
+  ['Accessibility symbol', '♿', 'A person using a wheelchair within a circular form.', 'This symbol marks accessible facilities, services, or parking. It is a wayfinding sign, not a complete representation of all disabilities or access needs.'],
+  ['Male symbol', '♂', 'A circle with an arrow rising diagonally to the upper right.', 'Used in biology to denote male sex and in other contexts to refer to masculinity or men. Its meaning depends on whether the context is biological, social, or cultural.'],
+  ['Female symbol', '♀', 'A circle with a small cross extending below it.', 'Used in biology to denote female sex and in other contexts to refer to femininity or women. Its meaning depends on whether the context is biological, social, or cultural.'],
+  ['Transgender symbol', '⚧', 'A combined form incorporating elements of the male and female symbols.', 'Often used to represent transgender people and gender diversity. Communities and individuals may prefer different language and symbols for their identities.'],
+  ['Infinity symbol', '∞', 'A sideways figure eight drawn as one continuous loop.', 'In mathematics, it represents an unbounded quantity or process. In everyday design, it often suggests continuity, permanence, or something without end.'],
+  ['Heart symbol', '♥', 'A symmetric shape with two rounded lobes and a pointed base.', 'The heart symbol usually represents love, affection, care, or emotional connection. Its meaning is symbolic rather than anatomical.'],
+  ['At sign', '@', 'A lowercase a enclosed by a looping line.', 'Originally used in commercial notation, the at sign became central to email addresses, where it separates a user name from a domain. It can also tag people online.'],
+  ['Copyright', '©', 'The letter C enclosed in a circle.', 'This marks a work as protected by copyright. It identifies a claim of rights, but the exact legal status and permitted uses depend on jurisdiction and circumstances.'],
+  ['Registered trademark', '®', 'The letter R enclosed in a circle.', 'This symbol indicates that a trademark has been formally registered in a relevant jurisdiction. Registration rules and protection vary between countries.'],
+  ['Trademark', '™', 'The letters T and M shown together.', 'This is commonly used to claim a trademark for a brand, product, or service. Unlike the registered symbol, it does not necessarily mean formal registration has been granted.'],
+  ['Paragraph mark', '¶', 'A stylised P-like mark with a curved double stem.', 'The paragraph mark identifies a paragraph, especially in legal writing, publishing, and citations. It helps readers point to a specific section of text.'],
+  ['Section sign', '§', 'Two overlapping S-shaped curves.', 'The section sign identifies a numbered or labelled section of a document, especially in laws, regulations, academic writing, and citations.'],
+  ['Power symbol', '⏻', 'A broken circle with a vertical line entering from the top.', 'This international symbol marks a power or standby control on electronic devices. Its exact behaviour depends on the device, so it does not always mean complete disconnection from power.'],
+  ['Play symbol', '▶', 'A triangle pointing to the right.', 'In audio and video controls, this symbol means start or resume playback. It is a conventional interface sign rather than a statement about direction or approval.'],
+  ['Wireless signal', '📶', 'A stack of radiating bars that grows outward or upward.', 'This icon usually indicates wireless signal strength or network availability. It does not by itself guarantee internet access, speed, or security.'],
+  ['Padlock', '🔒', 'A closed shackle attached to a rectangular lock body.', 'A padlock indicates that something is locked, secured, or restricted. In browsers, it often signals an encrypted connection, but it does not by itself prove that a site is trustworthy.'],
+  ['Magnifying glass', '🔍', 'A circular lens attached to a short handle.', 'The magnifying glass represents searching, examining closely, or zooming in. It is commonly used for search controls in interfaces.'],
+  ['Question mark', '?', 'A curved hook above a dot.', 'The question mark indicates a question, uncertainty, or a prompt for help. Its meaning is shaped by the surrounding words and context.'],
+  ['Information symbol', 'ℹ', 'A lowercase i enclosed in a circle.', 'This interface symbol signals additional information, instructions, or context. It does not necessarily indicate a warning or an action is required.'],
+  ['Globe with meridians', '🌐', 'A globe marked with curved latitude and longitude lines.', 'This icon commonly represents the world, international content, language or region settings, or the web. It can carry different meanings in different interfaces.'],
+  ['Hourglass', '⌛', 'Two narrow triangles joined at their tips, with sand appearing to pass between them.', 'The hourglass represents time passing, waiting, or a limited amount of time. In interfaces it can also signal that a process is loading.'],
+  ['Check mark', '✓', 'A short downward stroke followed by a longer upward stroke.', 'The check mark commonly means correct, selected, completed, or approved. Its exact meaning can differ by form, culture, and interface design.']
+].map(([name, symbol, description, meaning]) => ({ name, symbol, description, meaning, symbology: true, cardKicker: 'Symbol', deckName: 'Symbology' }));
+
 const visualArtSeeds = [
   [24645, 'The Great Wave off Kanagawa', 'Hokusai', 'c. 1830–1833', 'A woodblock print from Hokusais Thirty-six Views of Mount Fuji; its dramatic wave became one of the best-known images in Japanese art.'],
   [27992, 'A Sunday on La Grande Jatte', 'Georges Seurat', '1884–1886', 'A landmark of Pointillism, built from small dots of colour that visually blend at a distance.'],
@@ -1843,7 +1890,7 @@ const capitalDetails = {
 };
 
 const $ = id => document.getElementById(id);
-const screens = ['library', 'country-selection', 'flags-selection', 'setup', 'flags-setup', 'country-borders-setup', 'elements-setup', 'dinosaurs-setup', 'body-parts-setup', 'vocabulary-setup', 'us-presidents-setup', 'australian-prime-ministers-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'study', 'results'];
+const screens = ['library', 'country-selection', 'flags-selection', 'setup', 'flags-setup', 'country-borders-setup', 'symbology-setup', 'elements-setup', 'dinosaurs-setup', 'body-parts-setup', 'vocabulary-setup', 'us-presidents-setup', 'australian-prime-ministers-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'study', 'results'];
 const shuffle = items => [...items].sort(() => Math.random() - .5);
 const number = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(value);
 const decimal = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 }).format(value);
@@ -3033,6 +3080,16 @@ function openFlagPreview(image) {
   $('close-flag-preview').focus();
 }
 
+function openSymbolPreview(symbol) {
+  const dialog = $('symbol-preview');
+  const name = symbol.dataset.symbolName || 'Symbol';
+  $('symbol-preview-title').textContent = `${name} preview`;
+  $('symbol-preview-glyph').textContent = symbol.dataset.symbol || '';
+  $('symbol-preview-description').textContent = symbol.dataset.symbolDescription || '';
+  if (!dialog.open) dialog.showModal();
+  $('close-symbol-preview').focus();
+}
+
 function fetchWithTimeout(url, timeout = 8000) {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), timeout);
@@ -3139,7 +3196,7 @@ function renderElementPeriodSelection() {
 }
 
 function isCountryCard(card) {
-  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState && !card.usPresident && !card.australianPrimeMinister && !card.ism && !card.knowledgeDeck && !card.advancement && !card.dinosaur && !card.dinosaurTerm && !card.worldCapital && !card.flag && !card.vocabulary && !card.famousQuote && !card.visualArt && !card.classicLiterature && !card.nutrition && !card.bodyPart && !card.countryBorders;
+  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState && !card.usPresident && !card.australianPrimeMinister && !card.ism && !card.knowledgeDeck && !card.advancement && !card.dinosaur && !card.dinosaurTerm && !card.worldCapital && !card.flag && !card.vocabulary && !card.famousQuote && !card.visualArt && !card.classicLiterature && !card.nutrition && !card.bodyPart && !card.countryBorders && !card.symbology;
 }
 
 function wikipediaArticleUrl(title) {
@@ -3185,6 +3242,9 @@ function sourceReferenceForCard(card) {
   }
   if (card.countryBorders) {
     return { label: 'Read this country overview on Wikipedia', url: wikipediaArticleUrl(displayCountryName(card.name)) };
+  }
+  if (card.symbology) {
+    return { label: 'Read more on Wikipedia', url: wikipediaArticleUrl(card.name) };
   }
   if (isCountryCard(card)) {
     return { label: 'Read this country overview on Wikipedia', url: wikipediaArticleUrl(displayCountryName(card.name)) };
@@ -3445,6 +3505,10 @@ function bodyPartFunctionsMarkup(card, className = 'fact-body-part') {
     .join('');
 }
 
+function symbolVisualMarkup(card, className = 'symbol-visual') {
+  return `<span class="${className}" data-symbol="${escapeHtml(card.symbol)}" data-symbol-name="${escapeHtml(card.name)}" data-symbol-description="${escapeHtml(card.description)}" tabindex="0" role="button" aria-label="Open a large version of the ${escapeHtml(card.name)} symbol">${escapeHtml(card.symbol)}</span>`;
+}
+
 function presidentFactEntries(card, facts = selectedFacts) {
   const values = {
     number: ['Presidential number', card.number],
@@ -3497,9 +3561,18 @@ function renderFront(card) {
   const primeMinisterFactsFirst = card.australianPrimeMinister && primeMinisterPromptMode === 'facts-first';
   const bodyPartFactsFirst = card.bodyPart && bodyPartPromptMode === 'facts-first';
   const countryBordersFirst = card.countryBorders && countryBordersPromptMode === 'borders-first';
+  const symbologyQuestion = card.symbology;
   const visualArtQuestion = card.visualArt;
   const classicLiteratureQuestion = card.classicLiterature;
-  if (flagFirst) {
+  if (symbologyQuestion) {
+    $('card-kicker').textContent = 'Interpret this symbol';
+    $('country-name').classList.add('hidden');
+    $('country-pronunciation').classList.add('hidden');
+    const description = selectedFacts.includes('description') ? `<div class="symbol-question-description"><span>Text description</span><strong>${escapeHtml(card.description)}</strong></div>` : '';
+    frontFlagContent.innerHTML = `<div class="symbol-question">${symbolVisualMarkup(card, 'symbol-visual symbol-question-visual')}${description}</div>`;
+    frontFlagContent.classList.remove('hidden');
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
+  } else if (flagFirst) {
     const details = flagDetailsByName[card.name];
     const description = details?.description || 'Flag details are loading from the World Factbook.';
     const flagUrl = card.iso2 ? `https://flagcdn.com/w640/${card.iso2.toLowerCase()}.png` : '';
@@ -3576,6 +3649,12 @@ function renderFront(card) {
 }
 
 function renderBack(card) {
+  if (card.symbology) {
+    $('flashcard').classList.add('fact-heavy');
+    $('fact-list').innerHTML = `<div class="fact-symbol-visual">${symbolVisualMarkup(card, 'symbol-visual symbol-answer-visual')}</div><div class="fact-symbol-name"><span>Symbol</span><strong>${escapeHtml(card.name)}</strong></div><div class="fact-symbol-meaning"><span>Meaning and context</span><strong>${escapeHtml(card.meaning)}</strong></div>`;
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
+    return;
+  }
   if (card.flag) {
     const details = flagDetailsByName[card.name];
     const sourceText = details || { description: 'Flag details are loading from the World Factbook.', symbology: 'Flag details are loading from the World Factbook.' };
@@ -3925,7 +4004,7 @@ function startSession(cards = deck, revision = false, keepPiles = false) {
   }
   $('revision-badge').classList.toggle('hidden', !revision);
   $('study-mode').textContent = revision ? 'Revision round' : (cards[0]?.deckName || 'Countries');
-  document.querySelector('.exit-button').dataset.go = cards[0]?.countryBorders ? 'country-borders-setup' : (cards[0]?.element ? 'elements-setup' : (cards[0]?.dinosaur ? 'dinosaurs-setup' : (cards[0]?.bodyPart ? 'body-parts-setup' : (cards[0]?.vocabulary ? 'vocabulary-setup' : (cards[0]?.usPresident ? 'us-presidents-setup' : (cards[0]?.australianPrimeMinister ? 'australian-prime-ministers-setup' : (cards[0]?.flag ? 'flags-selection' : (isCountryCard(cards[0]) ? 'setup' : 'library'))))))));
+  document.querySelector('.exit-button').dataset.go = cards[0]?.symbology ? 'symbology-setup' : (cards[0]?.countryBorders ? 'country-borders-setup' : (cards[0]?.element ? 'elements-setup' : (cards[0]?.dinosaur ? 'dinosaurs-setup' : (cards[0]?.bodyPart ? 'body-parts-setup' : (cards[0]?.vocabulary ? 'vocabulary-setup' : (cards[0]?.usPresident ? 'us-presidents-setup' : (cards[0]?.australianPrimeMinister ? 'australian-prime-ministers-setup' : (cards[0]?.flag ? 'flags-selection' : (isCountryCard(cards[0]) ? 'setup' : 'library')))))))));
   renderPiles();
   show('study');
   drawNextCard();
@@ -4188,6 +4267,7 @@ $('time-periods-deck').addEventListener('click', () => {
   startSession(timePeriodsDeck);
 });
 $('logic-deck').addEventListener('click', () => show('logic-setup'));
+$('symbology-deck').addEventListener('click', () => show('symbology-setup'));
 $('religions-deck').addEventListener('click', () => show('religions-setup'));
 $('networking-deck').addEventListener('click', () => {
   selectedFacts = [];
@@ -4297,6 +4377,11 @@ $('country-borders-setup-form').addEventListener('submit', event => {
   selectedFacts = [];
   if (countryBordersDeck.length) startSession(countryBordersDeck);
 });
+$('symbology-setup-form').addEventListener('submit', event => {
+  event.preventDefault();
+  selectedFacts = new FormData(event.currentTarget).has('description') ? ['description'] : [];
+  startSession(symbologyDeck);
+});
 $('vocabulary-setup-form').addEventListener('submit', event => {
   event.preventDefault();
   const promptTypes = [...new FormData(event.currentTarget).keys()];
@@ -4355,15 +4440,28 @@ function previewFlagFromEvent(event) {
   return true;
 }
 
-['fact-list', 'front-flag-content'].forEach(id => $(id).addEventListener('click', event => previewFlagFromEvent(event)));
+function previewSymbolFromEvent(event) {
+  const symbol = event.target.closest('.symbol-visual');
+  if (!symbol) return false;
+  event.preventDefault();
+  event.stopPropagation();
+  openSymbolPreview(symbol);
+  return true;
+}
+
+['fact-list', 'front-flag-content'].forEach(id => $(id).addEventListener('click', event => previewSymbolFromEvent(event) || previewFlagFromEvent(event)));
 ['fact-list', 'front-flag-content'].forEach(id => $(id).addEventListener('keydown', event => {
-  const image = event.target.closest('.flag-image, .artwork-image, .book-cover');
-  if (!image || (event.key !== 'Enter' && event.key !== ' ')) return;
-  previewFlagFromEvent(event);
+  const visual = event.target.closest('.symbol-visual, .flag-image, .artwork-image, .book-cover');
+  if (!visual || (event.key !== 'Enter' && event.key !== ' ')) return;
+  if (!previewSymbolFromEvent(event)) previewFlagFromEvent(event);
 }));
 $('close-flag-preview').addEventListener('click', () => $('flag-preview').close());
 $('flag-preview').addEventListener('click', event => {
   if (event.target === $('flag-preview')) $('flag-preview').close();
+});
+$('close-symbol-preview').addEventListener('click', () => $('symbol-preview').close());
+$('symbol-preview').addEventListener('click', event => {
+  if (event.target === $('symbol-preview')) $('symbol-preview').close();
 });
 $('correct').addEventListener('click', () => finishCurrentCard('known'));
 $('needs-work').addEventListener('click', () => finishCurrentCard('needs'));
