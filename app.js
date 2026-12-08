@@ -39,6 +39,8 @@ fallbackDeck.forEach(card => { card.continent = fallbackContinents[card.name]; }
 fallbackDeck.forEach(card => { card.area = fallbackLandAreas[card.name]; card.density = card.area ? card.population / card.area : null; });
 
 let deck = fallbackDeck;
+let politicalDecks = { sovereign: [], territories: [], constituent: [], limited: [] };
+let activePoliticalDeckKey = 'sovereign';
 let flagsDeck = [];
 let worldCapitalsDeck = [];
 let countryBordersDeck = [];
@@ -3071,8 +3073,9 @@ const mediterraneanClimateCountries = new Set('ALB CYP ESP FRA GRC HRV ISR ITA L
 function generalClimate(card) {
   if (aridClimateCountries.has(card.id)) return 'Mostly arid or semi-arid';
   if (mediterraneanClimateCountries.has(card.id)) return 'Mostly Mediterranean, with regional variation';
+  if (!Number.isFinite(card.latitude)) return 'Not available';
 
-  const latitude = Math.abs(card.latitude ?? 0);
+  const latitude = Math.abs(card.latitude);
   if (latitude >= 60) return 'Mostly cool temperate to subarctic';
   if (latitude >= 40) return 'Mostly temperate';
   if (latitude >= 23.5) return 'Mostly subtropical to temperate';
@@ -3194,6 +3197,105 @@ function fetchWithTimeout(url, timeout = 8000) {
 
 const countryContinents = ['Africa', 'Asia', 'Europe', 'North America', 'South America', 'Oceania'];
 
+const politicalDeckConfigs = {
+  sovereign: { title: 'Sovereign States', singular: 'state', plural: 'states', cardKicker: 'Sovereign state', countId: 'country-count', sourceUrl: 'https://www.un.org/en/model-united-nations/un-glance' },
+  territories: { title: 'Territories & Dependencies', singular: 'entity', plural: 'entities', cardKicker: 'Territory or dependency', countId: 'territories-count' },
+  constituent: { title: 'Constituent & Autonomous Regions', singular: 'entity', plural: 'entities', cardKicker: 'Constituent or autonomous region', countId: 'constituent-regions-count' },
+  limited: { title: 'Limited-Recognition & Disputed States', singular: 'entity', plural: 'entities', cardKicker: 'Contested political status', countId: 'limited-recognition-count' }
+};
+
+// 193 UN Member States plus the two UN observer States. Keeping this list
+// explicit makes the Sovereign States deck stable even when a data source
+// describes a territory as a "country" or changes an independence flag.
+const sovereignStateCodes = new Set(`AFG ALB DZA AND AGO ATG ARG ARM AUS AUT AZE
+BHS BHR BGD BRB BLR BEL BLZ BEN BTN BOL BIH BWA BRA BRN BGR BFA BDI
+CPV KHM CMR CAN CAF TCD CHL CHN COL COM COG COD CRI CIV HRV CUB CYP CZE
+DNK DJI DMA DOM ECU EGY SLV GNQ ERI EST SWZ ETH FJI FIN FRA GAB GMB GEO
+DEU GHA GRC GRD GTM GIN GNB GUY HTI HND HUN ISL IND IDN IRN IRQ IRL ISR
+ITA JAM JPN JOR KAZ KEN KIR PRK KOR KWT KGZ LAO LVA LBN LSO LBR LBY LIE
+LTU LUX MDG MWI MYS MDV MLI MLT MHL MRT MUS MEX FSM MDA MCO MNG MNE MAR
+MOZ MMR NAM NRU NPL NLD NZL NIC NER NGA MKD NOR OMN PAK PLW PAN PNG PRY
+PER PHL POL PRT QAT ROU RUS RWA KNA LCA VCT WSM SMR STP SAU SEN SRB SYC
+SLE SGP SVK SVN SLB SOM ZAF SSD ESP LKA SDN SUR SWE CHE SYR TJK THA TLS
+TGO TON TTO TUN TUR TKM TUV UGA UKR ARE GBR TZA USA URY UZB VUT VEN VNM
+YEM ZMB ZWE PSE VAT`.split(/\s+/));
+
+// These groups are primary learning categories, not claims that political
+// status is simple or universally agreed. The context field explains the
+// distinction on each card and links out for further reading.
+const politicalEntityMetadata = {
+  PSE: { group: 'sovereign', name: 'State of Palestine', politicalStatus: 'Sovereign state — UN non-member observer State', politicalContext: 'The State of Palestine has UN non-member observer State status. Its recognition and territorial status remain politically contested.', sourceUrl: 'https://www.un.org/en/about-us/non-member-states' },
+  VAT: { group: 'sovereign', name: 'Holy See (Vatican City)', politicalStatus: 'Sovereign state — UN non-member observer State', politicalContext: 'The Holy See conducts Vatican City foreign relations and holds UN observer State status.', sourceUrl: 'https://www.un.org/en/about-us/non-member-states' },
+
+  ABW: { group: 'constituent', politicalStatus: 'Constituent country of the Kingdom of the Netherlands', politicalContext: 'Aruba governs its internal affairs as a constituent country; the Kingdom of the Netherlands handles matters such as defence and foreign relations.' },
+  CUW: { group: 'constituent', politicalStatus: 'Constituent country of the Kingdom of the Netherlands', politicalContext: 'Curacao governs its internal affairs as a constituent country; the Kingdom of the Netherlands handles matters such as defence and foreign relations.' },
+  SXM: { group: 'constituent', politicalStatus: 'Constituent country of the Kingdom of the Netherlands', politicalContext: 'Sint Maarten governs its internal affairs as a constituent country; the Kingdom of the Netherlands handles matters such as defence and foreign relations.' },
+  FRO: { group: 'constituent', politicalStatus: 'Self-governing territory within the Kingdom of Denmark', politicalContext: 'The Faroe Islands have extensive self-government while Denmark retains responsibility for areas including defence and citizenship.' },
+  GRL: { group: 'constituent', politicalStatus: 'Self-governing territory within the Kingdom of Denmark', politicalContext: 'Greenland has home rule and broad self-government; Denmark retains responsibility for defence and foreign policy in consultation with Greenland.' },
+  HKG: { group: 'constituent', politicalStatus: 'Special Administrative Region of China', politicalContext: 'Hong Kong is a Special Administrative Region of China with a distinct legal and economic system under the Basic Law.' },
+  MAC: { group: 'constituent', politicalStatus: 'Special Administrative Region of China', politicalContext: 'Macao is a Special Administrative Region of China with a distinct legal and economic system under the Basic Law.' },
+  NCL: { group: 'constituent', politicalStatus: 'Special collectivity of France', politicalContext: 'New Caledonia has a distinct constitutional status within France, with substantial local powers and an ongoing debate about its future status.' },
+  PYF: { group: 'constituent', politicalStatus: 'Autonomous overseas collectivity of France', politicalContext: 'French Polynesia has its own institutions and substantial autonomy while remaining part of the French Republic.' },
+  ENG: { group: 'constituent', politicalStatus: 'Constituent country of the United Kingdom', politicalContext: 'England is one of the four constituent countries of the United Kingdom. Unlike the other three, it has no separate devolved legislature.' },
+  SCT: { group: 'constituent', politicalStatus: 'Constituent country of the United Kingdom with devolved government', politicalContext: 'Scotland remains part of the United Kingdom and has a devolved Parliament with powers over many domestic matters.' },
+  WLS: { group: 'constituent', politicalStatus: 'Constituent country of the United Kingdom with devolved government', politicalContext: 'Wales remains part of the United Kingdom and has a devolved Parliament and Government responsible for many domestic matters.' },
+  NIR: { group: 'constituent', politicalStatus: 'Constituent country of the United Kingdom with devolved government', politicalContext: 'Northern Ireland remains part of the United Kingdom and has a devolved Assembly and Executive, subject to the arrangements of the Good Friday Agreement.' },
+  ALA: { group: 'constituent', politicalStatus: 'Autonomous region of Finland', politicalContext: 'The Aland Islands are a Swedish-speaking, demilitarised autonomous region of Finland with their own parliament.' },
+  COK: { group: 'constituent', politicalStatus: 'Self-governing state in free association with New Zealand', politicalContext: 'The Cook Islands governs its own affairs in free association with New Zealand and can enter treaties in its own right.', sourceUrl: 'https://www.mfat.govt.nz/en/countries-and-regions/australia-and-pacific/cook-islands' },
+  NIU: { group: 'constituent', politicalStatus: 'Self-governing state in free association with New Zealand', politicalContext: 'Niue governs its own affairs in free association with New Zealand and has its own constitution and government.', sourceUrl: 'https://www.dfat.gov.au/geo/niue/niue-country-brief' },
+
+  XKX: { group: 'limited', politicalStatus: 'Partially recognised state', politicalContext: 'Kosovo declared independence from Serbia in 2008. It is recognised by many states but not by Serbia and is not a UN Member State.' },
+  TWN: { group: 'limited', politicalStatus: 'Self-governing de facto state with limited diplomatic recognition', politicalContext: 'Taiwan is governed by the Republic of China. The People’s Republic of China claims it, and only a small number of states maintain formal diplomatic recognition of Taiwan.' },
+  ESH: { group: 'limited', name: 'Western Sahara', politicalStatus: 'Disputed territory with a partially recognised claimant state', politicalContext: 'Western Sahara is claimed largely by Morocco, while the Polisario Front seeks independence through the Sahrawi Arab Democratic Republic. The UN lists it as a Non-Self-Governing Territory.' },
+  CYP_N: { group: 'limited', name: 'Northern Cyprus', politicalStatus: 'De facto state with limited recognition', politicalContext: 'Northern Cyprus governs the north of Cyprus and is recognised as a state only by Turkey; the UN regards the Republic of Cyprus as the state on the island.' },
+  ABK: { group: 'limited', name: 'Abkhazia', politicalStatus: 'De facto state with limited recognition', politicalContext: 'Abkhazia operates separately from Georgia and is recognised by a small number of states; most states regard it as part of Georgia.' },
+  SOS: { group: 'limited', name: 'South Ossetia', politicalStatus: 'De facto state with limited recognition', politicalContext: 'South Ossetia operates separately from Georgia and is recognised by a small number of states; most states regard it as part of Georgia.' },
+  TNS: { group: 'limited', name: 'Transnistria', politicalStatus: 'De facto state without UN-member recognition', politicalContext: 'Transnistria operates separately from Moldova but is internationally recognised as part of Moldova.' },
+  SML: { group: 'limited', name: 'Somaliland', politicalStatus: 'De facto state with limited recognition', politicalContext: 'Somaliland has operated separately from Somalia since 1991. Israel has recognised it, while the UN and most states continue to treat it as part of Somalia.', sourceUrl: 'https://dppa.un.org/en/speeches-and-statements/asg-khiari-warns-security-council-of-regional-risks-following-israels' },
+
+  AIA: { group: 'territories', politicalStatus: 'British Overseas Territory', politicalContext: 'Anguilla is a self-governing British Overseas Territory; the United Kingdom is responsible for its sovereignty and international relations.' },
+  BMU: { group: 'territories', politicalStatus: 'British Overseas Territory', politicalContext: 'Bermuda is a self-governing British Overseas Territory; the United Kingdom is responsible for its sovereignty and international relations.' },
+  CYM: { group: 'territories', politicalStatus: 'British Overseas Territory', politicalContext: 'The Cayman Islands are a self-governing British Overseas Territory; the United Kingdom is responsible for its sovereignty and international relations.' },
+  GIB: { group: 'territories', politicalStatus: 'British Overseas Territory', politicalContext: 'Gibraltar is a British Overseas Territory with internal self-government; the United Kingdom is responsible for sovereignty and international relations.' },
+  MSR: { group: 'territories', politicalStatus: 'British Overseas Territory', politicalContext: 'Montserrat is a British Overseas Territory with local self-government; the United Kingdom is responsible for sovereignty and international relations.' },
+  SHN: { group: 'territories', politicalStatus: 'British Overseas Territory', politicalContext: 'Saint Helena, Ascension and Tristan da Cunha are a British Overseas Territory under United Kingdom sovereignty.' },
+  TCA: { group: 'territories', politicalStatus: 'British Overseas Territory', politicalContext: 'The Turks and Caicos Islands are a British Overseas Territory with local self-government; the United Kingdom is responsible for sovereignty and international relations.' },
+  VGB: { group: 'territories', politicalStatus: 'British Overseas Territory', politicalContext: 'The British Virgin Islands are a British Overseas Territory with local self-government; the United Kingdom is responsible for sovereignty and international relations.', sourceUrl: 'https://www.gov.uk/foreign-travel-advice/british-virgin-islands' },
+  ASM: { group: 'territories', politicalStatus: 'Unincorporated territory of the United States', politicalContext: 'American Samoa is an unincorporated United States territory with local self-government.' },
+  GUM: { group: 'territories', politicalStatus: 'Unincorporated territory of the United States', politicalContext: 'Guam is an unincorporated United States territory with local self-government.' },
+  MNP: { group: 'territories', politicalStatus: 'Commonwealth in political union with the United States', politicalContext: 'The Northern Mariana Islands are a self-governing commonwealth in political union with the United States.' },
+  PRI: { group: 'territories', politicalStatus: 'Unincorporated territory of the United States', politicalContext: 'Puerto Rico is an unincorporated United States territory with local self-government.' },
+  VIR: { group: 'territories', politicalStatus: 'Unincorporated territory of the United States', politicalContext: 'The United States Virgin Islands are an unincorporated United States territory with local self-government.' },
+  IMN: { group: 'territories', politicalStatus: 'Crown Dependency', politicalContext: 'The Isle of Man is self-governing Crown Dependency. It is not part of the United Kingdom, though the UK handles defence and international representation.' },
+  JEY: { group: 'territories', politicalStatus: 'Crown Dependency', politicalContext: 'Jersey is self-governing Crown Dependency. It is not part of the United Kingdom, though the UK handles defence and international representation.' },
+  GGY: { group: 'territories', politicalStatus: 'Crown Dependency', politicalContext: 'Guernsey is self-governing Crown Dependency. It is not part of the United Kingdom, though the UK handles defence and international representation.' },
+  GLP: { group: 'territories', politicalStatus: 'Overseas department and region of France', politicalContext: 'Guadeloupe is an overseas department and region of France, and is part of the French Republic.' },
+  GUF: { group: 'territories', politicalStatus: 'Overseas department and region of France', politicalContext: 'French Guiana is an overseas department and region of France, and is part of the French Republic.' },
+  MTQ: { group: 'territories', politicalStatus: 'Overseas department and region of France', politicalContext: 'Martinique is an overseas department and region of France, and is part of the French Republic.' },
+  REU: { group: 'territories', politicalStatus: 'Overseas department and region of France', politicalContext: 'Reunion is an overseas department and region of France, and is part of the French Republic.' },
+  MAF: { group: 'territories', politicalStatus: 'Overseas collectivity of France', politicalContext: 'Saint Martin is an overseas collectivity of France on the northern part of the island of Saint Martin.' }
+};
+
+const politicalEntitySupplements = [
+  { id: 'VAT', iso2: 'VA', name: 'Holy See (Vatican City)', capital: 'Vatican City', population: 882, area: 0.44, continent: 'Europe', region: 'Southern Europe', language: 'Italian', currency: 'Euro', government: 'Elective absolute monarchy' },
+  { id: 'PSE', iso2: 'PS', name: 'State of Palestine', capital: 'East Jerusalem (claimed); Ramallah (administrative centre)', population: null, area: null, continent: 'Asia', region: 'Western Asia', language: 'Arabic', currency: 'Israeli new shekel; Jordanian dinar', government: 'Semi-presidential republic' },
+  { id: 'ENG', name: 'England', capital: 'London', population: 56500000, area: 130279, continent: 'Europe', region: 'Northern Europe', language: 'English', currency: 'Pound sterling', government: 'Constituent country within a constitutional monarchy' },
+  { id: 'SCT', name: 'Scotland', capital: 'Edinburgh', population: 5490000, area: 77933, continent: 'Europe', region: 'Northern Europe', language: 'English; Scottish Gaelic; Scots', currency: 'Pound sterling', government: 'Constituent country with devolved government' },
+  { id: 'WLS', name: 'Wales', capital: 'Cardiff', population: 3140000, area: 20782, continent: 'Europe', region: 'Northern Europe', language: 'English; Welsh', currency: 'Pound sterling', government: 'Constituent country with devolved government' },
+  { id: 'NIR', name: 'Northern Ireland', capital: 'Belfast', population: 1920000, area: 14130, continent: 'Europe', region: 'Northern Europe', language: 'English; Irish; Ulster Scots', currency: 'Pound sterling', government: 'Constituent country with devolved government' },
+  { id: 'ALA', name: 'Aland Islands', capital: 'Mariehamn', population: 30500, area: 1580, continent: 'Europe', region: 'Northern Europe', language: 'Swedish', currency: 'Euro', government: 'Autonomous region of Finland' },
+  { id: 'COK', name: 'Cook Islands', capital: 'Avarua', population: 15000, area: 240, continent: 'Oceania', region: 'Polynesia', language: 'English; Cook Islands Maori', currency: 'New Zealand dollar; Cook Islands dollar', government: 'Self-governing parliamentary democracy in free association' },
+  { id: 'NIU', name: 'Niue', capital: 'Alofi', population: 1700, area: 261, continent: 'Oceania', region: 'Polynesia', language: 'Niuean; English', currency: 'New Zealand dollar', government: 'Self-governing parliamentary democracy in free association' },
+  { id: 'XKX', name: 'Kosovo', capital: 'Pristina', population: 1760000, area: 10887, continent: 'Europe', region: 'Southeast Europe', language: 'Albanian; Serbian', currency: 'Euro', government: 'Parliamentary republic' },
+  { id: 'TWN', name: 'Taiwan', capital: 'Taipei', population: 23400000, area: 36197, continent: 'Asia', region: 'East Asia', language: 'Mandarin Chinese', currency: 'New Taiwan dollar', government: 'Semi-presidential republic' },
+  { id: 'ESH', name: 'Western Sahara', capital: 'El Aaiun (claimed)', population: null, area: 266000, continent: 'Africa', region: 'North Africa', language: 'Arabic; Spanish', currency: 'Moroccan dirham; Sahrawi peseta', government: 'Disputed' },
+  { id: 'CYP_N', name: 'Northern Cyprus', capital: 'North Nicosia', population: null, area: 3355, continent: 'Asia', region: 'Western Asia', language: 'Turkish', currency: 'Turkish lira', government: 'Semi-presidential republic' },
+  { id: 'ABK', name: 'Abkhazia', capital: 'Sukhumi', population: null, area: 8660, continent: 'Asia', region: 'Caucasus', language: 'Abkhaz; Russian', currency: 'Russian ruble', government: 'Semi-presidential republic' },
+  { id: 'SOS', name: 'South Ossetia', capital: 'Tskhinvali', population: null, area: 3900, continent: 'Asia', region: 'Caucasus', language: 'Ossetian; Russian', currency: 'Russian ruble', government: 'Semi-presidential republic' },
+  { id: 'TNS', name: 'Transnistria', capital: 'Tiraspol', population: null, area: 4163, continent: 'Europe', region: 'Eastern Europe', language: 'Russian; Romanian; Ukrainian', currency: 'Transnistrian ruble', government: 'Presidential republic' },
+  { id: 'SML', name: 'Somaliland', capital: 'Hargeisa', population: null, area: 176120, continent: 'Africa', region: 'Horn of Africa', language: 'Somali; Arabic', currency: 'Somaliland shilling', government: 'Presidential republic' }
+];
+
 function continentForGeography(country) {
   if (country.region === 'Americas') return country.subregion === 'South America' ? 'South America' : 'North America';
   return country.region;
@@ -3201,6 +3303,89 @@ function continentForGeography(country) {
 
 function continentForIso3(code) {
   return countryContinents.find(continent => continentCodes[continent].has(code));
+}
+
+function politicalGroupForCard(card) {
+  const metadata = politicalEntityMetadata[card.id];
+  if (metadata?.group) return metadata.group;
+  if (sovereignStateCodes.has(card.id)) return 'sovereign';
+  // The compact offline fallback has no ISO codes, but it consists only of
+  // sovereign states. Any unclassified live-data entity belongs with the
+  // territories until it is deliberately given a more specific grouping above.
+  return card.id ? 'territories' : 'sovereign';
+}
+
+function politicalStatusFor(group, card, metadata) {
+  if (metadata?.politicalStatus) return metadata.politicalStatus;
+  if (group === 'sovereign') return 'Sovereign state — United Nations Member State';
+  if (group === 'territories') return 'Non-sovereign territory or dependency';
+  if (group === 'constituent') return 'Constituent or autonomous political entity';
+  return 'Contested or limited-recognition political entity';
+}
+
+function politicalContextFor(group, card, metadata) {
+  if (metadata?.politicalContext) return metadata.politicalContext;
+  if (group === 'sovereign') return 'This deck follows the common 195-state convention: 193 UN Member States plus the Holy See and the State of Palestine as UN observer States.';
+  if (group === 'territories') return 'This entity is not a sovereign state. Its constitutional relationship with another state is central to its status.';
+  if (group === 'constituent') return 'This entity has a distinct constitutional status or substantial self-government while sharing sovereignty or constitutional ties with another state.';
+  return 'Recognition and sovereignty are contested, so the status is described carefully rather than treated as settled.';
+}
+
+function politicalCard(card, group) {
+  const metadata = politicalEntityMetadata[card.id] || {};
+  const config = politicalDeckConfigs[group];
+  return {
+    ...card,
+    name: metadata.name || card.name,
+    continent: card.continent || continentForIso3(card.id),
+    politicalEntity: true,
+    politicalGroup: group,
+    politicalStatus: politicalStatusFor(group, card, metadata),
+    politicalContext: politicalContextFor(group, card, metadata),
+    politicalSourceUrl: metadata.sourceUrl || config.sourceUrl || wikipediaArticleUrl(metadata.name || card.name),
+    cardKicker: config.cardKicker,
+    deckName: config.title
+  };
+}
+
+function rebuildPoliticalDecks() {
+  const baseById = new Map(deck.filter(card => card.id).map(card => [card.id, card]));
+  const cards = [...deck, ...politicalEntitySupplements.filter(card => !baseById.has(card.id))];
+  const grouped = { sovereign: [], territories: [], constituent: [], limited: [] };
+  cards.forEach(card => {
+    const group = politicalGroupForCard(card);
+    grouped[group].push(politicalCard(card, group));
+  });
+  Object.values(grouped).forEach(cardsForGroup => cardsForGroup.sort((first, second) => displayCountryName(first.name).localeCompare(displayCountryName(second.name))));
+  politicalDecks = grouped;
+  Object.entries(politicalDeckConfigs).forEach(([key, config]) => {
+    const count = politicalDecks[key].length;
+    const element = $(config.countId);
+    if (element) element.textContent = `${count} ${count === 1 ? config.singular : config.plural}`;
+  });
+}
+
+function activePoliticalDeck() {
+  return politicalDecks[activePoliticalDeckKey] || [];
+}
+
+function activePoliticalConfig() {
+  return politicalDeckConfigs[activePoliticalDeckKey];
+}
+
+function updatePoliticalDeckLabels() {
+  const config = activePoliticalConfig();
+  $('country-selection-deck-name').textContent = `${config.title} deck`;
+  $('country-setup-deck-name').textContent = `${config.title} deck`;
+  $('country-selection-intro').textContent = `Turn continents on or off to build your ${config.title.toLowerCase()} study set.`;
+}
+
+function openPoliticalDeck(key) {
+  activePoliticalDeckKey = key;
+  selectedCountryScopes = new Set(countryContinents);
+  updatePoliticalDeckLabels();
+  updateCountryScopeCounts();
+  show('country-selection');
 }
 
 function restoreCachedCountryDeck() {
@@ -3222,8 +3407,9 @@ function cacheCountryDeck() {
 }
 
 function countryDeckForScope() {
-  if (selectedCountryScopes.size === countryContinents.length) return deck;
-  return deck.filter(card => selectedCountryScopes.has(card.continent));
+  const activeDeck = activePoliticalDeck();
+  if (selectedCountryScopes.size === countryContinents.length) return activeDeck;
+  return activeDeck.filter(card => selectedCountryScopes.has(card.continent));
 }
 
 function flagsDeckForScope() {
@@ -3237,10 +3423,12 @@ function capitalsDeckForScope() {
 }
 
 function updateCountryScopeCounts() {
-  $('scope-count-all').textContent = `(${deck.length})`;
+  const activeDeck = activePoliticalDeck();
+  const config = activePoliticalConfig();
+  $('scope-count-all').textContent = `(${activeDeck.length})`;
   countryContinents.forEach(continent => {
-    const count = deck.filter(card => card.continent === continent).length;
-    $(`scope-count-${continent.replaceAll(' ', '-')}`).textContent = `${count} countr${count === 1 ? 'y' : 'ies'}`;
+    const count = activeDeck.filter(card => card.continent === continent).length;
+    $(`scope-count-${continent.replaceAll(' ', '-')}`).textContent = `${count} ${count === 1 ? config.singular : config.plural}`;
   });
   renderCountryScopeSelection();
 }
@@ -3270,15 +3458,18 @@ function renderCapitalScopeSelection() {
 
 function renderCountryScopeSelection() {
   const selectedDeck = countryDeckForScope();
+  const activeDeck = activePoliticalDeck();
+  const config = activePoliticalConfig();
   const allSelected = selectedCountryScopes.size === countryContinents.length;
   document.querySelectorAll('[data-country-scope]').forEach(button => {
     button.setAttribute('aria-pressed', String(selectedCountryScopes.has(button.dataset.countryScope)));
   });
+  document.querySelector('#country-selection-screen .scope-grid').setAttribute('aria-label', `${config.title} set`);
   $('continue-country-selection').disabled = selectedCountryScopes.size === 0;
   $('country-selection-summary').textContent = allSelected
-    ? `All ${deck.length} countries selected.`
+    ? `All ${activeDeck.length} ${config.plural} selected.`
     : selectedCountryScopes.size
-      ? `${selectedDeck.length} countries selected across ${selectedCountryScopes.size} continent${selectedCountryScopes.size === 1 ? '' : 's'}.`
+      ? `${selectedDeck.length} ${config.plural} selected across ${selectedCountryScopes.size} continent${selectedCountryScopes.size === 1 ? '' : 's'}.`
       : 'Select one or more continents.';
 }
 
@@ -3371,6 +3562,9 @@ function sourceReferenceForCard(card) {
   }
   if (card.symbology) {
     return { label: 'Read more on Wikipedia', url: wikipediaArticleUrl(card.name) };
+  }
+  if (card.politicalEntity) {
+    return { label: 'Read about this political status', url: card.politicalSourceUrl || wikipediaArticleUrl(displayCountryName(card.name)) };
   }
   if (isCountryCard(card)) {
     return { label: 'Read this country overview on Wikipedia', url: wikipediaArticleUrl(displayCountryName(card.name)) };
@@ -4258,9 +4452,10 @@ function renderBack(card) {
     window.requestAnimationFrame(sizeFlashcardToAnswer);
     return;
   }
-  const band = populationBand(card.population);
+  const hasPopulation = Number.isFinite(card.population) && card.population > 0;
+  const band = hasPopulation ? populationBand(card.population) : null;
   const capital = capitalFact(card);
-  $('flashcard').classList.toggle('fact-heavy', capital.multiple || selectedFacts.includes('history') || selectedFacts.includes('empires') || selectedFacts.includes('fun'));
+  $('flashcard').classList.toggle('fact-heavy', capital.multiple || selectedFacts.includes('history') || selectedFacts.includes('empires') || selectedFacts.includes('fun') || selectedFacts.includes('politicalContext'));
   $('fact-list').innerHTML = selectedFacts.map(fact => {
     if (fact === 'capital') return `<div class="fact-${fact}${capital.multiple ? ' fact-capital-multiple' : ''}"><span>${capital.label}</span><strong>${capital.value}${capital.pronunciation !== '' ? `<em class="answer-pronunciation">${capital.pronunciation}</em>` : ''}</strong></div>`;
     if (fact === 'flag') {
@@ -4269,7 +4464,9 @@ function renderBack(card) {
         ? `<div class="fact-flag-image"><span>Flag</span><img class="flag-image" src="${flagUrl}" data-large-url="https://flagcdn.com/w1280/${card.iso2.toLowerCase()}.png" alt="Flag of ${escapeHtml(displayCountryName(card.name))}. Select to enlarge." tabindex="0" role="button" aria-label="Open a large image of the flag of ${escapeHtml(displayCountryName(card.name))}" /></div>`
         : '<div class="fact-flag-text"><span>Flag</span><strong>Flag image not available offline.</strong></div>';
     }
-    if (fact === 'population') return `<div class="fact-${fact}"><span>Population</span><strong>${number(card.population)}<b class="population-band population-band-${band.code.toLowerCase()}" aria-label="${band.name} population band: ${band.range}">${band.code}</b></strong></div>`;
+    if (fact === 'population') return hasPopulation
+      ? `<div class="fact-${fact}"><span>Population</span><strong>${number(card.population)}<b class="population-band population-band-${band.code.toLowerCase()}" aria-label="${band.name} population band: ${band.range}">${band.code}</b></strong></div>`
+      : `<div class="fact-${fact}"><span>Population</span><strong>Not available</strong></div>`;
     if (fact === 'language') return `<div class="fact-${fact}"><span>Common language</span><strong>${commonLanguage(card)}</strong></div>`;
     if (fact === 'region') return `<div class="fact-${fact}"><span>Region</span><strong>${card.region || 'Not available'}</strong></div>`;
     if (fact === 'climate') return `<div class="fact-${fact}"><span>General climate</span><strong>${generalClimate(card)}</strong></div>`;
@@ -4277,6 +4474,8 @@ function renderBack(card) {
     if (fact === 'density') return `<div class="fact-${fact}"><span>Population density</span><strong>${card.density ? `${decimal(card.density)} people / km²` : 'Not available'}</strong></div>`;
     if (fact === 'largestCity') return `<div class="fact-${fact}"><span>Largest urban area</span><strong>${sentenceCase(largestUrbanArea(card))}</strong></div>`;
     if (fact === 'currency') return `<div class="fact-${fact}"><span>Currency</span><strong>${titleCase(referenceFact(card, 'currency'))}</strong></div>`;
+    if (fact === 'politicalStatus') return `<div class="fact-political-status"><span>Political status</span><strong>${escapeHtml(card.politicalStatus || 'Not available')}</strong></div>`;
+    if (fact === 'politicalContext') return `<div class="fact-political-context"><span>Status context</span><strong>${escapeHtml(card.politicalContext || 'Not available')}</strong></div>`;
     if (fact === 'history') return `<div class="fact-${fact}"><span>Historical fact</span><strong>${randomFact(card, 'history')}</strong></div>`;
     if (fact === 'empires') return `<div class="fact-${fact}"><span>Major historical empires</span><strong>${majorEmpires(card)}</strong></div>`;
     if (fact === 'fun') return `<div class="fact-${fact}"><span>Fun fact</span><strong>${randomFact(card, 'fun')}</strong></div>`;
@@ -4436,6 +4635,8 @@ async function loadDeck() {
           region: country.subregion || country.region,
           continent: continentForGeography(country),
           latitude: country.latlng?.[0],
+          independent: country.independent,
+          unMember: country.unMember,
           borders,
           borderNames: Object.fromEntries(borders.map(code => [code, countryNamesByCode.get(code) || code]))
         }];
@@ -4447,6 +4648,8 @@ async function loadDeck() {
           region: geography?.region || card.region,
           continent: geography?.continent || card.continent || continentForIso3(card.id),
           latitude: geography?.latitude ?? card.latitude,
+          independent: geography?.independent ?? card.independent,
+          unMember: geography?.unMember ?? card.unMember,
           borders: geography?.borders || card.borders || [],
           borderNames: geography?.borderNames || card.borderNames || {}
         };
@@ -4497,14 +4700,15 @@ async function loadDeck() {
   buildFlagsDeck();
   buildWorldCapitalsDeck();
   buildCountryBordersDeck();
-  $('country-count').textContent = `${deck.length} countries`;
+  rebuildPoliticalDecks();
+  updatePoliticalDeckLabels();
   updateCountryScopeCounts();
 }
 
-$('countries-deck').addEventListener('click', () => {
-  renderCountryScopeSelection();
-  show('country-selection');
-});
+$('countries-deck').addEventListener('click', async () => { await deckLoaded; openPoliticalDeck('sovereign'); });
+$('territories-deck').addEventListener('click', async () => { await deckLoaded; openPoliticalDeck('territories'); });
+$('constituent-regions-deck').addEventListener('click', async () => { await deckLoaded; openPoliticalDeck('constituent'); });
+$('limited-recognition-deck').addEventListener('click', async () => { await deckLoaded; openPoliticalDeck('limited'); });
 $('world-capitals-deck').addEventListener('click', async () => {
   await deckLoaded;
   buildWorldCapitalsDeck();
@@ -4716,7 +4920,7 @@ $('setup-form').addEventListener('submit', event => {
   $('selection-warning').classList.toggle('hidden', selectedFacts.length > 0);
   const countryDeck = countryDeckForScope();
   const usesCuratedFacts = selectedFacts.includes('history') || selectedFacts.includes('empires') || selectedFacts.includes('fun');
-  const sessionDeck = usesCuratedFacts ? countryDeck.filter(factsFor) : countryDeck;
+  const sessionDeck = activePoliticalDeckKey === 'sovereign' && usesCuratedFacts ? countryDeck.filter(factsFor) : countryDeck;
   if (selectedFacts.length && sessionDeck.length) startSession(sessionDeck);
 });
 $('flags-setup-form').addEventListener('submit', event => {
@@ -4919,7 +5123,8 @@ setMedianPopulation(deck);
 buildFlagsDeck();
 buildWorldCapitalsDeck();
 buildCountryBordersDeck();
-$('country-count').textContent = `${deck.length} countries`;
+rebuildPoliticalDecks();
+updatePoliticalDeckLabels();
 updateCountryScopeCounts();
 updateDeckSearch();
 const deckLoaded = loadDeck();

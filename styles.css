@@ -214,6 +214,8 @@ h1, h2 {
 .fact-list .fact-population strong { display: inline-flex; align-items: center; line-height: 1; }
 .fact-list .fact-history, .fact-list .fact-empires, .fact-list .fact-fun { display: block; }
 .fact-list .fact-history strong, .fact-list .fact-empires strong, .fact-list .fact-fun strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.35; text-align: left; }
+.fact-list .fact-political-status, .fact-list .fact-political-context { display: block; }
+.fact-list .fact-political-status strong, .fact-list .fact-political-context strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.4; text-align: left; }
 .fact-list .fact-capital-multiple { display: block; }
 .fact-list .fact-capital-multiple strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.4; text-align: left; }
 .fact-list .fact-element.fact-uses, .fact-list .fact-element.fact-rarity { display: block; }
