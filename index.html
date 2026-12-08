@@ -20,7 +20,16 @@
       <section id="library-screen" class="screen library-screen">
         <div class="eyebrow">Your study library</div>
         <p class="intro">Choose and customise your flash cards.</p>
-        <div class="deck-grid">
+        <div class="deck-search" role="search">
+          <label for="deck-search-input">Find a deck</label>
+          <div class="deck-search-row">
+            <input id="deck-search-input" type="search" autocomplete="off" placeholder="Search by deck, topic, or category" aria-describedby="deck-search-status" />
+            <button id="clear-deck-search" class="secondary-button hidden" type="button">Clear</button>
+          </div>
+        </div>
+        <p id="deck-search-status" class="deck-search-status" aria-live="polite"></p>
+        <p id="deck-search-empty" class="deck-search-empty hidden" aria-live="polite">No decks match that search. Try a broader topic or clear the search.</p>
+        <div id="deck-grid" class="deck-grid">
           <button id="countries-deck" class="deck-card" type="button">
             <span class="deck-globe" aria-hidden="true">◒</span>
             <span class="deck-content"><span class="deck-label">Geography</span><strong>Countries</strong><span id="country-count" class="deck-detail">Loading countries…</span></span>

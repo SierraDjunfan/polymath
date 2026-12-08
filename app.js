@@ -2875,7 +2875,38 @@ function populationBand(population) {
 
 function show(name) {
   screens.forEach(screen => $(`${screen}-screen`).classList.toggle('hidden', screen !== name));
+  if (name === 'library') clearDeckSearch();
   window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+function normaliseDeckSearch(value) {
+  return String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+}
+
+function updateDeckSearch() {
+  const input = $('deck-search-input');
+  if (!input) return;
+  const query = normaliseDeckSearch(input.value);
+  const cards = [...document.querySelectorAll('#deck-grid .deck-card')];
+  const matches = cards.filter(card => normaliseDeckSearch(card.textContent).includes(query));
+
+  cards.forEach(card => card.classList.toggle('hidden', query !== '' && !matches.includes(card)));
+  $('clear-deck-search').classList.toggle('hidden', query === '');
+  $('deck-search-empty').classList.toggle('hidden', query === '' || matches.length > 0);
+  $('deck-search-status').textContent = query
+    ? `${matches.length} deck${matches.length === 1 ? '' : 's'} found.`
+    : `${cards.length} decks available.`;
+}
+
+function clearDeckSearch() {
+  const input = $('deck-search-input');
+  if (!input || input.value === '') return updateDeckSearch();
+  input.value = '';
+  updateDeckSearch();
 }
 
 function openFlagPreview(image) {
@@ -3768,6 +3799,11 @@ $('world-capitals-deck').addEventListener('click', async () => {
   selectedFacts = [];
   startSession(worldCapitalsDeck);
 });
+$('deck-search-input').addEventListener('input', updateDeckSearch);
+$('clear-deck-search').addEventListener('click', () => {
+  clearDeckSearch();
+  $('deck-search-input').focus();
+});
 document.querySelector('.brand').addEventListener('click', event => {
   event.preventDefault();
   show('library');
@@ -4046,4 +4082,5 @@ buildFlagsDeck();
 buildWorldCapitalsDeck();
 $('country-count').textContent = `${deck.length} countries`;
 updateCountryScopeCounts();
+updateDeckSearch();
 const deckLoaded = loadDeck();
