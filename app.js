@@ -3429,8 +3429,18 @@ function prepareBorderInputChoices() {
   });
 
   borderInputCountryChoices = choices;
-  $('border-input-options').innerHTML = [...new Set(choices.values())]
-    .sort((first, second) => first.localeCompare(second))
+  renderBorderInputSuggestions('');
+}
+
+function renderBorderInputSuggestions(query) {
+  const normalisedQuery = normaliseBorderInput(query);
+  const names = normalisedQuery
+    ? [...new Set(borderInputCountryChoices.values())]
+      .filter(name => normaliseBorderInput(name).includes(normalisedQuery))
+      .sort((first, second) => first.localeCompare(second))
+      .slice(0, 20)
+    : [];
+  $('border-input-options').innerHTML = names
     .map(name => `<option value="${escapeHtml(name)}"></option>`)
     .join('');
 }
@@ -3467,6 +3477,7 @@ function drawBorderInputQuestion() {
   $('border-input-progress-label').textContent = `${viewed} / ${borderInputSessionTotal}`;
   $('border-input-progress-bar').style.width = `${(viewed / borderInputSessionTotal) * 100}%`;
   $('border-input-search').value = '';
+  renderBorderInputSuggestions('');
   $('border-input-search').disabled = false;
   $('border-input-add').disabled = false;
   $('border-input-message').textContent = '';
@@ -3513,6 +3524,7 @@ function addBorderInputAnswer() {
   }
   borderInputAnswers.push({ key: normaliseBorderInput(name), name });
   input.value = '';
+  renderBorderInputSuggestions('');
   $('border-input-message').textContent = '';
   renderBorderInputAnswers();
   input.focus();
@@ -4625,6 +4637,7 @@ $('border-input-form').addEventListener('submit', event => {
   event.preventDefault();
   addBorderInputAnswer();
 });
+$('border-input-search').addEventListener('input', event => renderBorderInputSuggestions(event.target.value));
 $('border-input-answer-list').addEventListener('click', event => {
   const button = event.target.closest('[data-border-answer-key]');
   if (button) removeBorderInputAnswer(button.dataset.borderAnswerKey);
