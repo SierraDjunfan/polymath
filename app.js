@@ -3454,7 +3454,6 @@ function renderBorderInputGhost(value) {
   const suggestion = borderInputGhostSuggestion(typed);
   $('border-input-entered').textContent = typed;
   $('border-input-suggestion').textContent = suggestion ? suggestion.slice(typed.length) : '';
-  $('border-input-placeholder').classList.toggle('hidden', Boolean(typed));
   $('border-input-search').dataset.ghostSuggestion = suggestion;
 }
 

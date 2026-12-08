@@ -321,7 +321,6 @@ h1, h2 {
 .border-input-entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
 .border-input-control { min-width: 0; border-radius: 6px; background: var(--page); }
 .border-input-search { width: 100%; min-width: 0; min-height: 48px; box-sizing: border-box; overflow: hidden; padding: 10px 14px; border: 2px solid var(--text); border-radius: 6px; background: transparent; caret-color: var(--text); color: var(--text); cursor: text; font: inherit; font-size: 1rem; line-height: 1.45; outline-offset: 4px; white-space: nowrap; }
-.border-input-placeholder { color: var(--muted); font-weight: 400; }
 .border-input-entered { color: var(--text); font-weight: 700; }
 .border-input-suggestion { color: var(--muted); font-weight: 400; }
 .border-input-search[aria-disabled="true"] { opacity: .65; pointer-events: none; }
