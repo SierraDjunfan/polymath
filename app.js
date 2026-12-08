@@ -3558,6 +3558,8 @@ function renderFront(card) {
   $('country-pronunciation').textContent = pronunciation;
   $('country-pronunciation').classList.toggle('hidden', !pronunciation);
   const frontFlagContent = $('front-flag-content');
+  frontFlagContent.innerHTML = '';
+  frontFlagContent.classList.add('hidden');
   const flagFirst = card.flag && flagPromptMode === 'flag-first';
   const dinosaurFactsFirst = card.dinosaur && dinosaurPromptMode === 'facts-first';
   const presidentFactsFirst = card.usPresident && presidentPromptMode === 'facts-first';
