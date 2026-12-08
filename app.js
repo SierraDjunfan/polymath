@@ -51,6 +51,7 @@ let presidentPromptMode = 'name-first';
 let primeMinisterPromptMode = 'name-first';
 let bodyPartPromptMode = 'part-first';
 let countryBordersPromptMode = 'country-first';
+let countryBordersPronunciationEnabled = true;
 let countryBorderDataReady = false;
 let remaining = [];
 let knownCards = [];
@@ -2927,9 +2928,9 @@ function countryPronunciation(card) {
   return countryPronunciations[card.name] || '';
 }
 
-function countryNameWithPronunciation(card) {
+function countryNameWithPronunciation(card, includePronunciation = true) {
   const name = escapeHtml(displayCountryName(card.name));
-  const pronunciation = countryPronunciation(card);
+  const pronunciation = includePronunciation ? countryPronunciation(card) : '';
   return pronunciation ? `${name}<span class="inline-country-pronunciation">${escapeHtml(pronunciation)}</span>` : name;
 }
 
@@ -3350,11 +3351,12 @@ function renderCountryBordersSetup() {
 }
 
 function borderingCountriesMarkup(card) {
+  if (!card.borderingCountries.length) return 'None — this country has no land borders.';
   return card.borderingCountries.map(country => {
     const name = escapeHtml(country.displayName);
-    const pronunciation = country.pronunciation ? `<em class="answer-pronunciation">${escapeHtml(country.pronunciation)}</em>` : '';
+    const pronunciation = countryBordersPronunciationEnabled && country.pronunciation ? ` (${escapeHtml(country.pronunciation)})` : '';
     return `${name}${pronunciation}`;
-  }).join('<br>');
+  }).join(', ');
 }
 
 async function loadFlagDetails() {
@@ -3454,7 +3456,7 @@ function renderPile(kind) {
   const emptyMessage = isNeeds ? 'Cards you mark for review appear here.' : 'Cards you know appear here.';
   count.textContent = cards.length;
   list.innerHTML = cards.length
-    ? cards.map(card => `<li><button type="button" class="pile-card" data-pile="${kind}" data-card="${card.name}">${isCountryCard(card) || card.flag || card.countryBorders ? countryNameWithPronunciation(card) : escapeHtml(card.name)}</button></li>`).join('')
+    ? cards.map(card => `<li><button type="button" class="pile-card" data-pile="${kind}" data-card="${card.name}">${isCountryCard(card) || card.flag || card.countryBorders ? countryNameWithPronunciation(card, card.countryBorders ? countryBordersPronunciationEnabled : true) : escapeHtml(card.name)}</button></li>`).join('')
     : `<li>${emptyMessage}</li>`;
 }
 
@@ -3548,10 +3550,11 @@ function renderFront(card) {
   $('country-name').textContent = card.vocabulary ? (card.question || card.name) : (card.logic ? `${titleCase(card.conceptType)} - ${card.name}` : (card.element || card.characteristics || card.meaning || card.usPresident || card.australianPrimeMinister || card.famousQuote || card.visualArt || card.classicLiterature || card.nutrition || card.bodyPart ? card.name : displayCountryName(card.name)));
   $('country-name').classList.toggle('vocabulary-question', Boolean(card.vocabulary && card.promptType === 'usage'));
   $('country-name').classList.toggle('nutrition-question', Boolean(card.nutrition));
+  $('country-name').classList.toggle('country-border-question', Boolean(card.countryBorders && countryBordersPromptMode === 'country-first'));
   $('country-name').classList.remove('hidden');
   const pronunciation = card.worldCapital
     ? capitalPronunciationForName(card.name)
-    : (card.vocabulary ? (card.promptType === 'usage' ? '' : card.pronunciation) : (card.dinosaur || card.dinosaurTerm ? card.pronunciation : (isCountryCard(card) || card.flag || card.countryBorders ? countryPronunciation(card) : '')));
+    : (card.vocabulary ? (card.promptType === 'usage' ? '' : card.pronunciation) : (card.dinosaur || card.dinosaurTerm ? card.pronunciation : (isCountryCard(card) || card.flag ? countryPronunciation(card) : (card.countryBorders && countryBordersPronunciationEnabled ? countryPronunciation(card) : ''))));
   $('country-pronunciation').textContent = pronunciation;
   $('country-pronunciation').classList.toggle('hidden', !pronunciation);
   const frontFlagContent = $('front-flag-content');
@@ -3625,6 +3628,10 @@ function renderFront(card) {
     frontFlagContent.innerHTML = `<div class="front-border-clues"><span>Bordering countries</span><strong>${borderingCountriesMarkup(card)}</strong></div>`;
     frontFlagContent.classList.remove('hidden');
     window.requestAnimationFrame(sizeFlashcardToAnswer);
+  } else if (card.countryBorders) {
+    const count = card.borderingCountries.length;
+    $('card-kicker').textContent = 'Country borders';
+    $('country-name').textContent = `Which ${count} countr${count === 1 ? 'y' : 'ies'} border ${displayCountryName(card.name)}?`;
   } else if (visualArtQuestion) {
     $('country-name').classList.add('hidden');
     frontFlagContent.innerHTML = card.imageUrl
@@ -3691,10 +3698,11 @@ function renderBack(card) {
   if (card.countryBorders) {
     if (countryBordersPromptMode === 'borders-first') {
       $('flashcard').classList.remove('fact-heavy');
-      $('fact-list').innerHTML = `<div class="fact-linguistic"><span>Country</span><strong>${countryNameWithPronunciation(card)}</strong></div>`;
+      $('fact-list').innerHTML = `<div class="fact-linguistic"><span>Country</span><strong>${countryNameWithPronunciation(card, countryBordersPronunciationEnabled)}</strong></div>`;
     } else {
       $('flashcard').classList.add('fact-heavy');
-      $('fact-list').innerHTML = `<div class="fact-borders"><span>Countries sharing a land border</span><strong>${borderingCountriesMarkup(card)}</strong></div>`;
+      const count = card.borderingCountries.length;
+      $('fact-list').innerHTML = `<div class="fact-borders"><span>${count} countr${count === 1 ? 'y' : 'ies'} sharing a land border</span><strong>${borderingCountriesMarkup(card)}</strong></div>`;
     }
     window.requestAnimationFrame(sizeFlashcardToAnswer);
     return;
@@ -4373,7 +4381,9 @@ $('body-parts-setup-form').addEventListener('submit', event => {
 });
 $('country-borders-setup-form').addEventListener('submit', event => {
   event.preventDefault();
-  countryBordersPromptMode = new FormData(event.currentTarget).get('countryBordersPrompt');
+  const formData = new FormData(event.currentTarget);
+  countryBordersPromptMode = formData.get('countryBordersPrompt');
+  countryBordersPronunciationEnabled = formData.has('pronunciation');
   selectedFacts = [];
   if (countryBordersDeck.length) startSession(countryBordersDeck);
 });

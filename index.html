@@ -147,6 +147,9 @@
               <label><input type="radio" name="countryBordersPrompt" value="country-first" checked /> <strong>Main country first</strong><span>See the country, then reveal every country it shares a land border with.</span></label>
               <label><input type="radio" name="countryBordersPrompt" value="borders-first" /> <strong>Bordering countries first</strong><span>See the complete group of neighbours, then name the country.</span></label>
             </fieldset>
+            <div class="fact-picker">
+              <label class="fact-option"><input type="checkbox" name="pronunciation" checked /><span class="checkbox"></span><span><strong>Pronunciation guides</strong></span></label>
+            </div>
             <p id="country-borders-data-note" class="data-caption" aria-live="polite">Loading border data…</p>
             <button id="country-borders-begin" class="primary-button" type="submit">BEGIN STUDYING</button>
           </form>
@@ -451,6 +454,6 @@
       <div id="symbol-preview-glyph" class="symbol-preview-glyph" aria-hidden="true"></div>
       <p id="symbol-preview-description" class="symbol-preview-description"></p>
     </dialog>
-    <script src="app.js?v=20261208-symbology"></script>
+    <script src="app.js?v=20261208-borders-study-flow"></script>
   </body>
 </html>

@@ -166,6 +166,7 @@ h1, h2 {
 #country-name { color: var(--text); font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.15; text-align: center; }
 #country-name.vocabulary-question { width: min(540px, 100%); font-size: clamp(1.35rem, 3.2vw, 2rem); line-height: 1.35; }
 #country-name.nutrition-question { width: min(520px, 100%); font-size: clamp(1.5rem, 4.2vw, 2.45rem); line-height: 1.25; }
+#country-name.country-border-question { width: min(560px, 100%); font-size: clamp(1.55rem, 4.5vw, 2.65rem); line-height: 1.25; }
 .country-pronunciation { margin-top: .7rem; color: var(--accent); font-size: 1.05rem; font-weight: 700; letter-spacing: .04em; }
 .inline-country-pronunciation { display: block; margin-top: .35rem; color: var(--accent); font-size: .78em; font-weight: 700; letter-spacing: .04em; }
 .front-flag-content { width: min(430px, 100%); text-align: left; }
