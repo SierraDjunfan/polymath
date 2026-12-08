@@ -102,6 +102,44 @@ const governmentDeck = [
   deckName: 'Systems of Government'
 }));
 
+// These terms deliberately distinguish everyday language from formal political
+// status. They are a companion to the four political-geography place decks.
+const politicalGeographyTermsDeck = [
+  ['Country and state', ['In everyday speech, country often means a place, people, and political community.', 'In international relations, state usually means a sovereign political entity; in some countries it can also mean a subnational unit.', 'The terms overlap, but they are not perfect legal synonyms in every context.']],
+  ['Sovereign state', ['A political entity that claims ultimate authority over its territory and domestic affairs.', 'It can enter international relations in its own name rather than as a subdivision of another state.', 'Sovereignty can be contested, limited by agreements, or exercised unevenly in practice.']],
+  ['Recognition by other states', ['Recognition is an act by individual states, not a single worldwide certificate issued by the UN.', 'Broad recognition can strengthen a claim to statehood, but it does not erase every territorial or political dispute.', 'UN membership, diplomatic recognition, and effective control are related but distinct ideas.']],
+  ['UN Member State', ['A state admitted to the United Nations; there are 193 Member States.', 'Admission requires a Security Council recommendation and a General Assembly decision.', 'Membership says nothing by itself about a state’s size, government, or level of democracy.'], 'https://www.un.org/en/model-united-nations/un-glance'],
+  ['UN non-member observer State', ['An observer State may participate in much UN work without being a full voting Member State.', 'The Holy See and the State of Palestine hold this status at the UN.', 'Observer-State status is distinct from UN membership and from recognition by every other state.'], 'https://www.un.org/en/about-us/non-member-states'],
+  ['Territory', ['A geographic area under a state’s jurisdiction, administration, or claim.', 'A territory is not automatically a sovereign country; it may be an integral part, dependency, or disputed area.', 'The word describes a relationship to authority, not a single fixed constitutional status.']],
+  ['Dependency', ['A non-sovereign territory with a constitutional relationship to another state.', 'The degree of local self-government varies widely between dependencies.', 'Defence and international representation are often handled by the associated sovereign state.']],
+  ['British Overseas Territory', ['A territory under United Kingdom sovereignty that is constitutionally separate from the UK itself.', 'Most have local governments with varying powers of self-government.', 'The UK remains responsible for sovereignty and generally for international relations and defence.']],
+  ['Crown Dependency', ['A self-governing dependency of the Crown: Jersey, Guernsey, or the Isle of Man.', 'It is not part of the United Kingdom and is not a British Overseas Territory.', 'The UK is the sovereign state and handles defence and international relations.'], 'https://www.gov.uk/government/publications/the-central-government-s-concept-of-operations/the-amber-book-appendices-html'],
+  ['Constituent country', ['A constitutionally recognised country within a larger sovereign state or kingdom.', 'It may have its own institutions, identity, or internal powers while sharing a single sovereign state.', 'Being called a country does not automatically mean it is an independent sovereign state.']],
+  ['Devolved government', ['A central legislature transfers defined domestic powers to a regional legislature or government.', 'The scope of those powers is set by the constitutional or legal arrangements of the state.', 'Devolution is different from independence: the region remains within the sovereign state.']],
+  ['Autonomous region', ['A part of a sovereign state with specially protected powers of self-government.', 'Autonomy may cover language, education, culture, law-making, or other domestic matters.', 'The sovereign state normally retains responsibility for areas such as defence and foreign policy.']],
+  ['Special Administrative Region', ['A territory within China with a distinct constitutional system under its Basic Law.', 'Hong Kong and Macao have separate legal and economic systems from mainland China in defined areas.', 'A Special Administrative Region is not a separate sovereign state.']],
+  ['Overseas department and region', ['A part of France that is constitutionally within the French Republic, rather than a separate sovereign country.', 'It participates in French national institutions while having local government.', 'This status differs from an overseas collectivity, whose autonomy arrangements are different.']],
+  ['Overseas collectivity', ['A French territorial status with its own constitutional arrangements and varying degrees of local autonomy.', 'The exact distribution of powers differs by collectivity.', 'An overseas collectivity remains part of the French Republic, not an independent state.']],
+  ['Free association', ['A relationship in which a self-governing state freely associates with another state by agreement.', 'The Cook Islands and Niue are examples in free association with New Zealand.', 'The agreement defines shared responsibilities while the associated state governs its own affairs.'], 'https://www.mfat.govt.nz/en/countries-and-regions/australia-and-pacific/cook-islands'],
+  ['Unincorporated territory', ['In United States constitutional practice, a territory that is not fully incorporated into the United States.', 'Congress has broad authority over it, while local self-government and rights arrangements vary by territory.', 'It is not a separate sovereign country.']],
+  ['Commonwealth in political union', ['A self-governing political community linked to the United States by a constitutional agreement.', 'The Northern Mariana Islands are a commonwealth in political union with the United States.', 'This is a territorial status, not a separate UN Member State or sovereign country.']],
+  ['Non-Self-Governing Territory', ['A UN Charter term for a territory whose people have not attained a full measure of self-government.', 'The UN maintains a list of such territories and identifies an administering Power for each.', 'The label concerns decolonisation and self-government; it should not be treated as a catch-all for every territorial dispute.'], 'https://www.un.org/en/observances/non-self-governing-week'],
+  ['Administering Power', ['A UN term for the state that administers a Non-Self-Governing Territory.', 'Under the UN Charter, the administering Power has responsibilities toward the territory’s inhabitants.', 'The term describes a specific UN relationship, not a general claim of ownership.'], 'https://www.un.org/en/observances/non-self-governing-week'],
+  ['De facto state', ['An entity that operates like a state in practice, with institutions and effective control over some territory.', 'De facto means in fact: it describes how authority is exercised on the ground.', 'It does not by itself establish broad diplomatic recognition or legal sovereignty.']],
+  ['Limited-recognition state', ['An entity recognised as a state by some governments but not by many others or by the UN as a Member State.', 'Recognition patterns can change, so its status needs careful, current wording.', 'This category often overlaps with territorial disputes and competing claims of sovereignty.']],
+  ['Disputed territory', ['An area over which two or more parties assert incompatible claims of sovereignty or administration.', 'Control on the ground, international recognition, and legal claims may point in different directions.', 'A disputed territory can have residents and institutions without having universally accepted status.']],
+  ['Self-determination', ['A principle that peoples should be able to determine their political status and pursue their economic, social, and cultural development.', 'It is central to decolonisation and many autonomy or independence movements.', 'It does not by itself settle every question about borders, statehood, or recognition.']],
+  ['Sovereignty', ['The highest authority claimed by a state over its territory and external relations.', 'In practice, sovereignty coexists with treaties, international law, and shared institutions.', 'A sovereignty dispute asks who has the valid authority to govern a place.']]
+].map(([name, traits, sourceUrl]) => ({
+  name,
+  traits,
+  sourceUrl,
+  stateTerminology: true,
+  knowledgeDeck: true,
+  cardKicker: 'Political geography term',
+  deckName: 'Political Geography Terms'
+}));
+
 const symbologyDeck = [
   ['Peace symbol', '☮', 'A circle containing a vertical line that splits into two downward-slanting lines.', 'Designed for the British nuclear-disarmament movement in 1958, it is now widely used to represent peace, anti-war action, and non-violence.'],
   ['Yin-yang', '☯', 'A circle divided into a dark and light teardrop shape, each containing a small dot of the opposite colour.', 'In Chinese philosophy, it represents complementary forces that are interdependent and continually changing; it is not simply a symbol of good versus evil.'],
@@ -3317,10 +3355,10 @@ function politicalGroupForCard(card) {
 
 function politicalStatusFor(group, card, metadata) {
   if (metadata?.politicalStatus) return metadata.politicalStatus;
-  if (group === 'sovereign') return 'Sovereign state — United Nations Member State';
-  if (group === 'territories') return 'Non-sovereign territory or dependency';
-  if (group === 'constituent') return 'Constituent or autonomous political entity';
-  return 'Contested or limited-recognition political entity';
+  if (group === 'sovereign') return 'UN Member State (sovereign country)';
+  if (group === 'territories') return 'Territory or dependency';
+  if (group === 'constituent') return 'Constituent or autonomous region';
+  return 'Limited-recognition or disputed political entity';
 }
 
 function politicalContextFor(group, card, metadata) {
@@ -3562,6 +3600,9 @@ function sourceReferenceForCard(card) {
   }
   if (card.symbology) {
     return { label: 'Read more on Wikipedia', url: wikipediaArticleUrl(card.name) };
+  }
+  if (card.stateTerminology) {
+    return { label: card.sourceUrl ? 'Read the reference source' : 'Read more on Wikipedia', url: card.sourceUrl || wikipediaArticleUrl(card.name) };
   }
   if (card.politicalEntity) {
     return { label: 'Read about this political status', url: card.politicalSourceUrl || wikipediaArticleUrl(displayCountryName(card.name)) };
@@ -4474,7 +4515,7 @@ function renderBack(card) {
     if (fact === 'density') return `<div class="fact-${fact}"><span>Population density</span><strong>${card.density ? `${decimal(card.density)} people / km²` : 'Not available'}</strong></div>`;
     if (fact === 'largestCity') return `<div class="fact-${fact}"><span>Largest urban area</span><strong>${sentenceCase(largestUrbanArea(card))}</strong></div>`;
     if (fact === 'currency') return `<div class="fact-${fact}"><span>Currency</span><strong>${titleCase(referenceFact(card, 'currency'))}</strong></div>`;
-    if (fact === 'politicalStatus') return `<div class="fact-political-status"><span>Political status</span><strong>${escapeHtml(card.politicalStatus || 'Not available')}</strong></div>`;
+    if (fact === 'politicalStatus') return `<div class="fact-political-status"><span>Known as</span><strong>${escapeHtml(card.politicalStatus || 'Not available')}</strong></div>`;
     if (fact === 'politicalContext') return `<div class="fact-political-context"><span>Status context</span><strong>${escapeHtml(card.politicalContext || 'Not available')}</strong></div>`;
     if (fact === 'history') return `<div class="fact-${fact}"><span>Historical fact</span><strong>${randomFact(card, 'history')}</strong></div>`;
     if (fact === 'empires') return `<div class="fact-${fact}"><span>Major historical empires</span><strong>${majorEmpires(card)}</strong></div>`;
@@ -4709,6 +4750,10 @@ $('countries-deck').addEventListener('click', async () => { await deckLoaded; op
 $('territories-deck').addEventListener('click', async () => { await deckLoaded; openPoliticalDeck('territories'); });
 $('constituent-regions-deck').addEventListener('click', async () => { await deckLoaded; openPoliticalDeck('constituent'); });
 $('limited-recognition-deck').addEventListener('click', async () => { await deckLoaded; openPoliticalDeck('limited'); });
+$('political-terms-deck').addEventListener('click', () => {
+  selectedFacts = [];
+  startSession(politicalGeographyTermsDeck);
+});
 $('world-capitals-deck').addEventListener('click', async () => {
   await deckLoaded;
   buildWorldCapitalsDeck();
