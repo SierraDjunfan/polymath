@@ -38,6 +38,7 @@
           <button id="vocabulary-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">Word</span><span class="deck-content"><span class="deck-label">Language</span><strong>Vocabulary</strong><span class="deck-detail">162 words · 348 prompts</span></span><span class="deck-action">Study deck</span></button>
           <button id="elements-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">H</span><span class="deck-content"><span class="deck-label">Science</span><strong>Elements</strong><span class="deck-detail">118 elements</span></span><span class="deck-action">Study deck</span></button>
           <button id="nutrition-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">Nut</span><span class="deck-content"><span class="deck-label">Health</span><strong>Nutrition</strong><span class="deck-detail">100 common foods</span></span><span class="deck-action">Study deck</span></button>
+          <button id="human-body-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">Body</span><span class="deck-content"><span class="deck-label">Anatomy</span><strong>Human Body</strong><span class="deck-detail">52 body parts</span></span><span class="deck-action">Study deck</span></button>
           <button id="dinosaurs-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">D</span><span class="deck-content"><span class="deck-label">Palaeontology</span><strong>Dinosaurs</strong><span class="deck-detail">50 dinosaurs</span></span><span class="deck-action">Study deck</span></button>
           <button id="dinosaur-terminology-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">T</span><span class="deck-content"><span class="deck-label">Palaeontology</span><strong>Dinosaur Terminology</strong><span class="deck-detail">33 essential terms</span></span><span class="deck-action">Study deck</span></button>
           <button id="time-periods-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">&amp;</span><span class="deck-content"><span class="deck-label">History</span><strong>Time Periods</strong><span class="deck-detail">20 key periods</span></span><span class="deck-action">Study deck</span></button>
@@ -180,6 +181,24 @@
               <label class="fact-option"><input type="checkbox" name="feature" /><span class="checkbox"></span><span><strong>Defining feature</strong></span></label>
             </div>
             <p id="dinosaurs-selection-warning" class="warning hidden">Choose at least one fact to begin.</p>
+            <button class="primary-button" type="submit">BEGIN STUDYING</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="body-parts-setup-screen" class="screen setup-screen hidden" aria-labelledby="body-parts-setup-title">
+        <button class="back-link" data-go="library" type="button">Back to decks</button>
+        <div class="setup-layout">
+          <div>
+            <div class="eyebrow">Human Body deck</div>
+            <h1 id="body-parts-setup-title">Customise</h1>
+          </div>
+          <form id="body-parts-setup-form" class="setup-form">
+            <fieldset class="flag-study-direction">
+              <legend>Study direction</legend>
+              <label><input type="radio" name="bodyPartPrompt" value="part-first" checked /> <strong>Body part first</strong><span>See the body part, then reveal its primary functions.</span></label>
+              <label><input type="radio" name="bodyPartPrompt" value="facts-first" /> <strong>Functions first</strong><span>Use the function clues to identify the body part.</span></label>
+            </fieldset>
             <button class="primary-button" type="submit">BEGIN STUDYING</button>
           </form>
         </div>
@@ -378,6 +397,6 @@
       <div class="flag-preview-bar"><strong id="flag-preview-title">Flag preview</strong><button id="close-flag-preview" class="secondary-button" type="button">Close</button></div>
       <img id="flag-preview-image" alt="" />
     </dialog>
-    <script src="app.js?v=20261207-nutrition-deck"></script>
+    <script src="app.js?v=20261208-human-body"></script>
   </body>
 </html>

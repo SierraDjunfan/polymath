@@ -47,6 +47,7 @@ let flagPromptMode = 'country-first';
 let dinosaurPromptMode = 'name-first';
 let presidentPromptMode = 'name-first';
 let primeMinisterPromptMode = 'name-first';
+let bodyPartPromptMode = 'part-first';
 let remaining = [];
 let knownCards = [];
 let needsWork = [];
@@ -390,6 +391,61 @@ const nutritionDeck = [
   ['Regular soft drink — 1 can (355 ml)', 140, 'Carbs', 'Added sugar (about 39 g)'],
   ['Orange juice — 1 cup (248 ml)', 112, 'Carbs', 'Vitamin C (about 124 mg)']
 ].map(([name, calories, primaryMacro, richIn]) => ({ name, calories, primaryMacro, richIn, nutrition: true, cardKicker: 'Common food · listed portion', deckName: 'Nutrition' }));
+
+const humanBodyDeck = [
+  ['Brain', ['Integrates sensory information and coordinates voluntary movement.', 'Supports thought, memory, emotion, language, and conscious awareness.', 'Works with the rest of the nervous system to regulate vital automatic functions.']],
+  ['Brainstem', ['Links the brain with the spinal cord.', 'Helps control automatic functions such as breathing, heart rate, and blood pressure.', 'Contributes to alertness, sleep, swallowing, and eye movements.']],
+  ['Spinal cord', ['Carries signals between the brain and much of the body.', 'Coordinates rapid reflexes without waiting for conscious brain processing.', 'Helps organise movement and sensory information below the head.']],
+  ['Heart', ['Pumps blood through the lungs and the rest of the body.', 'Delivers oxygen and nutrients to tissues through circulation.', 'Uses valves and an electrical system to keep blood moving in the right direction.']],
+  ['Arteries', ['Carry blood away from the heart.', 'Distribute blood under relatively high pressure to body tissues.', 'Change their diameter to help regulate blood flow and pressure.']],
+  ['Veins', ['Return blood from tissues toward the heart.', 'Act as a blood reservoir because their walls can expand.', 'Use valves in many limbs to help blood return against gravity.']],
+  ['Capillaries', ['Connect the smallest arteries and veins.', 'Provide the main site where oxygen, nutrients, and wastes move between blood and tissues.', 'Slow blood flow enough for this exchange to occur efficiently.']],
+  ['Lungs', ['Bring oxygen into the body and remove carbon dioxide.', 'Contain air sacs where gases exchange between air and blood.', 'Help maintain the body’s acid-base balance by regulating carbon dioxide.']],
+  ['Diaphragm', ['Contracts to draw air into the lungs during inhalation.', 'Relaxes to help air move out during quiet exhalation.', 'Separates the chest cavity from the abdominal cavity.']],
+  ['Trachea', ['Provides the main airway between the larynx and the bronchi.', 'Uses cartilage rings to keep the airway open.', 'Uses mucus and tiny moving hairs to help clear particles from inhaled air.']],
+  ['Larynx', ['Keeps the airway open between the throat and trachea.', 'Contains the vocal cords used to produce sound.', 'Closes during swallowing to help keep food and drink out of the airway.']],
+  ['Pharynx', ['Serves as a shared passage for air and food at the back of the nose and mouth.', 'Helps coordinate swallowing.', 'Connects the nasal and oral cavities to the larynx and oesophagus.']],
+  ['Nasal cavity', ['Filters, warms, and moistens incoming air.', 'Contains receptors for the sense of smell.', 'Helps shape the sound of the voice.']],
+  ['Mouth', ['Takes in food and begins mechanical breakdown through chewing.', 'Mixes food with saliva to start digestion and make swallowing easier.', 'Contributes to speech and facial expression.']],
+  ['Tongue', ['Moves food during chewing and swallowing.', 'Contains taste receptors that help detect flavours.', 'Helps shape speech sounds.']],
+  ['Teeth', ['Cut, tear, and grind food into smaller pieces.', 'Make digestion easier by increasing food’s surface area.', 'Help support clear speech and facial structure.']],
+  ['Salivary glands', ['Produce saliva to moisten food and protect the mouth.', 'Release enzymes that begin carbohydrate digestion.', 'Help rinse food particles and microbes from the mouth.']],
+  ['Oesophagus', ['Moves swallowed food and liquid from the throat to the stomach.', 'Uses coordinated muscle contractions called peristalsis.', 'Its lower sphincter helps limit backflow of stomach contents.']],
+  ['Stomach', ['Temporarily stores food and mixes it into a semi-liquid mixture.', 'Releases acid and enzymes that begin protein digestion.', 'Controls the gradual release of food into the small intestine.']],
+  ['Liver', ['Processes and stores nutrients absorbed from the digestive tract.', 'Produces bile, which helps digest fats.', 'Breaks down toxins and makes important proteins for blood and metabolism.']],
+  ['Gallbladder', ['Stores and concentrates bile made by the liver.', 'Releases bile into the small intestine after fatty meals.', 'Helps make dietary fats easier to digest and absorb.']],
+  ['Pancreas', ['Releases digestive enzymes and bicarbonate into the small intestine.', 'Produces insulin and glucagon to help regulate blood glucose.', 'Connects digestion and metabolism through its exocrine and endocrine roles.']],
+  ['Small intestine', ['Completes most chemical digestion of food.', 'Absorbs most nutrients into the blood or lymph.', 'Uses a folded lining with villi to create a very large surface area.']],
+  ['Large intestine', ['Absorbs water and electrolytes from undigested material.', 'Compacts and stores waste as stool before elimination.', 'Houses a large community of microorganisms that interact with digestion and immunity.']],
+  ['Rectum', ['Temporarily stores stool before a bowel movement.', 'Senses stretching as it fills.', 'Works with the anal sphincters during controlled elimination.']],
+  ['Anus', ['Provides the final opening of the digestive tract.', 'Uses internal and external sphincters to control the release of stool.', 'Supports continence until a bowel movement is appropriate.']],
+  ['Kidneys', ['Filter blood to remove wastes and form urine.', 'Regulate fluid, electrolytes, and acid-base balance.', 'Help control blood pressure and produce hormones involved in red blood cell production and bone health.']],
+  ['Ureters', ['Carry urine from each kidney to the urinary bladder.', 'Use smooth-muscle contractions to move urine downward.', 'Enter the bladder in a way that helps limit backward flow.']],
+  ['Urinary bladder', ['Stores urine until it is released.', 'Stretches as it fills and signals the urge to urinate.', 'Contracts to empty through the urethra.']],
+  ['Urethra', ['Carries urine from the bladder to outside the body.', 'Passes through voluntary and involuntary sphincters that help control urination.', 'In people with a penis, it also carries semen during ejaculation.']],
+  ['Spleen', ['Filters blood and removes old or damaged red blood cells.', 'Helps detect blood-borne microbes and support immune responses.', 'Stores some blood cells and platelets.']],
+  ['Lymph nodes', ['Filter lymph fluid as it travels through the lymphatic system.', 'Provide meeting places where immune cells can recognise threats.', 'Often enlarge when immune activity increases nearby.']],
+  ['Bone marrow', ['Produces red blood cells, white blood cells, and platelets.', 'Contains stem cells that give rise to many blood and immune cells.', 'Fills the central spaces of many bones.']],
+  ['Skin', ['Forms a protective barrier against injury, microbes, and water loss.', 'Contains receptors for touch, temperature, pressure, and pain.', 'Helps regulate temperature and begins vitamin D production with sunlight exposure.']],
+  ['Bones', ['Support the body and protect organs such as the brain, heart, and lungs.', 'Act as levers that muscles pull on to create movement.', 'Store minerals and contain marrow that makes blood cells.']],
+  ['Skeletal muscles', ['Contract to move bones and body parts.', 'Maintain posture and stabilise joints.', 'Generate heat as they use energy.']],
+  ['Joints', ['Connect bones and allow controlled movement.', 'Provide stability while permitting different ranges of motion.', 'Use structures such as cartilage, ligaments, and joint fluid to reduce wear.']],
+  ['Cartilage', ['Provides smooth, low-friction surfaces in many joints.', 'Cushions and distributes load between bones.', 'Gives flexible support to structures such as the nose, ears, and airways.']],
+  ['Tendons', ['Connect muscles to bones.', 'Transmit the pull of a contracting muscle to create movement.', 'Help stabilise joints during movement.']],
+  ['Ligaments', ['Connect bone to bone at joints.', 'Limit excessive movement and help keep joints stable.', 'Provide sensory feedback about joint position and movement.']],
+  ['Eyes', ['Focus light onto the retina.', 'Provide visual information about shape, colour, movement, and depth.', 'Adjust the amount of light entering through the pupil.']],
+  ['Retina', ['Contains light-sensitive cells that detect light and colour.', 'Converts light into electrical signals.', 'Sends those signals to the brain through the optic nerve.']],
+  ['Ears', ['Detect sound and help locate where it comes from.', 'Use the inner ear to sense head movement and balance.', 'Transform sound vibrations into nerve signals for the brain.']],
+  ['Cochlea', ['Is the spiral-shaped inner-ear structure for hearing.', 'Uses fluid movement and tiny hair cells to detect sound frequencies.', 'Converts sound vibrations into electrical signals for the auditory nerve.']],
+  ['Pituitary gland', ['Releases hormones that influence growth, reproduction, water balance, and other glands.', 'Works closely with the hypothalamus.', 'Acts as a major control point in the endocrine system.']],
+  ['Thyroid gland', ['Produces hormones that help regulate metabolic rate.', 'Supports normal growth and development.', 'Uses iodine to make its main hormones.']],
+  ['Adrenal glands', ['Produce hormones involved in stress responses.', 'Help regulate salt, water balance, and blood pressure.', 'Release hormones that influence metabolism and aspects of sexual development.']],
+  ['Hypothalamus', ['Helps maintain internal balance, including temperature, hunger, thirst, and sleep.', 'Links the nervous system with the endocrine system.', 'Controls the pituitary gland through releasing and inhibiting hormones.']],
+  ['Ovaries', ['Produce eggs (ova).', 'Release hormones including oestrogen and progesterone.', 'Support the menstrual cycle and reproductive function.']],
+  ['Uterus', ['Provides the site where a fertilised egg can implant and develop during pregnancy.', 'Builds and sheds its lining during menstrual cycles when pregnancy does not occur.', 'Contracts during childbirth.']],
+  ['Testes', ['Produce sperm cells.', 'Produce testosterone and other sex hormones.', 'Keep sperm production at a temperature slightly below core body temperature.']],
+  ['Prostate gland', ['Adds fluid to semen.', 'Its secretions help support and protect sperm.', 'Surrounds part of the urethra below the bladder.']]
+].map(([name, functions]) => ({ name, functions, bodyPart: true, cardKicker: 'Human body part', deckName: 'Human Body' }));
 
 const usPresidentsDeck = [
   ['1st','George Washington','Unaffiliated','30 Apr 1789 – 4 Mar 1797','22 Feb 1732 – 14 Dec 1799','Commanded the Continental Army during the American Revolution and set the two-term precedent by leaving office voluntarily.'],
@@ -1673,7 +1729,7 @@ const capitalDetails = {
 };
 
 const $ = id => document.getElementById(id);
-const screens = ['library', 'country-selection', 'flags-selection', 'setup', 'flags-setup', 'elements-setup', 'dinosaurs-setup', 'vocabulary-setup', 'us-presidents-setup', 'australian-prime-ministers-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'study', 'results'];
+const screens = ['library', 'country-selection', 'flags-selection', 'setup', 'flags-setup', 'elements-setup', 'dinosaurs-setup', 'body-parts-setup', 'vocabulary-setup', 'us-presidents-setup', 'australian-prime-ministers-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'study', 'results'];
 const shuffle = items => [...items].sort(() => Math.random() - .5);
 const number = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(value);
 const decimal = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 }).format(value);
@@ -2900,7 +2956,7 @@ function renderElementPeriodSelection() {
 }
 
 function isCountryCard(card) {
-  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState && !card.usPresident && !card.australianPrimeMinister && !card.ism && !card.knowledgeDeck && !card.advancement && !card.dinosaur && !card.dinosaurTerm && !card.worldCapital && !card.flag && !card.vocabulary && !card.famousQuote && !card.visualArt && !card.classicLiterature && !card.nutrition;
+  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState && !card.usPresident && !card.australianPrimeMinister && !card.ism && !card.knowledgeDeck && !card.advancement && !card.dinosaur && !card.dinosaurTerm && !card.worldCapital && !card.flag && !card.vocabulary && !card.famousQuote && !card.visualArt && !card.classicLiterature && !card.nutrition && !card.bodyPart;
 }
 
 const flagFactNameAliases = {
@@ -3072,6 +3128,12 @@ function dinosaurFactsMarkup(card, facts = selectedFacts, className = 'fact-dino
     .join('');
 }
 
+function bodyPartFunctionsMarkup(card, className = 'fact-body-part') {
+  return card.functions
+    .map((value, index) => `<div class="${className}"><span>${index === 0 ? 'Primary function' : 'Also helps'}</span><strong>${escapeHtml(value)}</strong></div>`)
+    .join('');
+}
+
 function presidentFactEntries(card, facts = selectedFacts) {
   const values = {
     number: ['Presidential number', card.number],
@@ -3108,7 +3170,7 @@ function primeMinisterFactsMarkup(card, facts = selectedFacts, className = 'fact
 
 function renderFront(card) {
   $('card-kicker').textContent = card.cardKicker || (card.characteristics ? 'Government system' : 'Country');
-  $('country-name').textContent = card.vocabulary ? (card.question || card.name) : (card.logic ? `${titleCase(card.conceptType)} - ${card.name}` : (card.element || card.characteristics || card.meaning || card.usPresident || card.australianPrimeMinister || card.famousQuote || card.visualArt || card.classicLiterature || card.nutrition ? card.name : displayCountryName(card.name)));
+  $('country-name').textContent = card.vocabulary ? (card.question || card.name) : (card.logic ? `${titleCase(card.conceptType)} - ${card.name}` : (card.element || card.characteristics || card.meaning || card.usPresident || card.australianPrimeMinister || card.famousQuote || card.visualArt || card.classicLiterature || card.nutrition || card.bodyPart ? card.name : displayCountryName(card.name)));
   $('country-name').classList.toggle('vocabulary-question', Boolean(card.vocabulary && card.promptType === 'usage'));
   $('country-name').classList.toggle('nutrition-question', Boolean(card.nutrition));
   $('country-name').classList.remove('hidden');
@@ -3122,6 +3184,7 @@ function renderFront(card) {
   const dinosaurFactsFirst = card.dinosaur && dinosaurPromptMode === 'facts-first';
   const presidentFactsFirst = card.usPresident && presidentPromptMode === 'facts-first';
   const primeMinisterFactsFirst = card.australianPrimeMinister && primeMinisterPromptMode === 'facts-first';
+  const bodyPartFactsFirst = card.bodyPart && bodyPartPromptMode === 'facts-first';
   const visualArtQuestion = card.visualArt;
   const classicLiteratureQuestion = card.classicLiterature;
   if (flagFirst) {
@@ -3161,6 +3224,13 @@ function renderFront(card) {
     $('country-name').classList.add('hidden');
     $('country-pronunciation').classList.add('hidden');
     frontFlagContent.innerHTML = `<div class="front-dinosaur-clues">${primeMinisterFactsMarkup(card, selectedFacts)}</div>`;
+    frontFlagContent.classList.remove('hidden');
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
+  } else if (bodyPartFactsFirst) {
+    $('card-kicker').textContent = 'Name this body part';
+    $('country-name').classList.add('hidden');
+    $('country-pronunciation').classList.add('hidden');
+    frontFlagContent.innerHTML = `<div class="front-body-part-clues">${bodyPartFunctionsMarkup(card, 'front-body-part-fact')}</div>`;
     frontFlagContent.classList.remove('hidden');
     window.requestAnimationFrame(sizeFlashcardToAnswer);
   } else if (visualArtQuestion) {
@@ -3255,6 +3325,18 @@ function renderBack(card) {
     $('flashcard').classList.add('fact-heavy');
     const macroClass = `nutrition-macro-${card.primaryMacro.toLowerCase()}`;
     $('fact-list').innerHTML = `<div class="fact-nutrition"><span>Calories</span><strong>≈ ${escapeHtml(String(card.calories))} kcal</strong></div><div class="fact-nutrition"><span>Primary macro</span><strong><b class="nutrition-macro ${macroClass}">${escapeHtml(card.primaryMacro)}</b></strong></div><div class="fact-nutrition"><span>Rich in</span><strong>${escapeHtml(card.richIn)}</strong></div><p class="nutrition-note">Approximate for the listed portion. Brands, recipes, and cooking methods can change the values.</p><a class="image-source-link" href="https://fdc.nal.usda.gov/" target="_blank" rel="noreferrer">Nutrition source: USDA FoodData Central</a>`;
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
+    return;
+  }
+  if (card.bodyPart) {
+    if (bodyPartPromptMode === 'facts-first') {
+      $('flashcard').classList.remove('fact-heavy');
+      $('fact-list').innerHTML = `<div class="fact-linguistic"><span>Body part</span><strong>${escapeHtml(card.name)}</strong></div>`;
+      window.requestAnimationFrame(sizeFlashcardToAnswer);
+      return;
+    }
+    $('flashcard').classList.add('fact-heavy');
+    $('fact-list').innerHTML = bodyPartFunctionsMarkup(card);
     window.requestAnimationFrame(sizeFlashcardToAnswer);
     return;
   }
@@ -3511,7 +3593,7 @@ function startSession(cards = deck, revision = false, keepPiles = false) {
   }
   $('revision-badge').classList.toggle('hidden', !revision);
   $('study-mode').textContent = revision ? 'Revision round' : (cards[0]?.deckName || 'Countries');
-  document.querySelector('.exit-button').dataset.go = cards[0]?.element ? 'elements-setup' : (cards[0]?.dinosaur ? 'dinosaurs-setup' : (cards[0]?.vocabulary ? 'vocabulary-setup' : (cards[0]?.usPresident ? 'us-presidents-setup' : (cards[0]?.australianPrimeMinister ? 'australian-prime-ministers-setup' : (cards[0]?.flag ? 'flags-selection' : (isCountryCard(cards[0]) ? 'setup' : 'library'))))));
+  document.querySelector('.exit-button').dataset.go = cards[0]?.element ? 'elements-setup' : (cards[0]?.dinosaur ? 'dinosaurs-setup' : (cards[0]?.bodyPart ? 'body-parts-setup' : (cards[0]?.vocabulary ? 'vocabulary-setup' : (cards[0]?.usPresident ? 'us-presidents-setup' : (cards[0]?.australianPrimeMinister ? 'australian-prime-ministers-setup' : (cards[0]?.flag ? 'flags-selection' : (isCountryCard(cards[0]) ? 'setup' : 'library')))))));
   renderPiles();
   show('study');
   drawNextCard();
@@ -3706,6 +3788,7 @@ $('nutrition-deck').addEventListener('click', () => {
   selectedFacts = [];
   startSession(nutritionDeck);
 });
+$('human-body-deck').addEventListener('click', () => show('body-parts-setup'));
 $('ology-deck').addEventListener('click', () => {
   selectedFacts = [];
   startSession(ologyDeck);
@@ -3830,6 +3913,12 @@ $('dinosaurs-setup-form').addEventListener('submit', event => {
   selectedFacts = ['image', 'diet', 'bodyType', 'period', 'size', 'location', 'feature'].filter(fact => formData.has(fact));
   $('dinosaurs-selection-warning').classList.toggle('hidden', selectedFacts.length > 0);
   if (selectedFacts.length) startSession(dinosaurDeck);
+});
+$('body-parts-setup-form').addEventListener('submit', event => {
+  event.preventDefault();
+  bodyPartPromptMode = new FormData(event.currentTarget).get('bodyPartPrompt');
+  selectedFacts = [];
+  startSession(humanBodyDeck);
 });
 $('vocabulary-setup-form').addEventListener('submit', event => {
   event.preventDefault();
