@@ -107,8 +107,9 @@ h1, h2 {
 .scope-card[aria-pressed="true"] span { color: var(--text); }
 .scope-select-all { display: flex; align-items: baseline; gap: 8px; margin-top: 24px; }
 .scope-select-all span { color: inherit; font-size: .9rem; font-weight: 400; }
-.scope-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-.scope-actions .scope-select-all { margin-top: 0; }
+.scope-actions { display: flex; width: min(100%, 460px); gap: 16px; margin-top: 24px; }
+.scope-actions .secondary-button { flex: 1 1 0; }
+.scope-actions .scope-select-all { justify-content: center; margin-top: 0; }
 #continue-country-selection, #continue-capitals-selection, #continue-flags-selection { width: min(100%, 240px); margin-top: 4px; }
 #continue-country-selection:disabled, #continue-capitals-selection:disabled, #continue-flags-selection:disabled { opacity: .55; cursor: not-allowed; }
 
