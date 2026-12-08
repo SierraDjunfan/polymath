@@ -62,6 +62,7 @@ let reviewingPile = false;
 let selectedFacts = ['capital', 'population'];
 let selectedCountryScopes = new Set();
 let selectedFlagScopes = new Set();
+let selectedCapitalScopes = new Set();
 let sessionTotal = 0;
 let sessionDeck = deck;
 let revisionMode = false;
@@ -1891,7 +1892,7 @@ const capitalDetails = {
 };
 
 const $ = id => document.getElementById(id);
-const screens = ['library', 'country-selection', 'flags-selection', 'setup', 'flags-setup', 'country-borders-setup', 'symbology-setup', 'elements-setup', 'dinosaurs-setup', 'body-parts-setup', 'vocabulary-setup', 'us-presidents-setup', 'australian-prime-ministers-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'study', 'results'];
+const screens = ['library', 'country-selection', 'capitals-selection', 'flags-selection', 'setup', 'flags-setup', 'country-borders-setup', 'symbology-setup', 'elements-setup', 'dinosaurs-setup', 'body-parts-setup', 'vocabulary-setup', 'us-presidents-setup', 'australian-prime-ministers-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'study', 'results'];
 const shuffle = items => [...items].sort(() => Math.random() - .5);
 const number = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(value);
 const decimal = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 }).format(value);
@@ -3134,13 +3135,41 @@ function flagsDeckForScope() {
   return flagsDeck.filter(card => selectedFlagScopes.has(card.continent));
 }
 
+function capitalsDeckForScope() {
+  if (selectedCapitalScopes.size === countryContinents.length) return worldCapitalsDeck;
+  return worldCapitalsDeck.filter(card => selectedCapitalScopes.has(card.continent));
+}
+
 function updateCountryScopeCounts() {
-  $('scope-count-all').textContent = `${deck.length} countries`;
+  $('scope-count-all').textContent = `(${deck.length})`;
   countryContinents.forEach(continent => {
     const count = deck.filter(card => card.continent === continent).length;
     $(`scope-count-${continent.replaceAll(' ', '-')}`).textContent = `${count} countr${count === 1 ? 'y' : 'ies'}`;
   });
   renderCountryScopeSelection();
+}
+
+function updateCapitalScopeCounts() {
+  $('capital-scope-count-all').textContent = `(${worldCapitalsDeck.length})`;
+  countryContinents.forEach(continent => {
+    const count = worldCapitalsDeck.filter(card => card.continent === continent).length;
+    $(`capital-scope-count-${continent.replaceAll(' ', '-')}`).textContent = `${count} capital${count === 1 ? '' : 's'}`;
+  });
+  renderCapitalScopeSelection();
+}
+
+function renderCapitalScopeSelection() {
+  const selectedDeck = capitalsDeckForScope();
+  const allSelected = selectedCapitalScopes.size === countryContinents.length;
+  document.querySelectorAll('[data-capital-scope]').forEach(button => {
+    button.setAttribute('aria-pressed', String(selectedCapitalScopes.has(button.dataset.capitalScope)));
+  });
+  $('continue-capitals-selection').disabled = selectedCapitalScopes.size === 0;
+  $('capitals-selection-summary').textContent = allSelected
+    ? `All ${worldCapitalsDeck.length} capitals selected.`
+    : selectedCapitalScopes.size
+      ? `${selectedDeck.length} capitals selected across ${selectedCapitalScopes.size} continent${selectedCapitalScopes.size === 1 ? '' : 's'}.`
+      : 'Select one or more continents.';
 }
 
 function renderCountryScopeSelection() {
@@ -3306,8 +3335,9 @@ function buildFlagsDeck() {
 function buildWorldCapitalsDeck() {
   worldCapitalsDeck = deck
     .filter(card => card.capital && card.capital !== 'Not available')
-    .map(card => ({ name: card.capital, countryName: card.name, worldCapital: true, cardKicker: 'World capital', deckName: 'World Capitals' }));
+    .map(card => ({ name: card.capital, countryName: card.name, continent: card.continent, worldCapital: true, cardKicker: 'World capital', deckName: 'World Capitals' }));
   $('world-capitals-count').textContent = `${worldCapitalsDeck.length} capitals`;
+  updateCapitalScopeCounts();
 }
 
 function buildCountryBordersDeck() {
@@ -4017,7 +4047,7 @@ function startSession(cards = deck, revision = false, keepPiles = false) {
   }
   $('revision-badge').classList.toggle('hidden', !revision);
   $('study-mode').textContent = revision ? 'Revision round' : (cards[0]?.deckName || 'Countries');
-  document.querySelector('.exit-button').dataset.go = cards[0]?.symbology ? 'symbology-setup' : (cards[0]?.countryBorders ? 'country-borders-setup' : (cards[0]?.element ? 'elements-setup' : (cards[0]?.dinosaur ? 'dinosaurs-setup' : (cards[0]?.bodyPart ? 'body-parts-setup' : (cards[0]?.vocabulary ? 'vocabulary-setup' : (cards[0]?.usPresident ? 'us-presidents-setup' : (cards[0]?.australianPrimeMinister ? 'australian-prime-ministers-setup' : (cards[0]?.flag ? 'flags-selection' : (isCountryCard(cards[0]) ? 'setup' : 'library')))))))));
+  document.querySelector('.exit-button').dataset.go = cards[0]?.symbology ? 'symbology-setup' : (cards[0]?.countryBorders ? 'country-borders-setup' : (cards[0]?.element ? 'elements-setup' : (cards[0]?.dinosaur ? 'dinosaurs-setup' : (cards[0]?.bodyPart ? 'body-parts-setup' : (cards[0]?.vocabulary ? 'vocabulary-setup' : (cards[0]?.usPresident ? 'us-presidents-setup' : (cards[0]?.australianPrimeMinister ? 'australian-prime-ministers-setup' : (cards[0]?.worldCapital ? 'capitals-selection' : (cards[0]?.flag ? 'flags-selection' : (isCountryCard(cards[0]) ? 'setup' : 'library'))))))))));
   renderPiles();
   show('study');
   drawNextCard();
@@ -4172,8 +4202,8 @@ $('countries-deck').addEventListener('click', () => {
 $('world-capitals-deck').addEventListener('click', async () => {
   await deckLoaded;
   buildWorldCapitalsDeck();
-  selectedFacts = [];
-  startSession(worldCapitalsDeck);
+  renderCapitalScopeSelection();
+  show('capitals-selection');
 });
 $('country-borders-deck').addEventListener('click', async () => {
   await deckLoaded;
@@ -4211,9 +4241,33 @@ $('select-all-countries').addEventListener('click', () => {
   selectedCountryScopes = new Set(countryContinents);
   renderCountryScopeSelection();
 });
+$('select-none-countries').addEventListener('click', () => {
+  selectedCountryScopes.clear();
+  renderCountryScopeSelection();
+});
 $('continue-country-selection').addEventListener('click', () => {
   if (!selectedCountryScopes.size) return;
   show('setup');
+});
+document.querySelectorAll('[data-capital-scope]').forEach(button => button.addEventListener('click', () => {
+  const continent = button.dataset.capitalScope;
+  if (selectedCapitalScopes.has(continent)) selectedCapitalScopes.delete(continent);
+  else selectedCapitalScopes.add(continent);
+  renderCapitalScopeSelection();
+}));
+$('select-all-capitals').addEventListener('click', () => {
+  selectedCapitalScopes = new Set(countryContinents);
+  renderCapitalScopeSelection();
+});
+$('select-none-capitals').addEventListener('click', () => {
+  selectedCapitalScopes.clear();
+  renderCapitalScopeSelection();
+});
+$('continue-capitals-selection').addEventListener('click', () => {
+  const selectedDeck = capitalsDeckForScope();
+  if (!selectedDeck.length) return;
+  selectedFacts = [];
+  startSession(selectedDeck);
 });
 document.querySelectorAll('[data-flag-scope]').forEach(button => button.addEventListener('click', () => {
   const continent = button.dataset.flagScope;

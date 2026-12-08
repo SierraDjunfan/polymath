@@ -121,7 +121,10 @@
         <div class="eyebrow">Countries deck</div>
         <h1 id="country-selection-title">Choose a set</h1>
         <p class="intro">Turn continents on or off to build your study set.</p>
-        <button id="select-all-countries" class="secondary-button scope-select-all" type="button">Select all countries <span id="scope-count-all">Loading...</span></button>
+        <div class="scope-actions">
+          <button id="select-all-countries" class="secondary-button scope-select-all" type="button">Select all <span id="scope-count-all">(Loading...)</span></button>
+          <button id="select-none-countries" class="secondary-button" type="button">Select none</button>
+        </div>
         <div class="scope-grid" aria-label="Country set">
           <button class="scope-card" type="button" data-country-scope="Africa" aria-pressed="false"><strong>Africa</strong><span id="scope-count-Africa">Loading...</span></button>
           <button class="scope-card" type="button" data-country-scope="Asia" aria-pressed="false"><strong>Asia</strong><span id="scope-count-Asia">Loading...</span></button>
@@ -132,6 +135,27 @@
         </div>
         <p id="country-selection-summary" class="data-caption" aria-live="polite">Select one or more continents.</p>
         <button id="continue-country-selection" class="primary-button" type="button" disabled>CONTINUE</button>
+      </section>
+
+      <section id="capitals-selection-screen" class="screen country-selection-screen hidden" aria-labelledby="capitals-selection-title">
+        <button class="back-link" data-go="library" type="button">Back to decks</button>
+        <div class="eyebrow">World Capitals deck</div>
+        <h1 id="capitals-selection-title">Choose a set</h1>
+        <p class="intro">Turn continents on or off to build your capitals study set.</p>
+        <div class="scope-actions">
+          <button id="select-all-capitals" class="secondary-button scope-select-all" type="button">Select all <span id="capital-scope-count-all">(Loading...)</span></button>
+          <button id="select-none-capitals" class="secondary-button" type="button">Select none</button>
+        </div>
+        <div class="scope-grid" aria-label="World Capitals set">
+          <button class="scope-card" type="button" data-capital-scope="Africa" aria-pressed="false"><strong>Africa</strong><span id="capital-scope-count-Africa">Loading...</span></button>
+          <button class="scope-card" type="button" data-capital-scope="Asia" aria-pressed="false"><strong>Asia</strong><span id="capital-scope-count-Asia">Loading...</span></button>
+          <button class="scope-card" type="button" data-capital-scope="Europe" aria-pressed="false"><strong>Europe</strong><span id="capital-scope-count-Europe">Loading...</span></button>
+          <button class="scope-card" type="button" data-capital-scope="North America" aria-pressed="false"><strong>North America</strong><span id="capital-scope-count-North-America">Loading...</span></button>
+          <button class="scope-card" type="button" data-capital-scope="South America" aria-pressed="false"><strong>South America</strong><span id="capital-scope-count-South-America">Loading...</span></button>
+          <button class="scope-card" type="button" data-capital-scope="Oceania" aria-pressed="false"><strong>Oceania</strong><span id="capital-scope-count-Oceania">Loading...</span></button>
+        </div>
+        <p id="capitals-selection-summary" class="data-caption" aria-live="polite">Select one or more continents.</p>
+        <button id="continue-capitals-selection" class="primary-button" type="button" disabled>CONTINUE</button>
       </section>
 
       <section id="country-borders-setup-screen" class="screen setup-screen hidden" aria-labelledby="country-borders-setup-title">
@@ -454,6 +478,6 @@
       <div id="symbol-preview-glyph" class="symbol-preview-glyph" aria-hidden="true"></div>
       <p id="symbol-preview-description" class="symbol-preview-description"></p>
     </dialog>
-    <script src="app.js?v=20261208-flag-description-toggle"></script>
+    <script src="app.js?v=20261208-capitals-selection"></script>
   </body>
 </html>
