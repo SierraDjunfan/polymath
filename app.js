@@ -11,6 +11,7 @@ const fallbackContinents = {
 };
 
 const countryDeckCacheKey = 'polymath-country-deck-v1';
+const countryGeographyDataUrl = 'https://raw.githubusercontent.com/mledoze/countries/master/countries.json';
 const continentCodes = {
   Africa: new Set('AGO BDI BEN BFA BWA CAF CIV CMR COD COG COM CPV DJI DZA EGY ERI ESH ETH GAB GHA GIN GMB GNB GNQ KEN LBR LBY LSO MAR MDG MLI MOZ MRT MUS MWI NAM NER NGA REU RWA SDN SEN SHN SLE SOM SSD STP SWZ SYC TCD TGO TUN TZA UGA ZAF ZMB ZWE'.split(' ')),
   Asia: new Set('AFG ARE ARM AZE BGD BHR BRN BTN CHN CYP GEO HKG IDN IND IRN IRQ ISR JOR JPN KAZ KGZ KHM KOR KWT LAO LBN LKA MAC MDV MMR MNG MYS NPL OMN PAK PHL PRK PSE QAT SAU SGP SYR THA TJK TKM TLS TUR TWN UZB VNM YEM'.split(' ')),
@@ -4000,7 +4001,7 @@ async function loadDeck() {
     const freshDeck = countriesData[1].filter(country => country.region?.id !== 'NA' && country.capitalCity && populations.has(country.id)).map(country => ({ id: country.id, iso2: country.iso2Code, name: country.name, capital: country.capitalCity, population: populations.get(country.id).value, year: populations.get(country.id).year, region: country.region.value }));
     if (freshDeck.length > 100) deck = freshDeck;
     try {
-      const geographyResponse = await fetchWithTimeout('https://restcountries.com/v3.1/all?fields=cca3,name,subregion,region,latlng,borders');
+      const geographyResponse = await fetchWithTimeout(countryGeographyDataUrl, 20000);
       if (!geographyResponse.ok) throw new Error('Geographic region request failed');
       const geographyData = await geographyResponse.json();
       const countryNamesByCode = new Map(geographyData.filter(country => country.cca3).map(country => [country.cca3, country.name?.common || country.cca3]));
