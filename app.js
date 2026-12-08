@@ -3456,6 +3456,34 @@ function renderBorderInputGhost(value) {
   $('border-input-search').dataset.ghostSuggestion = suggestion;
 }
 
+function borderInputSearchValue() {
+  return $('border-input-search').textContent || '';
+}
+
+function focusBorderInputSearchAtEnd() {
+  const input = $('border-input-search');
+  input.focus();
+  const range = document.createRange();
+  range.selectNodeContents(input);
+  range.collapse(false);
+  const selection = window.getSelection();
+  selection.removeAllRanges();
+  selection.addRange(range);
+}
+
+function setBorderInputSearchValue(value, moveCursor = false) {
+  const input = $('border-input-search');
+  input.textContent = value;
+  renderBorderInputGhost(value);
+  if (moveCursor) focusBorderInputSearchAtEnd();
+}
+
+function setBorderInputSearchDisabled(disabled) {
+  const input = $('border-input-search');
+  input.contentEditable = String(!disabled);
+  input.setAttribute('aria-disabled', String(disabled));
+}
+
 function renderBorderInputAnswers() {
   const expectedCount = borderInputCurrentCard?.borderingCountries.length || 0;
   $('border-input-answer-list').innerHTML = borderInputAnswers.map(answer => `<li class="border-answer-chip"><span>${escapeHtml(answer.name)}</span><button type="button" data-border-answer-key="${escapeHtml(answer.key)}" aria-label="Remove ${escapeHtml(answer.name)}"${borderInputLocked ? ' disabled' : ''}>×</button></li>`).join('');
@@ -3484,9 +3512,8 @@ function drawBorderInputQuestion() {
   $('border-input-title').textContent = borderQuestionText(borderInputCurrentCard);
   $('border-input-progress-label').textContent = `${viewed} / ${borderInputSessionTotal}`;
   $('border-input-progress-bar').style.width = `${(viewed / borderInputSessionTotal) * 100}%`;
-  $('border-input-search').value = '';
-  renderBorderInputGhost('');
-  $('border-input-search').disabled = false;
+  setBorderInputSearchValue('');
+  setBorderInputSearchDisabled(false);
   $('border-input-add').disabled = false;
   $('border-input-message').textContent = '';
   $('border-input-feedback').innerHTML = '';
@@ -3494,7 +3521,7 @@ function drawBorderInputQuestion() {
   $('border-input-next').classList.add('hidden');
   $('border-input-card').classList.remove('hidden');
   renderBorderInputAnswers();
-  window.requestAnimationFrame(() => $('border-input-search').focus());
+  window.requestAnimationFrame(focusBorderInputSearchAtEnd);
 }
 
 function startBorderInputSession() {
@@ -3514,8 +3541,7 @@ function startBorderInputSession() {
 
 function addBorderInputAnswer() {
   if (!borderInputCurrentCard || borderInputLocked) return;
-  const input = $('border-input-search');
-  const key = normaliseBorderInput(input.value);
+  const key = normaliseBorderInput(borderInputSearchValue());
   const name = borderInputCountryChoices.get(key);
   const expectedCount = borderInputCurrentCard.borderingCountries.length;
   if (!name) {
@@ -3531,11 +3557,9 @@ function addBorderInputAnswer() {
     return;
   }
   borderInputAnswers.push({ key: normaliseBorderInput(name), name });
-  input.value = '';
-  renderBorderInputGhost('');
+  setBorderInputSearchValue('', true);
   $('border-input-message').textContent = '';
   renderBorderInputAnswers();
-  input.focus();
 }
 
 function removeBorderInputAnswer(key) {
@@ -3543,7 +3567,7 @@ function removeBorderInputAnswer(key) {
   borderInputAnswers = borderInputAnswers.filter(answer => answer.key !== key);
   $('border-input-message').textContent = '';
   renderBorderInputAnswers();
-  $('border-input-search').focus();
+  focusBorderInputSearchAtEnd();
 }
 
 function checkBorderInputAnswers() {
@@ -3561,7 +3585,7 @@ function checkBorderInputAnswers() {
   borderInputCorrectTotal += score;
   borderInputPossibleTotal += expectedCountries.length;
   borderInputLocked = true;
-  $('border-input-search').disabled = true;
+  setBorderInputSearchDisabled(true);
   $('border-input-add').disabled = true;
   $('border-input-message').textContent = '';
   renderBorderInputAnswers();
@@ -4643,14 +4667,19 @@ $('border-input-form').addEventListener('submit', event => {
   event.preventDefault();
   addBorderInputAnswer();
 });
-$('border-input-search').addEventListener('input', event => renderBorderInputGhost(event.target.value));
+$('border-input-search').addEventListener('input', event => renderBorderInputGhost(event.currentTarget.textContent));
 $('border-input-search').addEventListener('keydown', event => {
-  if (event.key !== 'Tab') return;
-  const suggestion = event.currentTarget.dataset.ghostSuggestion;
-  if (!suggestion) return;
-  event.preventDefault();
-  event.currentTarget.value = suggestion;
-  renderBorderInputGhost(suggestion);
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    addBorderInputAnswer();
+    return;
+  }
+  if (event.key === 'Tab') {
+    const suggestion = event.currentTarget.dataset.ghostSuggestion;
+    if (!suggestion) return;
+    event.preventDefault();
+    setBorderInputSearchValue(suggestion, true);
+  }
 });
 $('border-input-answer-list').addEventListener('click', event => {
   const button = event.target.closest('[data-border-answer-key]');
