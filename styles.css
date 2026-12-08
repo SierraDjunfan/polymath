@@ -185,6 +185,9 @@ h1, h2 {
 .front-body-part-fact span, .front-body-part-fact strong { display: block; }
 .front-body-part-fact span { color: var(--accent); font-size: .8rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
 .front-body-part-fact strong { margin-top: .25rem; font-size: 1rem; line-height: 1.35; }
+.front-border-clues { width: min(430px, 100%); max-height: 245px; overflow-y: auto; text-align: left; }
+.front-border-clues span { display: block; color: var(--accent); font-size: .875rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.front-border-clues strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.45; }
 .front-dinosaur-image, .fact-dinosaur-image, .fact-list .fact-dinosaur-image { display: block; text-align: center; }
 .front-dinosaur-image span, .fact-dinosaur-image span { display: block; color: var(--accent); font-size: .8rem; font-weight: 700; letter-spacing: .07em; text-align: left; text-transform: uppercase; }
 .front-dinosaur-image img, .fact-dinosaur-image img { display: block; width: min(280px, 100%); max-height: 170px; margin: .5rem auto; border: 1px solid var(--muted); object-fit: contain; }
@@ -247,6 +250,8 @@ h1, h2 {
 .population-band { display: inline-grid; position: relative; top: -.08em; min-width: 2.35em; margin-left: .4rem; padding: .15em .36em; place-items: center; border-radius: 4px; color: #081017; font-size: .72em; font-weight: 700; letter-spacing: .04em; line-height: 1; }
 .fact-list .fact-government { display: block; }
 .fact-list .fact-government strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.55; text-align: left; }
+.fact-list .fact-borders { display: block; max-height: 280px; overflow-y: auto; padding-right: .4rem; }
+.fact-list .fact-borders strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.45; text-align: left; }
 .fact-list .fact-country-government strong { text-transform: capitalize; }
 .fact-list .fact-linguistic { display: block; text-align: center; }
 .fact-list .fact-linguistic strong { display: block; margin-top: .75rem; font-size: 1.45rem; text-align: center; }

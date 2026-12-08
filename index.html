@@ -35,6 +35,7 @@
             <span class="deck-content"><span class="deck-label">Geography</span><strong>Countries</strong><span id="country-count" class="deck-detail">Loading countries…</span></span>
             <span class="deck-action">Study deck</span>
           </button>
+          <button id="country-borders-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">Border</span><span class="deck-content"><span class="deck-label">Geography</span><strong>Country Borders</strong><span id="country-borders-count" class="deck-detail">Loading border data…</span></span><span class="deck-action">Study deck</span></button>
           <button id="world-capitals-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">Cap</span><span class="deck-content"><span class="deck-label">Geography</span><strong>World Capitals</strong><span id="world-capitals-count" class="deck-detail">Loading capitals…</span></span><span class="deck-action">Study deck</span></button>
           <button id="world-geography-features-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">Geo</span><span class="deck-content"><span class="deck-label">Geography</span><strong>World Geography Features</strong><span class="deck-detail">52 physical features</span></span><span class="deck-action">Study deck</span></button>
           <button id="governments-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">=</span><span class="deck-content"><span class="deck-label">Civics</span><strong>Systems of Government</strong><span class="deck-detail">12 systems</span></span><span class="deck-action">Study deck</span></button>
@@ -130,6 +131,25 @@
         </div>
         <p id="country-selection-summary" class="data-caption" aria-live="polite">Select one or more continents.</p>
         <button id="continue-country-selection" class="primary-button" type="button" disabled>CONTINUE</button>
+      </section>
+
+      <section id="country-borders-setup-screen" class="screen setup-screen hidden" aria-labelledby="country-borders-setup-title">
+        <button class="back-link" data-go="library" type="button">Back to decks</button>
+        <div class="setup-layout">
+          <div>
+            <div class="eyebrow">Country Borders deck</div>
+            <h1 id="country-borders-setup-title">Customise</h1>
+          </div>
+          <form id="country-borders-setup-form" class="setup-form">
+            <fieldset class="flag-study-direction">
+              <legend>Study direction</legend>
+              <label><input type="radio" name="countryBordersPrompt" value="country-first" checked /> <strong>Main country first</strong><span>See the country, then reveal every country it shares a land border with.</span></label>
+              <label><input type="radio" name="countryBordersPrompt" value="borders-first" /> <strong>Bordering countries first</strong><span>See the complete group of neighbours, then name the country.</span></label>
+            </fieldset>
+            <p id="country-borders-data-note" class="data-caption" aria-live="polite">Loading border data…</p>
+            <button id="country-borders-begin" class="primary-button" type="submit">BEGIN STUDYING</button>
+          </form>
+        </div>
       </section>
 
       <section id="elements-setup-screen" class="screen setup-screen hidden" aria-labelledby="elements-setup-title">
@@ -408,6 +428,6 @@
       <div class="flag-preview-bar"><strong id="flag-preview-title">Flag preview</strong><button id="close-flag-preview" class="secondary-button" type="button">Close</button></div>
       <img id="flag-preview-image" alt="" />
     </dialog>
-    <script src="app.js?v=20261208-human-body"></script>
+    <script src="app.js?v=20261208-country-borders"></script>
   </body>
 </html>
