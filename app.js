@@ -2481,9 +2481,10 @@ const majorHistoricalEmpires = {
   'United States':'British Empire; Spanish Empire; French colonial empire; Russian Empire (Alaska)'
 };
 
-// Add manual, reader-friendly country pronunciations after each colon.
-// Keep an entry as '' to hide it on the card, for example: "Qatar": 'kuh-TAR'.
-const countryPronunciations = {
+// Canonical, reader-friendly pronunciations for every geographic place in the
+// app. Keep one entry per place here; every deck resolves its guide from this
+// registry. Use an empty string to deliberately hide a guide.
+const placePronunciations = {
   "Aruba": 'a-ROO-buh',
   "Afghanistan": 'aff-GAN-niss-starn',
   "Angola": 'an-GOAL-luh',
@@ -2535,7 +2536,6 @@ const countryPronunciations = {
   "Cyprus": 'S-EYE-pruhs',
   "Czechia": 'The CHECK republic',
   "Germany": 'JER-muh-knee',
-  "Djibouti": 'jee-BOOT-tee',
   "Dominica": 'duh-MIN-ik-uh',
   "Denmark": 'DENN-mark',
   "Dominican Republic": 'duh-MIN-ik-uhn Republic',
@@ -2599,11 +2599,9 @@ const countryPronunciations = {
   "Sri Lanka": 'shree-LUNG-kuh',
   "Lesotho": 'la-SOO-too',
   "Lithuania": 'lith-oo-WAY-knee-uh',
-  "Luxembourg": 'LUX-em-burg',
   "Latvia": 'LAT-vee-uh',
   "St. Martin (French part)": 'saynt MAR-tin',
   "Morocco": 'more-OKK-oh',
-  "Monaco": 'MON-uh-ko',
   "Moldova": 'mall-DOH-vuh',
   "Madagascar": 'MAD-uh-GAS-kuh',
   "Maldives": 'MALL-deevs',
@@ -2651,11 +2649,9 @@ const countryPronunciations = {
   "Saudi Arabia": 'sow-dee uh-RAY-bee-uh',
   "Sudan": 'soo-DUHN',
   "Senegal": 'seh-nuh-GULL',
-  "Singapore": 'SING-uh-poor',
   "Solomon Islands": 'SOL-uh-mun EYE-lundz',
   "Sierra Leone": 'see-EH-ruh lee-OWN',
   "El Salvador": 'el SAL-va-door',
-  "San Marino": 'san muhr-EE-know',
   "Somalia, Fed. Rep.": 'suh-MAH-lee-uh',
   "Serbia": 'SIR-bee-yuh',
   "South Sudan": 'south soo-DUHN',
@@ -2704,11 +2700,8 @@ const countryPronunciations = {
   "Taiwan, China": 'tie-WAHN',
   "Tokelau": 'TOE-kell-ow',
   "Wallis and Futuna": 'wol-liss and for-TUNE-uh',
-};
 
-// Add manual, reader-friendly capital-city pronunciations after each colon.
-// Keep an entry as '' to hide it on the answer side, for example: "Doha": 'DOH-huh'.
-const capitalCityPronunciations = {
+  // Capital cities
   "Oranjestad": 'oh-RAHN-yuh-staht',
   "Kabul": 'kah-BOOL',
   "Luanda": 'loo-AND-uh',
@@ -2873,7 +2866,7 @@ const capitalCityPronunciations = {
   "Riyadh": 'ree-YAHD',
   "Khartoum": 'kuh-TOMB',
   "Dakar": 'DAK-kar',
-  "Singapore": 'SING-uh-poor',
+  "Singapore": 'sing-uh-PORE',
   "Honiara": 'hoh-nee-AH-ruh',
   "Freetown": 'FREE-town',
   "San Salvador": 'san SAL-vuh-dor',
@@ -2938,7 +2931,7 @@ function displayCountryName(name) {
 }
 
 function countryPronunciation(card) {
-  return countryPronunciations[card.name] || '';
+  return pronunciationForPlace(card?.name, displayCountryName(card?.name));
 }
 
 function countryNameWithPronunciation(card, includePronunciation = true) {
@@ -2947,7 +2940,34 @@ function countryNameWithPronunciation(card, includePronunciation = true) {
   return pronunciation ? `${name}<span class="inline-country-pronunciation">${escapeHtml(pronunciation)}</span>` : name;
 }
 
-const capitalCityNameAliases = {
+const placeNameAliases = {
+  // Common country names used by the country, flag, capital, and border decks.
+  'The Bahamas': 'Bahamas, The',
+  'Brunei': 'Brunei Darussalam',
+  'Cape Verde': 'Cabo Verde',
+  'Democratic Republic of the Congo': 'Congo, Dem. Rep.',
+  'Republic of the Congo': 'Congo, Rep.',
+  'Egypt': 'Egypt, Arab Rep.',
+  'The Gambia': 'Gambia, The',
+  'Iran': 'Iran, Islamic Rep.',
+  'North Korea': "Korea, Dem. People's Rep.",
+  'South Korea': 'Korea, Rep.',
+  'Kyrgyzstan': 'Kyrgyz Republic',
+  'Laos': 'Lao PDR',
+  'Macau': 'Macao SAR, China',
+  'Micronesia': 'Micronesia, Fed. Sts.',
+  'Nauru': 'Naoero',
+  'Russia': 'Russian Federation',
+  'Slovakia': 'Slovak Republic',
+  'Syria': 'Syrian Arab Republic',
+  'Taiwan': 'Taiwan, China',
+  'Turkey': 'Turkiye',
+  'Venezuela': 'Venezuela, RB',
+  'Vietnam': 'Viet Nam',
+  'U.S. Virgin Islands': 'Virgin Islands (U.S.)',
+  'Yemen': 'Yemen, Rep.',
+
+  // Capital spellings supplied by the live country data source.
   'Brasília': 'Brasilia',
   'Bogotá': 'Bogota',
   'Chişinău': 'Chisinau',
@@ -2962,9 +2982,36 @@ const capitalCityNameAliases = {
   'Washington, D.C.': 'Washington D.C.'
 };
 
+// Keep displayed country names and their data-source names tied to the same
+// canonical pronunciation without maintaining a second pronunciation entry.
+Object.entries(commonCountryNames).forEach(([sourceName, displayName]) => {
+  if (!placeNameAliases[displayName]) placeNameAliases[displayName] = sourceName;
+});
+
+function normalisePlaceName(name) {
+  return String(name || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLocaleLowerCase('en')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+const placePronunciationNames = new Map(Object.keys(placePronunciations)
+  .map(name => [normalisePlaceName(name), name]));
+
+function pronunciationForPlace(...names) {
+  for (const name of names) {
+    const key = placeNameAliases[name] || name;
+    if (placePronunciations[key] !== undefined) return placePronunciations[key];
+    const canonicalName = placePronunciationNames.get(normalisePlaceName(key));
+    if (canonicalName && placePronunciations[canonicalName] !== undefined) return placePronunciations[canonicalName];
+  }
+  return '';
+}
+
 function capitalPronunciationForName(name) {
-  const key = capitalCityNameAliases[name] || name;
-  return capitalCityPronunciations[key] || '';
+  return pronunciationForPlace(name);
 }
 
 function capitalCityPronunciation(card) {
@@ -2972,7 +3019,7 @@ function capitalCityPronunciation(card) {
 }
 
 function capitalDetailPronunciations(detail) {
-  return Object.entries(capitalCityPronunciations)
+  return Object.entries(placePronunciations)
     .filter(([city, pronunciation]) => pronunciation && detail.includes(city))
     .sort(([firstCity], [secondCity]) => detail.indexOf(firstCity) - detail.indexOf(secondCity))
     .map(([city, pronunciation]) => `${city}: ${pronunciation}`)
@@ -3365,7 +3412,7 @@ function buildCountryBordersDeck() {
         return {
           name,
           displayName: neighbouringCard ? displayCountryName(neighbouringCard.name) : fallbackName,
-          pronunciation: neighbouringCard ? countryPronunciation(neighbouringCard) : (countryPronunciations[name] || '')
+          pronunciation: neighbouringCard ? countryPronunciation(neighbouringCard) : pronunciationForPlace(name)
         };
       })
       .filter(country => country.displayName)
