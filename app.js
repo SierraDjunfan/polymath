@@ -3135,6 +3135,81 @@ function isCountryCard(card) {
   return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState && !card.usPresident && !card.australianPrimeMinister && !card.ism && !card.knowledgeDeck && !card.advancement && !card.dinosaur && !card.dinosaurTerm && !card.worldCapital && !card.flag && !card.vocabulary && !card.famousQuote && !card.visualArt && !card.classicLiterature && !card.nutrition && !card.bodyPart;
 }
 
+function wikipediaArticleUrl(title) {
+  return `https://en.wikipedia.org/wiki/${encodeURIComponent(String(title).trim().replace(/\s+/g, '_'))}`;
+}
+
+function wikipediaSearchUrl(query) {
+  return `https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(String(query).trim())}`;
+}
+
+function wikiquoteSearchUrl(query) {
+  return `https://en.wikiquote.org/w/index.php?search=${encodeURIComponent(String(query).trim())}`;
+}
+
+function wiktionaryEntryUrl(term) {
+  return `https://en.wiktionary.org/wiki/${encodeURIComponent(String(term).trim().replace(/\s+/g, '_'))}`;
+}
+
+function topicNameForReference(card) {
+  const topic = String(card.name || '').replace(/^[^:]+:\s*/, '');
+  const articleTitleOverrides = {
+    'G. W. F. Hegel': 'Georg Wilhelm Friedrich Hegel',
+    'Søren Kierkegaard': 'Søren Kierkegaard',
+    'Vedānta': 'Vedanta',
+    'Nyāya': 'Nyaya',
+    'Coke smelting for iron': 'Abraham Darby I',
+    'Movable-type printing press': 'Printing press'
+  };
+  return articleTitleOverrides[topic] || topic;
+}
+
+function sourceReferenceForCard(card) {
+  if (!card || card.arithmetic || card.visualArt || card.classicLiterature || card.nutrition) return null;
+
+  if (card.vocabulary) {
+    return { label: 'Look it up on Wiktionary', url: wiktionaryEntryUrl(card.word || card.name) };
+  }
+  if (card.famousQuote) {
+    return { label: 'Explore this quote on Wikiquote', url: wikiquoteSearchUrl(card.quote) };
+  }
+  if (card.flag) {
+    return { label: 'Read about this flag on Wikipedia', url: wikipediaArticleUrl(`Flag of ${displayCountryName(card.name)}`) };
+  }
+  if (isCountryCard(card)) {
+    return { label: 'Read this country overview on Wikipedia', url: wikipediaArticleUrl(displayCountryName(card.name)) };
+  }
+  if (card.worldCapital) {
+    return { label: 'Read about this capital on Wikipedia', url: wikipediaArticleUrl(card.name) };
+  }
+  if (card.usState) {
+    return { label: 'Read about this state on Wikipedia', url: wikipediaSearchUrl(`${card.name} state`) };
+  }
+  if (card.advancement || card.logic) {
+    return { label: 'Explore this topic on Wikipedia', url: wikipediaSearchUrl(topicNameForReference(card)) };
+  }
+  if (card.meaning) {
+    return { label: 'Look it up on Wiktionary', url: wiktionaryEntryUrl(card.name) };
+  }
+
+  return { label: 'Read more on Wikipedia', url: wikipediaArticleUrl(topicNameForReference(card)) };
+}
+
+function appendReferenceLink(card) {
+  const reference = sourceReferenceForCard(card);
+  const factList = $('fact-list');
+  if (!reference || !factList || factList.querySelector('.reference-link')) return;
+
+  const link = document.createElement('a');
+  link.className = 'reference-link';
+  link.href = reference.url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = reference.label;
+  factList.append(link);
+  window.requestAnimationFrame(sizeFlashcardToAnswer);
+}
+
 const flagFactNameAliases = {
   'Bahamas, The': 'The Bahamas', 'Brunei Darussalam': 'Brunei', 'Congo, Dem. Rep.': 'Democratic Republic of the Congo', 'Congo, Rep.': 'Republic of the Congo', 'Cote d\'Ivoire': 'Cote d\'Ivoire', 'Egypt, Arab Rep.': 'Egypt', 'Gambia, The': 'The Gambia', 'Iran, Islamic Rep.': 'Iran', "Korea, Dem. People's Rep.": 'Korea, North', 'Korea, Rep.': 'Korea, South', 'Kyrgyz Republic': 'Kyrgyzstan', 'Lao PDR': 'Laos', 'Micronesia, Fed. Sts.': 'Micronesia, Federated States of', 'Myanmar': 'Burma', 'Naoero': 'Nauru', 'Puerto Rico (US)': 'Puerto Rico', 'Russian Federation': 'Russia', 'Slovak Republic': 'Slovakia', 'Somalia, Fed. Rep.': 'Somalia', 'St. Kitts and Nevis': 'Saint Kitts and Nevis', 'St. Lucia': 'Saint Lucia', 'St. Martin (French part)': 'Saint Martin', 'St. Vincent and the Grenadines': 'Saint Vincent and the Grenadines', 'Syrian Arab Republic': 'Syria', 'Turkiye': 'Turkey', 'Venezuela, RB': 'Venezuela', 'Viet Nam': 'Vietnam', 'Virgin Islands (U.S.)': 'Virgin Islands', 'Yemen, Rep.': 'Yemen'
 };
@@ -3198,6 +3273,7 @@ async function loadFlagDetails() {
       if (currentCard?.flag) {
         renderFront(currentCard);
         renderBack(currentCard);
+        appendReferenceLink(currentCard);
       }
     } catch (_) { /* The image remains available if the reference text cannot be reached. */ }
   })();
@@ -3235,6 +3311,7 @@ async function loadDinosaurImages() {
     if (currentCard?.dinosaur) {
       renderFront(currentCard);
       renderBack(currentCard);
+      appendReferenceLink(currentCard);
     }
   })();
   return dinosaurImagesPromise;
@@ -3747,6 +3824,7 @@ function renderCard() {
   $('answer-controls').classList.add('hidden');
   renderFront(currentCard);
   renderBack(currentCard);
+  appendReferenceLink(currentCard);
   sizeFlashcardToAnswer();
   updateStudyStatus();
 }

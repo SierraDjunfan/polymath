@@ -236,6 +236,8 @@ h1, h2 {
 .book-cover { display: block; width: min(132px, 100%); max-height: 155px; margin: 0 auto; border: 1px solid var(--muted); cursor: zoom-in; object-fit: contain; }
 .artwork-image { display: block; width: min(420px, 100%); max-height: 280px; margin: 0 auto; cursor: zoom-in; object-fit: contain; border: 1px solid var(--muted); }
 .image-source-link { display: block; margin-top: .75rem; color: var(--accent); font-weight: 700; }
+.reference-link { display: block; margin-top: .85rem; color: var(--accent); font-size: .95rem; font-weight: 700; line-height: 1.35; text-align: left; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
+.reference-link:hover, .reference-link:focus-visible { color: var(--text); text-decoration-color: var(--accent); }
 .fact-list .fact-dinosaur, .fact-list .fact-advancement-description { display: block; }
 .fact-list .fact-dinosaur strong, .fact-list .fact-advancement-description strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.4; text-align: left; }
 .fact-list .fact-flag-image, .fact-list .fact-flag-text { display: block; }
