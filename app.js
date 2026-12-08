@@ -61,6 +61,7 @@ let borderInputPossibleTotal = 0;
 let borderInputSessionTotal = 0;
 let borderInputLocked = false;
 let borderInputCountryChoices = new Map();
+let borderInputTypedValue = '';
 let remaining = [];
 let knownCards = [];
 let needsWork = [];
@@ -3451,30 +3452,30 @@ function borderInputGhostSuggestion(value) {
 function renderBorderInputGhost(value) {
   const typed = String(value || '');
   const suggestion = borderInputGhostSuggestion(typed);
-  $('border-input-ghost-prefix').textContent = typed;
-  $('border-input-ghost-suffix').textContent = suggestion ? suggestion.slice(typed.length) : '';
+  $('border-input-entered').textContent = typed;
+  $('border-input-suggestion').textContent = suggestion ? suggestion.slice(typed.length) : '';
+  $('border-input-placeholder').classList.toggle('hidden', Boolean(typed));
   $('border-input-search').dataset.ghostSuggestion = suggestion;
 }
 
 function borderInputSearchValue() {
-  return $('border-input-search').textContent || '';
+  return borderInputTypedValue;
 }
 
 function focusBorderInputSearchAtEnd() {
   const input = $('border-input-search');
   input.focus();
   const range = document.createRange();
-  range.selectNodeContents(input);
-  range.collapse(false);
+  range.setStartAfter($('border-input-entered'));
+  range.collapse(true);
   const selection = window.getSelection();
   selection.removeAllRanges();
   selection.addRange(range);
 }
 
 function setBorderInputSearchValue(value, moveCursor = false) {
-  const input = $('border-input-search');
-  input.textContent = value;
-  renderBorderInputGhost(value);
+  borderInputTypedValue = String(value || '');
+  renderBorderInputGhost(borderInputTypedValue);
   if (moveCursor) focusBorderInputSearchAtEnd();
 }
 
@@ -4667,8 +4668,8 @@ $('border-input-form').addEventListener('submit', event => {
   event.preventDefault();
   addBorderInputAnswer();
 });
-$('border-input-search').addEventListener('input', event => renderBorderInputGhost(event.currentTarget.textContent));
 $('border-input-search').addEventListener('keydown', event => {
+  if (borderInputLocked) return;
   if (event.key === 'Enter') {
     event.preventDefault();
     addBorderInputAnswer();
@@ -4679,7 +4680,36 @@ $('border-input-search').addEventListener('keydown', event => {
     if (!suggestion) return;
     event.preventDefault();
     setBorderInputSearchValue(suggestion, true);
+    return;
   }
+  if (event.key === 'Backspace') {
+    event.preventDefault();
+    setBorderInputSearchValue(borderInputSearchValue().slice(0, -1), true);
+    return;
+  }
+  if (event.key.length === 1 && !event.metaKey && !event.ctrlKey && !event.altKey) {
+    event.preventDefault();
+    setBorderInputSearchValue(`${borderInputSearchValue()}${event.key}`, true);
+  }
+});
+$('border-input-search').addEventListener('beforeinput', event => {
+  if (borderInputLocked) {
+    event.preventDefault();
+    return;
+  }
+  if (event.inputType === 'deleteContentBackward') {
+    event.preventDefault();
+    setBorderInputSearchValue(borderInputSearchValue().slice(0, -1), true);
+  } else if (event.inputType.startsWith('insert') && event.data) {
+    event.preventDefault();
+    setBorderInputSearchValue(`${borderInputSearchValue()}${event.data}`, true);
+  }
+});
+$('border-input-search').addEventListener('paste', event => {
+  if (borderInputLocked) return;
+  event.preventDefault();
+  const text = event.clipboardData?.getData('text') || '';
+  if (text) setBorderInputSearchValue(`${borderInputSearchValue()}${text.replace(/[\r\n]+/g, ' ')}`, true);
 });
 $('border-input-answer-list').addEventListener('click', event => {
   const button = event.target.closest('[data-border-answer-key]');

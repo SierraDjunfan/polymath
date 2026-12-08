@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261208-border-ghost-textbox" />
+    <link rel="stylesheet" href="styles.css?v=20261208-border-inline-completion" />
   </head>
   <body>
     <main class="app-shell">
@@ -484,7 +484,7 @@
           <p id="border-input-instructions" class="intro">Tab for autocorrect and Enter to add.</p>
           <form id="border-input-form" class="border-input-form" autocomplete="off">
             <label id="border-input-label">Add a bordering country or territory</label>
-            <div class="border-input-entry"><div class="border-input-control"><span id="border-input-ghost" class="border-input-ghost" aria-hidden="true"><span id="border-input-ghost-prefix"></span><span id="border-input-ghost-suffix"></span></span><div id="border-input-search" class="border-input-search" role="textbox" contenteditable="true" aria-labelledby="border-input-label" aria-autocomplete="both" aria-multiline="false" aria-disabled="false" data-placeholder="Start typing a country"></div></div><button id="border-input-add" class="secondary-button" type="submit">Add</button></div>
+            <div class="border-input-entry"><div class="border-input-control"><div id="border-input-search" class="border-input-search" role="textbox" contenteditable="true" aria-labelledby="border-input-label" aria-autocomplete="both" aria-multiline="false" aria-disabled="false"><span id="border-input-placeholder" class="border-input-placeholder">Start typing a country</span><span id="border-input-entered" class="border-input-entered"></span><span id="border-input-suggestion" class="border-input-suggestion"></span></div></div><button id="border-input-add" class="secondary-button" type="submit">Add</button></div>
           </form>
           <p id="border-input-message" class="border-input-message" aria-live="polite"></p>
           <p id="border-input-count" class="border-input-count" aria-live="polite">0 answers added.</p>
