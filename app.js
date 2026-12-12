@@ -4183,12 +4183,36 @@ function primeMinisterFactsMarkup(card, facts = selectedFacts, className = 'fact
     .join('');
 }
 
+function leaderTermQuestion(role, term) {
+  const ranges = String(term || '').split(';').map(range => range.trim()).filter(Boolean);
+  const yearRanges = ranges.map(range => {
+    const years = range.match(/\b\d{4}\b/g) || [];
+    if (years.length >= 2) return `${years[0]}–${years[1]}`;
+    if (years.length === 1 && /present/i.test(range)) return `${years[0]}–present`;
+    return range;
+  });
+
+  if (yearRanges.length === 1) {
+    const [start, end] = yearRanges[0].split('–');
+    if (end === 'present') return `Who has been ${role} since ${start}?`;
+    if (start && end) return `Who was ${role} between ${start} and ${end}?`;
+  }
+
+  return `Who was ${role} during these terms: ${yearRanges.join('; ')}?`;
+}
+
+function leaderTermAnswerMarkup(card, label, factsMarkup) {
+  const otherFacts = selectedFacts.filter(fact => fact !== 'term');
+  return `<div class="fact-president"><span>${escapeHtml(label)}</span><strong>${escapeHtml(card.name)}</strong></div>${factsMarkup(card, otherFacts)}`;
+}
+
 function renderFront(card) {
   $('card-kicker').textContent = card.cardKicker || (card.characteristics ? 'Government system' : 'Country');
   $('country-name').textContent = card.vocabulary ? (card.question || card.name) : (card.logic ? `${titleCase(card.conceptType)} - ${card.name}` : (card.element || card.characteristics || card.meaning || card.usPresident || card.australianPrimeMinister || card.famousQuote || card.visualArt || card.classicLiterature || card.nutrition || card.bodyPart ? card.name : displayCountryName(card.name)));
   $('country-name').classList.toggle('vocabulary-question', Boolean(card.vocabulary && card.promptType === 'usage'));
   $('country-name').classList.toggle('nutrition-question', Boolean(card.nutrition));
   $('country-name').classList.toggle('country-border-question', Boolean(card.countryBorders && countryBordersPromptMode === 'country-first'));
+  $('country-name').classList.toggle('leader-term-question', Boolean((card.usPresident && presidentPromptMode === 'term-first') || (card.australianPrimeMinister && primeMinisterPromptMode === 'term-first')));
   $('country-name').classList.remove('hidden');
   const pronunciation = card.worldCapital
     ? (capitalPronunciationEnabled ? capitalPronunciationForName(card.name) : '')
@@ -4202,6 +4226,8 @@ function renderFront(card) {
   const dinosaurFactsFirst = card.dinosaur && dinosaurPromptMode === 'facts-first';
   const presidentFactsFirst = card.usPresident && presidentPromptMode === 'facts-first';
   const primeMinisterFactsFirst = card.australianPrimeMinister && primeMinisterPromptMode === 'facts-first';
+  const presidentTermFirst = card.usPresident && presidentPromptMode === 'term-first';
+  const primeMinisterTermFirst = card.australianPrimeMinister && primeMinisterPromptMode === 'term-first';
   const bodyPartFactsFirst = card.bodyPart && bodyPartPromptMode === 'facts-first';
   const countryBordersFirst = card.countryBorders && countryBordersPromptMode === 'borders-first';
   const symbologyQuestion = card.symbology;
@@ -4248,6 +4274,10 @@ function renderFront(card) {
     frontFlagContent.innerHTML = `<div class="front-dinosaur-clues">${presidentFactsMarkup(card, selectedFacts)}</div>`;
     frontFlagContent.classList.remove('hidden');
     window.requestAnimationFrame(sizeFlashcardToAnswer);
+  } else if (presidentTermFirst) {
+    $('card-kicker').textContent = 'Identify this president';
+    $('country-name').textContent = leaderTermQuestion('U.S. President', card.term);
+    $('country-pronunciation').classList.add('hidden');
   } else if (primeMinisterFactsFirst) {
     $('card-kicker').textContent = 'Name this prime minister';
     $('country-name').classList.add('hidden');
@@ -4255,6 +4285,10 @@ function renderFront(card) {
     frontFlagContent.innerHTML = `<div class="front-dinosaur-clues">${primeMinisterFactsMarkup(card, selectedFacts)}</div>`;
     frontFlagContent.classList.remove('hidden');
     window.requestAnimationFrame(sizeFlashcardToAnswer);
+  } else if (primeMinisterTermFirst) {
+    $('card-kicker').textContent = 'Identify this prime minister';
+    $('country-name').textContent = leaderTermQuestion('Australian Prime Minister', card.term);
+    $('country-pronunciation').classList.add('hidden');
   } else if (bodyPartFactsFirst) {
     $('card-kicker').textContent = 'Name this body part';
     $('country-name').classList.add('hidden');
@@ -4405,8 +4439,12 @@ function renderBack(card) {
       window.requestAnimationFrame(sizeFlashcardToAnswer);
       return;
     }
-    $('flashcard').classList.toggle('fact-heavy', selectedFacts.length > 3 || selectedFacts.includes('facts'));
-    $('fact-list').innerHTML = presidentFactsMarkup(card);
+    const termFirst = presidentPromptMode === 'term-first';
+    const answerFacts = termFirst ? selectedFacts.filter(fact => fact !== 'term') : selectedFacts;
+    $('flashcard').classList.toggle('fact-heavy', answerFacts.length > 3 || answerFacts.includes('facts'));
+    $('fact-list').innerHTML = termFirst
+      ? leaderTermAnswerMarkup(card, 'U.S. President', presidentFactsMarkup)
+      : presidentFactsMarkup(card);
     window.requestAnimationFrame(sizeFlashcardToAnswer);
     return;
   }
@@ -4417,8 +4455,12 @@ function renderBack(card) {
       window.requestAnimationFrame(sizeFlashcardToAnswer);
       return;
     }
-    $('flashcard').classList.toggle('fact-heavy', selectedFacts.length > 3 || selectedFacts.includes('facts'));
-    $('fact-list').innerHTML = primeMinisterFactsMarkup(card);
+    const termFirst = primeMinisterPromptMode === 'term-first';
+    const answerFacts = termFirst ? selectedFacts.filter(fact => fact !== 'term') : selectedFacts;
+    $('flashcard').classList.toggle('fact-heavy', answerFacts.length > 3 || answerFacts.includes('facts'));
+    $('fact-list').innerHTML = termFirst
+      ? leaderTermAnswerMarkup(card, 'Australian Prime Minister', primeMinisterFactsMarkup)
+      : primeMinisterFactsMarkup(card);
     window.requestAnimationFrame(sizeFlashcardToAnswer);
     return;
   }
