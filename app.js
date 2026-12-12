@@ -60,6 +60,7 @@ let countryBordersPronunciationEnabled = true;
 let countryPronunciationEnabled = true;
 let capitalPronunciationEnabled = true;
 let worldGeographyFeaturePronunciationEnabled = true;
+let worldGeographyFeatureMapEnabled = false;
 let countryBorderDataReady = false;
 let borderInputRemaining = [];
 let borderInputCurrentCard = null;
@@ -1494,6 +1495,64 @@ const worldGeographyFeaturePronunciations = {
   'Pacific Ring of Fire': 'puh-SIF-ik RING of FY-uh'
 };
 
+// [latitude, longitude, zoom]. A single marker is intentionally used as an
+// orientation point for very large or linear features, rather than suggesting
+// that the whole feature occupies one precise point.
+const worldGeographyFeatureMapLocations = {
+  'Nile': [25.5, 32.5, 4],
+  'Amazon': [-3.5, -62, 4],
+  'Yangtze': [30.6, 112.5, 4],
+  'Mississippi–Missouri': [39, -94, 4],
+  'Congo': [-2, 23, 4],
+  'Ganges–Brahmaputra': [25, 89.5, 5],
+  'Danube': [46.5, 19.5, 4],
+  'Mekong': [17, 105.5, 4],
+  'Volga': [51.5, 47, 4],
+  'Himalayas': [29, 84, 4],
+  'Andes': [-20, -69, 3],
+  'Rocky Mountains': [42, -110, 4],
+  'Alps': [46.5, 10, 6],
+  'Atlas Mountains': [32, -5, 5],
+  'Great Dividing Range': [-27, 151, 4],
+  'Sahara': [23, 13, 3],
+  'Arabian Desert': [23, 46, 4],
+  'Gobi': [43, 105, 4],
+  'Atacama': [-24, -69, 5],
+  'Antarctic Desert': [-82, 0, 2],
+  'Pacific Ocean': [0, -160, 2],
+  'Atlantic Ocean': [10, -35, 2],
+  'Indian Ocean': [-20, 80, 3],
+  'Arctic Ocean': [85, 0, 2],
+  'Southern Ocean': [-62, 0, 2],
+  'Mediterranean Sea': [35, 18, 4],
+  'Caribbean Sea': [16, -75, 4],
+  'South China Sea': [14, 114, 4],
+  'Baltic Sea': [58, 20, 4],
+  'Red Sea': [20, 39, 4],
+  'Caspian Sea': [42, 51, 4],
+  'Lake Baikal': [53.5, 108, 5],
+  'Lake Victoria': [-1, 33, 5],
+  'Lake Superior': [47.7, -87.5, 5],
+  'Lake Tanganyika': [-6, 30, 5],
+  'Aral Sea': [45, 59.5, 5],
+  'Strait of Hormuz': [26.6, 56.3, 7],
+  'Strait of Malacca': [3.2, 100.5, 5],
+  'Bosporus': [41.1, 29.05, 9],
+  'Dardanelles': [40.2, 26.4, 8],
+  'Bering Strait': [65.5, -169, 5],
+  'English Channel': [50.2, -1, 5],
+  'Bab el-Mandeb': [12.6, 43.3, 7],
+  'Panama Canal': [9.1, -79.7, 8],
+  'Suez Canal': [30, 32.5, 7],
+  'Tibetan Plateau': [33, 88, 4],
+  'Great Plains': [42, -100, 4],
+  'Pampas': [-35, -61, 4],
+  'Amazon Basin': [-4, -61, 3],
+  'East African Rift': [-3, 36, 4],
+  'Great Barrier Reef': [-18.3, 147.7, 5],
+  'Pacific Ring of Fire': [25, -150, 2]
+};
+
 const worldGeographyFeaturesDeck = [
   ['River', 'Nile', ['Flows north through northeastern Africa into the Mediterranean Sea.', 'Its valley and delta supported ancient Egyptian agriculture and settlement.', 'Water sharing among upstream and downstream countries remains regionally important.']],
   ['River', 'Amazon', ['Carries more water than any other river and drains the largest rainforest basin.', 'Flows mostly through Brazil after rising in the Andes.', 'Its forests and waterways shape South American biodiversity, rainfall, and climate.']],
@@ -1547,7 +1606,7 @@ const worldGeographyFeaturesDeck = [
   ['Rift system', 'East African Rift', ['A system of faults where the African continent is slowly pulling apart.', 'It includes volcanoes, deep lakes, and highlands from the Red Sea region into southern Africa.', 'Many early hominin sites lie nearby, making it important to human-evolution research.']],
   ['Reef system', 'Great Barrier Reef', ['The world’s largest coral reef system lies off northeastern Australia.', 'It supports exceptional marine biodiversity and major tourism and fishing economies.', 'Ocean warming, acidification, pollution, and storms threaten its coral communities.']],
   ['Tectonic belt', 'Pacific Ring of Fire', ['A horseshoe-shaped zone of volcanoes and earthquakes around much of the Pacific.', 'It marks several active plate boundaries, especially subduction zones.', 'Many of the world’s most powerful earthquakes and volcanic eruptions occur along it.']]
-].map(([category, name, traits]) => ({ name: category + ': ' + name, traits, pronunciation: worldGeographyFeaturePronunciations[name] || '', worldGeographyFeature: true, factLabel: 'Key facts', knowledgeDeck: true, cardKicker: 'World geography feature', deckName: 'World Geography Features' }));
+].map(([category, name, traits]) => ({ name: category + ': ' + name, traits, pronunciation: worldGeographyFeaturePronunciations[name] || '', mapLocation: worldGeographyFeatureMapLocations[name] || null, worldGeographyFeature: true, factLabel: 'Key facts', knowledgeDeck: true, cardKicker: 'World geography feature', deckName: 'World Geography Features' }));
 
 const philosophyDeck = [
   ['Ancient Greek thinker', 'Socrates', ['Known mainly through the writings of others, especially Plato.', 'Used questioning to expose assumptions and examine how people should live.', 'His trial and execution made him a lasting symbol of philosophical inquiry and civic tension.']],
@@ -3797,6 +3856,27 @@ const flagFactPathOverrides = {
 const normaliseFlagName = name => String(name || '').toLowerCase().replace(/[^a-z0-9]/g, '').replace(/the$/g, '');
 const escapeHtml = text => String(text).replace(/[&<>'"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[character]);
 
+function worldGeographyMapMarkup(card) {
+  const location = card.mapLocation;
+  if (!location) return '';
+
+  const [latitude, longitude, zoom] = location;
+  const longitudeSpan = 360 / (2 ** Math.max(zoom - 1, 0));
+  const latitudeSpan = Math.min(55, longitudeSpan * 0.45);
+  const south = Math.max(-85, latitude - latitudeSpan / 2);
+  const north = Math.min(85, latitude + latitudeSpan / 2);
+  const west = Math.max(-180, longitude - longitudeSpan / 2);
+  const east = Math.min(180, longitude + longitudeSpan / 2);
+  const bbox = [west, south, east, north].map(value => value.toFixed(5)).join(',');
+  const marker = `${latitude},${longitude}`;
+  const featureName = String(card.name || '').replace(/^[^:]+:\s*/, '');
+  const openStreetMapUrl = `https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=${zoom}/${latitude}/${longitude}`;
+  const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(marker)}`;
+  const mapUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${encodeURIComponent(bbox)}&layer=mapnik&marker=${encodeURIComponent(marker)}`;
+
+  return `<div class="fact-world-geography-map"><span>Map</span><iframe class="world-geography-map" src="${escapeHtml(mapUrl)}" title="Map centred on ${escapeHtml(featureName)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe><p><a href="${escapeHtml(openStreetMapUrl)}" target="_blank" rel="noreferrer">Open in OpenStreetMap</a><span aria-hidden="true"> · </span><a href="${escapeHtml(googleMapsUrl)}" target="_blank" rel="noreferrer">Open in Google Maps</a></p></div>`;
+}
+
 function flagParts(raw) {
   const text = new DOMParser().parseFromString(String(raw).replace(/<br\s*\/?\s*>/gi, '\n'), 'text/html').body.textContent.replace(/\s+/g, ' ').trim();
   const descriptionMatch = text.match(/description:\s*(.*?)(?=meaning:|$)/i);
@@ -4586,7 +4666,8 @@ function renderBack(card) {
   }
   if (card.knowledgeDeck) {
     $('flashcard').classList.add('fact-heavy');
-    $('fact-list').innerHTML = `<div class="fact-knowledge"><span>${escapeHtml(card.factLabel || 'Key ideas')}</span><strong>${card.traits.join('<br>')}</strong></div>`;
+    const map = card.worldGeographyFeature && worldGeographyFeatureMapEnabled ? worldGeographyMapMarkup(card) : '';
+    $('fact-list').innerHTML = `<div class="fact-knowledge"><span>${escapeHtml(card.factLabel || 'Key ideas')}</span><strong>${card.traits.join('<br>')}</strong></div>${map}`;
     window.requestAnimationFrame(sizeFlashcardToAnswer);
     return;
   }
@@ -5277,7 +5358,9 @@ $('symbology-setup-form').addEventListener('submit', event => {
 });
 $('world-geography-features-setup-form').addEventListener('submit', event => {
   event.preventDefault();
-  worldGeographyFeaturePronunciationEnabled = new FormData(event.currentTarget).has('pronunciation');
+  const formData = new FormData(event.currentTarget);
+  worldGeographyFeaturePronunciationEnabled = formData.has('pronunciation');
+  worldGeographyFeatureMapEnabled = formData.has('map');
   selectedFacts = [];
   startSession(worldGeographyFeaturesDeck);
 });
