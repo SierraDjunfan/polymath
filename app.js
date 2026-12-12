@@ -57,6 +57,8 @@ let primeMinisterPromptMode = 'name-first';
 let bodyPartPromptMode = 'part-first';
 let countryBordersPromptMode = 'country-first';
 let countryBordersPronunciationEnabled = true;
+let countryPronunciationEnabled = true;
+let capitalPronunciationEnabled = true;
 let countryBorderDataReady = false;
 let borderInputRemaining = [];
 let borderInputCurrentCard = null;
@@ -2769,6 +2771,41 @@ const placePronunciations = {
   "South Africa": 'south AFF-ri-kuh',
   "Zambia": 'ZAM-bee-uh',
   "Zimbabwe": 'zim-BUB-way',
+
+  // Political-geography decks: sovereign States, territories, constituent
+  // regions, and limited-recognition or disputed entities.
+  "Holy See (Vatican City)": 'HOH-lee SEE (VAT-i-kuhn SIT-ee)',
+  "State of Palestine": 'STAYT of PAL-uh-steen',
+  "England": 'ING-glund',
+  "Scotland": 'SKOT-lund',
+  "Wales": 'WAYLZ',
+  "Northern Ireland": 'NOR-thurn EYE-a-lund',
+  "Aland Islands": 'OH-land EYE-lundz',
+  "Cook Islands": 'kook EYE-lundz',
+  "Niue": 'nee-OO-ay',
+  "Western Sahara": 'WESS-turn suh-HAR-uh',
+  "Northern Cyprus": 'NOR-thurn S-EYE-pruhs',
+  "Abkhazia": 'ab-KAH-zee-uh',
+  "South Ossetia": 'south oh-SEE-tee-uh',
+  "Transnistria": 'trans-NIS-tree-uh',
+  "Somaliland": 'soh-MAH-lee-land',
+  "Gibraltar": 'jih-BRAWL-tuh',
+  "Montserrat": 'mon-ser-AT',
+  "Saint Helena, Ascension and Tristan da Cunha": 'saynt heh-LEE-nuh, uh-SEN-shun and TRIS-tun duh KOO-nyuh',
+  "Jersey": 'JER-zee',
+  "Guernsey": 'GURN-zee',
+  "Guadeloupe": 'gwah-duh-LOOP',
+  "Reunion": 'ray-oo-NYON',
+  "Bonaire, Sint Eustatius and Saba": 'boh-NAIR, sint yoo-STAY-shus and SAH-buh',
+  "Saint Barthelemy": 'saynt bar-tel-uh-MEE',
+  "Cocos (Keeling) Islands": 'KOH-koss (KEE-ling) EYE-lundz',
+  "Christmas Island": 'KRIS-muss EYE-lund',
+  "Falkland Islands": 'FAWK-lund EYE-lundz',
+  "Macao SAR, China": 'muh-COW',
+  "Mayotte": 'my-YOTT',
+  "Norfolk Island": 'NOR-fuk EYE-lund',
+  "Pitcairn Islands": 'PIT-kairn EYE-lundz',
+  "Saint Pierre and Miquelon": 'saynt PYERR and MIK-uh-lon',
   // Future-ready entries for countries outside the current World Bank deck.
   "Israel": 'IZZ-rale',
   "Martinique": 'ma-tin-EEK',
@@ -2988,6 +3025,42 @@ const placePronunciations = {
   "Pretoria": 'pruh-TOR-ree-uh',
   "Lusaka": 'loo-SAR-kuh',
   "Harare": 'ha-RA-ray',
+  // Capitals for the supplemental political-geography cards.
+  "Vatican City": 'VAT-i-kuhn SIT-ee',
+  "East Jerusalem": 'east juh-ROO-suh-lum',
+  "Ramallah": 'ruh-MAL-uh',
+  "Edinburgh": 'ED-in-burr-uh',
+  "Cardiff": 'KAR-dif',
+  "Belfast": 'BEL-fast',
+  "Mariehamn": 'mah-REE-uh-hahm',
+  "Avarua": 'ah-vuh-ROO-uh',
+  "Alofi": 'AH-loh-fee',
+  "Taipei": 'tie-PAY',
+  "El Aaiun": 'el uh-YOON',
+  "North Nicosia": 'north nik-oh-SEE-uh',
+  "Sukhumi": 'sook-HOO-mee',
+  "Tskhinvali": 'tskin-VAH-lee',
+  "Tiraspol": 'teer-ASS-pol',
+  "Hargeisa": 'har-GAY-suh',
+  "The Valley": 'thuh VAL-ee',
+  "Brades": 'BRAYDZ',
+  "Jamestown": 'JAYMZ-town',
+  "Cockburn Town": 'KOH-burn TOWN',
+  "Saint Helier": 'saynt HEL-ee-er',
+  "Saint Peter Port": 'saynt PEE-ter port',
+  "Macao": 'muh-COW',
+  "Stanley": 'STAN-lee',
+  "Mata-Utu": 'MAH-tuh OO-too',
+  "Gustavia": 'gus-TAH-vee-uh',
+  "Basse-Terre": 'bahs-TAIR',
+  "Cayenne": 'kye-EN',
+  "Fort-de-France": 'for duh FRAHNS',
+  "Saint-Denis": 'saynt duh-NEE',
+  "Mamoudzou": 'mah-mood-ZOO',
+  "Plymouth": 'PLIM-uth',
+  "Adamstown": 'AD-umz-town',
+  "Flying Fish Cove": 'FLY-ing FISH KOHV',
+  "West Island": 'west EYE-lund',
   // Included for multi-capital answers and future data updates.
   "Sucre": 'SOO-kray',
   "Cotonou": 'koh-toh-NOO',
@@ -3090,7 +3163,7 @@ function capitalPronunciationForName(name) {
 }
 
 function capitalCityPronunciation(card) {
-  return capitalPronunciationForName(card.capital);
+  return capitalPronunciationForName(card.capital) || capitalDetailPronunciations(card.capital || '');
 }
 
 function capitalDetailPronunciations(detail) {
@@ -4118,8 +4191,8 @@ function renderFront(card) {
   $('country-name').classList.toggle('country-border-question', Boolean(card.countryBorders && countryBordersPromptMode === 'country-first'));
   $('country-name').classList.remove('hidden');
   const pronunciation = card.worldCapital
-    ? capitalPronunciationForName(card.name)
-    : (card.vocabulary ? (card.promptType === 'usage' ? '' : card.pronunciation) : (card.dinosaur || card.dinosaurTerm ? card.pronunciation : (isCountryCard(card) || card.flag ? countryPronunciation(card) : (card.countryBorders && countryBordersPronunciationEnabled ? countryPronunciation(card) : ''))));
+    ? (capitalPronunciationEnabled ? capitalPronunciationForName(card.name) : '')
+    : (card.vocabulary ? (card.promptType === 'usage' ? '' : card.pronunciation) : (card.dinosaur || card.dinosaurTerm ? card.pronunciation : (isCountryCard(card) ? (countryPronunciationEnabled ? countryPronunciation(card) : '') : (card.flag ? countryPronunciation(card) : (card.countryBorders && countryBordersPronunciationEnabled ? countryPronunciation(card) : '')))));
   $('country-pronunciation').textContent = pronunciation;
   $('country-pronunciation').classList.toggle('hidden', !pronunciation);
   const frontFlagContent = $('front-flag-content');
@@ -4258,7 +4331,7 @@ function renderBack(card) {
   }
   if (card.worldCapital) {
     $('flashcard').classList.remove('fact-heavy');
-    $('fact-list').innerHTML = `<div class="fact-world-capital"><span>Country</span><strong>${countryNameWithPronunciation({ name: card.countryName })}</strong></div>`;
+    $('fact-list').innerHTML = `<div class="fact-world-capital"><span>Country</span><strong>${countryNameWithPronunciation({ name: card.countryName }, capitalPronunciationEnabled)}</strong></div>`;
     window.requestAnimationFrame(sizeFlashcardToAnswer);
     return;
   }
@@ -4498,7 +4571,7 @@ function renderBack(card) {
   const capital = capitalFact(card);
   $('flashcard').classList.toggle('fact-heavy', capital.multiple || selectedFacts.includes('history') || selectedFacts.includes('empires') || selectedFacts.includes('fun') || selectedFacts.includes('politicalContext'));
   $('fact-list').innerHTML = selectedFacts.map(fact => {
-    if (fact === 'capital') return `<div class="fact-${fact}${capital.multiple ? ' fact-capital-multiple' : ''}"><span>${capital.label}</span><strong>${capital.value}${capital.pronunciation !== '' ? `<em class="answer-pronunciation">${capital.pronunciation}</em>` : ''}</strong></div>`;
+    if (fact === 'capital') return `<div class="fact-${fact}${capital.multiple ? ' fact-capital-multiple' : ''}"><span>${capital.label}</span><strong>${capital.value}${countryPronunciationEnabled && capital.pronunciation !== '' ? `<em class="answer-pronunciation">${capital.pronunciation}</em>` : ''}</strong></div>`;
     if (fact === 'flag') {
       const flagUrl = card.iso2 ? `https://flagcdn.com/w640/${card.iso2.toLowerCase()}.png` : '';
       return flagUrl
@@ -4827,6 +4900,7 @@ $('select-none-capitals').addEventListener('click', () => {
 $('continue-capitals-selection').addEventListener('click', () => {
   const selectedDeck = capitalsDeckForScope();
   if (!selectedDeck.length) return;
+  capitalPronunciationEnabled = $('capital-pronunciation').checked;
   selectedFacts = [];
   startSession(selectedDeck);
 });
@@ -4961,7 +5035,9 @@ $('battles-wars-deck').addEventListener('click', () => {
 document.querySelectorAll('[data-go]').forEach(element => element.addEventListener('click', () => show(element.dataset.go)));
 $('setup-form').addEventListener('submit', event => {
   event.preventDefault();
-  selectedFacts = [...new FormData(event.currentTarget).keys()];
+  const formData = new FormData(event.currentTarget);
+  countryPronunciationEnabled = formData.has('pronunciation');
+  selectedFacts = [...formData.keys()].filter(name => name !== 'pronunciation');
   $('selection-warning').classList.toggle('hidden', selectedFacts.length > 0);
   const countryDeck = countryDeckForScope();
   const usesCuratedFacts = selectedFacts.includes('history') || selectedFacts.includes('empires') || selectedFacts.includes('fun');

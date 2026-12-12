@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261208-political-geography" />
+    <link rel="stylesheet" href="styles.css?v=20261212-political-pronunciations" />
   </head>
   <body>
     <main class="app-shell">
@@ -159,6 +159,9 @@
           <button class="scope-card" type="button" data-capital-scope="Oceania" aria-pressed="false"><strong>Oceania</strong><span id="capital-scope-count-Oceania">Loading...</span></button>
         </div>
         <p id="capitals-selection-summary" class="data-caption" aria-live="polite">Select one or more continents.</p>
+        <div class="fact-picker deck-pronunciation-option">
+          <label class="fact-option"><input id="capital-pronunciation" type="checkbox" checked /><span class="checkbox"></span><span><strong>Pronunciation guides</strong></span></label>
+        </div>
         <button id="continue-capitals-selection" class="primary-button" type="button" disabled>CONTINUE</button>
       </section>
 
@@ -446,6 +449,7 @@
               <label class="fact-option"><input type="checkbox" name="government" /><span class="checkbox"></span><span><strong>Government type</strong></span></label>
               <label class="fact-option"><input type="checkbox" name="politicalStatus" checked /><span class="checkbox"></span><span><strong>Known as</strong></span></label>
               <label class="fact-option"><input type="checkbox" name="politicalContext" /><span class="checkbox"></span><span><strong>Status context</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="pronunciation" checked /><span class="checkbox"></span><span><strong>Pronunciation guides</strong></span></label>
               <label class="fact-option"><input type="checkbox" name="history" /><span class="checkbox"></span><span><strong>Historical fact</strong></span></label>
               <label class="fact-option"><input type="checkbox" name="empires" /><span class="checkbox"></span><span><strong>Major historical empires</strong></span></label>
               <label class="fact-option"><input type="checkbox" name="fun" /><span class="checkbox"></span><span><strong>Fun fact</strong></span></label>
@@ -526,6 +530,6 @@
       <div id="symbol-preview-glyph" class="symbol-preview-glyph" aria-hidden="true"></div>
       <p id="symbol-preview-description" class="symbol-preview-description"></p>
     </dialog>
-    <script src="app.js?v=20261209-political-terms"></script>
+    <script src="app.js?v=20261212-political-pronunciations"></script>
   </body>
 </html>
