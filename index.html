@@ -30,6 +30,11 @@
         <p id="deck-search-status" class="deck-search-status" aria-live="polite"></p>
         <p id="deck-search-empty" class="deck-search-empty hidden" aria-live="polite">No decks match that search. Try a broader topic or clear the search.</p>
         <div id="deck-grid" class="deck-grid">
+          <button id="world-deck" class="deck-card" type="button">
+            <span class="deck-globe" aria-hidden="true">World</span>
+            <span class="deck-content"><span class="deck-label">Political geography</span><strong>World</strong><span id="world-count" class="deck-detail">Loading places…</span></span>
+            <span class="deck-action">Study deck</span>
+          </button>
           <button id="countries-deck" class="deck-card" type="button">
             <span class="deck-globe" aria-hidden="true">◒</span>
             <span class="deck-content"><span class="deck-label">Political geography</span><strong>Sovereign States</strong><span id="country-count" class="deck-detail">Loading states…</span></span>
@@ -532,6 +537,6 @@
       <div id="symbol-preview-glyph" class="symbol-preview-glyph" aria-hidden="true"></div>
       <p id="symbol-preview-description" class="symbol-preview-description"></p>
     </dialog>
-    <script src="app.js?v=20261212-full-session-shuffle"></script>
+    <script src="app.js?v=20261212-world-deck"></script>
   </body>
 </html>

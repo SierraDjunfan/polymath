@@ -39,7 +39,7 @@ fallbackDeck.forEach(card => { card.continent = fallbackContinents[card.name]; }
 fallbackDeck.forEach(card => { card.area = fallbackLandAreas[card.name]; card.density = card.area ? card.population / card.area : null; });
 
 let deck = fallbackDeck;
-let politicalDecks = { sovereign: [], territories: [], constituent: [], limited: [] };
+let politicalDecks = { world: [], sovereign: [], territories: [], constituent: [], limited: [] };
 let activePoliticalDeckKey = 'sovereign';
 let flagsDeck = [];
 let worldCapitalsDeck = [];
@@ -3318,6 +3318,7 @@ function fetchWithTimeout(url, timeout = 8000) {
 const countryContinents = ['Africa', 'Asia', 'Europe', 'North America', 'South America', 'Oceania'];
 
 const politicalDeckConfigs = {
+  world: { title: 'World', singular: 'place', plural: 'places', cardKicker: 'World place', countId: 'world-count' },
   sovereign: { title: 'Sovereign States', singular: 'state', plural: 'states', cardKicker: 'Sovereign state', countId: 'country-count', sourceUrl: 'https://www.un.org/en/model-united-nations/un-glance' },
   territories: { title: 'Territories & Dependencies', singular: 'entity', plural: 'entities', cardKicker: 'Territory or dependency', countId: 'territories-count' },
   constituent: { title: 'Constituent & Autonomous Regions', singular: 'entity', plural: 'entities', cardKicker: 'Constituent or autonomous region', countId: 'constituent-regions-count' },
@@ -3471,10 +3472,16 @@ function politicalCard(card, group) {
 function rebuildPoliticalDecks() {
   const baseById = new Map(deck.filter(card => card.id).map(card => [card.id, card]));
   const cards = [...deck, ...politicalEntitySupplements.filter(card => !baseById.has(card.id))];
-  const grouped = { sovereign: [], territories: [], constituent: [], limited: [] };
+  const grouped = { world: [], sovereign: [], territories: [], constituent: [], limited: [] };
   cards.forEach(card => {
     const group = politicalGroupForCard(card);
-    grouped[group].push(politicalCard(card, group));
+    const politicalCardForGroup = politicalCard(card, group);
+    grouped[group].push(politicalCardForGroup);
+    grouped.world.push({
+      ...politicalCardForGroup,
+      cardKicker: `World: ${politicalCardForGroup.cardKicker}`,
+      deckName: 'World'
+    });
   });
   Object.values(grouped).forEach(cardsForGroup => cardsForGroup.sort((first, second) => displayCountryName(first.name).localeCompare(displayCountryName(second.name))));
   politicalDecks = grouped;
@@ -4870,6 +4877,7 @@ async function loadDeck() {
   updateCountryScopeCounts();
 }
 
+$('world-deck').addEventListener('click', async () => { await deckLoaded; openPoliticalDeck('world'); });
 $('countries-deck').addEventListener('click', async () => { await deckLoaded; openPoliticalDeck('sovereign'); });
 $('territories-deck').addEventListener('click', async () => { await deckLoaded; openPoliticalDeck('territories'); });
 $('constituent-regions-deck').addEventListener('click', async () => { await deckLoaded; openPoliticalDeck('constituent'); });
