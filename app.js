@@ -1982,7 +1982,16 @@ const capitalDetails = {
 
 const $ = id => document.getElementById(id);
 const screens = ['library', 'country-selection', 'capitals-selection', 'flags-selection', 'setup', 'flags-setup', 'country-borders-mode', 'country-borders-setup', 'country-borders-input', 'symbology-setup', 'elements-setup', 'dinosaurs-setup', 'body-parts-setup', 'vocabulary-setup', 'us-presidents-setup', 'australian-prime-ministers-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'study', 'results'];
-const shuffle = items => [...items].sort(() => Math.random() - .5);
+// Fisher-Yates shuffles every card position. A random sort comparator is biased
+// and can leave noticeable runs of the source order intact.
+function shuffle(items) {
+  const shuffled = [...items];
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const randomIndex = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[randomIndex]] = [shuffled[randomIndex], shuffled[index]];
+  }
+  return shuffled;
+}
 const number = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(value);
 const decimal = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 }).format(value);
 const titleCase = value => value.replace(/\b\w/g, letter => letter.toUpperCase());
