@@ -3856,25 +3856,15 @@ const flagFactPathOverrides = {
 const normaliseFlagName = name => String(name || '').toLowerCase().replace(/[^a-z0-9]/g, '').replace(/the$/g, '');
 const escapeHtml = text => String(text).replace(/[&<>'"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[character]);
 
-function worldGeographyMapMarkup(card) {
+function worldGeographyMapLinkMarkup(card) {
   const location = card.mapLocation;
   if (!location) return '';
 
-  const [latitude, longitude, zoom] = location;
-  const longitudeSpan = 360 / (2 ** Math.max(zoom - 1, 0));
-  const latitudeSpan = Math.min(55, longitudeSpan * 0.45);
-  const south = Math.max(-85, latitude - latitudeSpan / 2);
-  const north = Math.min(85, latitude + latitudeSpan / 2);
-  const west = Math.max(-180, longitude - longitudeSpan / 2);
-  const east = Math.min(180, longitude + longitudeSpan / 2);
-  const bbox = [west, south, east, north].map(value => value.toFixed(5)).join(',');
-  const marker = `${latitude},${longitude}`;
+  const [latitude, longitude] = location;
   const featureName = String(card.name || '').replace(/^[^:]+:\s*/, '');
-  const openStreetMapUrl = `https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=${zoom}/${latitude}/${longitude}`;
-  const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(marker)}`;
-  const mapUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${encodeURIComponent(bbox)}&layer=mapnik&marker=${encodeURIComponent(marker)}`;
+  const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${latitude},${longitude}`)}`;
 
-  return `<div class="fact-world-geography-map"><span>Map</span><iframe class="world-geography-map" src="${escapeHtml(mapUrl)}" title="Map centred on ${escapeHtml(featureName)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe><p><a href="${escapeHtml(openStreetMapUrl)}" target="_blank" rel="noreferrer">Open in OpenStreetMap</a><span aria-hidden="true"> · </span><a href="${escapeHtml(googleMapsUrl)}" target="_blank" rel="noreferrer">Open in Google Maps</a></p></div>`;
+  return `<div class="fact-world-geography-map"><span>Map</span><a class="world-geography-map-link" href="${escapeHtml(googleMapsUrl)}" target="_blank" rel="noreferrer">View ${escapeHtml(featureName)} in Google Maps</a></div>`;
 }
 
 function flagParts(raw) {
@@ -4666,7 +4656,7 @@ function renderBack(card) {
   }
   if (card.knowledgeDeck) {
     $('flashcard').classList.add('fact-heavy');
-    const map = card.worldGeographyFeature && worldGeographyFeatureMapEnabled ? worldGeographyMapMarkup(card) : '';
+    const map = card.worldGeographyFeature && worldGeographyFeatureMapEnabled ? worldGeographyMapLinkMarkup(card) : '';
     $('fact-list').innerHTML = `<div class="fact-knowledge"><span>${escapeHtml(card.factLabel || 'Key ideas')}</span><strong>${card.traits.join('<br>')}</strong></div>${map}`;
     window.requestAnimationFrame(sizeFlashcardToAnswer);
     return;
