@@ -59,6 +59,7 @@ let countryBordersPromptMode = 'country-first';
 let countryBordersPronunciationEnabled = true;
 let countryPronunciationEnabled = true;
 let capitalPronunciationEnabled = true;
+let worldGeographyFeaturePronunciationEnabled = true;
 let countryBorderDataReady = false;
 let borderInputRemaining = [];
 let borderInputCurrentCard = null;
@@ -1436,6 +1437,63 @@ const battlesWarsDeck = [
   ['War', 'Vietnam War', ['A long conflict in Vietnam that intensified with major United States involvement in the 1960s and early 1970s.', 'It combined conventional warfare, guerrilla warfare, and a wider Cold War struggle across Indochina.', 'North Vietnamese victory in 1975 reunified Vietnam under a communist government and deeply affected US politics and military strategy.']]
 ].map(([category, name, traits]) => ({ name: `${category}: ${name}`, traits, knowledgeDeck: true, cardKicker: 'Battles and wars', deckName: 'Battles and Wars' }));
 
+// Plain-English pronunciation guides for geographic names. These deliberately
+// follow the app's existing reader-friendly style rather than IPA.
+const worldGeographyFeaturePronunciations = {
+  'Nile': 'NYLE',
+  'Amazon': 'AM-uh-zon',
+  'Yangtze': 'YANG-tsee',
+  'Mississippi–Missouri': 'miss-iss-IP-ee muh-ZOOR-ee',
+  'Congo': 'KON-goh',
+  'Ganges–Brahmaputra': 'GAN-jeez brah-muh-POO-truh',
+  'Danube': 'DAN-yoob',
+  'Mekong': 'MAY-kong',
+  'Volga': 'VOL-guh',
+  'Himalayas': 'him-uh-LAY-uhz',
+  'Andes': 'AN-deez',
+  'Rocky Mountains': 'ROK-ee MOUN-tinz',
+  'Alps': 'ALPS',
+  'Atlas Mountains': 'AT-luhs MOUN-tinz',
+  'Great Dividing Range': 'GRAYT dih-VYE-ding RAYNJ',
+  'Sahara': 'suh-HAH-ruh',
+  'Arabian Desert': 'uh-RAY-bee-uhn DEZ-ert',
+  'Gobi': 'GOH-bee',
+  'Atacama': 'at-uh-KAH-muh',
+  'Antarctic Desert': 'ant-ARK-tik DEZ-ert',
+  'Pacific Ocean': 'puh-SIF-ik OH-shun',
+  'Atlantic Ocean': 'at-LAN-tik OH-shun',
+  'Indian Ocean': 'IN-dee-uhn OH-shun',
+  'Arctic Ocean': 'ARK-tik OH-shun',
+  'Southern Ocean': 'SUH-dhern OH-shun',
+  'Mediterranean Sea': 'med-ih-tuh-RAY-nee-uhn SEE',
+  'Caribbean Sea': 'KARR-ih-BEE-uhn SEE',
+  'South China Sea': 'south CHY-nuh SEE',
+  'Baltic Sea': 'BAWL-tik SEE',
+  'Red Sea': 'RED SEE',
+  'Caspian Sea': 'KASS-pee-uhn SEE',
+  'Lake Baikal': 'BY-kahl',
+  'Lake Victoria': 'VIK-TOR-ee-uh',
+  'Lake Superior': 'soo-PEER-ee-ur',
+  'Lake Tanganyika': 'tan-gun-YEE-kuh',
+  'Aral Sea': 'AR-uhl SEE',
+  'Strait of Hormuz': 'STRAYT of hor-MOOZ',
+  'Strait of Malacca': 'STRAYT of muh-LAK-uh',
+  'Bosporus': 'BOSS-puh-rus',
+  'Dardanelles': 'dar-duh-NELZ',
+  'Bering Strait': 'BAIR-ing STRAYT',
+  'English Channel': 'ING-glish CHAN-uhl',
+  'Bab el-Mandeb': 'bab el-MAN-deb',
+  'Panama Canal': 'PAN-uh-mah kuh-NAL',
+  'Suez Canal': 'SOO-ez kuh-NAL',
+  'Tibetan Plateau': 'tih-BET-un pluh-TOH',
+  'Great Plains': 'GRAYT PLAYNZ',
+  'Pampas': 'PAM-puhs',
+  'Amazon Basin': 'AM-uh-zon BAY-sin',
+  'East African Rift': 'east AF-ri-kuhn RIFT',
+  'Great Barrier Reef': 'GRAYT BARR-ee-uh REEF',
+  'Pacific Ring of Fire': 'puh-SIF-ik RING of FY-uh'
+};
+
 const worldGeographyFeaturesDeck = [
   ['River', 'Nile', ['Flows north through northeastern Africa into the Mediterranean Sea.', 'Its valley and delta supported ancient Egyptian agriculture and settlement.', 'Water sharing among upstream and downstream countries remains regionally important.']],
   ['River', 'Amazon', ['Carries more water than any other river and drains the largest rainforest basin.', 'Flows mostly through Brazil after rising in the Andes.', 'Its forests and waterways shape South American biodiversity, rainfall, and climate.']],
@@ -1489,7 +1547,7 @@ const worldGeographyFeaturesDeck = [
   ['Rift system', 'East African Rift', ['A system of faults where the African continent is slowly pulling apart.', 'It includes volcanoes, deep lakes, and highlands from the Red Sea region into southern Africa.', 'Many early hominin sites lie nearby, making it important to human-evolution research.']],
   ['Reef system', 'Great Barrier Reef', ['The world’s largest coral reef system lies off northeastern Australia.', 'It supports exceptional marine biodiversity and major tourism and fishing economies.', 'Ocean warming, acidification, pollution, and storms threaten its coral communities.']],
   ['Tectonic belt', 'Pacific Ring of Fire', ['A horseshoe-shaped zone of volcanoes and earthquakes around much of the Pacific.', 'It marks several active plate boundaries, especially subduction zones.', 'Many of the world’s most powerful earthquakes and volcanic eruptions occur along it.']]
-].map(([category, name, traits]) => ({ name: category + ': ' + name, traits, factLabel: 'Key facts', knowledgeDeck: true, cardKicker: 'World geography feature', deckName: 'World Geography Features' }));
+].map(([category, name, traits]) => ({ name: category + ': ' + name, traits, pronunciation: worldGeographyFeaturePronunciations[name] || '', worldGeographyFeature: true, factLabel: 'Key facts', knowledgeDeck: true, cardKicker: 'World geography feature', deckName: 'World Geography Features' }));
 
 const philosophyDeck = [
   ['Ancient Greek thinker', 'Socrates', ['Known mainly through the writings of others, especially Plato.', 'Used questioning to expose assumptions and examine how people should live.', 'His trial and execution made him a lasting symbol of philosophical inquiry and civic tension.']],
@@ -1981,7 +2039,7 @@ const capitalDetails = {
 };
 
 const $ = id => document.getElementById(id);
-const screens = ['library', 'country-selection', 'capitals-selection', 'flags-selection', 'setup', 'flags-setup', 'country-borders-mode', 'country-borders-setup', 'country-borders-input', 'symbology-setup', 'elements-setup', 'dinosaurs-setup', 'body-parts-setup', 'vocabulary-setup', 'us-presidents-setup', 'australian-prime-ministers-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'study', 'results'];
+const screens = ['library', 'country-selection', 'capitals-selection', 'flags-selection', 'setup', 'flags-setup', 'country-borders-mode', 'country-borders-setup', 'country-borders-input', 'symbology-setup', 'world-geography-features-setup', 'elements-setup', 'dinosaurs-setup', 'body-parts-setup', 'vocabulary-setup', 'us-presidents-setup', 'australian-prime-ministers-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'study', 'results'];
 // Fisher-Yates shuffles every card position. A random sort comparator is biased
 // and can leave noticeable runs of the source order intact.
 function shuffle(items) {
@@ -4230,7 +4288,9 @@ function renderFront(card) {
   $('country-name').classList.toggle('country-border-question', Boolean(card.countryBorders && countryBordersPromptMode === 'country-first'));
   $('country-name').classList.toggle('leader-term-question', Boolean((card.usPresident && presidentPromptMode === 'term-first') || (card.australianPrimeMinister && primeMinisterPromptMode === 'term-first')));
   $('country-name').classList.remove('hidden');
-  const pronunciation = card.worldCapital
+  const pronunciation = card.worldGeographyFeature
+    ? (worldGeographyFeaturePronunciationEnabled ? card.pronunciation : '')
+    : card.worldCapital
     ? (capitalPronunciationEnabled ? capitalPronunciationForName(card.name) : '')
     : (card.vocabulary ? (card.promptType === 'usage' ? '' : card.pronunciation) : (card.dinosaur || card.dinosaurTerm ? card.pronunciation : (isCountryCard(card) ? (countryPronunciationEnabled ? countryPronunciation(card) : '') : (card.flag ? countryPronunciation(card) : (card.countryBorders && countryBordersPronunciationEnabled ? countryPronunciation(card) : '')))));
   $('country-pronunciation').textContent = pronunciation;
@@ -4716,7 +4776,21 @@ function startSession(cards = deck, revision = false, keepPiles = false) {
   }
   $('revision-badge').classList.toggle('hidden', !revision);
   $('study-mode').textContent = revision ? 'Revision round' : (cards[0]?.deckName || 'Countries');
-  document.querySelector('.exit-button').dataset.go = cards[0]?.symbology ? 'symbology-setup' : (cards[0]?.countryBorders ? 'country-borders-setup' : (cards[0]?.element ? 'elements-setup' : (cards[0]?.dinosaur ? 'dinosaurs-setup' : (cards[0]?.bodyPart ? 'body-parts-setup' : (cards[0]?.vocabulary ? 'vocabulary-setup' : (cards[0]?.usPresident ? 'us-presidents-setup' : (cards[0]?.australianPrimeMinister ? 'australian-prime-ministers-setup' : (cards[0]?.worldCapital ? 'capitals-selection' : (cards[0]?.flag ? 'flags-selection' : (isCountryCard(cards[0]) ? 'setup' : 'library'))))))))));
+  const firstCard = cards[0];
+  let exitScreen = 'library';
+  if (firstCard?.symbology) exitScreen = 'symbology-setup';
+  else if (firstCard?.worldGeographyFeature) exitScreen = 'world-geography-features-setup';
+  else if (firstCard?.countryBorders) exitScreen = 'country-borders-setup';
+  else if (firstCard?.element) exitScreen = 'elements-setup';
+  else if (firstCard?.dinosaur) exitScreen = 'dinosaurs-setup';
+  else if (firstCard?.bodyPart) exitScreen = 'body-parts-setup';
+  else if (firstCard?.vocabulary) exitScreen = 'vocabulary-setup';
+  else if (firstCard?.usPresident) exitScreen = 'us-presidents-setup';
+  else if (firstCard?.australianPrimeMinister) exitScreen = 'australian-prime-ministers-setup';
+  else if (firstCard?.worldCapital) exitScreen = 'capitals-selection';
+  else if (firstCard?.flag) exitScreen = 'flags-selection';
+  else if (isCountryCard(firstCard)) exitScreen = 'setup';
+  document.querySelector('.exit-button').dataset.go = exitScreen;
   renderPiles();
   show('study');
   drawNextCard();
@@ -4905,8 +4979,7 @@ $('country-borders-input').addEventListener('click', () => {
   if (countryBordersDeck.length) startBorderInputSession();
 });
 $('world-geography-features-deck').addEventListener('click', () => {
-  selectedFacts = [];
-  startSession(worldGeographyFeaturesDeck);
+  show('world-geography-features-setup');
 });
 $('deck-search-input').addEventListener('input', updateDeckSearch);
 $('clear-deck-search').addEventListener('click', () => {
@@ -5201,6 +5274,12 @@ $('symbology-setup-form').addEventListener('submit', event => {
   event.preventDefault();
   selectedFacts = new FormData(event.currentTarget).has('description') ? ['description'] : [];
   startSession(symbologyDeck);
+});
+$('world-geography-features-setup-form').addEventListener('submit', event => {
+  event.preventDefault();
+  worldGeographyFeaturePronunciationEnabled = new FormData(event.currentTarget).has('pronunciation');
+  selectedFacts = [];
+  startSession(worldGeographyFeaturesDeck);
 });
 $('vocabulary-setup-form').addEventListener('submit', event => {
   event.preventDefault();
