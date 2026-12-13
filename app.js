@@ -3881,7 +3881,12 @@ function buildFlagsDeck() {
 }
 
 function buildWorldCapitalsDeck() {
-  worldCapitalsDeck = deck
+  // Match the combined World deck: the loaded country data plus the political
+  // geography supplements, with the same deduplication by ISO-style ID.
+  const baseById = new Map(deck.filter(card => card.id).map(card => [card.id, card]));
+  const worldPlaces = [...deck, ...politicalEntitySupplements.filter(card => !baseById.has(card.id))]
+    .map(card => politicalCard(card, politicalGroupForCard(card)));
+  worldCapitalsDeck = worldPlaces
     .filter(card => card.capital && card.capital !== 'Not available')
     .map(card => ({ name: card.capital, countryName: card.name, continent: card.continent, worldCapital: true, cardKicker: 'World capital', deckName: 'World Capitals' }));
   $('world-capitals-count').textContent = `${worldCapitalsDeck.length} capitals`;
