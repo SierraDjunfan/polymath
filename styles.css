@@ -74,7 +74,10 @@ h1, h2 {
 .deck-search-row .secondary-button { flex: 0 0 auto; }
 .deck-search-status { min-height: 1.5rem; margin: 10px 0 0; color: var(--muted); font-size: .95rem; }
 .deck-search-empty { width: min(100%, 560px); margin: 24px 0 0; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); color: var(--text); }
-#deck-grid { margin-top: 24px; }
+#deck-grid { display: grid; grid-template-columns: minmax(0, 840px); gap: 48px; margin-top: 24px; }
+.deck-folder { display: grid; gap: 16px; }
+.deck-folder h2 { margin: 0; color: var(--text); font-size: 1.35rem; line-height: 1.2; }
+.deck-folder-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 400px)); gap: 20px; }
 
 .deck-card {
   min-height: 230px;
@@ -232,9 +235,15 @@ h1, h2 {
 .fact-list .fact-ism strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.45; text-align: left; }
 .fact-list .fact-knowledge { display: block; }
 .fact-list .fact-knowledge strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.45; text-align: left; }
+.fact-list .fact-island { display: block; }
+.fact-list .fact-island strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.45; text-align: left; }
 .fact-list .fact-world-geography-map { display: block; }
 .world-geography-map-link { display: inline-block; margin-top: .5rem; color: var(--accent); font-size: 1rem; font-weight: 700; line-height: 1.4; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
 .world-geography-map-link:hover, .world-geography-map-link:focus-visible { color: var(--text); text-decoration-color: var(--accent); }
+.fact-list .fact-resource-links { display: block; }
+.fact-resource-links > span { display: block; }
+.fact-resource-links a { display: block; width: fit-content; margin-top: .5rem; color: var(--accent); font-size: 1rem; font-weight: 700; line-height: 1.4; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
+.fact-resource-links a:hover, .fact-resource-links a:focus-visible { color: var(--text); text-decoration-color: var(--accent); }
 .fact-list .fact-vocabulary { display: block; }
 .fact-list .fact-vocabulary strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.45; text-align: left; }
 .fact-list .fact-affix { display: block; }
@@ -368,7 +377,7 @@ h1, h2 {
   .site-header { min-height: 64px; }
   .source-note { display: none; }
   .screen { padding: 52px 0; }
-  .deck-grid, .setup-layout, .scope-grid, .border-mode-grid { grid-template-columns: 1fr; gap: 18px; }
+  .deck-grid, .deck-folder-grid, .setup-layout, .scope-grid, .border-mode-grid { grid-template-columns: 1fr; gap: 18px; }
   .coming-soon { min-height: 108px; }
   .study-screen { padding-top: 36px; }
   .border-input-screen { padding-top: 36px; }

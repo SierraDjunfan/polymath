@@ -61,6 +61,15 @@ let countryPronunciationEnabled = true;
 let capitalPronunciationEnabled = true;
 let worldGeographyFeaturePronunciationEnabled = true;
 let worldGeographyFeatureMapEnabled = false;
+let islandsPronunciationEnabled = true;
+let islandsMapEnabled = false;
+let islandsWikipediaEnabled = false;
+let capitalPoliticalStatusUrlEnabled = false;
+let capitalWikipediaEnabled = false;
+let flagPoliticalStatusUrlEnabled = false;
+let flagWikipediaEnabled = false;
+let borderPoliticalStatusUrlEnabled = false;
+let borderWikipediaEnabled = false;
 let countryBorderDataReady = false;
 let borderInputRemaining = [];
 let borderInputCurrentCard = null;
@@ -1608,6 +1617,41 @@ const worldGeographyFeaturesDeck = [
   ['Tectonic belt', 'Pacific Ring of Fire', ['A horseshoe-shaped zone of volcanoes and earthquakes around much of the Pacific.', 'It marks several active plate boundaries, especially subduction zones.', 'Many of the world’s most powerful earthquakes and volcanic eruptions occur along it.']]
 ].map(([category, name, traits]) => ({ name: category + ': ' + name, traits, pronunciation: worldGeographyFeaturePronunciations[name] || '', mapLocation: worldGeographyFeatureMapLocations[name] || null, worldGeographyFeature: true, factLabel: 'Key facts', knowledgeDeck: true, cardKicker: 'World geography feature', deckName: 'World Geography Features' }));
 
+// Ranked by area, excluding continental landmasses. Areas are rounded to the
+// nearest square kilometre from the referenced world-island listing.
+const largestIslandsDeck = [
+  [1, 'Greenland', 2108459, 'North Atlantic and Arctic, northeast of Canada', 'Kingdom of Denmark', ['The world’s largest island has broad self-government within the Danish Realm.', 'Most of its surface is covered by the Greenland Ice Sheet.', 'Kalaallit Inuit culture and Arctic climate change are central to understanding the island.'], 'GREEN-lund', [72, -40]],
+  [2, 'New Guinea', 773751, 'Southwest Pacific, north of Australia', 'Indonesia; Papua New Guinea', ['The island is divided politically between Indonesia in the west and Papua New Guinea in the east.', 'Its central highlands and rainforests support exceptional biodiversity.', 'It contains one of the world’s greatest concentrations of distinct languages.'], 'new GIN-ee', [-5.5, 142]],
+  [3, 'Borneo', 723154, 'Maritime Southeast Asia', 'Brunei; Indonesia; Malaysia', ['Borneo is shared by three countries, including the sovereign state of Brunei.', 'It contains extensive tropical rainforest and major river systems.', 'Deforestation, peatlands, and orangutan habitat are major environmental issues.'], 'BOR-nee-oh', [1, 114]],
+  [4, 'Madagascar', 592521, 'Indian Ocean, east of southern Africa', 'Madagascar', ['Madagascar is the main island of the Republic of Madagascar.', 'Long isolation produced many endemic species, including lemurs and baobabs.', 'Its ecosystems face pressure from habitat loss, fire, and climate change.'], 'MAD-uh-GAS-kuh', [-19, 47]],
+  [5, 'Baffin Island', 507205, 'Canadian Arctic Archipelago', 'Canada', ['Baffin Island is Canada’s largest island and part of Nunavut.', 'Its rugged Arctic landscapes include fjords, mountains, and tundra.', 'Inuit communities and seasonal sea ice shape life across the island.'], 'BAF-in', [68, -72]],
+  [6, 'Sumatra', 428134, 'Western Indonesia', 'Indonesia', ['Sumatra lies along the Sunda Arc, where tectonic activity produces frequent earthquakes and volcanoes.', 'It contains critical habitat for tigers, elephants, rhinoceroses, and orangutans.', 'Its economy includes agriculture, petroleum, mining, and major ports.'], 'soo-MAH-truh', [-0.5, 102]],
+  [7, 'Honshu', 228296, 'Japanese archipelago, northwest Pacific', 'Japan', ['Honshu is Japan’s largest and most populous island.', 'Tokyo, Kyoto, Osaka, and Mount Fuji are all on Honshu.', 'It sits on active plate boundaries and experiences frequent earthquakes.'], 'HON-shoo', [36.5, 138]],
+  [8, 'Victoria Island', 219191, 'Canadian Arctic Archipelago', 'Canada', ['Victoria Island is divided between Nunavut and the Northwest Territories.', 'It is the eighth-largest island in the world but sparsely populated.', 'The landscape is Arctic tundra with a long, cold winter.'], 'vik-TOR-ee-uh', [71, -110]],
+  [9, 'Great Britain', 218635, 'Northwest Europe', 'United Kingdom', ['Great Britain contains England, Scotland, and Wales; Northern Ireland is on the island of Ireland.', 'It is the largest island in Europe.', 'Its dense settlement and industrial history have had major global influence.'], 'grayt BRIT-un', [55, -3]],
+  [10, 'Ellesmere Island', 197790, 'Canadian Arctic Archipelago', 'Canada', ['Ellesmere Island is one of the world’s most northerly large islands.', 'It has polar desert, ice caps, and extremely sparse settlement.', 'The island is part of Nunavut and lies close to Greenland.'], 'ELZ-meer', [80, -75]],
+  [11, 'Sulawesi', 169981, 'Central Indonesia', 'Indonesia', ['Sulawesi’s distinctive branching shape creates long coastlines and isolated peninsulas.', 'Wallace’s Line runs nearby, helping explain its unusual mix of Asian and Australasian wildlife.', 'Its people, languages, and religions are highly diverse.'], 'soo-luh-WAY-see', [-2, 121]],
+  [12, 'South Island', 150683, 'New Zealand', 'New Zealand', ['South Island is the larger of New Zealand’s two main islands by area.', 'The Southern Alps run along much of its length and include Aoraki / Mount Cook.', 'Its landscapes include fiords, glaciers, grasslands, and major conservation areas.'], 'south EYE-lund', [-44, 170]],
+  [13, 'Java', 127467, 'Indonesia, between Sumatra and Bali', 'Indonesia', ['Java is Indonesia’s most populous island and contains Jakarta and other major cities.', 'A chain of active volcanoes crosses the island.', 'It has long been a political, cultural, and economic centre of Indonesia.'], 'JAH-vuh', [-7, 110]],
+  [14, 'North Island', 114573, 'New Zealand', 'New Zealand', ['North Island contains New Zealand’s capital, Wellington, and its largest city, Auckland.', 'It has active volcanic and geothermal areas, including the Taupo Volcanic Zone.', 'Māori history and culture are especially prominent across the island.'], 'north EYE-lund', [-39, 176]],
+  [15, 'Newfoundland', 108878, 'Northeast coast of North America', 'Canada', ['Newfoundland is the main island of Canada’s province of Newfoundland and Labrador.', 'Its fisheries played a major role in North Atlantic history.', 'The island lies close to the Grand Banks, a once exceptionally rich fishing ground.'], 'NEW-fund-lund', [49.5, -56]],
+  [16, 'Cuba', 105468, 'Caribbean Sea', 'Cuba', ['Cuba is the main island of the Republic of Cuba and the largest island in the Caribbean.', 'It lies between the Gulf of Mexico, Atlantic Ocean, and Caribbean Sea.', 'Its history has been shaped by Spanish colonialism, plantation economies, revolution, and Cold War politics.'], 'CUBE-uh', [21.5, -79.5]],
+  [17, 'Luzon', 104835, 'Northern Philippines', 'Philippines', ['Luzon is the Philippines’ largest and most populous island.', 'Metro Manila lies on Luzon, along with major farming regions and volcanoes.', 'Its position on the Pacific Ring of Fire brings typhoons, earthquakes, and volcanic risk.'], 'loo-ZON', [16.2, 121.2]],
+  [18, 'Iceland', 100261, 'North Atlantic Ocean', 'Iceland', ['Iceland sits on the Mid-Atlantic Ridge, where tectonic plates diverge.', 'Volcanoes, glaciers, geothermal energy, and waterfalls define much of its landscape.', 'It is a sovereign island country with a small population concentrated around Reykjavík.'], 'EYE-s-luhnd', [65, -19]],
+  [19, 'Mindanao', 94469, 'Southern Philippines', 'Philippines', ['Mindanao is the southernmost of the Philippines’ three main island groups.', 'It includes high mountains, fertile plains, and major Muslim-majority areas.', 'Its history and politics are shaped by Indigenous peoples, migration, and conflict over autonomy.'], 'min-duh-NOW', [7.5, 125]],
+  [20, 'Ireland', 83721, 'Northwest Europe', 'Ireland; United Kingdom', ['The island is divided between the independent Republic of Ireland and Northern Ireland, part of the United Kingdom.', 'Its history includes British rule, partition, and the Northern Ireland peace process.', 'It has a mild oceanic climate and a long tradition of farming, literature, and migration.'], 'EYE-uh-lund', [53.4, -8]],
+  [21, 'Hokkaido', 77659, 'Northern Japan', 'Japan', ['Hokkaido is Japan’s northernmost main island.', 'It is known for cooler climate, forests, volcanoes, farming, and skiing.', 'The Indigenous Ainu people have deep historical connections to the island.'], 'hok-KY-doh', [43.5, 143]],
+  [22, 'Hispaniola', 74366, 'Greater Antilles, Caribbean', 'Dominican Republic; Haiti', ['Hispaniola is shared by Haiti in the west and the Dominican Republic in the east.', 'It is one of the Caribbean’s most mountainous and environmentally varied islands.', 'The island was central to the earliest period of Spanish colonisation in the Americas.'], 'his-pan-ee-OH-luh', [19, -71]],
+  [23, 'Sakhalin', 74237, 'Northwest Pacific, north of Japan', 'Russia', ['Sakhalin is a long island off Russia’s far-eastern coast, separated from mainland Asia by the Tatar Strait.', 'It has major oil and gas projects as well as forests and salmon rivers.', 'Control of its southern part was contested between Russia and Japan in the twentieth century.'], 'SAK-uh-leen', [51, 143]],
+  [24, 'Banks Island', 70191, 'Canadian Arctic Archipelago', 'Canada', ['Banks Island is part of the Northwest Territories in Canada’s western Arctic.', 'It is sparsely inhabited and supports Arctic wildlife including muskoxen.', 'The island’s coastal waters and sea ice are changing rapidly as the Arctic warms.'], 'BANKS EYE-lund', [73.2, -121]],
+  [25, 'Sri Lanka', 65916, 'Indian Ocean, southeast of India', 'Sri Lanka', ['Sri Lanka is an island country separated from India by the Palk Strait and Gulf of Mannar.', 'Its central highlands, monsoon climate, and tea-growing regions shape its geography.', 'The island’s history includes ancient kingdoms, colonial rule, and a long civil conflict.'], 'shree-LUNG-kuh', [7.8, 80.7]],
+  [26, 'Tasmania', 64333, 'South of mainland Australia', 'Australia', ['Tasmania is an island state of Australia, separated from the mainland by Bass Strait.', 'It has cool temperate forests, mountains, and a large protected wilderness area.', 'Its ecology includes distinctive species such as the Tasmanian devil.'], 'taz-MAY-nee-uh', [-42, 147]],
+  [27, 'Devon Island', 55535, 'Canadian Arctic Archipelago', 'Canada', ['Devon Island is the world’s largest uninhabited island.', 'Its polar desert conditions make it a useful analogue for some Mars research.', 'It is part of Nunavut and has a stark landscape of plateaus, ice caps, and fjords.'], 'DEV-un EYE-lund', [75, -83]],
+  [28, 'Alexander Island', 51947, 'Off the west coast of Antarctica', 'Antarctica', ['Alexander Island is the largest island in Antarctica.', 'It lies west of the Antarctic Peninsula and is largely covered by ice.', 'The island falls under the Antarctic Treaty System rather than national sovereignty.'], 'al-ig-ZAN-der EYE-lund', [-71.5, -70]],
+  [29, 'Isla Grande de Tierra del Fuego', 47272, 'Southern tip of South America', 'Argentina; Chile', ['This is the largest island in South America.', 'It is shared by Argentina and Chile and separated from the mainland by the Strait of Magellan.', 'Its subpolar climate, channels, and winds made it important to maritime exploration.'], 'tee-AIR-uh del FWAY-goh', [-54, -68]],
+  [30, 'Severny Island', 45245, 'Northern Novaya Zemlya, Russian Arctic', 'Russia', ['Severny Island is the northern island of the Novaya Zemlya archipelago.', 'It has a large ice cap and severe Arctic climate.', 'During the Soviet era, the archipelago was used for nuclear testing, including the Tsar Bomba test.'], 'seh-VYOR-nee EYE-lund', [76, 68]]
+].map(([rank, name, area, location, countries, facts, pronunciation, mapLocation]) => ({ rank, name, area, location, countries, facts, pronunciation, mapLocation, island: true, cardKicker: 'World’s largest island', deckName: 'World’s Largest Islands' }));
+
 const philosophyDeck = [
   ['Ancient Greek thinker', 'Socrates', ['Known mainly through the writings of others, especially Plato.', 'Used questioning to expose assumptions and examine how people should live.', 'His trial and execution made him a lasting symbol of philosophical inquiry and civic tension.']],
   ['Ancient Greek thinker', 'Plato', ['Founded the Academy in Athens and wrote dialogues featuring Socrates.', 'Argued that changing things are imperfect reflections of more stable Forms or Ideas.', 'His Republic explores justice, education, political authority, and the philosopher-ruler.']],
@@ -2098,7 +2142,7 @@ const capitalDetails = {
 };
 
 const $ = id => document.getElementById(id);
-const screens = ['library', 'country-selection', 'capitals-selection', 'flags-selection', 'setup', 'flags-setup', 'country-borders-mode', 'country-borders-setup', 'country-borders-input', 'symbology-setup', 'world-geography-features-setup', 'elements-setup', 'dinosaurs-setup', 'body-parts-setup', 'vocabulary-setup', 'us-presidents-setup', 'australian-prime-ministers-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'study', 'results'];
+const screens = ['library', 'country-selection', 'capitals-selection', 'flags-selection', 'setup', 'flags-setup', 'country-borders-mode', 'country-borders-setup', 'country-borders-input', 'symbology-setup', 'world-geography-features-setup', 'islands-setup', 'elements-setup', 'dinosaurs-setup', 'body-parts-setup', 'vocabulary-setup', 'us-presidents-setup', 'australian-prime-ministers-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'study', 'results'];
 // Fisher-Yates shuffles every card position. A random sort comparator is biased
 // and can leave noticeable runs of the source order intact.
 function shuffle(items) {
@@ -3384,6 +3428,58 @@ function normaliseDeckSearch(value) {
     .trim();
 }
 
+function organiseDeckLibrary() {
+  const library = $('deck-grid');
+  if (!library || library.dataset.organised === 'true') return;
+
+  const folders = [
+    { id: 'geography', title: 'Geography and Places', decks: ['world-deck', 'countries-deck', 'territories-deck', 'constituent-regions-deck', 'limited-recognition-deck', 'political-terms-deck', 'country-borders-deck', 'world-capitals-deck', 'world-geography-features-deck', 'largest-islands-deck', 'flags-deck', 'us-states-deck'] },
+    { id: 'history-culture', title: 'History and Culture', decks: ['time-periods-deck', 'battles-wars-deck', 'us-presidents-deck', 'australian-prime-ministers-deck', 'famous-quotes-deck', 'classic-literature-deck', 'visual-art-deck', 'movements-deck', 'religions-deck', 'symbology-deck'] },
+    { id: 'language', title: 'Language and Communication', decks: ['linguistics-deck', 'ology-deck', 'vocabulary-deck'] },
+    { id: 'science', title: 'Science and Nature', decks: ['elements-deck', 'basic-physics-deck', 'intermediate-physics-deck', 'climate-deck', 'nutrition-deck', 'human-body-deck', 'dinosaurs-deck', 'dinosaur-terminology-deck'] },
+    { id: 'ideas-society', title: 'Ideas and Society', decks: ['governments-deck', 'logic-deck', 'isms-deck', 'philosophy-deck', 'economics-deck', 'organisations-deck', 'statistics-deck'] },
+    { id: 'technology-maths', title: 'Technology and Mathematics', decks: ['networking-deck', 'technology-deck', 'industry-deck', 'maths-concepts-deck', 'arithmetic-deck'] }
+  ];
+  const cards = new Map([...library.querySelectorAll('.deck-card')].map(card => [card.id, card]));
+  const fragment = document.createDocumentFragment();
+
+  folders.forEach(({ id, title, decks }) => {
+    const folderCards = decks.map(deckId => cards.get(deckId)).filter(Boolean);
+    if (!folderCards.length) return;
+    const section = document.createElement('section');
+    section.className = 'deck-folder';
+    section.setAttribute('aria-labelledby', `deck-folder-${id}`);
+    const heading = document.createElement('h2');
+    heading.id = `deck-folder-${id}`;
+    heading.textContent = title;
+    const grid = document.createElement('div');
+    grid.className = 'deck-folder-grid';
+    folderCards.forEach(card => {
+      cards.delete(card.id);
+      grid.append(card);
+    });
+    section.append(heading, grid);
+    fragment.append(section);
+  });
+
+  if (cards.size) {
+    const section = document.createElement('section');
+    section.className = 'deck-folder';
+    section.setAttribute('aria-labelledby', 'deck-folder-other');
+    const heading = document.createElement('h2');
+    heading.id = 'deck-folder-other';
+    heading.textContent = 'More to Explore';
+    const grid = document.createElement('div');
+    grid.className = 'deck-folder-grid';
+    cards.forEach(card => grid.append(card));
+    section.append(heading, grid);
+    fragment.append(section);
+  }
+
+  library.replaceChildren(fragment);
+  library.dataset.organised = 'true';
+}
+
 function updateDeckSearch() {
   const input = $('deck-search-input');
   if (!input) return;
@@ -3392,6 +3488,10 @@ function updateDeckSearch() {
   const matches = cards.filter(card => normaliseDeckSearch(card.textContent).includes(query));
 
   cards.forEach(card => card.classList.toggle('hidden', query !== '' && !matches.includes(card)));
+  document.querySelectorAll('#deck-grid .deck-folder').forEach(folder => {
+    const hasVisibleDeck = [...folder.querySelectorAll('.deck-card')].some(card => !card.classList.contains('hidden'));
+    folder.classList.toggle('hidden', query !== '' && !hasVisibleDeck);
+  });
   $('clear-deck-search').classList.toggle('hidden', query === '');
   $('deck-search-empty').classList.toggle('hidden', query === '' || matches.length > 0);
   $('deck-search-status').textContent = query
@@ -3801,24 +3901,14 @@ function sourceReferenceForCard(card) {
   if (card.flag) {
     return { label: 'Read about this flag on Wikipedia', url: wikipediaArticleUrl(`Flag of ${displayCountryName(card.name)}`) };
   }
-  if (card.countryBorders) {
-    return { label: 'Read this country overview on Wikipedia', url: wikipediaArticleUrl(displayCountryName(card.name)) };
-  }
+  if (card.countryBorders || card.island) return null;
   if (card.symbology) {
     return { label: 'Read more on Wikipedia', url: wikipediaArticleUrl(card.name) };
   }
   if (card.stateTerminology) {
     return { label: card.sourceUrl ? 'Read the reference source' : 'Read more on Wikipedia', url: card.sourceUrl || wikipediaArticleUrl(card.name) };
   }
-  if (card.politicalEntity) {
-    return { label: 'Read about this political status', url: card.politicalSourceUrl || wikipediaArticleUrl(displayCountryName(card.name)) };
-  }
-  if (isCountryCard(card)) {
-    return { label: 'Read this country overview on Wikipedia', url: wikipediaArticleUrl(displayCountryName(card.name)) };
-  }
-  if (card.worldCapital) {
-    return { label: 'Read about this capital on Wikipedia', url: wikipediaArticleUrl(card.name) };
-  }
+  if (card.politicalEntity || isCountryCard(card) || card.worldCapital) return null;
   if (card.usState) {
     return { label: 'Read about this state on Wikipedia', url: wikipediaSearchUrl(`${card.name} state`) };
   }
@@ -3856,7 +3946,7 @@ const flagFactPathOverrides = {
 const normaliseFlagName = name => String(name || '').toLowerCase().replace(/[^a-z0-9]/g, '').replace(/the$/g, '');
 const escapeHtml = text => String(text).replace(/[&<>'"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[character]);
 
-function worldGeographyMapLinkMarkup(card) {
+function geographyMapLinkMarkup(card) {
   const location = card.mapLocation;
   if (!location) return '';
 
@@ -3867,6 +3957,20 @@ function worldGeographyMapLinkMarkup(card) {
   return `<div class="fact-world-geography-map"><span>Map</span><a class="world-geography-map-link" href="${escapeHtml(googleMapsUrl)}" target="_blank" rel="noreferrer">View ${escapeHtml(featureName)} in Google Maps</a></div>`;
 }
 
+function politicalStatusUrlFor(card) {
+  if (card.politicalSourceUrl) return card.politicalSourceUrl;
+  const name = card.countryName || card.name;
+  return politicalCard({ ...card, name }, politicalGroupForCard(card)).politicalSourceUrl;
+}
+
+function geographyResourceLinksMarkup(card, { politicalStatus = false, wikipedia = false, wikipediaName = '' } = {}) {
+  const name = wikipediaName || card.countryName || displayCountryName(card.name);
+  const links = [];
+  if (politicalStatus) links.push(`<a href="${escapeHtml(politicalStatusUrlFor(card))}" target="_blank" rel="noreferrer">Political status URL</a>`);
+  if (wikipedia) links.push(`<a href="${escapeHtml(wikipediaArticleUrl(name))}" target="_blank" rel="noreferrer">Wikipedia: ${escapeHtml(name)}</a>`);
+  return links.length ? `<div class="fact-resource-links"><span>Further reading</span>${links.join('')}</div>` : '';
+}
+
 function flagParts(raw) {
   const text = new DOMParser().parseFromString(String(raw).replace(/<br\s*\/?\s*>/gi, '\n'), 'text/html').body.textContent.replace(/\s+/g, ' ').trim();
   const descriptionMatch = text.match(/description:\s*(.*?)(?=meaning:|$)/i);
@@ -3875,7 +3979,10 @@ function flagParts(raw) {
 }
 
 function buildFlagsDeck() {
-  flagsDeck = deck.map(card => ({ ...card, flag: true, cardKicker: 'National flag', deckName: 'Flags' }));
+  flagsDeck = deck.map(card => {
+    const political = politicalCard(card, politicalGroupForCard(card));
+    return { ...card, politicalSourceUrl: political.politicalSourceUrl, flag: true, cardKicker: 'National flag', deckName: 'Flags' };
+  });
   $('flags-count').textContent = `${flagsDeck.length} flags`;
   updateFlagScopeCounts();
 }
@@ -3888,7 +3995,7 @@ function buildWorldCapitalsDeck() {
     .map(card => politicalCard(card, politicalGroupForCard(card)));
   worldCapitalsDeck = worldPlaces
     .filter(card => card.capital && card.capital !== 'Not available')
-    .map(card => ({ name: card.capital, countryName: card.name, continent: card.continent, worldCapital: true, cardKicker: 'World capital', deckName: 'World Capitals' }));
+    .map(card => ({ id: card.id, name: card.capital, countryName: card.name, continent: card.continent, politicalSourceUrl: card.politicalSourceUrl, worldCapital: true, cardKicker: 'World capital', deckName: 'World Capitals' }));
   $('world-capitals-count').textContent = `${worldCapitalsDeck.length} capitals`;
   updateCapitalScopeCounts();
 }
@@ -3896,6 +4003,7 @@ function buildWorldCapitalsDeck() {
 function buildCountryBordersDeck() {
   const cardsByCode = new Map(deck.filter(card => card.id).map(card => [card.id, card]));
   countryBordersDeck = deck.map(card => {
+    const political = politicalCard(card, politicalGroupForCard(card));
     const borders = [...new Set(card.borders || [])]
       .map(code => {
         const neighbouringCard = cardsByCode.get(code);
@@ -3911,7 +4019,9 @@ function buildCountryBordersDeck() {
       .sort((first, second) => first.displayName.localeCompare(second.displayName));
 
     return {
+      id: card.id,
       name: card.name,
+      politicalSourceUrl: political.politicalSourceUrl,
       borderingCountries: borders,
       countryBorders: true,
       cardKicker: 'Country borders',
@@ -4365,6 +4475,8 @@ function renderFront(card) {
   $('country-name').classList.remove('hidden');
   const pronunciation = card.worldGeographyFeature
     ? (worldGeographyFeaturePronunciationEnabled ? card.pronunciation : '')
+    : card.island
+    ? (islandsPronunciationEnabled ? card.pronunciation : '')
     : card.worldCapital
     ? (capitalPronunciationEnabled ? capitalPronunciationForName(card.name) : '')
     : (card.vocabulary ? (card.promptType === 'usage' ? '' : card.pronunciation) : (card.dinosaur || card.dinosaurTerm ? card.pronunciation : (isCountryCard(card) ? (countryPronunciationEnabled ? countryPronunciation(card) : '') : (card.flag ? countryPronunciation(card) : (card.countryBorders && countryBordersPronunciationEnabled ? countryPronunciation(card) : '')))));
@@ -4495,6 +4607,7 @@ function renderBack(card) {
     const answerFacts = flagPromptMode === 'flag-first'
       ? ['<div class="fact-flag-text fact-flag-country"><span>Country</span><strong>' + countryNameWithPronunciation(card) + '</strong></div>', ...selectedFacts.filter(fact => fact === 'symbology')]
       : selectedFacts;
+    const resourceLinks = geographyResourceLinksMarkup(card, { politicalStatus: flagPoliticalStatusUrlEnabled, wikipedia: flagWikipediaEnabled });
     $('fact-list').innerHTML = answerFacts.map(fact => {
       if (typeof fact === 'string' && fact.startsWith('<div')) return fact;
       if (fact === 'image') return flagUrl
@@ -4503,7 +4616,7 @@ function renderBack(card) {
       const label = fact === 'description' ? 'Text description' : 'Symbology';
       const value = sourceText[fact] || 'A sourced flag detail is not available for this card.';
       return `<div class="fact-flag-text"><span>${label}</span><strong>${escapeHtml(value)}</strong></div>`;
-    }).join('');
+    }).join('') + resourceLinks;
     window.requestAnimationFrame(() => {
       sizeFlashcardToAnswer();
       document.querySelectorAll('.flag-image').forEach(image => {
@@ -4515,20 +4628,22 @@ function renderBack(card) {
     return;
   }
   if (card.worldCapital) {
-    $('flashcard').classList.remove('fact-heavy');
-    $('fact-list').innerHTML = `<div class="fact-world-capital"><span>Country</span><strong>${countryNameWithPronunciation({ name: card.countryName }, capitalPronunciationEnabled)}</strong></div>`;
+    const resourceLinks = geographyResourceLinksMarkup(card, { politicalStatus: capitalPoliticalStatusUrlEnabled, wikipedia: capitalWikipediaEnabled });
+    $('flashcard').classList.toggle('fact-heavy', Boolean(resourceLinks));
+    $('fact-list').innerHTML = `<div class="fact-world-capital"><span>Country</span><strong>${countryNameWithPronunciation({ name: card.countryName }, capitalPronunciationEnabled)}</strong></div>${resourceLinks}`;
     window.requestAnimationFrame(sizeFlashcardToAnswer);
     return;
   }
   if (card.countryBorders) {
+    const resourceLinks = geographyResourceLinksMarkup(card, { politicalStatus: borderPoliticalStatusUrlEnabled, wikipedia: borderWikipediaEnabled });
     if (countryBordersPromptMode === 'borders-first') {
-      $('flashcard').classList.remove('fact-heavy');
-      $('fact-list').innerHTML = `<div class="fact-linguistic"><span>Country</span><strong>${countryNameWithPronunciation(card, countryBordersPronunciationEnabled)}</strong></div>`;
+      $('flashcard').classList.toggle('fact-heavy', Boolean(resourceLinks));
+      $('fact-list').innerHTML = `<div class="fact-linguistic"><span>Country</span><strong>${countryNameWithPronunciation(card, countryBordersPronunciationEnabled)}</strong></div>${resourceLinks}`;
     } else {
       $('flashcard').classList.add('fact-heavy');
       const count = card.borderingCountries.length;
       const subject = count === 1 ? 'country or territory' : 'countries or territories';
-      $('fact-list').innerHTML = `<div class="fact-borders"><span>${count} ${subject} sharing a land border</span><strong>${borderingCountriesMarkup(card)}</strong></div>`;
+      $('fact-list').innerHTML = `<div class="fact-borders"><span>${count} ${subject} sharing a land border</span><strong>${borderingCountriesMarkup(card)}</strong></div>${resourceLinks}`;
     }
     window.requestAnimationFrame(sizeFlashcardToAnswer);
     return;
@@ -4661,8 +4776,26 @@ function renderBack(card) {
   }
   if (card.knowledgeDeck) {
     $('flashcard').classList.add('fact-heavy');
-    const map = card.worldGeographyFeature && worldGeographyFeatureMapEnabled ? worldGeographyMapLinkMarkup(card) : '';
+    const map = card.worldGeographyFeature && worldGeographyFeatureMapEnabled ? geographyMapLinkMarkup(card) : '';
     $('fact-list').innerHTML = `<div class="fact-knowledge"><span>${escapeHtml(card.factLabel || 'Key ideas')}</span><strong>${card.traits.join('<br>')}</strong></div>${map}`;
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
+    return;
+  }
+  if (card.island) {
+    const islandFacts = {
+      rank: ['World size rank', `#${card.rank}`],
+      area: ['Area', `${number(card.area)} km²`],
+      location: ['Location', card.location],
+      countries: ['Country or countries', card.countries],
+      facts: ['Key facts', card.facts.join('<br>')]
+    };
+    const map = islandsMapEnabled ? geographyMapLinkMarkup(card) : '';
+    const resourceLinks = islandsWikipediaEnabled ? geographyResourceLinksMarkup(card, { wikipedia: true }) : '';
+    $('flashcard').classList.toggle('fact-heavy', selectedFacts.length > 2 || selectedFacts.includes('facts') || Boolean(map) || Boolean(resourceLinks));
+    $('fact-list').innerHTML = `${selectedFacts.map(fact => {
+      const [label, value] = islandFacts[fact];
+      return `<div class="fact-island fact-${fact}"><span>${escapeHtml(label)}</span><strong>${value}</strong></div>`;
+    }).join('')}${map}${resourceLinks}`;
     window.requestAnimationFrame(sizeFlashcardToAnswer);
     return;
   }
@@ -4763,8 +4896,10 @@ function renderBack(card) {
   const hasPopulation = Number.isFinite(card.population) && card.population > 0;
   const band = hasPopulation ? populationBand(card.population) : null;
   const capital = capitalFact(card);
-  $('flashcard').classList.toggle('fact-heavy', capital.multiple || selectedFacts.includes('history') || selectedFacts.includes('empires') || selectedFacts.includes('fun') || selectedFacts.includes('politicalContext'));
-  $('fact-list').innerHTML = selectedFacts.map(fact => {
+  const resourceLinks = geographyResourceLinksMarkup(card, { politicalStatus: selectedFacts.includes('politicalStatusUrl'), wikipedia: selectedFacts.includes('wikipedia') });
+  const countryFacts = selectedFacts.filter(fact => fact !== 'politicalStatusUrl' && fact !== 'wikipedia');
+  $('flashcard').classList.toggle('fact-heavy', capital.multiple || countryFacts.includes('history') || countryFacts.includes('empires') || countryFacts.includes('fun') || countryFacts.includes('politicalContext') || Boolean(resourceLinks));
+  $('fact-list').innerHTML = countryFacts.map(fact => {
     if (fact === 'capital') return `<div class="fact-${fact}${capital.multiple ? ' fact-capital-multiple' : ''}"><span>${capital.label}</span><strong>${capital.value}${countryPronunciationEnabled && capital.pronunciation !== '' ? `<em class="answer-pronunciation">${capital.pronunciation}</em>` : ''}</strong></div>`;
     if (fact === 'flag') {
       const flagUrl = card.iso2 ? `https://flagcdn.com/w640/${card.iso2.toLowerCase()}.png` : '';
@@ -4788,7 +4923,7 @@ function renderBack(card) {
     if (fact === 'empires') return `<div class="fact-${fact}"><span>Major historical empires</span><strong>${majorEmpires(card)}</strong></div>`;
     if (fact === 'fun') return `<div class="fact-${fact}"><span>Fun fact</span><strong>${randomFact(card, 'fun')}</strong></div>`;
     return `<div class="fact-country-government"><span>Government type</span><strong>${titleCase(referenceFact(card, 'government'))}</strong></div>`;
-  }).join('');
+  }).join('') + resourceLinks;
   window.requestAnimationFrame(() => {
     sizeFlashcardToAnswer();
     document.querySelectorAll('.flag-image').forEach(image => {
@@ -4856,6 +4991,7 @@ function startSession(cards = deck, revision = false, keepPiles = false) {
   let exitScreen = 'library';
   if (firstCard?.symbology) exitScreen = 'symbology-setup';
   else if (firstCard?.worldGeographyFeature) exitScreen = 'world-geography-features-setup';
+  else if (firstCard?.island) exitScreen = 'islands-setup';
   else if (firstCard?.countryBorders) exitScreen = 'country-borders-setup';
   else if (firstCard?.element) exitScreen = 'elements-setup';
   else if (firstCard?.dinosaur) exitScreen = 'dinosaurs-setup';
@@ -5057,6 +5193,7 @@ $('country-borders-input').addEventListener('click', () => {
 $('world-geography-features-deck').addEventListener('click', () => {
   show('world-geography-features-setup');
 });
+$('largest-islands-deck').addEventListener('click', () => show('islands-setup'));
 $('deck-search-input').addEventListener('input', updateDeckSearch);
 $('clear-deck-search').addEventListener('click', () => {
   clearDeckSearch();
@@ -5109,6 +5246,8 @@ $('continue-capitals-selection').addEventListener('click', () => {
   const selectedDeck = capitalsDeckForScope();
   if (!selectedDeck.length) return;
   capitalPronunciationEnabled = $('capital-pronunciation').checked;
+  capitalPoliticalStatusUrlEnabled = $('capital-political-status-url').checked;
+  capitalWikipediaEnabled = $('capital-wikipedia-link').checked;
   selectedFacts = [];
   startSession(selectedDeck);
 });
@@ -5256,6 +5395,8 @@ $('flags-setup-form').addEventListener('submit', event => {
   event.preventDefault();
   const formData = new FormData(event.currentTarget);
   flagPromptMode = formData.get('flagPrompt');
+  flagPoliticalStatusUrlEnabled = formData.has('politicalStatusUrl');
+  flagWikipediaEnabled = formData.has('wikipedia');
   selectedFacts = ['image', 'description', 'symbology'].filter(fact => formData.has(fact));
   $('flags-selection-warning').classList.toggle('hidden', selectedFacts.length > 0);
   const selectedFlagDeck = flagsDeckForScope();
@@ -5288,6 +5429,8 @@ $('country-borders-setup-form').addEventListener('submit', event => {
   const formData = new FormData(event.currentTarget);
   countryBordersPromptMode = formData.get('countryBordersPrompt');
   countryBordersPronunciationEnabled = formData.has('pronunciation');
+  borderPoliticalStatusUrlEnabled = formData.has('politicalStatusUrl');
+  borderWikipediaEnabled = formData.has('wikipedia');
   selectedFacts = [];
   if (countryBordersDeck.length) startSession(countryBordersDeck);
 });
@@ -5358,6 +5501,16 @@ $('world-geography-features-setup-form').addEventListener('submit', event => {
   worldGeographyFeatureMapEnabled = formData.has('map');
   selectedFacts = [];
   startSession(worldGeographyFeaturesDeck);
+});
+$('islands-setup-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const formData = new FormData(event.currentTarget);
+  islandsPronunciationEnabled = formData.has('pronunciation');
+  islandsMapEnabled = formData.has('map');
+  islandsWikipediaEnabled = formData.has('wikipedia');
+  selectedFacts = ['rank', 'area', 'location', 'countries', 'facts'].filter(fact => formData.has(fact));
+  $('islands-selection-warning').classList.toggle('hidden', selectedFacts.length > 0);
+  if (selectedFacts.length) startSession(largestIslandsDeck);
 });
 $('vocabulary-setup-form').addEventListener('submit', event => {
   event.preventDefault();
@@ -5463,5 +5616,6 @@ buildCountryBordersDeck();
 rebuildPoliticalDecks();
 updatePoliticalDeckLabels();
 updateCountryScopeCounts();
+organiseDeckLibrary();
 updateDeckSearch();
 const deckLoaded = loadDeck();

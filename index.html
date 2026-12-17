@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261212-political-pronunciations" />
+    <link rel="stylesheet" href="styles.css?v=20261218-geography-library" />
   </head>
   <body>
     <main class="app-shell">
@@ -47,6 +47,7 @@
           <button id="country-borders-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">Border</span><span class="deck-content"><span class="deck-label">Geography</span><strong>Country Borders</strong><span id="country-borders-count" class="deck-detail">Loading border data…</span></span><span class="deck-action">Study deck</span></button>
           <button id="world-capitals-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">Cap</span><span class="deck-content"><span class="deck-label">Geography</span><strong>World Capitals</strong><span id="world-capitals-count" class="deck-detail">Loading capitals…</span></span><span class="deck-action">Study deck</span></button>
           <button id="world-geography-features-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">Geo</span><span class="deck-content"><span class="deck-label">Geography</span><strong>World Geography Features</strong><span class="deck-detail">52 physical features</span></span><span class="deck-action">Study deck</span></button>
+          <button id="largest-islands-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">Island</span><span class="deck-content"><span class="deck-label">Geography</span><strong>World’s Largest Islands</strong><span class="deck-detail">30 islands by area</span></span><span class="deck-action">Study deck</span></button>
           <button id="governments-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">=</span><span class="deck-content"><span class="deck-label">Civics</span><strong>Systems of Government</strong><span class="deck-detail">12 systems</span></span><span class="deck-action">Study deck</span></button>
           <button id="famous-quotes-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">“</span><span class="deck-content"><span class="deck-label">Culture</span><strong>Famous Quotes</strong><span class="deck-detail">50 quotations</span></span><span class="deck-action">Study deck</span></button>
           <button id="classic-literature-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">Lit</span><span class="deck-content"><span class="deck-label">Literature</span><strong>Classic Literature</strong><span class="deck-detail">50 books</span></span><span class="deck-action">Study deck</span></button>
@@ -117,6 +118,8 @@
               <label class="fact-option"><input type="checkbox" name="image" checked /><span class="checkbox"></span><span><strong>Image</strong></span></label>
               <label class="fact-option"><input type="checkbox" name="description" checked /><span class="checkbox"></span><span><strong>Text description</strong></span></label>
               <label class="fact-option"><input type="checkbox" name="symbology" checked /><span class="checkbox"></span><span><strong>Symbology</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="politicalStatusUrl" /><span class="checkbox"></span><span><strong>Political Status URL</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="wikipedia" /><span class="checkbox"></span><span><strong>Wikipedia link</strong></span></label>
             </div>
             <p class="source-note">Flag descriptions and meanings are sourced from the World Factbook and cached in this browser as you study.</p>
             <p id="flags-selection-warning" class="warning hidden">Choose at least one option to begin.</p>
@@ -166,6 +169,8 @@
         <p id="capitals-selection-summary" class="data-caption" aria-live="polite">Select one or more continents.</p>
         <div class="fact-picker deck-pronunciation-option">
           <label class="fact-option"><input id="capital-pronunciation" type="checkbox" checked /><span class="checkbox"></span><span><strong>Pronunciation guides</strong></span></label>
+          <label class="fact-option"><input id="capital-political-status-url" type="checkbox" /><span class="checkbox"></span><span><strong>Political Status URL</strong></span></label>
+          <label class="fact-option"><input id="capital-wikipedia-link" type="checkbox" /><span class="checkbox"></span><span><strong>Wikipedia link</strong></span></label>
         </div>
         <button id="continue-capitals-selection" class="primary-button" type="button" disabled>CONTINUE</button>
       </section>
@@ -185,6 +190,8 @@
             </fieldset>
             <div class="fact-picker">
               <label class="fact-option"><input type="checkbox" name="pronunciation" checked /><span class="checkbox"></span><span><strong>Pronunciation guides</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="politicalStatusUrl" /><span class="checkbox"></span><span><strong>Political Status URL</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="wikipedia" /><span class="checkbox"></span><span><strong>Wikipedia link</strong></span></label>
             </div>
             <p id="country-borders-data-note" class="data-caption" aria-live="polite">Loading border data…</p>
             <button id="country-borders-begin" class="primary-button" type="submit">BEGIN STUDYING</button>
@@ -235,6 +242,30 @@
               <label class="fact-option"><input type="checkbox" name="pronunciation" checked /><span class="checkbox"></span><span><strong>Pronunciation guides</strong></span></label>
               <label class="fact-option"><input type="checkbox" name="map" /><span class="checkbox"></span><span><strong>Google Maps link</strong></span></label>
             </div>
+            <button class="primary-button" type="submit">BEGIN STUDYING</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="islands-setup-screen" class="screen setup-screen hidden" aria-labelledby="islands-setup-title">
+        <button class="back-link" data-go="library" type="button">Back to decks</button>
+        <div class="setup-layout">
+          <div>
+            <div class="eyebrow">World’s Largest Islands deck</div>
+            <h1 id="islands-setup-title">Customise</h1>
+          </div>
+          <form id="islands-setup-form" class="setup-form">
+            <div class="fact-picker">
+              <label class="fact-option"><input type="checkbox" name="rank" checked /><span class="checkbox"></span><span><strong>World size rank</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="area" checked /><span class="checkbox"></span><span><strong>Area</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="location" checked /><span class="checkbox"></span><span><strong>Location</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="countries" checked /><span class="checkbox"></span><span><strong>Country or countries</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="facts" checked /><span class="checkbox"></span><span><strong>Key facts</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="pronunciation" checked /><span class="checkbox"></span><span><strong>Pronunciation guides</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="map" /><span class="checkbox"></span><span><strong>Google Maps link</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="wikipedia" /><span class="checkbox"></span><span><strong>Wikipedia link</strong></span></label>
+            </div>
+            <p id="islands-selection-warning" class="warning hidden">Choose at least one fact to begin.</p>
             <button class="primary-button" type="submit">BEGIN STUDYING</button>
           </form>
         </div>
@@ -473,6 +504,8 @@
               <label class="fact-option"><input type="checkbox" name="government" /><span class="checkbox"></span><span><strong>Government type</strong></span></label>
               <label class="fact-option"><input type="checkbox" name="politicalStatus" checked /><span class="checkbox"></span><span><strong>Known as</strong></span></label>
               <label class="fact-option"><input type="checkbox" name="politicalContext" /><span class="checkbox"></span><span><strong>Status context</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="politicalStatusUrl" /><span class="checkbox"></span><span><strong>Political Status URL</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="wikipedia" /><span class="checkbox"></span><span><strong>Wikipedia link</strong></span></label>
               <label class="fact-option"><input type="checkbox" name="pronunciation" checked /><span class="checkbox"></span><span><strong>Pronunciation guides</strong></span></label>
               <label class="fact-option"><input type="checkbox" name="history" /><span class="checkbox"></span><span><strong>Historical fact</strong></span></label>
               <label class="fact-option"><input type="checkbox" name="empires" /><span class="checkbox"></span><span><strong>Major historical empires</strong></span></label>
@@ -554,6 +587,6 @@
       <div id="symbol-preview-glyph" class="symbol-preview-glyph" aria-hidden="true"></div>
       <p id="symbol-preview-description" class="symbol-preview-description"></p>
     </dialog>
-    <script src="app.js?v=20261214-world-capitals-alignment"></script>
+    <script src="app.js?v=20261218-geography-library"></script>
   </body>
 </html>
