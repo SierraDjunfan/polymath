@@ -55,6 +55,7 @@ let dinosaurPromptMode = 'name-first';
 let presidentPromptMode = 'name-first';
 let primeMinisterPromptMode = 'name-first';
 let bodyPartPromptMode = 'part-first';
+let usStatePromptMode = 'state-first';
 let countryBordersPromptMode = 'country-first';
 let countryBordersPronunciationEnabled = true;
 let countryPronunciationEnabled = true;
@@ -4492,6 +4493,7 @@ function renderFront(card) {
   const presidentTermFirst = card.usPresident && presidentPromptMode === 'term-first';
   const primeMinisterTermFirst = card.australianPrimeMinister && primeMinisterPromptMode === 'term-first';
   const bodyPartFactsFirst = card.bodyPart && bodyPartPromptMode === 'facts-first';
+  const usStateCapitalFirst = card.usState && usStatePromptMode === 'capital-first';
   const countryBordersFirst = card.countryBorders && countryBordersPromptMode === 'borders-first';
   const symbologyQuestion = card.symbology;
   const visualArtQuestion = card.visualArt;
@@ -4559,6 +4561,10 @@ function renderFront(card) {
     frontFlagContent.innerHTML = `<div class="front-body-part-clues">${bodyPartFunctionsMarkup(card, 'front-body-part-fact')}</div>`;
     frontFlagContent.classList.remove('hidden');
     window.requestAnimationFrame(sizeFlashcardToAnswer);
+  } else if (usStateCapitalFirst) {
+    $('card-kicker').textContent = 'Name this state';
+    $('country-name').textContent = card.capital;
+    $('country-pronunciation').classList.add('hidden');
   } else if (countryBordersFirst) {
     $('card-kicker').textContent = 'Name this country';
     $('country-name').classList.add('hidden');
@@ -4815,8 +4821,11 @@ function renderBack(card) {
       nickname: ['State nickname', card.nickname],
       area: ['Total area', card.area]
     };
-    $('flashcard').classList.toggle('fact-heavy', selectedFacts.length > 3 || selectedFacts.includes('statehood'));
-    $('fact-list').innerHTML = selectedFacts.map(fact => {
+    const stateAnswer = usStatePromptMode === 'capital-first'
+      ? `<div class="fact-us-state fact-state"><span>State</span><strong>${escapeHtml(card.name)}</strong></div>`
+      : '';
+    $('flashcard').classList.toggle('fact-heavy', selectedFacts.length > 3 || selectedFacts.includes('statehood') || usStatePromptMode === 'capital-first');
+    $('fact-list').innerHTML = stateAnswer + selectedFacts.map(fact => {
       const [label, value] = stateFacts[fact];
       return `<div class="fact-us-state fact-${fact}"><span>${label}</span><strong>${value}</strong></div>`;
     }).join('');
@@ -5551,7 +5560,9 @@ $('religions-setup-form').addEventListener('submit', event => {
 });
 $('us-states-setup-form').addEventListener('submit', event => {
   event.preventDefault();
-  selectedFacts = [...new FormData(event.currentTarget).keys()];
+  const formData = new FormData(event.currentTarget);
+  usStatePromptMode = formData.get('usStatePrompt');
+  selectedFacts = ['capital', 'abbreviation', 'region', 'largestCity', 'statehood', 'nickname', 'area'].filter(fact => formData.has(fact));
   $('us-states-selection-warning').classList.toggle('hidden', selectedFacts.length > 0);
   if (selectedFacts.length) startSession(usStatesDeck);
 });
