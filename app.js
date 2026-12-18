@@ -4812,7 +4812,7 @@ function renderBack(card) {
       region: ['US region', card.region],
       largestCity: ['Largest city', card.largestCity],
       statehood: ['Statehood', card.statehood],
-      nickname: ['Nickname', card.nickname],
+      nickname: ['State nickname', card.nickname],
       area: ['Total area', card.area]
     };
     $('flashcard').classList.toggle('fact-heavy', selectedFacts.length > 3 || selectedFacts.includes('statehood'));
