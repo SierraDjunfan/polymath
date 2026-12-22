@@ -4957,6 +4957,20 @@ function borderInputGhostSuggestion(value) {
     .sort((first, second) => first.localeCompare(second))[0] || '';
 }
 
+function isMobileBorderInput() {
+  const userAgentIndicatesMobile = navigator.userAgentData?.mobile
+    || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  return Boolean(userAgentIndicatesMobile) || window.matchMedia('(max-width: 900px) and (pointer: coarse)').matches;
+}
+
+function addBorderInputAnswerFromEnter() {
+  if (isMobileBorderInput()) {
+    const suggestion = $('border-input-search').dataset.ghostSuggestion;
+    if (suggestion) setBorderInputSearchValue(suggestion);
+  }
+  addBorderInputAnswer();
+}
+
 function renderBorderInputGhost(value) {
   const typed = String(value || '');
   const suggestion = borderInputGhostSuggestion(typed);
@@ -5018,6 +5032,9 @@ function drawBorderInputQuestion() {
   borderInputLocked = false;
   const viewed = borderInputSessionTotal - borderInputRemaining.length;
   $('border-input-title').textContent = borderQuestionText(borderInputCurrentCard);
+  $('border-input-instructions').textContent = isMobileBorderInput()
+    ? 'Enter to autocomplete and add.'
+    : 'Tab for autocorrect and Enter to add.';
   $('border-input-progress-label').textContent = `${viewed} / ${borderInputSessionTotal}`;
   $('border-input-progress-bar').style.width = `${(viewed / borderInputSessionTotal) * 100}%`;
   setBorderInputSearchValue('');
@@ -6460,13 +6477,14 @@ $('country-borders-setup-form').addEventListener('submit', event => {
 });
 $('border-input-form').addEventListener('submit', event => {
   event.preventDefault();
-  addBorderInputAnswer();
+  if (event.submitter) addBorderInputAnswer();
+  else addBorderInputAnswerFromEnter();
 });
 $('border-input-search').addEventListener('keydown', event => {
   if (borderInputLocked) return;
   if (event.key === 'Enter') {
     event.preventDefault();
-    addBorderInputAnswer();
+    addBorderInputAnswerFromEnter();
     return;
   }
   if (event.key === 'Tab') {
