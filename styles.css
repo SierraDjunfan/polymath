@@ -295,15 +295,21 @@ h1, h2 {
 .fact-list .fact-linguistic strong { display: block; margin-top: .75rem; font-size: 1.45rem; text-align: center; }
 .fact-list .fact-mental-arithmetic { display: block; text-align: center; }
 .fact-list .fact-mental-arithmetic strong { display: block; margin-top: .75rem; font-size: 1.55rem; text-align: center; }
-.population-band-xs, .density-band-xs { background: #c8b8ff; }
-.population-band-s, .density-band-s { background: #70e4cc; }
-.population-band-m, .density-band-m { background: #ffd166; }
-.population-band-l, .density-band-l { background: #ffad75; }
-.population-band-xl, .density-band-xl { background: #ff9fbb; }
-.population-band-xxl, .density-band-xxl { background: #ff718f; }
+.population-band-xs { background: #c8b8ff; }
+.population-band-s { background: #70e4cc; }
+.population-band-m { background: #ffd166; }
+.population-band-l { background: #ffad75; }
+.population-band-xl { background: #ff9fbb; }
+.population-band-xxl { background: #ff718f; }
+.density-band-1 { background: #c8b8ff; }
+.density-band-2 { background: #70e4cc; }
+.density-band-3 { background: #ffd166; }
+.density-band-4 { background: #ffad75; }
+.density-band-5 { background: #ff9fbb; }
+.density-band-6 { background: #ff718f; }
 
 .answer-controls { position: relative; z-index: 1; clear: both; margin-top: 0; text-align: center; }
-.answer-controls:not(.hidden) { position: sticky; bottom: 12px; padding: 12px 0; background: linear-gradient(to bottom, transparent, var(--page) 28%, var(--page)); }
+.answer-controls:not(.hidden) { padding: 12px 0; }
 .answer-controls > div { display: flex; justify-content: center; gap: 12px; }
 .session-piles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 34px; }
 .study-pile { min-width: 0; padding: 16px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); }

@@ -3968,12 +3968,12 @@ function populationBand(population) {
 
 function densityBand(density) {
   // A tenfold scale keeps meaningful separation across the sub-1 to 20,000+ global range.
-  if (density < 1) return { code: 'XS', name: 'Extra sparse', range: 'under 1 person per km²' };
-  if (density < 10) return { code: 'S', name: 'Sparse', range: '1 to under 10 people per km²' };
-  if (density < 100) return { code: 'M', name: 'Moderate', range: '10 to under 100 people per km²' };
-  if (density < 1000) return { code: 'L', name: 'Dense', range: '100 to under 1,000 people per km²' };
-  if (density < 10000) return { code: 'XL', name: 'Very dense', range: '1,000 to under 10,000 people per km²' };
-  return { code: 'XXL', name: 'Extremely dense', range: '10,000 or more people per km²' };
+  if (density < 1) return { code: '1', name: 'Extra sparse', range: 'under 1 person per km²' };
+  if (density < 10) return { code: '2', name: 'Sparse', range: '1 to under 10 people per km²' };
+  if (density < 100) return { code: '3', name: 'Moderate', range: '10 to under 100 people per km²' };
+  if (density < 1000) return { code: '4', name: 'Dense', range: '100 to under 1,000 people per km²' };
+  if (density < 10000) return { code: '5', name: 'Very dense', range: '1,000 to under 10,000 people per km²' };
+  return { code: '6', name: 'Extremely dense', range: '10,000 or more people per km²' };
 }
 
 function densityBandMarkup(density) {
