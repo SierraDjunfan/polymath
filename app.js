@@ -1625,37 +1625,37 @@ const religionDeck = [
 ].map(([name, origin, ideology]) => ({ name, origin, ideology, religion: true, cardKicker: 'Religion', deckName: 'Religions' }));
 
 const networkingDeck = [
-  ['IP address', 'A numerical address that identifies a device on an IP network.'],
-  ['MAC address', 'A hardware identifier assigned to a network interface, usually used on a local network.'],
-  ['DNS', 'The Domain Name System translates names such as example.com into IP addresses.'],
-  ['DHCP', 'A service that automatically gives devices IP addresses and other network settings.'],
-  ['Router', 'A device that forwards traffic between different networks, such as a home network and the internet.'],
-  ['Switch', 'A device that connects devices on the same local network and forwards data to the right port.'],
-  ['Firewall', 'Hardware or software that permits, blocks, or monitors network traffic according to rules.'],
-  ['Modem', 'A device that connects a local network to an internet service by converting signals for the service line.'],
-  ['Subnet mask', 'A value that separates the network part of an IP address from the device part.'],
-  ['Default gateway', 'The router a device uses to reach addresses outside its local network.'],
-  ['NAT', 'Network Address Translation lets many private devices share one public IP address.'],
-  ['LAN', 'A Local Area Network connects devices within a limited area such as a home, school, or office.'],
-  ['WAN', 'A Wide Area Network links networks across large distances; the internet is the largest example.'],
-  ['VPN', 'A Virtual Private Network creates an encrypted connection through another network.'],
-  ['TCP', 'Transmission Control Protocol delivers data reliably and in order.'],
-  ['UDP', 'User Datagram Protocol sends data with low overhead but does not guarantee delivery or order.'],
-  ['HTTP', 'The web protocol used to request and transfer web pages and other resources.'],
-  ['HTTPS', 'HTTP protected by TLS encryption, helping keep data private and verify the website.'],
-  ['TLS', 'Transport Layer Security encrypts data sent between systems over a network.'],
-  ['Port', 'A numbered endpoint that identifies a particular network service on a device.'],
-  ['Packet', 'A small formatted unit of data sent across a network.'],
-  ['Bandwidth', 'The maximum amount of data a connection can carry in a given time.'],
-  ['Latency', 'The delay between sending data and receiving a response.'],
-  ['Jitter', 'Variation in network delay over time.'],
-  ['Packet loss', 'Packets that fail to reach their destination.'],
-  ['Ethernet', 'A common wired-networking standard used to connect devices by cable.'],
-  ['Wi-Fi', 'A wireless networking technology that uses radio signals to connect devices to a network.'],
-  ['Access point', 'A device that provides Wi-Fi access to a wired network.'],
-  ['SSID', 'The name used to identify a Wi-Fi network.'],
-  ['Ping', 'A tool that tests reachability and estimates the round-trip delay to another device.']
-].map(([name, definition]) => ({ name, definition, networking: true, cardKicker: 'Networking term', deckName: 'Networking' }));
+  ['IP address', 'A numerical address that identifies a device on an IP network.', 'It is the network address other devices use to find your phone, laptop, or server.'],
+  ['MAC address', 'A hardware identifier assigned to a network interface, usually used on a local network.', 'It is a built-in identifier for a device’s network connection, mainly useful while devices are nearby on the same network.'],
+  ['DNS', 'The Domain Name System translates names such as example.com into IP addresses.', 'DNS is the internet’s address book: you type a name, and it finds the number your device needs to contact.'],
+  ['DHCP', 'A service that automatically gives devices IP addresses and other network settings.', 'When you join Wi-Fi, DHCP usually gives your device the settings it needs so you do not have to enter them manually.'],
+  ['Router', 'A device that forwards traffic between different networks, such as a home network and the internet.', 'A router is the decision point between networks: it sends your request from home toward the internet, and the reply back to you.'],
+  ['Switch', 'A device that connects devices on the same local network and forwards data to the right port.', 'A switch is useful inside one building or office: it helps data reach the right connected device instead of sending it to every device.'],
+  ['Firewall', 'Hardware or software that permits, blocks, or monitors network traffic according to rules.', 'A firewall is a security checkpoint that decides which network connections are allowed through and which should be stopped.'],
+  ['Modem', 'A device that connects a local network to an internet service by converting signals for the service line.', 'A modem translates the signal used by your internet provider into a form your home network can use.'],
+  ['Subnet mask', 'A value that separates the network part of an IP address from the device part.', 'It tells a device which nearby addresses belong to its local network and which ones require sending traffic to the router.'],
+  ['Default gateway', 'The router a device uses to reach addresses outside its local network.', 'When a destination is not on your local network, your device sends the traffic to the default gateway as its way out.'],
+  ['NAT', 'Network Address Translation lets many private devices share one public IP address.', 'NAT lets the phones and computers in a home appear to the wider internet through one shared public address.'],
+  ['LAN', 'A Local Area Network connects devices within a limited area such as a home, school, or office.', 'Your home Wi-Fi and its connected devices form a LAN because they can communicate within the same local place.'],
+  ['WAN', 'A Wide Area Network links networks across large distances; the internet is the largest example.', 'A WAN joins local networks that are far apart, such as an organisation’s offices in different cities.'],
+  ['VPN', 'A Virtual Private Network creates an encrypted connection through another network.', 'A VPN creates a protected connection over the internet, so traffic between you and the VPN service is harder for others on that network to read.'],
+  ['TCP', 'Transmission Control Protocol delivers data reliably and in order.', 'TCP keeps track of the pieces of a message and requests another copy if a piece goes missing.'],
+  ['UDP', 'User Datagram Protocol sends data with low overhead but does not guarantee delivery or order.', 'UDP sends messages quickly without checking every one arrived, which can suit live audio, video, or games.'],
+  ['HTTP', 'The web protocol used to request and transfer web pages and other resources.', 'HTTP is the shared set of rules a browser and a website use when asking for a page, image, or other web content.'],
+  ['HTTPS', 'HTTP protected by TLS encryption, helping keep data private and verify the website.', 'HTTPS is the normal secure version of web browsing: it helps protect what you send and confirms you are talking to the intended site.'],
+  ['TLS', 'Transport Layer Security encrypts data sent between systems over a network.', 'TLS wraps data in encryption while it travels, so someone watching the connection cannot easily read or alter it.'],
+  ['Port', 'A numbered endpoint that identifies a particular network service on a device.', 'An IP address gets traffic to the right device; a port gets it to the right service or application on that device.'],
+  ['Packet', 'A small formatted unit of data sent across a network.', 'Networks split a larger message into small packets, which can travel separately and be put back together at the destination.'],
+  ['Bandwidth', 'The maximum amount of data a connection can carry in a given time.', 'Bandwidth is the capacity of a connection: more capacity lets it carry more data at once, like adding lanes to a road.'],
+  ['Latency', 'The delay between sending data and receiving a response.', 'Latency is the travel time for a message and reply; low latency makes an interaction feel more immediate.'],
+  ['Jitter', 'Variation in network delay over time.', 'Jitter means the travel time is inconsistent, which can make a voice or video call sound uneven even when average delay is acceptable.'],
+  ['Packet loss', 'Packets that fail to reach their destination.', 'Packet loss is when some pieces of a message disappear on the way, causing gaps, retries, or lower-quality calls.'],
+  ['Ethernet', 'A common wired-networking standard used to connect devices by cable.', 'Ethernet is the usual network cable connection; it is often chosen where a stable, fast wired link is useful.'],
+  ['Wi-Fi', 'A wireless networking technology that uses radio signals to connect devices to a network.', 'Wi-Fi lets devices join a network without a cable, using radio signals to reach a nearby access point or router.'],
+  ['Access point', 'A device that provides Wi-Fi access to a wired network.', 'An access point is the part of a network that gives nearby wireless devices a way onto the wired network behind it.'],
+  ['SSID', 'The name used to identify a Wi-Fi network.', 'The SSID is the network name you see in your phone or laptop’s Wi-Fi list.'],
+  ['Ping', 'A tool that tests reachability and estimates the round-trip delay to another device.', 'Ping sends a small check-in message and measures whether a reply returns and how long the round trip takes.']
+].map(([name, definition, plainExample]) => ({ name, definition, plainExample, networking: true, cardKicker: 'Networking term', deckName: 'Networking' }));
 
 // A deliberately stable starter set of facts for the user to curate further.
 const usStatesDeck = [
@@ -5605,8 +5605,8 @@ function renderBack(card) {
     return;
   }
   if (card.networking) {
-    $('flashcard').classList.remove('fact-heavy');
-    $('fact-list').innerHTML = `<div class="fact-linguistic"><span>Definition</span><strong>${card.definition}</strong></div>`;
+    $('flashcard').classList.add('fact-heavy');
+    $('fact-list').innerHTML = `<div class="fact-linguistic"><span>Definition</span><strong>${escapeHtml(card.definition)}</strong></div><div class="fact-linguistic"><span>In plain terms</span><strong>${escapeHtml(card.plainExample)}</strong></div>`;
     window.requestAnimationFrame(sizeFlashcardToAnswer);
     return;
   }
