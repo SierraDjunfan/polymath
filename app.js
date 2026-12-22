@@ -44,6 +44,235 @@ let activePoliticalDeckKey = 'world';
 let flagsDeck = [];
 let worldCapitalsDeck = [];
 let capitalStudyDataByCountry = new Map();
+const capitalFactsByCountry = Object.freeze({
+  ABW: ["Oranjestad expanded during Aruba's nineteenth-century gold rush.", "Fort Zoutman, completed in 1798, is the city's oldest building."],
+  AFG: ["Kabul was an important crossroads long before it became Afghanistan's modern capital.", "Babur made Kabul the base of his early empire and is buried there."],
+  AGO: ["Portuguese colonists founded Luanda in 1575 as Sao Paulo da Assuncao de Loanda.", "For centuries it was a major Atlantic port, including in the slave trade."],
+  ALB: ["Tirana became Albania's capital in 1920, soon after independence was secured.", "Its central square is named for national hero Skanderbeg."],
+  AND: ["Andorra la Vella has been the political centre of the Andorran valleys since medieval times.", "It is Europe's highest capital city by elevation."],
+  ARE: ["Abu Dhabi became the capital of the United Arab Emirates when the federation formed in 1971.", "The city grew from a Bani Yas settlement on an island in the Gulf."],
+  ARG: ["Buenos Aires was founded twice: first in 1536 and permanently in 1580.", "Its name means good airs or fair winds in Spanish."],
+  ARM: ["Yerevan grew beside the Erebuni fortress, founded in 782 BCE.", "That makes it older than Rome by several decades."],
+  ASM: ["Pago Pago's deep natural harbour made it strategically important to the United States Navy.", "The territorial government is centred in nearby Fagatogo, within the Pago Pago area."],
+  ATG: ["Saint John's developed around the Anglican cathedral and the island's colonial administration.", "Its market and harbour long connected Antigua to the wider Caribbean."],
+  AUS: ["Canberra was selected in 1908 as a compromise between Sydney and Melbourne.", "Walter Burley Griffin's winning plan organised the city around a lake and geometric axes."],
+  AUT: ["Vienna was the Habsburg Empire's political centre for centuries.", "The city began as the Roman frontier settlement of Vindobona."],
+  AZE: ["Baku's oil boom made it one of the world's leading petroleum cities around 1900.", "Its walled Old City contains the Maiden Tower and the Palace of the Shirvanshahs."],
+  BDI: ["Bujumbura was Burundi's capital until the government moved the political capital to Gitega in 2019.", "It remains the country's largest city and principal economic centre on Lake Tanganyika."],
+  BEL: ["Brussels became Belgium's capital after the country's 1830 revolution and independence.", "It hosts major institutions of both the European Union and NATO."],
+  BEN: ["Porto-Novo has been Benin's official capital since the nineteenth century.", "Most national government offices are instead in Cotonou, the larger commercial city."],
+  BFA: ["Ouagadougou was a historic capital of the Mossi kingdoms before French rule.", "It hosts FESPACO, one of Africa's leading film festivals."],
+  BGD: ["Dhaka served as a Mughal provincial capital from 1610 and was famous for fine muslin.", "It stands on the Buriganga River in the heart of the Bengal delta."],
+  BGR: ["Sofia grew from the Roman city of Serdica, valued for its mineral springs.", "It became Bulgaria's capital in 1879 after liberation from Ottoman rule."],
+  BHR: ["Manama was long a centre of Gulf pearling and regional trade.", "Today it is Bahrain's financial and administrative hub."],
+  BHS: ["Nassau was once a notorious base for pirates in the early eighteenth century.", "The city was originally called Charles Town before being renamed for the House of Nassau."],
+  BIH: ["The assassination of Archduke Franz Ferdinand in Sarajevo in 1914 helped trigger World War I.", "The city hosted the 1984 Winter Olympics."],
+  BLR: ["Minsk was heavily destroyed during World War II and extensively rebuilt in the Soviet period.", "Its broad avenues and monumental buildings reflect that reconstruction."],
+  BLZ: ["Belmopan was purpose-built after Hurricane Hattie devastated Belize City in 1961.", "It became the capital in 1970, well inland from the vulnerable coast."],
+  BMU: ["Hamilton became Bermuda's capital in 1815, replacing St George's.", "It is named after Governor Henry Hamilton, not the American city."],
+  BOL: ["La Paz has been Bolivia's seat of government since 1898.", "Sucre remains the constitutional capital, while La Paz houses the executive and legislature."],
+  BRA: ["Brasilia was inaugurated in 1960 to encourage development of Brazil's interior.", "Its planned layout by Lucio Costa and Oscar Niemeyer is a UNESCO World Heritage Site."],
+  BRB: ["Bridgetown was a major British colonial port in the eastern Caribbean.", "Its historic garrison and old town are recognised by UNESCO."],
+  BRN: ["Bandar Seri Begawan grew beside the water village of Kampong Ayer.", "Kampong Ayer's stilted settlements have been inhabited for centuries."],
+  BTN: ["Thimphu became Bhutan's permanent capital in 1955.", "It is well known for having no conventional traffic lights at its main junction."],
+  BWA: ["Gaborone became Botswana's capital at independence in 1966.", "It was chosen because it had a railway, water supply, and room to grow."],
+  CAF: ["Bangui was founded by the French in 1889 on the Ubangi River.", "Its river location links the city to trade routes into the Congo Basin."],
+  CAN: ["Queen Victoria selected Ottawa as Canada's capital in 1857.", "Its position between English- and French-speaking regions made it a political compromise."],
+  CHE: ["Bern became the seat of Switzerland's federal government in 1848.", "Switzerland calls it the federal city rather than a constitutionally designated capital."],
+  CHL: ["Pedro de Valdivia founded Santiago in 1541 near the Mapocho River.", "The Andes rise directly east of the city and shape its skyline."],
+  CHN: ["Beijing served as the capital for the Yuan, Ming, and Qing dynasties.", "The Forbidden City was the imperial palace complex for nearly five centuries."],
+  CIV: ["Yamoussoukro became Cote d'Ivoire's official capital in 1983.", "It was the birthplace of President Felix Houphouet-Boigny, who promoted the move from Abidjan."],
+  CMR: ["Yaounde began as a German colonial station in 1888.", "It is built across a series of hills in Cameroon's south-central plateau."],
+  COD: ["Kinshasa was called Leopoldville until 1966.", "It faces Brazzaville across the Congo River, one of the world's closest capital pairs."],
+  COG: ["Brazzaville was founded in 1880 by the French explorer Pierre Savorgnan de Brazza.", "It served as the capital of Free France in Africa during World War II."],
+  COL: ["Bogota was founded by the Spanish in 1538 on the high Andean plateau.", "It stands near the former heartland of the Muisca civilisation."],
+  COM: ["Moroni developed as a port on Grande Comore, beneath the active Karthala volcano.", "Its old medina reflects long Indian Ocean trading connections."],
+  CPV: ["Praia became Cape Verde's capital in 1858 as the older settlement of Ribeira Grande declined.", "It occupies a plateau overlooking a sheltered Atlantic bay."],
+  CRI: ["San Jose became Costa Rica's capital in 1823 after a short civil conflict.", "Coffee wealth helped transform it into the country's political and cultural centre."],
+  CUB: ["Havana was founded by the Spanish in 1519 and became the key port for fleets returning to Europe.", "Its old fortifications guarded one of the Caribbean's most valuable harbours."],
+  CUW: ["Willemstad was established after the Dutch captured Curacao in 1634.", "Its colourful waterfront and historic centre are a UNESCO World Heritage Site."],
+  CYM: ["George Town grew as the Cayman Islands' main harbour and administrative centre.", "It is named after King George III."],
+  CYP: ["Nicosia has been Cyprus's capital since the medieval Lusignan period.", "It is Europe's last divided capital, separated by a United Nations buffer zone."],
+  CZE: ["Prague was the seat of Charles IV's Holy Roman Empire in the fourteenth century.", "Its Old Town astronomical clock has operated in some form since 1410."],
+  DEU: ["Berlin became the capital of a unified Germany in 1871.", "After German reunification, parliament voted in 1991 to move the federal government back from Bonn."],
+  DJI: ["Djibouti City was founded by the French in the late nineteenth century as a railway port for Ethiopia.", "Its location near the Bab el-Mandeb strait gives it major strategic importance."],
+  DMA: ["Roseau developed as the French colonial capital on Dominica's west coast.", "Its name comes from the French word for reed, once common along the river."],
+  DNK: ["Copenhagen began as a fishing and trading settlement and became Denmark's capital in the fifteenth century.", "Its harbour has shaped the city from the Viking era to the present."],
+  DOM: ["Santo Domingo was founded in 1496 and is the oldest continuously inhabited European-founded city in the Americas.", "Its Colonial City preserves the first cathedral and university of the Spanish Americas."],
+  DZA: ["Algiers became an Ottoman corsair stronghold before France captured it in 1830.", "Its Casbah climbs the hillside above the Mediterranean."],
+  ECU: ["Quito was built on the site of an Inca centre and was founded by the Spanish in 1534.", "Its historic centre was among UNESCO's first World Heritage listings in 1978."],
+  EGY: ["The Fatimids founded Cairo in 969 beside the older city of Fustat.", "For centuries it has been a major intellectual centre of the Arabic-speaking world."],
+  ERI: ["Asmara expanded under Italian colonial rule in the early twentieth century.", "Its modernist buildings earned it UNESCO World Heritage status."],
+  ESP: ["Philip II made Madrid the permanent seat of Spain's court in 1561.", "Its central location helped a relatively small town become the national capital."],
+  EST: ["Tallinn was an important Hanseatic trading port in the Middle Ages.", "Its remarkably preserved walled Old Town is a UNESCO World Heritage Site."],
+  ETH: ["Menelik II founded Addis Ababa in the 1880s as the Ethiopian imperial capital.", "It hosts the headquarters of the African Union."],
+  FIN: ["Helsinki was founded in 1550 but became Finland's capital only in 1812 under Russian rule.", "Its neoclassical centre was designed to give the new capital an imperial character."],
+  FJI: ["Suva replaced Levuka as Fiji's capital in 1882 because it offered more room to expand.", "It is one of the South Pacific's important regional administrative centres."],
+  FRA: ["Paris grew from the Roman settlement of Lutetia on the Seine.", "It became a durable French royal capital in the late medieval period."],
+  FRO: ["Torshavn grew around Tinganes, the rocky peninsula where Faroese assemblies met from Viking times.", "Its name means Thor's harbour."],
+  FSM: ["Palikir was developed as the capital of the Federated States of Micronesia in the 1980s.", "It replaced nearby Kolonia as the national administrative centre."],
+  GAB: ["Libreville was founded in 1849 by formerly enslaved people freed from a captured ship.", "Its name means free town in French."],
+  GBR: ["London began as the Roman settlement of Londinium.", "It became the centre of English government and later the capital of a global empire."],
+  GEO: ["Tbilisi's name is linked to the warm sulphur springs in the city.", "Legend credits King Vakhtang I with choosing the site after discovering its hot springs."],
+  GHA: ["Accra became the capital of the British Gold Coast in 1877.", "It developed around coastal forts and Ga communities before colonial rule."],
+  GIN: ["Conakry was founded by the French in the 1880s on Tombo Island.", "Its peninsula location gave the colonial port access to deep Atlantic water."],
+  GMB: ["Banjul was founded by the British in 1816 as Bathurst.", "It was renamed Banjul in 1973 and sits on an island at the mouth of the Gambia River."],
+  GNB: ["Bissau grew from a Portuguese trading post and fort established in the late seventeenth century.", "It became the capital when Guinea-Bissau achieved independence in 1974."],
+  GNQ: ["Malabo was known as Santa Isabel during Spanish colonial rule.", "It was renamed in 1973 after the country's first post-independence president."],
+  GRC: ["Athens was a leading city-state of the classical Greek world and a birthplace of democratic institutions.", "It became the capital of modern Greece in 1834."],
+  GRD: ["Saint George's was founded by the French in 1650 around a natural horseshoe-shaped harbour.", "Its original French name was Fort Royal."],
+  GRL: ["Nuuk was founded as a Danish-Norwegian colonial settlement in 1728.", "Its Greenlandic name means cape or headland."],
+  GTM: ["Guatemala City was founded in 1776 after earthquakes devastated the former capital, Antigua.", "It has remained the country's political centre since independence."],
+  GUM: ["Hagatna was the centre of Spanish administration on Guam for centuries.", "Although small today, it contains many of the island's oldest colonial sites."],
+  GUY: ["Georgetown began as a Dutch settlement before becoming the capital of British Guiana.", "Its sea walls protect low-lying neighbourhoods from the Atlantic."],
+  HND: ["Tegucigalpa grew as a Spanish colonial mining town.", "It became Honduras's capital in 1880, replacing the older city of Comayagua."],
+  HRV: ["Zagreb developed from two medieval settlements, Gradec and Kaptol.", "It became Croatia's capital in the sixteenth century."],
+  HTI: ["Port-au-Prince was founded by the French in 1749.", "It became the capital of independent Haiti in 1804 after the Haitian Revolution."],
+  HUN: ["Budapest was created in 1873 by uniting Buda, Pest, and Obuda.", "The Danube divides its historic hills and plains."],
+  IDN: ["Jakarta was the Dutch colonial capital of Batavia before being renamed during Japanese occupation.", "Indonesia is developing Nusantara as a new national capital, while Jakarta remains its major urban centre."],
+  IMN: ["Douglas grew from a fishing settlement into the Isle of Man's main port and capital.", "The island's parliament, Tynwald, is one of the world's oldest continuous legislatures."],
+  IND: ["New Delhi was built by the British after the 1911 decision to move the imperial capital from Calcutta.", "Edwin Lutyens and Herbert Baker designed its grand government district."],
+  IRL: ["Dublin began as a Viking settlement on the River Liffey.", "It was central to the 1916 Easter Rising that helped lead to Irish independence."],
+  IRN: ["Tehran became Iran's capital under the Qajar dynasty in 1786.", "The Golestan Palace preserves the Qajar court's political and artistic legacy."],
+  IRQ: ["Baghdad was founded in 762 as the Abbasid caliphate's planned Round City.", "It became a great centre of learning during the Islamic Golden Age."],
+  ISL: ["Reykjavik traces its beginnings to Norse settlement in the ninth century.", "It became Iceland's capital as the country moved toward independence in the twentieth century."],
+  ITA: ["Rome was the centre of the Roman Republic and Empire.", "It became the capital of a unified Italy in 1871."],
+  JAM: ["Kingston was founded after the 1692 earthquake destroyed much of nearby Port Royal.", "It became Jamaica's capital in 1872."],
+  JOR: ["Amman occupies the site of ancient Rabbath Ammon and the Roman city of Philadelphia.", "It became the capital of Transjordan in 1921."],
+  JPN: ["Tokyo was called Edo until the emperor moved there in 1868.", "Its name means eastern capital."],
+  KAZ: ["Astana became Kazakhstan's capital in 1997, replacing Almaty.", "It was renamed Nur-Sultan in 2019 before returning to Astana in 2022."],
+  KEN: ["Nairobi began as a railway camp on the line from Mombasa to Lake Victoria.", "It became the colonial capital in 1907 and Kenya's capital at independence."],
+  KGZ: ["Bishkek grew around the Russian fortress of Pishpek, built in the nineteenth century.", "Its name refers to a traditional tool used to stir fermented mare's milk."],
+  KHM: ["Phnom Penh became Cambodia's capital in the fifteenth century after Angkor's decline.", "Its name refers to a hill associated with the legendary woman Penh."],
+  KIR: ["South Tarawa was the site of a major World War II battle in 1943.", "It now contains Kiribati's national government across a chain of small islets."],
+  KNA: ["Basseterre was founded by the French in 1627 and later became a British colonial capital.", "It sits on the sheltered southwest coast of Saint Kitts."],
+  KOR: ["Seoul became the Joseon dynasty's capital in 1394.", "It hosted the 1988 Summer Olympics, which showcased South Korea's rapid development."],
+  KWT: ["Kuwait City grew from a fishing, pearling, and maritime trading settlement.", "Iraqi forces occupied the city in 1990 before an international coalition expelled them in 1991."],
+  LAO: ["Vientiane became the capital of the Lao kingdom of Lan Xang in the sixteenth century.", "It lies on the Mekong opposite Thailand."],
+  LBN: ["Beirut has been a Mediterranean port for more than two millennia.", "It was rebuilt repeatedly after civil war and the 2020 port explosion."],
+  LBR: ["Monrovia was founded in 1822 for freed Black Americans resettling in West Africa.", "It was named for U.S. President James Monroe."],
+  LBY: ["Tripoli developed from a Phoenician settlement and later a Roman city.", "Its old medina records centuries of Mediterranean and Saharan trade."],
+  LCA: ["Castries developed around one of the Caribbean's best natural harbours.", "It is named after a French naval minister, the Marquis de Castries."],
+  LIE: ["Vaduz became the seat of the princes of Liechtenstein after the principality was formed in 1719.", "Vaduz Castle still overlooks the small capital."],
+  LKA: ["Colombo was a Portuguese, Dutch, and British colonial port.", "Sri Jayawardenepura Kotte is Sri Lanka's official legislative capital, while Colombo remains the main commercial centre."],
+  LSO: ["Maseru was founded in 1869 as a British administrative post.", "It lies on the Caledon River beside South Africa's border."],
+  LTU: ["Vilnius was a capital of the Grand Duchy of Lithuania.", "Its baroque old town is one of the largest surviving in northern Europe."],
+  LUX: ["Luxembourg City grew around a fortress founded in 963.", "Its strategic fortifications once earned it the nickname Gibraltar of the North."],
+  LVA: ["Riga was an important Hanseatic League port on the Baltic.", "It is particularly known for its large collection of Art Nouveau buildings."],
+  MAF: ["Marigot developed around Fort Louis, built by the French in the eighteenth century.", "It is the administrative centre of the French part of Saint Martin."],
+  MAR: ["Rabat was founded by the Almohads in the twelfth century as a fortified base.", "The French protectorate made it Morocco's administrative capital in 1912."],
+  MCO: ["Monaco's old town grew around a Genoese fortress captured by the Grimaldi family in 1297.", "The Prince's Palace still stands on the Rock of Monaco."],
+  MDA: ["Chisinau was first mentioned in the fifteenth century and grew under Russian imperial rule.", "It became Moldova's capital when the country declared independence in 1991."],
+  MDG: ["Antananarivo was the royal capital of the Merina kingdom in Madagascar's central highlands.", "Its name means city of a thousand, recalling a royal guard tradition."],
+  MDV: ["Male has been the seat of Maldivian sultans and governments for centuries.", "Much of the national population and government is concentrated on its very small island."],
+  MEX: ["Mexico City was built on the site of the Aztec capital Tenochtitlan after 1521.", "Its historic centre still reveals the city's former lakebed setting."],
+  MHL: ["Majuro became the capital when the Marshall Islands gained self-government and later independence.", "The city stretches along a narrow atoll surrounding a vast lagoon."],
+  MKD: ["Skopje lies near the Roman city of Scupi and became Macedonia's capital after World War II.", "Mother Teresa was born there in 1910."],
+  MLI: ["Bamako grew beside the Niger River and became the French colonial capital in the late nineteenth century.", "It became the capital of independent Mali in 1960."],
+  MLT: ["Valletta was founded in 1566 after the Knights of St John survived the Great Siege of Malta.", "Its streets and bastions were planned as a fortified Renaissance city."],
+  MMR: ["Naypyidaw was constructed in the 2000s and became Myanmar's administrative capital in 2005.", "It was built inland from Yangon with unusually wide boulevards and government zones."],
+  MNE: ["Podgorica became Montenegro's capital after World War II and was called Titograd until 1992.", "The city stands where the Moraca and Ribnica rivers meet."],
+  MNG: ["Ulaanbaatar was once a mobile monastic capital that moved several times before settling in 1778.", "Its name means red hero, adopted in 1924."],
+  MNP: ["Saipan was the site of a decisive World War II battle in 1944.", "It later became the capital of the U.S. Commonwealth of the Northern Mariana Islands."],
+  MOZ: ["Maputo grew from the Portuguese settlement of Lourenco Marques.", "It became Mozambique's capital at independence in 1975."],
+  MRT: ["Nouakchott was a small village before it was chosen as Mauritania's new capital in 1958.", "It has expanded rapidly at the edge of the Sahara and Atlantic coast."],
+  MUS: ["Port Louis was founded by the French in 1735 and named for King Louis XV.", "Its harbour made it an important stop on Indian Ocean trade routes."],
+  MWI: ["Lilongwe was developed as a planned capital and replaced Zomba in 1975.", "It grew from a long-established agricultural market town."],
+  MYS: ["Kuala Lumpur began as a tin-mining settlement in the 1850s.", "Putrajaya is Malaysia's administrative centre, while Kuala Lumpur remains the national capital."],
+  NAM: ["Windhoek developed around mineral springs and became a German colonial administrative centre in 1890.", "It became the capital of independent Namibia in 1990."],
+  NCL: ["Noumea was founded by the French in 1854 and was initially called Port-de-France.", "It is the main port and administrative centre of New Caledonia."],
+  NER: ["Niamey grew from a Niger River village into the French colonial capital in 1926.", "It remains Niger's main political and commercial centre."],
+  NGA: ["Abuja was planned as a centrally located capital and officially replaced Lagos in 1991.", "Its location was chosen partly to avoid favouring one of Nigeria's major regions."],
+  NIC: ["Managua became Nicaragua's capital in 1852 as a compromise between rival Leon and Granada.", "A series of earthquakes has repeatedly reshaped the city."],
+  NLD: ["Amsterdam has been the constitutional capital of the Netherlands since the nineteenth century.", "The Dutch government, parliament, and royal court are based in The Hague instead."],
+  NOR: ["Oslo became Norway's capital in the thirteenth century.", "It was renamed Christiania in 1624 and did not regain the name Oslo until 1925."],
+  NPL: ["Kathmandu was a centre of Newar civilisation and the Malla kingdoms.", "The 2015 earthquake damaged many of its historic temples and squares."],
+  NRU: ["Nauru has no official capital; Yaren District hosts most government offices.", "The district lies beside the island's former phosphate-mining landscape."],
+  NZL: ["Wellington became New Zealand's capital in 1865 because of its central location.", "Its harbour and frequent winds have shaped both its identity and nickname, Windy Wellington."],
+  OMN: ["Muscat was an important Indian Ocean port and was held by Portugal in the sixteenth century.", "Its old harbour is framed by Portuguese-era forts."],
+  PAK: ["Islamabad was purpose-built in the 1960s to replace Karachi as Pakistan's capital.", "It was planned beside the Margalla Hills, with Rawalpindi serving as an interim capital."],
+  PAN: ["Panama City, founded in 1519, was the first permanent Spanish city on the Pacific coast of the Americas.", "The original settlement was destroyed after Henry Morgan's raid in 1671."],
+  PER: ["Francisco Pizarro founded Lima in 1535 as the capital of Spanish Peru.", "It became the administrative centre of the powerful Viceroyalty of Peru."],
+  PHL: ["Manila became the Spanish colonial capital in 1571 on the site of the earlier settlement of Maynila.", "Intramuros preserves the walled core of the Spanish city."],
+  PLW: ["Koror was Palau's capital until the purpose-built capital of Ngerulmud opened in 2006.", "Koror remains the country's largest population and commercial centre."],
+  PNG: ["Port Moresby was named after Royal Navy captain John Moresby in 1873.", "It became an important Allied base during World War II."],
+  POL: ["Warsaw was almost destroyed during World War II and painstakingly rebuilt afterward.", "Its reconstructed Old Town is recognised as a UNESCO World Heritage Site."],
+  PRI: ["San Juan was founded by the Spanish in 1521 and became a key Caribbean fortress port.", "El Morro guarded the entrance to its strategic harbour."],
+  PRK: ["Pyongyang became the capital of North Korea in 1948.", "It was extensively rebuilt after the Korean War with monumental socialist architecture."],
+  PRT: ["Lisbon was a major Atlantic port during Portugal's age of exploration.", "The 1755 earthquake and tsunami transformed the city and influenced European thinking about disaster."],
+  PRY: ["Asuncion was founded in 1537 and is often called the Mother of Cities.", "Many Spanish expeditions to the interior of South America set out from there."],
+  PYF: ["Papeete grew around a royal and trading port on Tahiti.", "It became the administrative centre of French Polynesia under French colonial rule."],
+  QAT: ["Doha grew from a fishing and pearling settlement on the Gulf coast.", "Oil and gas wealth transformed it rapidly in the twentieth and twenty-first centuries."],
+  ROU: ["Bucharest became the capital of Romania in 1862.", "Its nineteenth-century French-influenced architecture earned it the nickname Little Paris."],
+  RUS: ["Moscow rose from a medieval principality to become the centre of Russian power.", "The Soviet government moved the capital back from Petrograd to Moscow in 1918."],
+  RWA: ["Kigali developed as a German colonial outpost and became Rwanda's capital at independence in 1962.", "Its central location among Rwanda's hills made it a practical national centre."],
+  SAU: ["Riyadh became the base of the Saudi royal family's return to power in the early twentieth century.", "It was a walled oasis town before oil wealth drove its rapid expansion."],
+  SDN: ["Khartoum was founded in 1821 at the meeting of the Blue and White Nile rivers.", "Its location made it a key administrative centre under Ottoman-Egyptian and British rule."],
+  SEN: ["Dakar became the capital of French West Africa in 1902.", "Its Atlantic peninsula provided a strategically useful deep-water harbour."],
+  SGP: ["Modern Singapore was established as a British trading port in 1819.", "The city-state's port sits beside one of the world's busiest shipping routes."],
+  SLB: ["Honiara replaced Tulagi as the Solomon Islands' capital in 1952.", "It grew near the World War II battlefields of Guadalcanal."],
+  SLE: ["Freetown was founded in 1792 as a settlement for formerly enslaved people.", "Its name reflects that emancipatory purpose."],
+  SLV: ["San Salvador was founded by Spanish colonists in the sixteenth century.", "Frequent earthquakes have led to repeated rebuilding of the capital."],
+  SMR: ["San Marino tradition dates the republic's founding to 301 CE.", "Its capital is the centre of one of the world's oldest surviving republics."],
+  SOM: ["Mogadishu was a major medieval Indian Ocean port linked to trade with Arabia, Persia, and India.", "It became Somalia's capital at independence in 1960."],
+  SRB: ["Belgrade's position at the confluence of the Danube and Sava made it a repeatedly contested frontier city.", "The Kalemegdan fortress records its strategic history."],
+  SSD: ["Juba became the capital when South Sudan gained independence in 2011.", "It developed earlier as a river port and administrative post on the White Nile."],
+  STP: ["Sao Tome was founded by the Portuguese in 1493 and became an early sugar-producing colony.", "Its port later played a central role in the Atlantic slave trade."],
+  SUR: ["Paramaribo grew from a Dutch colonial settlement on the Suriname River.", "Its wooden historic inner city is a UNESCO World Heritage Site."],
+  SVK: ["Bratislava was the coronation city of Hungarian monarchs from 1536 to 1830.", "It sits close to both the Austrian and Hungarian borders."],
+  SVN: ["Ljubljana grew from the Roman settlement of Emona.", "Architect Joze Plecnik gave much of the modern city centre its distinctive design."],
+  SWE: ["Stockholm was founded in the thirteenth century on islands between Lake Malaren and the Baltic.", "Its position helped control trade into Sweden's interior."],
+  SWZ: ["Mbabane is Eswatini's administrative capital.", "Lobamba is the royal and legislative capital, showing that national functions are divided."],
+  SXM: ["Philipsburg was founded in 1763 by John Philips, a Scottish naval officer in Dutch service.", "Salt ponds behind the town were historically important to its economy."],
+  SYC: ["Victoria was founded by the British in 1778 and named after Queen Victoria.", "It is one of the smallest national capitals in the world."],
+  SYR: ["Damascus was the capital of the Umayyad Caliphate from 661.", "It is widely regarded as one of the world's oldest continuously inhabited cities."],
+  TCA: ["Cockburn Town developed on Grand Turk around the salt trade.", "Grand Turk's historic salt ponds were central to the islands' early economy."],
+  TCD: ["N'Djamena was founded by the French as Fort-Lamy in 1900.", "It was renamed in 1973 and lies across the Chari River from Cameroon."],
+  TGO: ["Lome grew around a coastal trading settlement and became the capital under German colonial rule.", "Its port is one of Togo's main links to international trade."],
+  THA: ["Bangkok became Siam's capital in 1782 under King Rama I.", "Its ceremonial name is one of the longest place names in common use."],
+  TJK: ["Dushanbe grew from a Monday market; its name means Monday in Tajik.", "It became the capital of Soviet Tajikistan in 1924."],
+  TKM: ["Ashgabat began as a Russian military post in 1881.", "A devastating 1948 earthquake led to much of the city being rebuilt."],
+  TLS: ["Dili developed as a Portuguese colonial town and became Timor-Leste's capital at independence in 2002.", "The city was heavily damaged during the 1999 independence crisis."],
+  TON: ["Nuku'alofa is the royal capital of Tonga on the island of Tongatapu.", "It remains the political centre of Polynesia's only continuing monarchy."],
+  TTO: ["Port of Spain became Trinidad's capital in 1757, replacing St Joseph.", "It is famous as a centre of Carnival and calypso culture."],
+  TUN: ["Tunis became a major political centre in the medieval period after the decline of Carthage.", "Its medina is a UNESCO World Heritage Site."],
+  TUR: ["Ankara became Turkey's capital in 1923 under Mustafa Kemal Ataturk.", "The move signalled a break from the Ottoman imperial capital of Istanbul."],
+  TUV: ["Funafuti is an atoll rather than a single compact city.", "Its airfield was built during World War II and now serves as a key national connection."],
+  TZA: ["Dodoma was designated Tanzania's capital in 1974 to create a more central administrative centre.", "Most national government functions moved from Dar es Salaam in the twenty-first century."],
+  UGA: ["Kampala grew around the hills of the Buganda kingdom.", "It became Uganda's capital at independence in 1962."],
+  UKR: ["Kyiv was the centre of the medieval state of Kyivan Rus.", "It became the capital of independent Ukraine in 1991."],
+  URY: ["Montevideo was founded by the Spanish in the 1720s to counter Portuguese influence in the region.", "Its port helped make it Uruguay's economic and political centre."],
+  USA: ["Washington was planned as a federal capital after the 1790 Residence Act.", "It was named for George Washington and built within a new federal district."],
+  UZB: ["Tashkent is an ancient Silk Road city and became Uzbekistan's capital in 1930.", "A major 1966 earthquake led to a large Soviet-era reconstruction."],
+  VCT: ["Kingstown was founded by the British in 1722.", "Its botanical gardens, established in 1765, are among the oldest in the Western Hemisphere."],
+  VEN: ["Caracas was founded by the Spanish in 1567 in a high valley near the Caribbean coast.", "It was the birthplace of Simon Bolivar."],
+  VGB: ["Road Town developed around Tortola's protected harbour under British rule.", "It remains the administrative centre of the British Virgin Islands."],
+  VIR: ["Charlotte Amalie was named for a Danish queen when the islands were a Danish colony.", "Its deep harbour made it a busy Caribbean trading and naval port."],
+  VNM: ["Hanoi was founded as Thang Long in 1010 and served as an imperial capital for centuries.", "It became the capital of reunified Vietnam in 1976."],
+  VUT: ["Port Vila developed under the unusual Anglo-French condominium that governed Vanuatu before 1980.", "It became the capital when Vanuatu gained independence."],
+  WSM: ["Apia grew as Samoa's principal port and administrative centre in the nineteenth century.", "Writer Robert Louis Stevenson lived nearby and is buried on Mount Vaea."],
+  XKX: ["Pristina developed as an Ottoman-era town and became Kosovo's capital after the 2008 declaration of independence.", "It is Kosovo's largest city and main administrative centre."],
+  YEM: ["Sana'a has a walled old city with distinctive multi-storey houses and mosques.", "It has been an important highland centre for more than a millennium."],
+  ZAF: ["Pretoria was founded in 1855 and became the executive capital of South Africa.", "Cape Town is the legislative capital and Bloemfontein the judicial capital."],
+  ZMB: ["Lusaka was planned as Northern Rhodesia's capital in the 1930s, replacing Livingstone.", "It became the capital of independent Zambia in 1964."],
+  ZWE: ["Harare was founded as Salisbury in 1890 and renamed after Zimbabwean independence in 1982.", "It is the country's principal political and commercial centre."],
+  VAT: ["Vatican City became an independent state under the 1929 Lateran Treaty.", "It is the seat of the Holy See and the Pope's principal residence."],
+  PSE: ["Ramallah functions as the main administrative centre of the Palestinian Authority.", "The status of Jerusalem is contested, so the deck describes the capital claim carefully."],
+  ENG: ["London has been the centre of English government since the medieval period.", "The Palace of Westminster is the meeting place of the UK Parliament."],
+  SCT: ["Edinburgh became Scotland's capital in the fifteenth century.", "Its Old and New Towns together form a UNESCO World Heritage Site."],
+  WLS: ["Cardiff became Wales's capital in 1955.", "Its nineteenth-century growth was driven by the coal-exporting docks."],
+  NIR: ["Belfast became Northern Ireland's capital when the region was created in 1921.", "The RMS Titanic was built in the city's Harland and Wolff shipyard."],
+  ALA: ["Mariehamn was founded in 1861 by Tsar Alexander II.", "It is the capital of the autonomous, Swedish-speaking Aland Islands."],
+  COK: ["Avarua is the main settlement and government centre on Rarotonga.", "It sits beside a lagoon on the island's northern coast."],
+  NIU: ["Alofi is the government centre of self-governing Niue.", "Cyclone Heta caused major damage there in 2004."],
+  TWN: ["Taipei became the seat of the Republic of China government in 1949.", "Taipei 101 was the world's tallest building when it opened in 2004."],
+  ESH: ["El Aaiun is administered by Morocco, while Western Sahara's sovereignty remains disputed.", "The deck presents this status as contested rather than settled."],
+  CYP_N: ["North Nicosia is the administrative centre of Northern Cyprus.", "Northern Cyprus declared independence in 1983 and is recognised only by Turkey."],
+  ABK: ["Sukhumi is a Black Sea port and the administrative centre claimed by Abkhazia.", "Abkhazia's status remains disputed internationally."],
+  SOS: ["Tskhinvali is the administrative centre claimed by South Ossetia.", "The city was heavily affected during the 2008 Russia-Georgia war."],
+  TNS: ["Tiraspol was founded as a Russian frontier fortress town in 1792.", "It is the administrative centre of the unrecognised territory of Transnistria."],
+  SML: ["Hargeisa was the colonial capital of British Somaliland.", "It became the capital of Somaliland after its 1991 declaration of restored independence."]
+});
 let countryBordersDeck = [];
 let visualArtDeck = [];
 let visualArtDeckPromise = null;
@@ -4756,6 +4985,7 @@ function capitalYear(value) {
 
 function capitalStudyFactEntries(card, facts = selectedFacts) {
   const data = capitalStudyDataFor(card);
+  const curatedFacts = capitalFactsByCountry[card.id] || [];
   const population = Number.isFinite(data.population) ? data.population : null;
   const area = Number.isFinite(data.area) && data.area > 0 ? data.area : null;
   const countryPopulation = Number.isFinite(card.countryPopulation) && card.countryPopulation > 0 ? card.countryPopulation : null;
@@ -4763,21 +4993,21 @@ function capitalStudyFactEntries(card, facts = selectedFacts) {
   const density = population && area ? population / area : null;
   const hasDensity = Number.isFinite(density) && density > 0;
   const formerCapitals = data.formerCapitals?.length ? data.formerCapitals.join(', ') : 'Not available';
-  const history = data.capitalSince
+  const fallbackHistory = data.capitalSince
     ? `It has been recorded as a national capital since ${capitalYear(data.capitalSince)}.`
     : data.inception
       ? `The city is recorded as founded or established in ${capitalYear(data.inception)}.`
       : 'Not available';
-  const fun = Number.isFinite(data.elevation)
-    ? `The city sits about ${number(data.elevation)} metres above sea level.`
-    : 'Not available';
+  const history = curatedFacts[0] || fallbackHistory;
+  const capitalFact = curatedFacts[1]
+    || (formerCapitals !== 'Not available' ? `Former national capital: ${formerCapitals}.` : 'Not available');
   const values = {
     population: ['City population', population ? number(population) : 'Not available'],
     nationalShare: ['Estimated share of the national population', share ? `About ${decimal(share)}%` : 'Not available'],
     density: ['City population density', hasDensity ? `${decimal(density)} people / kmÂ²` : 'Not available'],
     formerCapitals: ['Previous known capitals', formerCapitals],
     history: ['Historical fact', history],
-    fun: ['Fun fact', fun]
+    fun: ['Capital fact', capitalFact]
   };
   return facts.map(fact => ({
     label: values[fact]?.[0],
@@ -4799,14 +5029,12 @@ async function loadCapitalStudyData() {
       (MAX(?areaValue) AS ?area)
       (SAMPLE(?capitalSinceValue) AS ?capitalSince)
       (SAMPLE(?inceptionValue) AS ?inception)
-      (SAMPLE(?elevationValue) AS ?elevation)
       (GROUP_CONCAT(DISTINCT ?formerCapitalLabel; separator="; ") AS ?formerCapitals)
       WHERE {
         ?country wdt:P298 ?iso3 ; wdt:P36 ?capital .
         OPTIONAL { ?capital wdt:P1082 ?populationValue . }
         OPTIONAL { ?capital wdt:P2046 ?areaValue . }
         OPTIONAL { ?capital wdt:P571 ?inceptionValue . }
-        OPTIONAL { ?capital wdt:P2044 ?elevationValue . }
         OPTIONAL {
           ?capital p:P1376 ?capitalStatement .
           ?capitalStatement ps:P1376 ?country .
@@ -4838,7 +5066,6 @@ async function loadCapitalStudyData() {
         area: Number(row.area?.value),
         capitalSince: row.capitalSince?.value || '',
         inception: row.inception?.value || '',
-        elevation: Number(row.elevation?.value),
         formerCapitals
       };
       const entries = details.get(id) || [];
