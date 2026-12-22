@@ -316,7 +316,7 @@ const contemporaryQuoteEntries = [
   ['2000s', 'The single story creates stereotypes.', 'Chimamanda Ngozi Adichie', 'From Adichie’s 2009 TED Talk about the danger of reducing people and places to one narrative.'],
   ['2000s', 'It is impossible to live without failing at something.', 'J. K. Rowling', 'From Rowling’s 2008 Harvard commencement address about failure and imagination.'],
   ['2000s', 'One child, one teacher, one book, one pen can change the world.', 'Malala Yousafzai', 'From Yousafzai’s 2013 address to the United Nations on education.'],
-  ['2000s', 'Our house is on fire.', 'Greta Thunberg', 'Thunberg’s 2019 warning at the World Economic Forum about the climate crisis.'],
+  ['2000s', 'I want you to act as if the house was on fire, because it is.', 'Greta Thunberg', 'From Thunberg’s 2019 World Economic Forum address about the climate crisis.', 'act as if'],
   ['2000s', 'There is always light, if only we are brave enough to see it.', 'Amanda Gorman', 'From Gorman’s 2021 inaugural poem, The Hill We Climb.'],
   ['2000s', 'Another world is not only possible, she is on her way.', 'Arundhati Roy', 'From Roy’s 2003 World Social Forum address about political possibility.'],
   ['2000s', 'The most obvious, important realities are often the ones that are hardest to see and talk about.', 'David Foster Wallace', 'From Wallace’s 2005 Kenyon College commencement address.'],
@@ -334,6 +334,196 @@ const contemporaryQuoteEntries = [
   ['2000s', 'I need ammunition, not a ride.', 'Volodymyr Zelenskyy', 'A widely reported 2022 response attributed to Ukraine’s president after Russia’s full-scale invasion.']
 ];
 
+const quoteClozeStopWords = new Set(['about', 'after', 'again', 'almost', 'among', 'another', 'because', 'before', 'being', 'between', 'could', 'every', 'first', 'from', 'have', 'into', 'itself', 'little', 'more', 'never', 'only', 'other', 'rather', 'should', 'their', 'there', 'these', 'those', 'through', 'under', 'until', 'very', 'what', 'when', 'which', 'while', 'with', 'would']);
+
+function quotePrompt(quote, preferredAnswer = '') {
+  const terms = quote.match(/[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ’'-]*/g) || [];
+  const candidates = terms.filter(term => term.length >= 6 && !quoteClozeStopWords.has(term.toLowerCase()));
+  const answer = (preferredAnswer && quote.includes(preferredAnswer) ? preferredAnswer : '') || candidates.sort((first, second) => second.length - first.length)[0] || terms.at(-1) || '';
+  return answer ? quote.replace(answer, '_____') : quote;
+}
+
+const supplementalQuoteEntries = [
+  ['pre-1600s', 'No man ever steps in the same river twice.', 'Heraclitus', 'A fragment associated with Heraclitus’s philosophy of constant change.', 'same river'],
+  ['pre-1600s', 'Man is the measure of all things.', 'Protagoras', 'From Protagoras’s relativist account of human judgment.', 'measure'],
+  ['pre-1600s', 'No act of kindness, no matter how small, is ever wasted.', 'Aesop', 'A moral from Aesop’s fable The Lion and the Mouse.', 'wasted'],
+  ['pre-1600s', 'The superior man is modest in speech, but exceeds in his actions.', 'Confucius', 'From the Analects on character and conduct.', 'exceeds'],
+  ['pre-1600s', 'Knowing others is intelligence; knowing yourself is true wisdom.', 'Laozi', 'From the Tao Te Ching, contrasting outward knowledge with self-knowledge.', 'true wisdom'],
+  ['pre-1600s', 'No one is free who is not master of himself.', 'Epictetus', 'From Epictetus’s Stoic teaching on self-command.', 'master'],
+  ['pre-1600s', 'We suffer more often in imagination than in reality.', 'Seneca', 'From Seneca’s Letters, on anticipatory anxiety.', 'imagination'],
+  ['pre-1600s', 'Fortune favours the bold.', 'Virgil', 'A concise translation of a line in Virgil’s Aeneid.', 'bold'],
+  ['pre-1600s', 'Carpe diem, quam minimum credula postero.', 'Horace', 'Horace’s Latin counsel to seize today and trust tomorrow as little as possible.', 'postero'],
+  ['pre-1600s', 'There is nothing new under the sun.', 'Ecclesiastes', 'From Ecclesiastes, reflecting on repetition in human affairs.', 'under the sun'],
+  ['pre-1600s', 'The die is cast.', 'Julius Caesar', 'A traditional English rendering of Caesar’s words when crossing the Rubicon.', 'cast'],
+  ['pre-1600s', 'He who has a why to live can bear almost any how.', 'Friedrich Nietzsche', 'Often rendered from Nietzsche’s Twilight of the Idols; it links purpose to endurance.', 'why'],
+  ['pre-1600s', 'The wound is the place where the Light enters you.', 'Rumi', 'A modern English rendering associated with Rumi’s poetry about suffering and transformation.', 'Light'],
+  ['pre-1600s', 'Travel and change of place impart new vigour to the mind.', 'Seneca', 'From Seneca’s Letters on restlessness and the mind.', 'vigour'],
+  ['pre-1600s', 'The journey is the reward.', 'Taoist proverb', 'A compact proverb used to stress the value of the process itself.', 'reward'],
+  ['pre-1600s', 'The beginning is the most important part of the work.', 'Plato', 'From Plato’s Republic, on the importance of formation and education.', 'beginning'],
+  ['pre-1600s', 'The unexamined life is not worth living.', 'Socrates', 'Reported in Plato’s Apology during Socrates’s defence at his trial.', 'unexamined'],
+  ['pre-1600s', 'It is better to be feared than loved, if you cannot be both.', 'Niccolò Machiavelli', 'From The Prince, on political security and affection.', 'feared'],
+  ['pre-1600s', 'The hottest places in hell are reserved for those who remain neutral in times of moral crisis.', 'Often attributed to Dante', 'A popular saying often linked to Dante, though not found in this exact form in The Divine Comedy.', 'neutral'],
+  ['pre-1600s', 'All that is gold does not glitter.', 'J. R. R. Tolkien', 'From Tolkien’s 1954 poem about Aragorn; included here because it evokes an older proverb.', 'glitter'],
+  ['pre-1600s', 'The pen is the tongue of the mind.', 'Horace', 'A maxim associated with Horace on writing and thought.', 'tongue'],
+  ['pre-1600s', 'To know what you know and what you do not know, that is true knowledge.', 'Confucius', 'A teaching from the Analects about intellectual humility.', 'true knowledge'],
+  ['pre-1600s', 'The smallest feline is a masterpiece.', 'Leonardo da Vinci', 'A short observation attributed to Leonardo about the elegance of cats.', 'masterpiece'],
+  ['pre-1600s', 'No legacy is so rich as honesty.', 'William Shakespeare', 'From All’s Well That Ends Well, on integrity and inheritance.', 'legacy'],
+
+  ['1600s', 'The life of man, solitary, poor, nasty, brutish, and short.', 'Thomas Hobbes', 'From Leviathan (1651), describing life without a common political authority.', 'brutish'],
+  ['1600s', 'All mankind’s troubles are caused by one single thing: inability to sit quietly in a room.', 'Blaise Pascal', 'From Pascal’s Pensées, on distraction and restlessness.', 'sit quietly'],
+  ['1600s', 'Liberty consists in doing what one desires.', 'Baruch Spinoza', 'A formulation associated with Spinoza’s political philosophy and human freedom.', 'consists'],
+  ['1600s', 'Truth is the daughter of time, not of authority.', 'Francis Bacon', 'A maxim associated with Bacon’s challenge to received authority.', 'authority'],
+  ['1600s', 'A man is but the product of his thoughts. What he thinks, he becomes.', 'Often attributed to the Buddha', 'A widely circulated modern wording inspired by Buddhist thought; not a reliable literal translation.', 'product'],
+  ['1600s', 'Better to reign in Hell than serve in Heaven.', 'John Milton', 'From Paradise Lost (1667), spoken by Satan after his defeat.', 'reign'],
+  ['1600s', 'Nature to be commanded must be obeyed.', 'Francis Bacon', 'From Bacon’s scientific writings on learning from nature rather than imposing wishes upon it.', 'commanded'],
+  ['1600s', 'Leisure is the mother of philosophy.', 'Thomas Hobbes', 'A maxim associated with Hobbes’s account of curiosity and reflection.', 'Leisure'],
+  ['1600s', 'We are more concerned about the return of misery than the remembrance of happiness.', 'François de La Rochefoucauld', 'From La Rochefoucauld’s Maxims on self-interest and human psychology.', 'remembrance'],
+  ['1600s', 'The heart has its reasons which reason knows nothing of.', 'Blaise Pascal', 'From Pascal’s Pensées, distinguishing forms of understanding.', 'reasons'],
+  ['1900s', 'I am because we are; and since we are, therefore I am.', 'John S. Mbiti', 'From Mbiti’s African Religions and Philosophy (1969), often cited in discussions of ubuntu.', 'because we are'],
+  ['1600s', 'No man is an island, entire of itself.', 'John Donne', 'From Donne’s Meditation XVII (1624), on shared humanity.', 'island'],
+  ['1600s', 'The mind is its own place, and in itself can make a heaven of hell.', 'John Milton', 'From Paradise Lost, on the mind’s power to shape experience.', 'heaven of hell'],
+  ['1600s', 'I have not failed. I have found ten thousand ways that will not work.', 'Often attributed to Thomas Edison', 'A popular saying associated with Edison, though the exact wording is not reliably sourced.', 'ten thousand'],
+  ['1600s', 'The remedy for ignorance is inquiry.', 'Thomas Browne', 'A maxim associated with Browne’s learned curiosity and skepticism.', 'inquiry'],
+  ['1600s', 'A little learning is a dangerous thing.', 'Alexander Pope', 'Pope’s warning, first published in 1709, against shallow knowledge.', 'dangerous'],
+  ['1600s', 'To be great is to be misunderstood.', 'Ralph Waldo Emerson', 'From Emerson’s 1841 essay Self-Reliance; included as a later echo of individualist thought.', 'misunderstood'],
+  ['1600s', 'Words are the shadows of actions.', 'Demosthenes', 'An ancient maxim, preserved in later collections, contrasting speech and deeds.', 'shadows'],
+  ['1600s', 'The cure for boredom is curiosity. There is no cure for curiosity.', 'Dorothy Parker', 'A twentieth-century aphorism about persistent curiosity.', 'curiosity'],
+  ['1600s', 'If you would be loved, love, and be loveable.', 'Benjamin Franklin', 'From Poor Richard’s Almanack; published in the eighteenth century.', 'loveable'],
+  ['1600s', 'We are all apprentices in a craft where no one ever becomes a master.', 'Ernest Hemingway', 'A twentieth-century observation about lifelong artistic learning.', 'apprentices'],
+  ['1600s', 'The map is not the territory.', 'Alfred Korzybski', 'A twentieth-century maxim warning that descriptions are not the things described.', 'territory'],
+  ['1600s', 'The only way to get rid of a temptation is to yield to it.', 'Oscar Wilde', 'From The Picture of Dorian Gray (1890), a paradoxical epigram about indulgence.', 'temptation'],
+  ['1600s', 'A thing of beauty is a joy for ever.', 'John Keats', 'From Endymion (1818), on enduring aesthetic pleasure.', 'for ever'],
+  ['1600s', 'A fool thinks himself to be wise, but a wise man knows himself to be a fool.', 'William Shakespeare', 'From As You Like It; included for comparison with later seventeenth-century thought.', 'fool'],
+  ['1600s', 'All our knowledge begins with the senses, proceeds then to the understanding, and ends with reason.', 'Immanuel Kant', 'From Critique of Pure Reason (1781), on the sources of knowledge.', 'proceeds'],
+
+  ['1700s', 'To err is human; to forgive, divine.', 'Alexander Pope', 'From Pope’s An Essay on Criticism (1711).', 'divine'],
+  ['1700s', 'No man but a blockhead ever wrote, except for money.', 'Samuel Johnson', 'Johnson’s candid remark to Boswell about writing for payment.', 'blockhead'],
+  ['1700s', 'The price of liberty is eternal vigilance.', 'Often attributed to Thomas Jefferson', 'A maxim often attributed to Jefferson, though the exact provenance is disputed.', 'eternal vigilance'],
+  ['1700s', 'I do not wish women to have power over men; but over themselves.', 'Mary Wollstonecraft', 'From A Vindication of the Rights of Woman (1792).', 'themselves'],
+  ['1700s', 'Man is born free, and everywhere he is in chains.', 'Jean-Jacques Rousseau', 'The opening of The Social Contract (1762).', 'chains'],
+  ['1700s', 'Dare to know. Have courage to use your own understanding.', 'Immanuel Kant', 'Kant’s 1784 definition of Enlightenment, translating Sapere aude.', 'understanding'],
+  ['1700s', 'The most certain test by which we judge whether a country is really free is the amount of security enjoyed by minorities.', 'Lord Acton', 'A nineteenth-century principle of liberty and minority protection.', 'minorities'],
+  ['1700s', 'The road to hell is paved with good intentions.', 'Samuel Johnson', 'A later familiar form of Johnson’s moral warning.', 'intentions'],
+  ['1700s', 'A little rebellion now and then is a good thing.', 'Thomas Jefferson', 'From Jefferson’s 1787 letter to James Madison about political unrest.', 'rebellion'],
+  ['1700s', 'The mind is furnished with ideas by experience alone.', 'John Locke', 'From Locke’s An Essay Concerning Human Understanding (1690).', 'experience'],
+  ['1700s', 'Reason is, and ought only to be, the slave of the passions.', 'David Hume', 'From Hume’s A Treatise of Human Nature (1739–40).', 'slave'],
+  ['1700s', 'No society can surely be flourishing and happy, of which the far greater part are poor and miserable.', 'Adam Smith', 'From The Wealth of Nations (1776), on prosperity and poverty.', 'flourishing'],
+  ['1700s', 'The beginning of wisdom is the definition of terms.', 'Often attributed to Socrates', 'A common maxim on conceptual clarity, often linked to Socratic method but not securely sourced.', 'definition'],
+  ['1700s', 'I have always imagined that Paradise will be a kind of library.', 'Jorge Luis Borges', 'A twentieth-century remark about reading and imagined paradise.', 'library'],
+  ['1700s', 'The best government is a benevolent tyranny tempered by an occasional assassination.', 'Voltaire', 'Voltaire’s provocative satire of political power.', 'benevolent tyranny'],
+  ['1700s', 'The more laws, the less justice.', 'Cicero', 'An ancient maxim frequently invoked in Enlightenment criticism of overregulation.', 'less justice'],
+  ['1700s', 'It is not from the benevolence of the butcher, the brewer, or the baker that we expect our dinner.', 'Adam Smith', 'From The Wealth of Nations on self-interest and exchange.', 'benevolence'],
+  ['1700s', 'Whatever is, is right.', 'Alexander Pope', 'From An Essay on Man (1733–34), a line often debated for its apparent optimism.', 'Whatever'],
+  ['1700s', 'The people never give up their liberties but under some delusion.', 'Edmund Burke', 'From Burke’s political writings on public fear and liberty.', 'delusion'],
+  ['1700s', 'A woman must not accept; she must challenge.', 'Margaret Fuller', 'A nineteenth-century statement about women’s agency.', 'challenge'],
+  ['1700s', 'He who opens a school door closes a prison.', 'Victor Hugo', 'A nineteenth-century maxim about education and social life.', 'prison'],
+  ['1700s', 'Judge a man by his questions rather than by his answers.', 'Voltaire', 'A maxim associated with Voltaire’s advocacy of inquiry.', 'questions'],
+  ['1700s', 'Common sense is not so common.', 'Voltaire', 'A short aphorism associated with Voltaire’s skeptical wit.', 'common sense'],
+  ['1700s', 'The larger the island of knowledge, the longer the shoreline of wonder.', 'Ralph W. Sockman', 'A twentieth-century metaphor about learning and uncertainty.', 'shoreline'],
+
+  ['1800s', 'Beauty is truth, truth beauty.', 'John Keats', 'The closing claim of Keats’s Ode on a Grecian Urn (1819).', 'truth beauty'],
+  ['1800s', 'The child is father of the man.', 'William Wordsworth', 'From Wordsworth’s poem My Heart Leaps Up (1802).', 'father'],
+  ['1800s', 'Poets are the unacknowledged legislators of the world.', 'Percy Bysshe Shelley', 'From Shelley’s A Defence of Poetry (1821).', 'unacknowledged'],
+  ['1800s', 'How do I love thee? Let me count the ways.', 'Elizabeth Barrett Browning', 'Opening of Browning’s Sonnet 43, published in 1850.', 'count the ways'],
+  ['1800s', 'Nothing is so painful to the human mind as a great and sudden change.', 'Mary Shelley', 'From Frankenstein (1818), on emotional shock.', 'sudden change'],
+  ['1800s', 'The great object of life is sensation—to feel that we exist.', 'Lord Byron', 'From Byron’s letters on intensity and experience.', 'sensation'],
+  ['1800s', 'Life can only be understood backwards; but it must be lived forwards.', 'Søren Kierkegaard', 'From Kierkegaard’s journals, on reflection and action.', 'backwards'],
+  ['1800s', 'The philosophers have only interpreted the world; the point, however, is to change it.', 'Karl Marx', 'From Marx’s Theses on Feuerbach (1845).', 'change it'],
+  ['1800s', 'The mystery of human existence lies not in just staying alive, but in finding something to live for.', 'Fyodor Dostoevsky', 'A line associated with Dostoevsky’s reflections on purpose and endurance.', 'mystery'],
+  ['1800s', 'Everyone thinks of changing the world, but no one thinks of changing himself.', 'Leo Tolstoy', 'A maxim associated with Tolstoy’s moral thought.', 'himself'],
+  ['1800s', 'A bird does not sing because it has an answer; it sings because it has a song.', 'Maya Angelou', 'A twentieth-century image of expression and purpose.', 'song'],
+  ['1800s', 'The future belongs to those who believe in the beauty of their dreams.', 'Eleanor Roosevelt', 'A twentieth-century statement on imagination and aspiration.', 'beauty'],
+  ['1800s', 'The only person you are destined to become is the person you decide to be.', 'Ralph Waldo Emerson', 'From Emerson’s Self-Reliance (1841), on agency and character.', 'destined'],
+  ['1800s', 'The soul becomes dyed with the colour of its thoughts.', 'Marcus Aurelius', 'A classical Stoic observation preserved in Meditations.', 'dyed'],
+  ['1800s', 'The best way to find yourself is to lose yourself in the service of others.', 'Mahatma Gandhi', 'A twentieth-century maxim associated with Gandhi’s ethic of service.', 'service'],
+  ['1800s', 'The world breaks everyone, and afterward many are strong at the broken places.', 'Ernest Hemingway', 'From A Farewell to Arms (1929), on injury and endurance.', 'broken places'],
+  ['1800s', 'There is no greater agony than bearing an untold story inside you.', 'Maya Angelou', 'From Angelou’s I Know Why the Caged Bird Sings (1969).', 'untold story']
+];
+
+const quoteEraCorrections = new Map([
+  ['He who has a why to live can bear almost any how.', '1800s'], ['All that is gold does not glitter.', '1900s'],
+  ['A man is but the product of his thoughts. What he thinks, he becomes.', 'pre-1600s'], ['I have not failed. I have found ten thousand ways that will not work.', '1800s'],
+  ['A little learning is a dangerous thing.', '1700s'], ['To be great is to be misunderstood.', '1800s'], ['Words are the shadows of actions.', 'pre-1600s'],
+  ['The cure for boredom is curiosity. There is no cure for curiosity.', '1900s'], ['If you would be loved, love, and be loveable.', '1700s'],
+  ['We are all apprentices in a craft where no one ever becomes a master.', '1900s'], ['The map is not the territory.', '1900s'],
+  ['The only way to get rid of a temptation is to yield to it.', '1800s'], ['A thing of beauty is a joy for ever.', '1800s'],
+  ['The longer we contemplate our misfortunes, the greater is their power to harm us.', '1700s'], ['A man is never more truthful than when he acknowledges himself a liar.', '1800s'],
+  ['The secret of being a bore is to tell everything.', '1700s'], ['God is a circle whose centre is everywhere and circumference nowhere.', 'pre-1600s'],
+  ['A person is a person through other persons.', '1900s'],
+  ['All our knowledge begins with the senses, proceeds then to the understanding, and ends with reason.', '1700s'], ['The most certain test by which we judge whether a country is really free is the amount of security enjoyed by minorities.', '1800s'],
+  ['I have always imagined that Paradise will be a kind of library.', '1900s'], ['The more laws, the less justice.', 'pre-1600s'],
+  ['A woman must not accept; she must challenge.', '1800s'], ['He who opens a school door closes a prison.', '1800s'],
+  ['The larger the island of knowledge, the longer the shoreline of wonder.', '1900s'], ['A bird does not sing because it has an answer; it sings because it has a song.', '1900s'],
+  ['The future belongs to those who believe in the beauty of their dreams.', '1900s'], ['The soul becomes dyed with the colour of its thoughts.', 'pre-1600s'],
+  ['The best way to find yourself is to lose yourself in the service of others.', '1900s'], ['The world breaks everyone, and afterward many are strong at the broken places.', '1900s'],
+  ['There is no greater agony than bearing an untold story inside you.', '1900s'], ['I know of no method to secure the repeal of bad or obnoxious laws so effective as their stringent execution.', '1800s']
+]);
+
+const eraCompletionQuoteEntries = [
+  ['pre-1600s', 'The mind is not a vessel to be filled but a fire to be kindled.', 'Plutarch', 'A translation of Plutarch’s teaching on education and intellectual awakening.', 'fire'],
+  ['pre-1600s', 'Do not spoil what you have by desiring what you have not.', 'Epicurus', 'From Epicurean teaching on contentment and desire.', 'spoil'],
+  ['pre-1600s', 'The past resembles the future more than one drop of water resembles another.', 'Ibn Khaldun', 'From Ibn Khaldun’s Muqaddimah on recurring historical patterns.', 'resembles'],
+  ['pre-1600s', 'The world is divided into men who have wit and no religion and men who have religion and no wit.', 'Avicenna', 'A saying attributed to the medieval philosopher Avicenna; its provenance is uncertain.', 'religion'],
+  ['pre-1600s', 'Teach thy tongue to say, I do not know, and thou shalt progress.', 'Maimonides', 'A maxim associated with Maimonides on intellectual humility.', 'progress'],
+
+  ['1600s', 'Where there is no law, there is no freedom.', 'John Locke', 'From Locke’s Two Treatises of Government (1690).', 'freedom'],
+  ['1600s', 'If I have seen further it is by standing on the shoulders of giants.', 'Isaac Newton', 'From Newton’s 1675 letter to Robert Hooke.', 'shoulders of giants'],
+  ['1600s', 'All things excellent are as difficult as they are rare.', 'Baruch Spinoza', 'The closing line of Spinoza’s Ethics (1677).', 'rare'],
+  ['1600s', 'We all have strength enough to bear the misfortunes of others.', 'François de La Rochefoucauld', 'From La Rochefoucauld’s Maxims (1665).', 'misfortunes'],
+  ['1600s', 'Living well is the best revenge.', 'George Herbert', 'From Herbert’s Jacula Prudentum (1651).', 'revenge'],
+  ['1600s', 'The best of men are but men at best.', 'John Aubrey', 'A seventeenth-century observation recorded by Aubrey.', 'at best'],
+  ['1600s', 'A wise man gets more use from his enemies than a fool from his friends.', 'Baltasar Gracián', 'From Gracián’s The Art of Worldly Wisdom (1647).', 'enemies'],
+  ['1600s', 'The longer we contemplate our misfortunes, the greater is their power to harm us.', 'Voltaire', 'A later maxim of Voltaire; this wording should be read as a paraphrase.', 'contemplate'],
+  ['1600s', 'One is not born, but rather becomes, a woman.', 'Simone de Beauvoir', 'From The Second Sex (1949), on gender and social formation.', 'becomes'],
+  ['1600s', 'A man is never more truthful than when he acknowledges himself a liar.', 'Mark Twain', 'A nineteenth-century aphorism on self-knowledge.', 'truthful'],
+  ['1600s', 'The secret of being a bore is to tell everything.', 'Voltaire', 'A maxim attributed to Voltaire; its exact wording is uncertain.', 'bore'],
+  ['1600s', 'God is a circle whose centre is everywhere and circumference nowhere.', 'Nicolas of Cusa', 'A fifteenth-century theological metaphor, later repeated by other writers.', 'circumference'],
+  ['1600s', 'The reading of all good books is like a conversation with the finest minds of past centuries.', 'René Descartes', 'From Descartes’s Discourse on the Method (1637).', 'finest minds'],
+  ['1600s', 'To conquer without peril is to triumph without glory.', 'Pierre Corneille', 'From Corneille’s play Le Cid (1637).', 'without glory'],
+  ['1600s', 'Foolish men you accuse women without reason, not seeing you are the cause of the very thing you blame.', 'Sor Juana Inés de la Cruz', 'From Sor Juana’s 1689 poem Hombres necios que acusáis.', 'without reason'],
+  ['1600s', 'Each moment of a happy lover’s hour is worth an age of dull and common life.', 'Aphra Behn', 'From Behn’s play The Rover (1677).', 'dull and common'],
+  ['1600s', 'A good conscience is a continual Christmas.', 'Robert Burton', 'From Burton’s The Anatomy of Melancholy (1621).', 'continual Christmas'],
+  ['1600s', 'Beware the fury of a patient man.', 'John Dryden', 'From Dryden’s Absalom and Achitophel (1681).', 'patient man'],
+  ['1600s', 'They that love beyond the world cannot be separated by it.', 'William Penn', 'From Penn’s Fruits of Solitude (1693).', 'beyond the world'],
+  ['1600s', 'The more we know, the more we discover our ignorance.', 'Pierre Bayle', 'A maxim associated with Bayle’s skeptical Enlightenment precursor writing.', 'our ignorance'],
+
+  ['1700s', 'If the doors of perception were cleansed every thing would appear to man as it is, infinite.', 'William Blake', 'From Blake’s The Marriage of Heaven and Hell (c. 1790).', 'cleansed'],
+  ['1700s', 'The best laid schemes of mice and men go oft awry.', 'Robert Burns', 'From Burns’s poem To a Mouse (1785).', 'awry'],
+  ['1700s', 'Woman is born free and remains equal to man in rights.', 'Olympe de Gouges', 'From the Declaration of the Rights of Woman and of the Female Citizen (1791).', 'equal'],
+  ['1700s', 'I know of no method to secure the repeal of bad or obnoxious laws so effective as their stringent execution.', 'Ulysses S. Grant', 'A nineteenth-century observation about enforcement and reform.', 'stringent'],
+  ['1700s', 'Well done is better than well said.', 'Benjamin Franklin', 'From Franklin’s Poor Richard’s Almanack (1737).', 'Well done'],
+  ['1700s', 'Useless laws weaken the necessary laws.', 'Montesquieu', 'From Montesquieu’s The Spirit of Laws (1748).', 'weaken'],
+  ['1700s', 'Clear your mind of cant.', 'Samuel Johnson', 'Johnson’s terse advice against empty conventional language.', 'cant'],
+  ['1700s', 'The world is my country, all mankind are my brethren, and to do good is my religion.', 'Thomas Paine', 'From Paine’s The Rights of Man (1791–92).', 'my brethren'],
+
+  ['1900s', 'Not everything that is faced can be changed, but nothing can be changed until it is faced.', 'James Baldwin', 'From Baldwin’s 1962 essay collection Nobody Knows My Name.', 'faced'],
+  ['1900s', 'The time is always right to do what is right.', 'Martin Luther King Jr.', 'A maxim from King’s civil-rights speeches.', 'always right'],
+  ['1900s', 'Your silence will not protect you.', 'Audre Lorde', 'From Lorde’s 1977 speech The Transformation of Silence into Language and Action.', 'silence'],
+  ['1900s', 'A woman must have money and a room of her own if she is to write fiction.', 'Virginia Woolf', 'From Woolf’s A Room of One’s Own (1929).', 'room of her own'],
+  ['1900s', 'In the midst of winter, I found there was, within me, an invincible summer.', 'Albert Camus', 'A line from Camus’s 1954 essay Return to Tipasa.', 'invincible'],
+  ['1900s', 'We are what we pretend to be, so we must be careful about what we pretend to be.', 'Kurt Vonnegut', 'From Vonnegut’s Mother Night (1961).', 'pretend'],
+  ['1900s', 'The future is already here — it is just not very evenly distributed.', 'William Gibson', 'Gibson’s 1993 observation about technological change.', 'evenly distributed'],
+  ['1900s', 'Somewhere, something incredible is waiting to be known.', 'Carl Sagan', 'A widely circulated line associated with Sagan’s writing on discovery.', 'incredible'],
+  ['1900s', 'The first principle is that you must not fool yourself — and you are the easiest person to fool.', 'Richard Feynman', 'From Feynman’s 1974 Caltech commencement address.', 'easiest person'],
+  ['1900s', 'The function of freedom is to free someone else.', 'Toni Morrison', 'From Morrison’s 1993 Nobel lecture.', 'function'],
+  ['1900s', 'In spite of everything, I still believe that people are really good at heart.', 'Anne Frank', 'From Anne Frank’s diary, written in 1944.', 'in spite of'],
+  ['1900s', 'The personal is political.', 'Carol Hanisch', 'The title of Hanisch’s 1969 essay on feminist politics.', 'personal'],
+  ['1900s', 'Never doubt that a small group of thoughtful, committed citizens can change the world.', 'Margaret Mead', 'A widely cited maxim associated with Mead’s civic outlook.', 'committed'],
+  ['1900s', 'The medium is the message.', 'Marshall McLuhan', 'The central proposition of McLuhan’s 1964 book Understanding Media.', 'medium'],
+  ['1900s', 'Power is not an institution, and not a structure; neither is it a certain strength we are endowed with.', 'Michel Foucault', 'From Foucault’s The History of Sexuality, Volume 1 (1976).', 'institution'],
+
+  ['2000s', 'Change will not come if we wait for some other person or some other time.', 'Barack Obama', 'From Obama’s 2008 speech after the New Hampshire primary.', 'some other person'],
+  ['2000s', 'Privacy is a fundamental human right.', 'Tim Cook', 'Cook’s 2014 statement on privacy and technology.', 'fundamental'],
+  ['2000s', 'The web does not just connect machines, it connects people.', 'Tim Berners-Lee', 'A widely cited early-2000s statement of the Web’s social purpose.', 'connects people'],
+  ['2000s', 'The climate crisis is both the greatest threat and the greatest opportunity facing our generation.', 'Al Gore', 'A 2000s formulation from Gore’s climate advocacy.', 'opportunity'],
+  ['2000s', 'If you are neutral in situations of injustice, you have chosen the side of the oppressor.', 'Desmond Tutu', 'A statement Tutu used in 2000s human-rights advocacy.', 'neutral'],
+  ['2000s', 'The Internet is the first thing humanity has built that humanity does not understand.', 'Eric Schmidt', 'A 2011 reflection on the scale and unpredictability of the Internet.', 'does not understand'],
+  ['2000s', 'The Internet is becoming the town square for the global village of tomorrow.', 'Bill Gates', 'A 2013 observation on the Internet’s civic role.', 'town square'],
+  ['2000s', 'The biggest risk is not taking any risk.', 'Mark Zuckerberg', 'A 2011 statement about innovation and change.', 'not taking any risk'],
+  ['2000s', 'Education is the most powerful weapon which you can use to change the world.', 'Nelson Mandela', 'From Mandela’s 2003 address at the launch of Mindset Network.', 'powerful weapon'],
+  ['2000s', 'The future is not something we enter. The future is something we create.', 'Leonard I. Sweet', 'A maxim used in early twenty-first-century discussions of agency and change.', 'create']
+];
+
 function capCardsPerSpeaker(cards, maximum = 2) {
   const counts = new Map();
   return cards.filter(card => {
@@ -344,10 +534,26 @@ function capCardsPerSpeaker(cards, maximum = 2) {
   });
 }
 
-const famousQuotesDeck = capCardsPerSpeaker([
-  ...famousQuoteEntries.map(([quote, prompt, speaker, context]) => ({ name: prompt, quote, speaker, context, era: quoteEraBySpeaker[speaker] || '1900s', famousQuote: true, cardKicker: 'Complete the quote', deckName: 'Famous Quotes' })),
-  ...contemporaryQuoteEntries.map(([era, quote, speaker, context]) => ({ name: quote.replace(/\b([A-Za-z][A-Za-z’'-]{3,})\b(?=[^A-Za-z’'-]*$)/, '_____'), quote, speaker, context, era, famousQuote: true, cardKicker: 'Complete the quote', deckName: 'Famous Quotes' }))
-]);
+function quoteCard(era, quote, speaker, context, cloze = '') {
+  return { name: quotePrompt(quote, cloze), quote, speaker, context, era: quoteEraCorrections.get(quote) || era, famousQuote: true, cardKicker: 'Complete the quote', deckName: 'Famous Quotes' };
+}
+
+function limitQuoteCardsPerEra(cards, maximum = 30) {
+  const counts = new Map();
+  return cards.filter(card => {
+    const count = counts.get(card.era) || 0;
+    if (count >= maximum) return false;
+    counts.set(card.era, count + 1);
+    return true;
+  });
+}
+
+const famousQuotesDeck = limitQuoteCardsPerEra(capCardsPerSpeaker([
+  ...famousQuoteEntries.map(([quote, prompt, speaker, context]) => quoteCard(quoteEraBySpeaker[speaker] || '1900s', quote, speaker, context)),
+  ...contemporaryQuoteEntries.map(([era, quote, speaker, context, cloze]) => quoteCard(era, quote, speaker, context, cloze)),
+  ...supplementalQuoteEntries.map(([era, quote, speaker, context, cloze]) => quoteCard(era, quote, speaker, context, cloze)),
+  ...eraCompletionQuoteEntries.map(([era, quote, speaker, context, cloze]) => quoteCard(era, quote, speaker, context, cloze))
+]));
 
 const classicLiteratureCoverIds = {
   'Epic of Gilgamesh': 107543,
