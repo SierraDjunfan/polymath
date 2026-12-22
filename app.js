@@ -76,6 +76,9 @@ let flagWikipediaEnabled = false;
 let borderPoliticalStatusUrlEnabled = false;
 let borderWikipediaEnabled = false;
 let countryBorderDataReady = false;
+let countryBordersResolved = false;
+let resolveCountryBordersLoaded;
+const countryBordersLoaded = new Promise(resolve => { resolveCountryBordersLoaded = resolve; });
 let borderInputRemaining = [];
 let borderInputCurrentCard = null;
 let borderInputAnswers = [];
@@ -4565,6 +4568,26 @@ function buildCountryBordersDeck() {
   $('country-borders-count').textContent = detail;
 }
 
+function renderCountryBordersMode() {
+  const available = countryBordersDeck.length > 0;
+  const loading = !countryBordersResolved;
+  $('country-borders-basic').disabled = loading || !available;
+  $('country-borders-input').disabled = loading || !available;
+  $('country-borders-mode-status').textContent = loading
+    ? 'Loading land-border data…'
+    : (available ? `${countryBordersDeck.length} countries and territories with land borders are ready to study.` : 'Border data could not be loaded. Please refresh the page and try again.');
+}
+
+function finishCountryBordersLoading() {
+  if (countryBordersResolved) return;
+  countryBorderDataReady = true;
+  buildCountryBordersDeck();
+  countryBordersResolved = true;
+  resolveCountryBordersLoaded();
+  renderCountryBordersMode();
+  renderCountryBordersSetup();
+}
+
 function renderCountryBordersSetup() {
   const count = countryBordersDeck.length;
   $('country-borders-begin').disabled = count === 0;
@@ -5612,6 +5635,7 @@ function renderResults() {
 }
 
 async function loadDeck() {
+  const geographyRequest = fetchWithTimeout(countryGeographyDataUrl, 20000);
   try {
     const [countriesResponse, populationResponse] = await Promise.all([
       fetchWithTimeout('https://api.worldbank.org/v2/country?format=json&per_page=400'),
@@ -5623,7 +5647,7 @@ async function loadDeck() {
     const freshDeck = countriesData[1].filter(country => country.region?.id !== 'NA' && country.capitalCity && populations.has(country.id)).map(country => ({ id: country.id, iso2: country.iso2Code, name: country.name, capital: country.capitalCity, population: populations.get(country.id).value, year: populations.get(country.id).year, region: country.region.value }));
     if (freshDeck.length > 100) deck = freshDeck;
     try {
-      const geographyResponse = await fetchWithTimeout(countryGeographyDataUrl, 20000);
+      const geographyResponse = await geographyRequest;
       if (!geographyResponse.ok) throw new Error('Geographic region request failed');
       const geographyData = await geographyResponse.json();
       const countriesWithGeography = geographyData.filter(country => country.cca3);
@@ -5662,6 +5686,7 @@ async function loadDeck() {
       countryBorderDataReady = true;
       /* The broad World Bank region remains as a fallback. */
     }
+    finishCountryBordersLoading();
     const [areaResult, densityResult] = await Promise.allSettled([
       fetchWithTimeout('https://api.worldbank.org/v2/country/all/indicator/AG.LND.TOTL.K2?format=json&per_page=400&MRV=1').then(response => response.json()),
       fetchWithTimeout('https://api.worldbank.org/v2/country/all/indicator/EN.POP.DNST?format=json&per_page=400&MRV=1').then(response => response.json())
@@ -5674,7 +5699,9 @@ async function loadDeck() {
       return { ...card, area, density };
     });
   } catch (_) {
+    geographyRequest.catch(() => undefined);
     countryBorderDataReady = true;
+    finishCountryBordersLoading();
     /* The offline starter deck remains available. */
   }
   try {
@@ -5703,6 +5730,8 @@ async function loadDeck() {
   buildFlagsDeck();
   buildWorldCapitalsDeck();
   buildCountryBordersDeck();
+  renderCountryBordersMode();
+  renderCountryBordersSetup();
   rebuildPoliticalDecks();
   updatePoliticalDeckLabels();
   updateCountryScopeCounts();
@@ -5723,10 +5752,13 @@ $('world-capitals-deck').addEventListener('click', async () => {
   renderCapitalScopeSelection();
   show('capitals-selection');
 });
-$('country-borders-deck').addEventListener('click', async () => {
-  await deckLoaded;
-  buildCountryBordersDeck();
+$('country-borders-deck').addEventListener('click', () => {
+  renderCountryBordersMode();
   show('country-borders-mode');
+  countryBordersLoaded.then(() => {
+    renderCountryBordersMode();
+    renderCountryBordersSetup();
+  });
 });
 $('country-borders-basic').addEventListener('click', () => {
   renderCountryBordersSetup();
@@ -6184,6 +6216,7 @@ setMedianPopulation(deck);
 buildFlagsDeck();
 buildWorldCapitalsDeck();
 buildCountryBordersDeck();
+if (countryBorderDataReady) finishCountryBordersLoading();
 rebuildPoliticalDecks();
 updatePoliticalDeckLabels();
 updateCountryScopeCounts();
