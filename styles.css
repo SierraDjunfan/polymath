@@ -77,6 +77,7 @@ h1, h2 {
 #deck-grid { display: grid; grid-template-columns: minmax(0, 840px); gap: 48px; margin-top: 24px; }
 .deck-folder { display: grid; gap: 16px; }
 .deck-folder-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 400px)); gap: 20px; }
+.folder-deck-grid { margin-top: 32px; }
 
 .deck-card, .deck-folder-card {
   min-height: 230px;
@@ -93,7 +94,6 @@ h1, h2 {
 }
 
 .deck-folder-card { width: 100%; color: var(--text); font: inherit; }
-.deck-folder.folder-open .deck-folder-card { border-color: var(--accent); }
 .deck-card:hover, .deck-folder-card:hover { background: var(--panel-hover); }
 .deck-globe { display: none; }
 .deck-content { position: relative; display: flex; flex-direction: column; }

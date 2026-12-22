@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261222-library-folders" />
+    <link rel="stylesheet" href="styles.css?v=20261223-folder-pages" />
   </head>
   <body>
     <main class="app-shell">
@@ -84,6 +84,14 @@
           <button id="battles-wars-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">⚔</span><span class="deck-content"><span class="deck-label">History</span><strong>Battles and Wars</strong><span class="deck-detail">20 turning points</span></span><span class="deck-action">Study deck</span></button>
           <button id="flags-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">⚑</span><span class="deck-content"><span class="deck-label">Geography</span><strong>Flags</strong><span id="flags-count" class="deck-detail">Loading countries…</span></span><span class="deck-action">Study deck</span></button>
         </div>
+      </section>
+
+      <section id="folder-screen" class="screen library-screen hidden" aria-labelledby="folder-title">
+        <button class="back-link" data-go="library" type="button">Back to library</button>
+        <div class="eyebrow">Subject folder</div>
+        <h1 id="folder-title">Subject folder</h1>
+        <p id="folder-detail" class="intro"></p>
+        <div id="folder-deck-grid" class="deck-folder-grid folder-deck-grid"></div>
       </section>
 
       <section id="flags-selection-screen" class="screen country-selection-screen hidden" aria-labelledby="flags-selection-title">
@@ -613,6 +621,6 @@
       <div id="symbol-preview-glyph" class="symbol-preview-glyph" aria-hidden="true"></div>
       <p id="symbol-preview-description" class="symbol-preview-description"></p>
     </dialog>
-    <script src="app.js?v=20261222-literature-by-period"></script>
+    <script src="app.js?v=20261223-folder-pages"></script>
   </body>
 </html>

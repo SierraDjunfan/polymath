@@ -60,6 +60,7 @@ let countryBordersPromptMode = 'country-first';
 let activeCultureDeck = 'quotes';
 let selectedQuoteEras = new Set();
 let selectedLiteratureEras = new Set();
+let activeDeckFolder = null;
 let countryBordersPronunciationEnabled = true;
 let countryPronunciationEnabled = true;
 let capitalPronunciationEnabled = true;
@@ -2568,7 +2569,7 @@ const capitalDetails = {
 };
 
 const $ = id => document.getElementById(id);
-const screens = ['library', 'country-selection', 'capitals-selection', 'flags-selection', 'setup', 'flags-setup', 'country-borders-mode', 'country-borders-setup', 'country-borders-input', 'symbology-setup', 'world-geography-features-setup', 'islands-setup', 'elements-setup', 'dinosaurs-setup', 'body-parts-setup', 'vocabulary-setup', 'us-presidents-setup', 'australian-prime-ministers-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'culture-era-selection', 'study', 'results'];
+const screens = ['library', 'folder', 'country-selection', 'capitals-selection', 'flags-selection', 'setup', 'flags-setup', 'country-borders-mode', 'country-borders-setup', 'country-borders-input', 'symbology-setup', 'world-geography-features-setup', 'islands-setup', 'elements-setup', 'dinosaurs-setup', 'body-parts-setup', 'vocabulary-setup', 'us-presidents-setup', 'australian-prime-ministers-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'culture-era-selection', 'study', 'results'];
 const cultureEraOrder = ['2000s', '1900s', '1800s', '1700s', '1600s', 'pre-1600s'];
 // Fisher-Yates shuffles every card position. A random sort comparator is biased
 // and can leave noticeable runs of the source order intact.
@@ -3842,6 +3843,7 @@ function populationBand(population) {
 }
 
 function show(name) {
+  if (name === 'library') restoreActiveDeckFolder();
   screens.forEach(screen => $(`${screen}-screen`).classList.toggle('hidden', screen !== name));
   if (name === 'library') clearDeckSearch();
   window.scrollTo({ top: 0, behavior: 'auto' });
@@ -3855,26 +3857,43 @@ function normaliseDeckSearch(value) {
     .trim();
 }
 
-function setDeckFolderExpanded(folder, expanded) {
-  const trigger = folder.querySelector('.deck-folder-card');
-  const grid = folder.querySelector('.deck-folder-grid');
-  if (!trigger || !grid) return;
-  folder.classList.toggle('folder-open', expanded);
-  trigger.setAttribute('aria-expanded', String(expanded));
-  trigger.querySelector('.deck-action').textContent = expanded ? 'Close folder' : 'Open folder';
-  grid.classList.toggle('hidden', !expanded);
+function restoreActiveDeckFolder() {
+  if (!activeDeckFolder) return;
+  const folderGrid = activeDeckFolder.querySelector('.deck-folder-grid');
+  const folderDeckGrid = $('folder-deck-grid');
+  if (folderGrid && folderDeckGrid) {
+    folderGrid.append(...folderDeckGrid.querySelectorAll('.deck-card'));
+  }
+  activeDeckFolder = null;
+}
+
+function openDeckFolder(folder) {
+  const storedGrid = folder.querySelector('.deck-folder-grid');
+  const folderDeckGrid = $('folder-deck-grid');
+  if (!storedGrid || !folderDeckGrid) return;
+
+  restoreActiveDeckFolder();
+  clearDeckSearch();
+  const cards = [...storedGrid.querySelectorAll('.deck-card')];
+  cards.forEach(card => card.classList.remove('hidden'));
+  folderDeckGrid.replaceChildren(...cards);
+  activeDeckFolder = folder;
+  $('folder-title').textContent = folder.dataset.title || 'Subject folder';
+  $('folder-detail').textContent = `${cards.length} deck${cards.length === 1 ? '' : 's'}`;
+  show('folder');
 }
 
 function createDeckFolder(id, title, folderCards) {
   const section = document.createElement('section');
   section.className = 'deck-folder';
   section.dataset.folder = id;
+  section.dataset.title = title;
   section.setAttribute('aria-label', title);
 
   const trigger = document.createElement('button');
   trigger.type = 'button';
   trigger.className = 'deck-folder-card';
-  trigger.setAttribute('aria-expanded', 'false');
+  trigger.setAttribute('aria-label', `Open ${title} folder`);
   const content = document.createElement('span');
   content.className = 'deck-content';
   const label = document.createElement('span');
@@ -3894,7 +3913,7 @@ function createDeckFolder(id, title, folderCards) {
   const grid = document.createElement('div');
   grid.className = 'deck-folder-grid hidden';
   folderCards.forEach(card => grid.append(card));
-  trigger.addEventListener('click', () => setDeckFolderExpanded(section, !section.classList.contains('folder-open')));
+  trigger.addEventListener('click', () => openDeckFolder(section));
   section.append(trigger, grid);
   return section;
 }
@@ -3992,9 +4011,16 @@ function updateDeckSearch() {
 
   cards.forEach(card => card.classList.toggle('hidden', query !== '' && !matches.includes(card)));
   document.querySelectorAll('#deck-grid .deck-folder').forEach(folder => {
-    const hasVisibleDeck = [...folder.querySelectorAll('.deck-card')].some(card => !card.classList.contains('hidden'));
+    const folderCards = [...folder.querySelectorAll('.deck-card')];
+    const matchingCards = folderCards.filter(card => !card.classList.contains('hidden'));
+    const hasVisibleDeck = matchingCards.length > 0;
     folder.classList.toggle('hidden', query !== '' && !hasVisibleDeck);
-    setDeckFolderExpanded(folder, query !== '' && hasVisibleDeck);
+    const detail = folder.querySelector('.deck-detail');
+    if (detail) {
+      detail.textContent = query
+        ? `${matchingCards.length} matching deck${matchingCards.length === 1 ? '' : 's'}`
+        : `${folderCards.length} deck${folderCards.length === 1 ? '' : 's'}`;
+    }
   });
   $('clear-deck-search').classList.toggle('hidden', query === '');
   $('deck-search-empty').classList.toggle('hidden', query === '' || matches.length > 0);
