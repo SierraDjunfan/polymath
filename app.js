@@ -40,9 +40,10 @@ fallbackDeck.forEach(card => { card.area = fallbackLandAreas[card.name]; card.de
 
 let deck = fallbackDeck;
 let politicalDecks = { world: [], sovereign: [], territories: [], constituent: [], limited: [] };
-let activePoliticalDeckKey = 'sovereign';
+let activePoliticalDeckKey = 'world';
 let flagsDeck = [];
 let worldCapitalsDeck = [];
+let capitalStudyDataByCountry = new Map();
 let countryBordersDeck = [];
 let visualArtDeck = [];
 let visualArtDeckPromise = null;
@@ -57,6 +58,8 @@ let primeMinisterPromptMode = 'name-first';
 let bodyPartPromptMode = 'part-first';
 let usStatePromptMode = 'state-first';
 let countryBordersPromptMode = 'country-first';
+let countryPromptMode = 'country-first';
+let capitalPromptMode = 'capital-first';
 let activeCultureDeck = 'quotes';
 let selectedQuoteEras = new Set();
 let selectedLiteratureEras = new Set();
@@ -98,6 +101,8 @@ let selectedFacts = ['capital', 'population'];
 let selectedCountryScopes = new Set();
 let selectedFlagScopes = new Set();
 let selectedCapitalScopes = new Set();
+let selectedCountryGroups = new Set(['sovereign', 'territories', 'constituent', 'limited']);
+let selectedCapitalGroups = new Set(['sovereign', 'territories', 'constituent', 'limited']);
 let sessionTotal = 0;
 let sessionDeck = deck;
 let revisionMode = false;
@@ -2572,7 +2577,7 @@ const capitalDetails = {
 };
 
 const $ = id => document.getElementById(id);
-const screens = ['library', 'folder', 'country-selection', 'capitals-selection', 'flags-selection', 'setup', 'flags-setup', 'country-borders-mode', 'country-borders-setup', 'country-borders-input', 'symbology-setup', 'world-geography-features-setup', 'islands-setup', 'elements-setup', 'dinosaurs-setup', 'body-parts-setup', 'vocabulary-setup', 'us-presidents-setup', 'australian-prime-ministers-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'culture-era-selection', 'study', 'results'];
+const screens = ['library', 'folder', 'country-prompt-selection', 'country-group-selection', 'country-selection', 'capitals-prompt-selection', 'capitals-group-selection', 'capitals-selection', 'capitals-setup', 'flags-selection', 'setup', 'flags-setup', 'country-borders-mode', 'country-borders-setup', 'country-borders-input', 'symbology-setup', 'world-geography-features-setup', 'islands-setup', 'elements-setup', 'dinosaurs-setup', 'body-parts-setup', 'vocabulary-setup', 'us-presidents-setup', 'australian-prime-ministers-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'culture-era-selection', 'study', 'results'];
 const cultureEraOrder = ['2000s', '1900s', '1800s', '1700s', '1600s', 'pre-1600s'];
 // Fisher-Yates shuffles every card position. A random sort comparator is biased
 // and can leave noticeable runs of the source order intact.
@@ -3925,8 +3930,12 @@ function organiseDeckLibrary() {
   const library = $('deck-grid');
   if (!library || library.dataset.organised === 'true') return;
 
+  ['countries-deck', 'territories-deck', 'constituent-regions-deck', 'limited-recognition-deck'].forEach(id => $(id)?.remove());
+  const worldDeckName = $('world-deck')?.querySelector('.deck-content strong');
+  if (worldDeckName) worldDeckName.textContent = 'World Countries';
+
   const folders = [
-    { id: 'geography', title: 'Geography and Places', decks: ['world-deck', 'countries-deck', 'territories-deck', 'constituent-regions-deck', 'limited-recognition-deck', 'political-terms-deck', 'country-borders-deck', 'world-capitals-deck', 'world-geography-features-deck', 'largest-islands-deck', 'flags-deck', 'us-states-deck'] },
+    { id: 'geography', title: 'Geography and Places', decks: ['world-deck', 'world-capitals-deck', 'political-terms-deck', 'country-borders-deck', 'world-geography-features-deck', 'largest-islands-deck', 'flags-deck', 'us-states-deck'] },
     { id: 'history-culture', title: 'History and Culture', decks: ['time-periods-deck', 'battles-wars-deck', 'us-presidents-deck', 'australian-prime-ministers-deck', 'famous-quotes-deck', 'classic-literature-deck', 'visual-art-deck', 'movements-deck', 'religions-deck', 'symbology-deck'] },
     { id: 'language', title: 'Language and Communication', decks: ['linguistics-deck', 'ology-deck', 'vocabulary-deck'] },
     { id: 'science', title: 'Science and Nature', decks: ['elements-deck', 'basic-physics-deck', 'intermediate-physics-deck', 'climate-deck', 'nutrition-deck', 'human-body-deck', 'dinosaurs-deck', 'dinosaur-terminology-deck'] },
@@ -4066,9 +4075,10 @@ function fetchWithTimeout(url, timeout = 8000) {
 }
 
 const countryContinents = ['Africa', 'Asia', 'Europe', 'North America', 'South America', 'Oceania'];
+const politicalGroupOrder = ['sovereign', 'territories', 'constituent', 'limited'];
 
 const politicalDeckConfigs = {
-  world: { title: 'World', singular: 'place', plural: 'places', cardKicker: 'World place', countId: 'world-count' },
+  world: { title: 'World Countries', singular: 'place', plural: 'places', cardKicker: 'World place', countId: 'world-count' },
   sovereign: { title: 'Sovereign States', singular: 'state', plural: 'states', cardKicker: 'Sovereign state', countId: 'country-count', sourceUrl: 'https://www.un.org/en/model-united-nations/un-glance' },
   territories: { title: 'Territories & Dependencies', singular: 'entity', plural: 'entities', cardKicker: 'Territory or dependency', countId: 'territories-count' },
   constituent: { title: 'Constituent & Autonomous Regions', singular: 'entity', plural: 'entities', cardKicker: 'Constituent or autonomous region', countId: 'constituent-regions-count' },
@@ -4246,23 +4256,38 @@ function activePoliticalDeck() {
   return politicalDecks[activePoliticalDeckKey] || [];
 }
 
+function politicalDeckForGroups(groups) {
+  return politicalGroupOrder
+    .filter(group => groups.has(group))
+    .flatMap(group => politicalDecks[group] || [])
+    .sort((first, second) => displayCountryName(first.name).localeCompare(displayCountryName(second.name)));
+}
+
+function countryDeckForGroups() {
+  return politicalDeckForGroups(selectedCountryGroups);
+}
+
+function capitalsDeckForGroups() {
+  return worldCapitalsDeck.filter(card => selectedCapitalGroups.has(card.politicalGroup));
+}
+
 function activePoliticalConfig() {
   return politicalDeckConfigs[activePoliticalDeckKey];
 }
 
 function updatePoliticalDeckLabels() {
-  const config = activePoliticalConfig();
-  $('country-selection-deck-name').textContent = `${config.title} deck`;
-  $('country-setup-deck-name').textContent = `${config.title} deck`;
-  $('country-selection-intro').textContent = `Turn continents on or off to build your ${config.title.toLowerCase()} study set.`;
+  $('country-selection-deck-name').textContent = 'World Countries deck';
+  $('country-setup-deck-name').textContent = 'World Countries deck';
+  $('country-selection-intro').textContent = 'Turn continents on or off to build your study set.';
 }
 
-function openPoliticalDeck(key) {
-  activePoliticalDeckKey = key;
+function openWorldCountriesDeck() {
+  activePoliticalDeckKey = 'world';
+  selectedCountryGroups = new Set(politicalGroupOrder);
   selectedCountryScopes = new Set(countryContinents);
   updatePoliticalDeckLabels();
-  updateCountryScopeCounts();
-  show('country-selection');
+  renderCountryGroupSelection();
+  show('country-prompt-selection');
 }
 
 function restoreCachedCountryDeck() {
@@ -4284,7 +4309,7 @@ function cacheCountryDeck() {
 }
 
 function countryDeckForScope() {
-  const activeDeck = activePoliticalDeck();
+  const activeDeck = countryDeckForGroups();
   if (selectedCountryScopes.size === countryContinents.length) return activeDeck;
   return activeDeck.filter(card => selectedCountryScopes.has(card.continent));
 }
@@ -4295,25 +4320,26 @@ function flagsDeckForScope() {
 }
 
 function capitalsDeckForScope() {
-  if (selectedCapitalScopes.size === countryContinents.length) return worldCapitalsDeck;
-  return worldCapitalsDeck.filter(card => selectedCapitalScopes.has(card.continent));
+  const activeDeck = capitalsDeckForGroups();
+  if (selectedCapitalScopes.size === countryContinents.length) return activeDeck;
+  return activeDeck.filter(card => selectedCapitalScopes.has(card.continent));
 }
 
 function updateCountryScopeCounts() {
-  const activeDeck = activePoliticalDeck();
-  const config = activePoliticalConfig();
+  const activeDeck = countryDeckForGroups();
   $('scope-count-all').textContent = `(${activeDeck.length})`;
   countryContinents.forEach(continent => {
     const count = activeDeck.filter(card => card.continent === continent).length;
-    $(`scope-count-${continent.replaceAll(' ', '-')}`).textContent = `${count} ${count === 1 ? config.singular : config.plural}`;
+    $(`scope-count-${continent.replaceAll(' ', '-')}`).textContent = `${count} ${count === 1 ? 'place' : 'places'}`;
   });
   renderCountryScopeSelection();
 }
 
 function updateCapitalScopeCounts() {
-  $('capital-scope-count-all').textContent = `(${worldCapitalsDeck.length})`;
+  const activeDeck = capitalsDeckForGroups();
+  $('capital-scope-count-all').textContent = `(${activeDeck.length})`;
   countryContinents.forEach(continent => {
-    const count = worldCapitalsDeck.filter(card => card.continent === continent).length;
+    const count = activeDeck.filter(card => card.continent === continent).length;
     $(`capital-scope-count-${continent.replaceAll(' ', '-')}`).textContent = `${count} capital${count === 1 ? '' : 's'}`;
   });
   renderCapitalScopeSelection();
@@ -4322,12 +4348,13 @@ function updateCapitalScopeCounts() {
 function renderCapitalScopeSelection() {
   const selectedDeck = capitalsDeckForScope();
   const allSelected = selectedCapitalScopes.size === countryContinents.length;
+  const groupDeck = capitalsDeckForGroups();
   document.querySelectorAll('[data-capital-scope]').forEach(button => {
     button.setAttribute('aria-pressed', String(selectedCapitalScopes.has(button.dataset.capitalScope)));
   });
   $('continue-capitals-selection').disabled = selectedCapitalScopes.size === 0;
   $('capitals-selection-summary').textContent = allSelected
-    ? `All ${worldCapitalsDeck.length} capitals selected.`
+    ? `All ${groupDeck.length} capitals selected.`
     : selectedCapitalScopes.size
       ? `${selectedDeck.length} capitals selected across ${selectedCapitalScopes.size} continent${selectedCapitalScopes.size === 1 ? '' : 's'}.`
       : 'Select one or more continents.';
@@ -4335,19 +4362,48 @@ function renderCapitalScopeSelection() {
 
 function renderCountryScopeSelection() {
   const selectedDeck = countryDeckForScope();
-  const activeDeck = activePoliticalDeck();
-  const config = activePoliticalConfig();
+  const activeDeck = countryDeckForGroups();
   const allSelected = selectedCountryScopes.size === countryContinents.length;
   document.querySelectorAll('[data-country-scope]').forEach(button => {
     button.setAttribute('aria-pressed', String(selectedCountryScopes.has(button.dataset.countryScope)));
   });
-  document.querySelector('#country-selection-screen .scope-grid').setAttribute('aria-label', `${config.title} set`);
+  document.querySelector('#country-selection-screen .scope-grid').setAttribute('aria-label', 'World Countries set');
   $('continue-country-selection').disabled = selectedCountryScopes.size === 0;
   $('country-selection-summary').textContent = allSelected
-    ? `All ${activeDeck.length} ${config.plural} selected.`
+    ? `All ${activeDeck.length} places selected.`
     : selectedCountryScopes.size
-      ? `${selectedDeck.length} ${config.plural} selected across ${selectedCountryScopes.size} continent${selectedCountryScopes.size === 1 ? '' : 's'}.`
+      ? `${selectedDeck.length} places selected across ${selectedCountryScopes.size} continent${selectedCountryScopes.size === 1 ? '' : 's'}.`
       : 'Select one or more continents.';
+}
+
+function renderPoliticalGroupSelection(type) {
+  const isCapital = type === 'capital';
+  const groups = isCapital ? selectedCapitalGroups : selectedCountryGroups;
+  const deck = isCapital ? capitalsDeckForGroups() : countryDeckForGroups();
+  const prefix = isCapital ? 'capital' : 'country';
+  document.querySelectorAll(`[data-${prefix}-group]`).forEach(button => {
+    const group = button.dataset[`${prefix}Group`];
+    const count = isCapital
+      ? worldCapitalsDeck.filter(card => card.politicalGroup === group).length
+      : (politicalDecks[group] || []).length;
+    button.setAttribute('aria-pressed', String(groups.has(group)));
+    const countElement = button.querySelector('span');
+    if (countElement) countElement.textContent = `${count} ${isCapital ? (count === 1 ? 'capital' : 'capitals') : (count === 1 ? 'place' : 'places')}`;
+  });
+  $(`continue-${prefix}-groups`).disabled = groups.size === 0 || deck.length === 0;
+  $(`${prefix}-group-selection-summary`).textContent = groups.size === politicalGroupOrder.length
+    ? `All ${deck.length} ${isCapital ? 'capitals' : 'places'} selected.`
+    : groups.size
+      ? `${deck.length} ${isCapital ? 'capitals' : 'places'} selected across ${groups.size} group${groups.size === 1 ? '' : 's'}.`
+      : 'Select one or more groups.';
+}
+
+function renderCountryGroupSelection() {
+  renderPoliticalGroupSelection('country');
+}
+
+function renderCapitalGroupSelection() {
+  renderPoliticalGroupSelection('capital');
 }
 
 function updateFlagScopeCounts() {
@@ -4528,9 +4584,138 @@ function buildWorldCapitalsDeck() {
     .map(card => politicalCard(card, politicalGroupForCard(card)));
   worldCapitalsDeck = worldPlaces
     .filter(card => card.capital && card.capital !== 'Not available')
-    .map(card => ({ id: card.id, name: card.capital, countryName: card.name, continent: card.continent, politicalSourceUrl: card.politicalSourceUrl, worldCapital: true, cardKicker: 'World capital', deckName: 'World Capitals' }));
+    .map(card => ({
+      id: card.id,
+      name: card.capital,
+      countryName: card.name,
+      countryPopulation: card.population,
+      continent: card.continent,
+      politicalGroup: card.politicalGroup,
+      politicalSourceUrl: card.politicalSourceUrl,
+      worldCapital: true,
+      cardKicker: 'World capital',
+      deckName: 'World Capitals'
+    }));
   $('world-capitals-count').textContent = `${worldCapitalsDeck.length} capitals`;
   updateCapitalScopeCounts();
+}
+
+function normaliseCapitalName(value) {
+  return String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\([^)]*\)/g, '')
+    .replace(/[^a-z0-9]/gi, '')
+    .toLowerCase();
+}
+
+function capitalStudyDataFor(card) {
+  const choices = capitalStudyDataByCountry.get(card.id) || [];
+  const target = normaliseCapitalName(card.name);
+  return choices.find(choice => normaliseCapitalName(choice.name) === target)
+    || choices.find(choice => target.includes(normaliseCapitalName(choice.name)) || normaliseCapitalName(choice.name).includes(target))
+    || choices[0]
+    || {};
+}
+
+function capitalYear(value) {
+  const match = String(value || '').match(/^-?\d{1,4}/);
+  return match ? match[0].replace(/^0+/, '') || '0' : '';
+}
+
+function capitalStudyFactEntries(card, facts = selectedFacts) {
+  const data = capitalStudyDataFor(card);
+  const population = Number.isFinite(data.population) ? data.population : null;
+  const area = Number.isFinite(data.area) && data.area > 0 ? data.area : null;
+  const countryPopulation = Number.isFinite(card.countryPopulation) && card.countryPopulation > 0 ? card.countryPopulation : null;
+  const share = population && countryPopulation ? (population / countryPopulation) * 100 : null;
+  const density = population && area ? population / area : null;
+  const formerCapitals = data.formerCapitals?.length ? data.formerCapitals.join(', ') : 'Not available';
+  const history = data.capitalSince
+    ? `It has been recorded as a national capital since ${capitalYear(data.capitalSince)}.`
+    : data.inception
+      ? `The city is recorded as founded or established in ${capitalYear(data.inception)}.`
+      : 'Not available';
+  const fun = Number.isFinite(data.elevation)
+    ? `The city sits about ${number(data.elevation)} metres above sea level.`
+    : 'Not available';
+  const values = {
+    population: ['City population', population ? number(population) : 'Not available'],
+    nationalShare: ['Estimated share of the national population', share ? `About ${decimal(share)}%` : 'Not available'],
+    density: ['City population density', density ? `${decimal(density)} people / kmÂ²` : 'Not available'],
+    formerCapitals: ['Previous known capitals', formerCapitals],
+    history: ['Historical fact', history],
+    fun: ['Fun fact', fun]
+  };
+  return facts.map(fact => ({ label: values[fact]?.[0], value: values[fact]?.[1] })).filter(entry => entry.label && entry.value);
+}
+
+function capitalStudyFactsMarkup(card, facts = selectedFacts) {
+  return capitalStudyFactEntries(card, facts)
+    .map(({ label, value }) => `<div class="fact-world-capital"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></div>`)
+    .join('');
+}
+
+async function loadCapitalStudyData() {
+  try {
+    const query = `SELECT ?iso3 ?capitalLabel
+      (MAX(?populationValue) AS ?population)
+      (MAX(?areaValue) AS ?area)
+      (SAMPLE(?capitalSinceValue) AS ?capitalSince)
+      (SAMPLE(?inceptionValue) AS ?inception)
+      (SAMPLE(?elevationValue) AS ?elevation)
+      (GROUP_CONCAT(DISTINCT ?formerCapitalLabel; separator="; ") AS ?formerCapitals)
+      WHERE {
+        ?country wdt:P298 ?iso3 ; wdt:P36 ?capital .
+        OPTIONAL { ?capital wdt:P1082 ?populationValue . }
+        OPTIONAL { ?capital wdt:P2046 ?areaValue . }
+        OPTIONAL { ?capital wdt:P571 ?inceptionValue . }
+        OPTIONAL { ?capital wdt:P2044 ?elevationValue . }
+        OPTIONAL {
+          ?capital p:P1376 ?capitalStatement .
+          ?capitalStatement ps:P1376 ?country .
+          ?capitalStatement pq:P580 ?capitalSinceValue .
+        }
+        OPTIONAL {
+          ?formerCapital p:P1376 ?formerCapitalStatement .
+          ?formerCapitalStatement ps:P1376 ?country ; pq:P582 ?formerCapitalEnd .
+          FILTER(?formerCapital != ?capital)
+        }
+        SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+      }
+      GROUP BY ?iso3 ?capitalLabel`;
+    const response = await fetchWithTimeout(`https://query.wikidata.org/sparql?${new URLSearchParams({ query, format: 'json' })}`, 15000);
+    const data = await response.json();
+    if (!Array.isArray(data?.results?.bindings)) throw new Error('Invalid capital data response');
+    const details = new Map();
+    data.results.bindings.forEach(row => {
+      const id = row.iso3?.value;
+      const name = row.capitalLabel?.value;
+      if (!id || !name) return;
+      const formerCapitals = (row.formerCapitals?.value || '')
+        .split(';')
+        .map(value => value.trim())
+        .filter(value => value && normaliseCapitalName(value) !== normaliseCapitalName(name));
+      const entry = {
+        name,
+        population: Number(row.population?.value),
+        area: Number(row.area?.value),
+        capitalSince: row.capitalSince?.value || '',
+        inception: row.inception?.value || '',
+        elevation: Number(row.elevation?.value),
+        formerCapitals
+      };
+      const entries = details.get(id) || [];
+      entries.push(entry);
+      details.set(id, entries);
+    });
+    capitalStudyDataByCountry = details;
+    buildWorldCapitalsDeck();
+    renderCapitalGroupSelection();
+    renderCapitalScopeSelection();
+  } catch (_) {
+    /* Optional city data is sourced independently so the capitals deck remains usable offline. */
+  }
 }
 
 function buildCountryBordersDeck() {
@@ -5053,6 +5238,8 @@ function renderFront(card) {
   const primeMinisterTermFirst = card.australianPrimeMinister && primeMinisterPromptMode === 'term-first';
   const bodyPartFactsFirst = card.bodyPart && bodyPartPromptMode === 'facts-first';
   const usStateCapitalFirst = card.usState && usStatePromptMode === 'capital-first';
+  const countryCapitalFirst = isCountryCard(card) && countryPromptMode === 'capital-first';
+  const worldCapitalCountryFirst = card.worldCapital && capitalPromptMode === 'country-first';
   const countryBordersFirst = card.countryBorders && countryBordersPromptMode === 'borders-first';
   const symbologyQuestion = card.symbology;
   const visualArtQuestion = card.visualArt;
@@ -5124,6 +5311,16 @@ function renderFront(card) {
     $('card-kicker').textContent = 'Name this state';
     $('country-name').textContent = card.capital;
     $('country-pronunciation').classList.add('hidden');
+  } else if (worldCapitalCountryFirst) {
+    $('card-kicker').textContent = 'Name this capital';
+    $('country-name').textContent = displayCountryName(card.countryName);
+    $('country-pronunciation').classList.add('hidden');
+  } else if (countryCapitalFirst) {
+    const capital = capitalFact(card);
+    $('card-kicker').textContent = 'Name this country or territory';
+    $('country-name').textContent = capital.value;
+    $('country-pronunciation').textContent = countryPronunciationEnabled ? capital.pronunciation : '';
+    $('country-pronunciation').classList.toggle('hidden', !countryPronunciationEnabled || !capital.pronunciation);
   } else if (countryBordersFirst) {
     $('card-kicker').textContent = 'Name this country';
     $('country-name').classList.add('hidden');
@@ -5193,9 +5390,12 @@ function renderBack(card) {
     return;
   }
   if (card.worldCapital) {
-    const resourceLinks = geographyResourceLinksMarkup(card, { politicalStatus: capitalPoliticalStatusUrlEnabled, wikipedia: capitalWikipediaEnabled });
-    $('flashcard').classList.toggle('fact-heavy', Boolean(resourceLinks));
-    $('fact-list').innerHTML = `<div class="fact-world-capital"><span>Country</span><strong>${countryNameWithPronunciation({ name: card.countryName }, capitalPronunciationEnabled)}</strong></div>${resourceLinks}`;
+    const capitalAnswer = capitalPromptMode === 'country-first'
+      ? `<div class="fact-world-capital"><span>Capital</span><strong>${escapeHtml(card.name)}${capitalPronunciationEnabled ? `<em class="answer-pronunciation">${escapeHtml(capitalPronunciationForName(card.name))}</em>` : ''}</strong></div>`
+      : `<div class="fact-world-capital"><span>Country or territory</span><strong>${escapeHtml(displayCountryName(card.countryName))}</strong></div>`;
+    const resourceLinks = capitalWikipediaEnabled ? geographyResourceLinksMarkup(card, { wikipedia: true }) : '';
+    $('flashcard').classList.toggle('fact-heavy', selectedFacts.length > 2 || selectedFacts.includes('formerCapitals') || selectedFacts.includes('history') || selectedFacts.includes('fun') || Boolean(resourceLinks));
+    $('fact-list').innerHTML = `${capitalAnswer}${capitalStudyFactsMarkup(card)}${resourceLinks}`;
     window.requestAnimationFrame(sizeFlashcardToAnswer);
     return;
   }
@@ -5464,10 +5664,14 @@ function renderBack(card) {
   const hasPopulation = Number.isFinite(card.population) && card.population > 0;
   const band = hasPopulation ? populationBand(card.population) : null;
   const capital = capitalFact(card);
+  const countryCapitalFirst = isCountryCard(card) && countryPromptMode === 'capital-first';
   const resourceLinks = geographyResourceLinksMarkup(card, { politicalStatus: selectedFacts.includes('politicalStatusUrl'), wikipedia: selectedFacts.includes('wikipedia') });
-  const countryFacts = selectedFacts.filter(fact => fact !== 'politicalStatusUrl' && fact !== 'wikipedia');
-  $('flashcard').classList.toggle('fact-heavy', capital.multiple || countryFacts.includes('history') || countryFacts.includes('empires') || countryFacts.includes('fun') || countryFacts.includes('politicalContext') || Boolean(resourceLinks));
-  $('fact-list').innerHTML = countryFacts.map(fact => {
+  const countryFacts = selectedFacts.filter(fact => fact !== 'politicalStatusUrl' && fact !== 'wikipedia' && (!countryCapitalFirst || fact !== 'capital'));
+  const countryAnswer = countryCapitalFirst
+    ? `<div class="fact-country-answer"><span>Country or territory</span><strong>${countryNameWithPronunciation(card, countryPronunciationEnabled)}</strong></div>`
+    : '';
+  $('flashcard').classList.toggle('fact-heavy', capital.multiple || countryCapitalFirst || countryFacts.includes('history') || countryFacts.includes('empires') || countryFacts.includes('fun') || countryFacts.includes('politicalContext') || Boolean(resourceLinks));
+  $('fact-list').innerHTML = countryAnswer + countryFacts.map(fact => {
     if (fact === 'capital') return `<div class="fact-${fact}${capital.multiple ? ' fact-capital-multiple' : ''}"><span>${capital.label}</span><strong>${capital.value}${countryPronunciationEnabled && capital.pronunciation !== '' ? `<em class="answer-pronunciation">${capital.pronunciation}</em>` : ''}</strong></div>`;
     if (fact === 'flag') {
       const flagUrl = card.iso2 ? `https://flagcdn.com/w640/${card.iso2.toLowerCase()}.png` : '';
@@ -5737,11 +5941,10 @@ async function loadDeck() {
   updateCountryScopeCounts();
 }
 
-$('world-deck').addEventListener('click', async () => { await deckLoaded; openPoliticalDeck('world'); });
-$('countries-deck').addEventListener('click', async () => { await deckLoaded; openPoliticalDeck('sovereign'); });
-$('territories-deck').addEventListener('click', async () => { await deckLoaded; openPoliticalDeck('territories'); });
-$('constituent-regions-deck').addEventListener('click', async () => { await deckLoaded; openPoliticalDeck('constituent'); });
-$('limited-recognition-deck').addEventListener('click', async () => { await deckLoaded; openPoliticalDeck('limited'); });
+$('world-deck').addEventListener('click', async () => {
+  await deckLoaded;
+  openWorldCountriesDeck();
+});
 $('political-terms-deck').addEventListener('click', () => {
   selectedFacts = [];
   startSession(politicalGeographyTermsDeck);
@@ -5749,8 +5952,10 @@ $('political-terms-deck').addEventListener('click', () => {
 $('world-capitals-deck').addEventListener('click', async () => {
   await deckLoaded;
   buildWorldCapitalsDeck();
-  renderCapitalScopeSelection();
-  show('capitals-selection');
+  selectedCapitalGroups = new Set(politicalGroupOrder);
+  selectedCapitalScopes = new Set(countryContinents);
+  renderCapitalGroupSelection();
+  show('capitals-prompt-selection');
 });
 $('country-borders-deck').addEventListener('click', () => {
   renderCountryBordersMode();
@@ -5802,8 +6007,38 @@ $('select-none-countries').addEventListener('click', () => {
   renderCountryScopeSelection();
 });
 $('continue-country-selection').addEventListener('click', () => {
-  if (!selectedCountryScopes.size) return;
+  if (!countryDeckForScope().length) return;
   show('setup');
+});
+document.querySelectorAll('[data-country-group]').forEach(button => button.addEventListener('click', () => {
+  const group = button.dataset.countryGroup;
+  if (selectedCountryGroups.has(group)) selectedCountryGroups.delete(group);
+  else selectedCountryGroups.add(group);
+  renderCountryGroupSelection();
+}));
+$('select-all-country-groups').addEventListener('click', () => {
+  selectedCountryGroups = new Set(politicalGroupOrder);
+  renderCountryGroupSelection();
+});
+$('select-none-country-groups').addEventListener('click', () => {
+  selectedCountryGroups.clear();
+  renderCountryGroupSelection();
+});
+$('continue-country-groups').addEventListener('click', () => {
+  if (!countryDeckForGroups().length) return;
+  selectedCountryScopes = new Set(countryContinents);
+  updateCountryScopeCounts();
+  show('country-selection');
+});
+$('country-prompt-country-first').addEventListener('click', () => {
+  countryPromptMode = 'country-first';
+  renderCountryGroupSelection();
+  show('country-group-selection');
+});
+$('country-prompt-capital-first').addEventListener('click', () => {
+  countryPromptMode = 'capital-first';
+  renderCountryGroupSelection();
+  show('country-group-selection');
 });
 document.querySelectorAll('[data-capital-scope]').forEach(button => button.addEventListener('click', () => {
   const continent = button.dataset.capitalScope;
@@ -5820,13 +6055,38 @@ $('select-none-capitals').addEventListener('click', () => {
   renderCapitalScopeSelection();
 });
 $('continue-capitals-selection').addEventListener('click', () => {
-  const selectedDeck = capitalsDeckForScope();
-  if (!selectedDeck.length) return;
-  capitalPronunciationEnabled = $('capital-pronunciation').checked;
-  capitalPoliticalStatusUrlEnabled = $('capital-political-status-url').checked;
-  capitalWikipediaEnabled = $('capital-wikipedia-link').checked;
-  selectedFacts = [];
-  startSession(selectedDeck);
+  if (!capitalsDeckForScope().length) return;
+  show('capitals-setup');
+});
+document.querySelectorAll('[data-capital-group]').forEach(button => button.addEventListener('click', () => {
+  const group = button.dataset.capitalGroup;
+  if (selectedCapitalGroups.has(group)) selectedCapitalGroups.delete(group);
+  else selectedCapitalGroups.add(group);
+  renderCapitalGroupSelection();
+}));
+$('select-all-capital-groups').addEventListener('click', () => {
+  selectedCapitalGroups = new Set(politicalGroupOrder);
+  renderCapitalGroupSelection();
+});
+$('select-none-capital-groups').addEventListener('click', () => {
+  selectedCapitalGroups.clear();
+  renderCapitalGroupSelection();
+});
+$('continue-capital-groups').addEventListener('click', () => {
+  if (!capitalsDeckForGroups().length) return;
+  selectedCapitalScopes = new Set(countryContinents);
+  updateCapitalScopeCounts();
+  show('capitals-selection');
+});
+$('capital-prompt-capital-first').addEventListener('click', () => {
+  capitalPromptMode = 'capital-first';
+  renderCapitalGroupSelection();
+  show('capitals-group-selection');
+});
+$('capital-prompt-country-first').addEventListener('click', () => {
+  capitalPromptMode = 'country-first';
+  renderCapitalGroupSelection();
+  show('capitals-group-selection');
 });
 document.querySelectorAll('[data-flag-scope]').forEach(button => button.addEventListener('click', () => {
   const continent = button.dataset.flagScope;
@@ -5836,6 +6096,10 @@ document.querySelectorAll('[data-flag-scope]').forEach(button => button.addEvent
 }));
 $('select-all-flags').addEventListener('click', () => {
   selectedFlagScopes = new Set(countryContinents);
+  renderFlagScopeSelection();
+});
+$('select-none-flags').addEventListener('click', () => {
+  selectedFlagScopes.clear();
   renderFlagScopeSelection();
 });
 $('continue-flags-selection').addEventListener('click', () => {
@@ -5980,6 +6244,18 @@ $('battles-wars-deck').addEventListener('click', () => {
   startSession(battlesWarsDeck);
 });
 document.querySelectorAll('[data-go]').forEach(element => element.addEventListener('click', () => show(element.dataset.go)));
+$('select-all-country-facts').addEventListener('click', () => {
+  document.querySelectorAll('#setup-form input[type="checkbox"]').forEach(input => { input.checked = true; });
+});
+$('select-none-country-facts').addEventListener('click', () => {
+  document.querySelectorAll('#setup-form input[type="checkbox"]').forEach(input => { input.checked = false; });
+});
+$('select-all-capital-facts').addEventListener('click', () => {
+  document.querySelectorAll('#capitals-setup-form input[type="checkbox"]').forEach(input => { input.checked = true; });
+});
+$('select-none-capital-facts').addEventListener('click', () => {
+  document.querySelectorAll('#capitals-setup-form input[type="checkbox"]').forEach(input => { input.checked = false; });
+});
 $('setup-form').addEventListener('submit', event => {
   event.preventDefault();
   const formData = new FormData(event.currentTarget);
@@ -5988,8 +6264,22 @@ $('setup-form').addEventListener('submit', event => {
   $('selection-warning').classList.toggle('hidden', selectedFacts.length > 0);
   const countryDeck = countryDeckForScope();
   const usesCuratedFacts = selectedFacts.includes('history') || selectedFacts.includes('empires') || selectedFacts.includes('fun');
-  const sessionDeck = activePoliticalDeckKey === 'sovereign' && usesCuratedFacts ? countryDeck.filter(factsFor) : countryDeck;
+  const curatedDeck = usesCuratedFacts ? countryDeck.filter(factsFor) : countryDeck;
+  const sessionDeck = countryPromptMode === 'capital-first'
+    ? curatedDeck.filter(card => capitalFact(card).value !== 'Not available')
+    : curatedDeck;
   if (selectedFacts.length && sessionDeck.length) startSession(sessionDeck);
+});
+$('capitals-setup-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const formData = new FormData(event.currentTarget);
+  capitalPronunciationEnabled = formData.has('pronunciation');
+  capitalWikipediaEnabled = formData.has('wikipedia');
+  selectedFacts = ['population', 'nationalShare', 'density', 'formerCapitals', 'history', 'fun'].filter(fact => formData.has(fact));
+  const selectedDeck = capitalsDeckForScope();
+  const hasSelection = [...formData.keys()].length > 0;
+  $('capitals-selection-warning').classList.toggle('hidden', hasSelection && selectedDeck.length > 0);
+  if (hasSelection && selectedDeck.length) startSession(selectedDeck);
 });
 $('flags-setup-form').addEventListener('submit', event => {
   event.preventDefault();
@@ -6224,3 +6514,4 @@ updateCultureDeckLabels();
 organiseDeckLibrary();
 updateDeckSearch();
 const deckLoaded = loadDeck();
+const capitalStudyDataLoaded = loadCapitalStudyData();

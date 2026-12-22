@@ -99,7 +99,10 @@
         <div class="eyebrow">Flags deck</div>
         <h1 id="flags-selection-title">Choose a set</h1>
         <p class="intro">Turn continents on or off to build your flag study set.</p>
-        <button id="select-all-flags" class="secondary-button scope-select-all" type="button">Select all flags <span id="flag-scope-count-all">Loading...</span></button>
+        <div class="scope-actions">
+          <button id="select-all-flags" class="secondary-button scope-select-all" type="button">Select all flags <span id="flag-scope-count-all">Loading...</span></button>
+          <button id="select-none-flags" class="secondary-button" type="button">Select none</button>
+        </div>
         <div class="scope-grid" aria-label="Flag set">
           <button class="scope-card" type="button" data-flag-scope="Africa" aria-pressed="false"><strong>Africa</strong><span id="flag-scope-count-Africa">Loading...</span></button>
           <button class="scope-card" type="button" data-flag-scope="Asia" aria-pressed="false"><strong>Asia</strong><span id="flag-scope-count-Asia">Loading...</span></button>
@@ -136,10 +139,39 @@
         </div>
       </section>
 
-      <section id="country-selection-screen" class="screen country-selection-screen hidden" aria-labelledby="country-selection-title">
+      <section id="country-prompt-selection-screen" class="screen setup-screen hidden" aria-labelledby="country-prompt-selection-title">
         <button class="back-link" data-go="library" type="button">Back to decks</button>
+        <div class="setup-layout">
+          <div><div class="eyebrow">World Countries deck</div><h1 id="country-prompt-selection-title">Choose a study direction</h1></div>
+          <div class="border-mode-grid">
+            <button id="country-prompt-country-first" class="border-mode-choice" type="button"><strong>Country first</strong><span>See a country or territory, then reveal the selected facts.</span></button>
+            <button id="country-prompt-capital-first" class="border-mode-choice" type="button"><strong>Capital first</strong><span>See the capital, then identify its country or territory and reveal the selected facts.</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="country-group-selection-screen" class="screen country-selection-screen hidden" aria-labelledby="country-group-selection-title">
+        <button class="back-link" data-go="country-prompt-selection" type="button">Back to study direction</button>
+        <div class="eyebrow">World Countries deck</div>
+        <h1 id="country-group-selection-title">Choose political groups</h1>
+        <div class="scope-actions">
+          <button id="select-all-country-groups" class="secondary-button scope-select-all" type="button">Select all</button>
+          <button id="select-none-country-groups" class="secondary-button" type="button">Select none</button>
+        </div>
+        <div class="scope-grid" aria-label="Political groups">
+          <button class="scope-card" type="button" data-country-group="sovereign" aria-pressed="false"><strong>Sovereign States</strong><span>Loading...</span></button>
+          <button class="scope-card" type="button" data-country-group="territories" aria-pressed="false"><strong>Territories &amp; Dependencies</strong><span>Loading...</span></button>
+          <button class="scope-card" type="button" data-country-group="constituent" aria-pressed="false"><strong>Constituent &amp; Autonomous Regions</strong><span>Loading...</span></button>
+          <button class="scope-card" type="button" data-country-group="limited" aria-pressed="false"><strong>Limited-Recognition &amp; Disputed States</strong><span>Loading...</span></button>
+        </div>
+        <p id="country-group-selection-summary" class="data-caption" aria-live="polite">Select one or more groups.</p>
+        <button id="continue-country-groups" class="primary-button" type="button" disabled>CONTINUE</button>
+      </section>
+
+      <section id="country-selection-screen" class="screen country-selection-screen hidden" aria-labelledby="country-selection-title">
+        <button class="back-link" data-go="country-group-selection" type="button">Back to political groups</button>
         <div id="country-selection-deck-name" class="eyebrow">Sovereign States deck</div>
-        <h1 id="country-selection-title">Choose a set</h1>
+        <h1 id="country-selection-title">Choose continents</h1>
         <p id="country-selection-intro" class="intro">Turn continents on or off to build your study set.</p>
         <div class="scope-actions">
           <button id="select-all-countries" class="secondary-button scope-select-all" type="button">Select all <span id="scope-count-all">(Loading...)</span></button>
@@ -157,10 +189,39 @@
         <button id="continue-country-selection" class="primary-button" type="button" disabled>CONTINUE</button>
       </section>
 
-      <section id="capitals-selection-screen" class="screen country-selection-screen hidden" aria-labelledby="capitals-selection-title">
+      <section id="capitals-prompt-selection-screen" class="screen setup-screen hidden" aria-labelledby="capitals-prompt-selection-title">
         <button class="back-link" data-go="library" type="button">Back to decks</button>
+        <div class="setup-layout">
+          <div><div class="eyebrow">World Capitals deck</div><h1 id="capitals-prompt-selection-title">Choose a study direction</h1></div>
+          <div class="border-mode-grid">
+            <button id="capital-prompt-capital-first" class="border-mode-choice" type="button"><strong>Capital first</strong><span>See a capital city, then identify its country or territory.</span></button>
+            <button id="capital-prompt-country-first" class="border-mode-choice" type="button"><strong>Country first</strong><span>See a country or territory, then identify its capital city.</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="capitals-group-selection-screen" class="screen country-selection-screen hidden" aria-labelledby="capitals-group-selection-title">
+        <button class="back-link" data-go="capitals-prompt-selection" type="button">Back to study direction</button>
         <div class="eyebrow">World Capitals deck</div>
-        <h1 id="capitals-selection-title">Choose a set</h1>
+        <h1 id="capitals-group-selection-title">Choose political groups</h1>
+        <div class="scope-actions">
+          <button id="select-all-capital-groups" class="secondary-button scope-select-all" type="button">Select all</button>
+          <button id="select-none-capital-groups" class="secondary-button" type="button">Select none</button>
+        </div>
+        <div class="scope-grid" aria-label="Political groups">
+          <button class="scope-card" type="button" data-capital-group="sovereign" aria-pressed="false"><strong>Sovereign States</strong><span>Loading...</span></button>
+          <button class="scope-card" type="button" data-capital-group="territories" aria-pressed="false"><strong>Territories &amp; Dependencies</strong><span>Loading...</span></button>
+          <button class="scope-card" type="button" data-capital-group="constituent" aria-pressed="false"><strong>Constituent &amp; Autonomous Regions</strong><span>Loading...</span></button>
+          <button class="scope-card" type="button" data-capital-group="limited" aria-pressed="false"><strong>Limited-Recognition &amp; Disputed States</strong><span>Loading...</span></button>
+        </div>
+        <p id="capital-group-selection-summary" class="data-caption" aria-live="polite">Select one or more groups.</p>
+        <button id="continue-capital-groups" class="primary-button" type="button" disabled>CONTINUE</button>
+      </section>
+
+      <section id="capitals-selection-screen" class="screen country-selection-screen hidden" aria-labelledby="capitals-selection-title">
+        <button class="back-link" data-go="capitals-group-selection" type="button">Back to political groups</button>
+        <div class="eyebrow">World Capitals deck</div>
+        <h1 id="capitals-selection-title">Choose continents</h1>
         <p class="intro">Turn continents on or off to build your capitals study set.</p>
         <div class="scope-actions">
           <button id="select-all-capitals" class="secondary-button scope-select-all" type="button">Select all <span id="capital-scope-count-all">(Loading...)</span></button>
@@ -175,12 +236,32 @@
           <button class="scope-card" type="button" data-capital-scope="Oceania" aria-pressed="false"><strong>Oceania</strong><span id="capital-scope-count-Oceania">Loading...</span></button>
         </div>
         <p id="capitals-selection-summary" class="data-caption" aria-live="polite">Select one or more continents.</p>
-        <div class="fact-picker deck-pronunciation-option">
-          <label class="fact-option"><input id="capital-pronunciation" type="checkbox" checked /><span class="checkbox"></span><span><strong>Pronunciation guides</strong></span></label>
-          <label class="fact-option"><input id="capital-political-status-url" type="checkbox" /><span class="checkbox"></span><span><strong>Political Status URL</strong></span></label>
-          <label class="fact-option"><input id="capital-wikipedia-link" type="checkbox" /><span class="checkbox"></span><span><strong>Wikipedia link</strong></span></label>
-        </div>
         <button id="continue-capitals-selection" class="primary-button" type="button" disabled>CONTINUE</button>
+      </section>
+
+      <section id="capitals-setup-screen" class="screen setup-screen hidden" aria-labelledby="capitals-setup-title">
+        <button class="back-link" data-go="capitals-selection" type="button">Back to continents</button>
+        <div class="setup-layout">
+          <div><div class="eyebrow">World Capitals deck</div><h1 id="capitals-setup-title">Customise</h1></div>
+          <form id="capitals-setup-form" class="setup-form">
+            <div class="scope-actions setup-select-actions">
+              <button id="select-all-capital-facts" class="secondary-button" type="button">Select all</button>
+              <button id="select-none-capital-facts" class="secondary-button" type="button">Select none</button>
+            </div>
+            <div class="fact-picker">
+              <label class="fact-option"><input type="checkbox" name="population" checked /><span class="checkbox"></span><span><strong>City population</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="nationalShare" checked /><span class="checkbox"></span><span><strong>Share of national population</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="density" checked /><span class="checkbox"></span><span><strong>City population density</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="formerCapitals" /><span class="checkbox"></span><span><strong>Previous known capitals</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="history" /><span class="checkbox"></span><span><strong>Historical fact</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="fun" /><span class="checkbox"></span><span><strong>Fun fact</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="wikipedia" /><span class="checkbox"></span><span><strong>Wikipedia link</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="pronunciation" checked /><span class="checkbox"></span><span><strong>Pronunciation guides</strong></span></label>
+            </div>
+            <p id="capitals-selection-warning" class="warning hidden">Choose at least one option to begin.</p>
+            <button class="primary-button" type="submit">BEGIN STUDYING</button>
+          </form>
+        </div>
       </section>
 
       <section id="country-borders-setup-screen" class="screen setup-screen hidden" aria-labelledby="country-borders-setup-title">
@@ -518,13 +599,17 @@
       </section>
 
       <section id="setup-screen" class="screen setup-screen hidden" aria-labelledby="setup-title">
-        <button class="back-link" data-go="library" type="button">Back to decks</button>
+        <button class="back-link" data-go="country-selection" type="button">Back to continents</button>
         <div class="setup-layout">
           <div>
             <div id="country-setup-deck-name" class="eyebrow">Sovereign States deck</div>
             <h1 id="setup-title">Customise</h1>
           </div>
           <form id="setup-form" class="setup-form">
+            <div class="scope-actions setup-select-actions">
+              <button id="select-all-country-facts" class="secondary-button" type="button">Select all</button>
+              <button id="select-none-country-facts" class="secondary-button" type="button">Select none</button>
+            </div>
             <div class="fact-picker">
               <label class="fact-option"><input type="checkbox" name="capital" checked /><span class="checkbox"></span><span><strong>Capital City</strong></span></label>
               <label class="fact-option"><input type="checkbox" name="flag" /><span class="checkbox"></span><span><strong>Flag</strong></span></label>
@@ -622,6 +707,6 @@
       <div id="symbol-preview-glyph" class="symbol-preview-glyph" aria-hidden="true"></div>
       <p id="symbol-preview-description" class="symbol-preview-description"></p>
     </dialog>
-    <script src="app.js?v=20261223-borders-performance"></script>
+    <script src="app.js?v=20261223-geography-flow"></script>
   </body>
 </html>
