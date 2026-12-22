@@ -3966,6 +3966,21 @@ function populationBand(population) {
   return { code: 'XXL', name: 'Giant', range: 'more than thirty times the global median' };
 }
 
+function densityBand(density) {
+  // A tenfold scale keeps meaningful separation across the sub-1 to 20,000+ global range.
+  if (density < 1) return { code: 'XS', name: 'Extra sparse', range: 'under 1 person per km²' };
+  if (density < 10) return { code: 'S', name: 'Sparse', range: '1 to under 10 people per km²' };
+  if (density < 100) return { code: 'M', name: 'Moderate', range: '10 to under 100 people per km²' };
+  if (density < 1000) return { code: 'L', name: 'Dense', range: '100 to under 1,000 people per km²' };
+  if (density < 10000) return { code: 'XL', name: 'Very dense', range: '1,000 to under 10,000 people per km²' };
+  return { code: 'XXL', name: 'Extremely dense', range: '10,000 or more people per km²' };
+}
+
+function densityBandMarkup(density) {
+  const band = densityBand(density);
+  return `<b class="density-band density-band-${band.code.toLowerCase()}" title="${band.name}: ${band.range}" aria-label="${band.name} population-density band: ${band.range}">${band.code}</b>`;
+}
+
 function show(name) {
   if (name === 'library') restoreActiveDeckFolder();
   screens.forEach(screen => $(`${screen}-screen`).classList.toggle('hidden', screen !== name));
@@ -4746,6 +4761,7 @@ function capitalStudyFactEntries(card, facts = selectedFacts) {
   const countryPopulation = Number.isFinite(card.countryPopulation) && card.countryPopulation > 0 ? card.countryPopulation : null;
   const share = population && countryPopulation ? (population / countryPopulation) * 100 : null;
   const density = population && area ? population / area : null;
+  const hasDensity = Number.isFinite(density) && density > 0;
   const formerCapitals = data.formerCapitals?.length ? data.formerCapitals.join(', ') : 'Not available';
   const history = data.capitalSince
     ? `It has been recorded as a national capital since ${capitalYear(data.capitalSince)}.`
@@ -4758,17 +4774,21 @@ function capitalStudyFactEntries(card, facts = selectedFacts) {
   const values = {
     population: ['City population', population ? number(population) : 'Not available'],
     nationalShare: ['Estimated share of the national population', share ? `About ${decimal(share)}%` : 'Not available'],
-    density: ['City population density', density ? `${decimal(density)} people / kmÂ²` : 'Not available'],
+    density: ['City population density', hasDensity ? `${decimal(density)} people / kmÂ²` : 'Not available'],
     formerCapitals: ['Previous known capitals', formerCapitals],
     history: ['Historical fact', history],
     fun: ['Fun fact', fun]
   };
-  return facts.map(fact => ({ label: values[fact]?.[0], value: values[fact]?.[1] })).filter(entry => entry.label && entry.value);
+  return facts.map(fact => ({
+    label: values[fact]?.[0],
+    value: values[fact]?.[1],
+    density: fact === 'density' && hasDensity ? density : null
+  })).filter(entry => entry.label && entry.value);
 }
 
 function capitalStudyFactsMarkup(card, facts = selectedFacts) {
   return capitalStudyFactEntries(card, facts)
-    .map(({ label, value }) => `<div class="fact-world-capital"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></div>`)
+    .map(({ label, value, density }) => `<div class="fact-world-capital${density ? ' fact-density' : ''}"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}${density ? densityBandMarkup(density) : ''}</strong></div>`)
     .join('');
 }
 
@@ -5809,6 +5829,7 @@ function renderBack(card) {
     return;
   }
   const hasPopulation = Number.isFinite(card.population) && card.population > 0;
+  const hasDensity = Number.isFinite(card.density) && card.density > 0;
   const band = hasPopulation ? populationBand(card.population) : null;
   const capital = capitalFact(card);
   const countryCapitalFirst = isCountryCard(card) && countryPromptMode === 'capital-first';
@@ -5833,7 +5854,9 @@ function renderBack(card) {
     if (fact === 'region') return `<div class="fact-${fact}"><span>Region</span><strong>${card.region || 'Not available'}</strong></div>`;
     if (fact === 'climate') return `<div class="fact-${fact}"><span>General climate</span><strong>${generalClimate(card)}</strong></div>`;
     if (fact === 'area') return `<div class="fact-${fact}"><span>Land area</span><strong>${card.area ? `${number(card.area)} km²` : 'Not available'}</strong></div>`;
-    if (fact === 'density') return `<div class="fact-${fact}"><span>Population density</span><strong>${card.density ? `${decimal(card.density)} people / km²` : 'Not available'}</strong></div>`;
+    if (fact === 'density') return hasDensity
+      ? `<div class="fact-${fact}"><span>Population density</span><strong>${decimal(card.density)} people / km²${densityBandMarkup(card.density)}</strong></div>`
+      : `<div class="fact-${fact}"><span>Population density</span><strong>Not available</strong></div>`;
     if (fact === 'largestCity') return `<div class="fact-${fact}"><span>Largest urban area</span><strong>${sentenceCase(largestUrbanArea(card))}</strong></div>`;
     if (fact === 'currency') return `<div class="fact-${fact}"><span>Currency</span><strong>${titleCase(referenceFact(card, 'currency'))}</strong></div>`;
     if (fact === 'politicalStatus') return `<div class="fact-political-status"><span>Known as</span><strong>${escapeHtml(card.politicalStatus || 'Not available')}</strong></div>`;
