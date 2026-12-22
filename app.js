@@ -631,7 +631,17 @@ function capCardsPerAuthor(cards, maximum = 3) {
   });
 }
 
-const classicLiteratureDeck = capCardsPerAuthor([
+function limitLiteratureCardsPerEra(cards, maximum = 30) {
+  const counts = new Map();
+  return cards.filter(card => {
+    const count = counts.get(card.era) || 0;
+    if (count >= maximum) return false;
+    counts.set(card.era, count + 1);
+    return true;
+  });
+}
+
+const classicLiteratureDeck = limitLiteratureCardsPerEra(capCardsPerAuthor([
   ['Epic of Gilgamesh', 'Anonymous; compiled from ancient Mesopotamian traditions', 'Epic poetry', 'c. 2100–1200 BCE', 'A powerful king is shaken by the death of his closest friend and sets out to seek an answer to mortality.'],
   ['The Odyssey', 'Homer', 'Epic poetry / adventure', 'c. 8th century BCE', 'After the Trojan War, a resourceful hero faces monsters, gods, and temptations on a long journey home to his family.'],
   ['The Iliad', 'Homer', 'Epic poetry / war', 'c. 8th century BCE', 'In the final year of the Trojan War, a warrior’s wounded pride unleashes grief, vengeance, and disaster among the Greeks.'],
@@ -711,8 +721,115 @@ const classicLiteratureDeck = capCardsPerAuthor([
   ['The Seven Moons of Maali Almeida', 'Shehan Karunatilaka', 'Political fantasy', '2022', 'A dead war photographer has seven moons to solve his murder amid Sri Lanka’s civil conflict.'],
   ['Demon Copperhead', 'Barbara Kingsolver', 'Social realist coming-of-age fiction', '2022', 'A boy grows up in Appalachia amid poverty, foster care, and the opioid crisis.'],
   ['Prophet Song', 'Paul Lynch', 'Dystopian political fiction', '2023', 'A mother tries to protect her family as Ireland descends into authoritarian rule.'],
-  ['James', 'Percival Everett', 'Historical reimagining', '2024', 'Mark Twain’s enslaved character Jim becomes the narrator of a new account of escape and survival.']
-].map(([name, author, genre, date, blurb]) => ({ name, author, genre, date, blurb, era: literatureEraFromDate(date), coverId: classicLiteratureCoverIds[name] || null, classicLiterature: true, cardKicker: 'Identify this book', deckName: 'Classic Literature' })));
+  ['James', 'Percival Everett', 'Historical reimagining', '2024', 'Mark Twain’s enslaved character Jim becomes the narrator of a new account of escape and survival.'],
+
+  ['The Analects', 'Confucius', 'Philosophy / sayings', 'c. 5th–3rd century BCE', 'Short teachings and conversations explore ethical character, learning, ritual, and humane government.'],
+  ['Tao Te Ching', 'Laozi', 'Philosophy / poetry', 'c. 4th century BCE', 'Brief, paradoxical chapters reflect on the Dao, humility, non-forcing, and good rule.'],
+  ['The Art of War', 'Sun Tzu', 'Strategy / philosophy', 'c. 5th century BCE', 'A compact study of conflict, leadership, intelligence, and the value of winning without needless fighting.'],
+  ['The Republic', 'Plato', 'Political philosophy', 'c. 380 BCE', 'Socrates and his companions debate justice, education, political order, and the nature of knowledge.'],
+  ['The Symposium', 'Plato', 'Philosophical dialogue', 'c. 385–370 BCE', 'A sequence of speeches on love culminates in Socrates’s account of desire, beauty, and truth.'],
+  ['The Mahabharata', 'Anonymous; Sanskrit tradition', 'Epic poetry', 'c. 400 BCE–400 CE', 'A vast Indian epic follows a dynastic conflict while exploring duty, kinship, war, and moral uncertainty.'],
+  ['The Ramayana', 'Valmiki; Sanskrit tradition', 'Epic poetry', 'c. 3rd century BCE–3rd century CE', 'Prince Rama’s exile, Sita’s abduction, and their struggle to restore justice form a foundational South Asian epic.'],
+  ['Bhagavad Gita', 'Anonymous; within the Mahabharata', 'Philosophical scripture', 'c. 2nd century BCE', 'On the eve of battle, Krishna counsels Arjuna on duty, action, devotion, and spiritual knowledge.'],
+  ['Metamorphoses', 'Ovid', 'Mythological narrative poetry', '8 CE', 'Roman and Greek myths of transformation unfold from creation to the deification of Julius Caesar.'],
+  ['Meditations', 'Marcus Aurelius', 'Stoic philosophy', 'c. 170–180 CE', 'Private reflections by a Roman emperor examine self-discipline, mortality, duty, and the common good.'],
+  ['Confessions', 'Augustine of Hippo', 'Autobiography / theology', 'c. 397–400', 'Augustine recounts restless youth, conversion, memory, desire, and his search for God.'],
+  ['Beowulf', 'Anonymous', 'Old English epic poetry', 'c. 700–1000', 'A warrior fights a monster, the monster’s mother, and finally a dragon in a meditation on heroism and mortality.'],
+  ['One Thousand and One Nights', 'Anonymous; Arabic and Persian story traditions', 'Frame narrative / folk tales', 'c. 8th–14th centuries', 'Scheherazade tells stories night after night to postpone execution and transform a king’s imagination.'],
+  ['The Song of Roland', 'Anonymous', 'Medieval epic poetry', 'c. 1100', 'A rear guard’s doomed stand becomes a tale of loyalty, warfare, honour, and medieval Christian kingship.'],
+  ['The Tale of the Heike', 'Anonymous; Japanese tradition', 'War chronicle / epic', 'c. 13th century', 'The rise and fall of the Taira clan conveys the Buddhist sense that worldly glory is impermanent.'],
+  ['Popol Vuh', 'K’iche’ Maya tradition', 'Mythology / sacred narrative', 'c. 1550', 'Creation stories, heroic twins, and ancestral history preserve a central text of K’iche’ Maya culture.'],
+  ['The Book of the City of Ladies', 'Christine de Pizan', 'Allegory / feminist philosophy', '1405', 'A writer builds an imagined city filled with women’s achievements to answer misogynistic claims.'],
+  ['Utopia', 'Thomas More', 'Political satire / fiction', '1516', 'A traveller describes an island society whose institutions invite comparison with European injustice and inequality.'],
+  ['Gargantua and Pantagruel', 'François Rabelais', 'Satirical comic novel', '1532–1564', 'Giant protagonists roam through exuberant, learned, and irreverent attacks on dogma and bad authority.'],
+  ['Essays', 'Michel de Montaigne', 'Essays / philosophy', '1580', 'Personal, skeptical essays explore friendship, education, habit, fear, and the limits of certainty.'],
+  ['The Faerie Queene', 'Edmund Spenser', 'Allegorical epic poetry', '1590–1596', 'Knightly adventures turn moral virtues and Tudor politics into a sprawling English epic.'],
+
+  ['Othello', 'William Shakespeare', 'Tragedy', 'c. 1603–1604', 'A respected general is manipulated into jealousy and violence by Iago’s calculated lies.'],
+  ['King Lear', 'William Shakespeare', 'Tragedy', 'c. 1605–1606', 'An aging king divides his realm and discovers too late the cost of vanity, cruelty, and misplaced trust.'],
+  ['Macbeth', 'William Shakespeare', 'Tragedy', 'c. 1606', 'Prophecy and ambition lead a Scottish nobleman and his wife into murder, tyranny, and guilt.'],
+  ['The Duchess of Malfi', 'John Webster', 'Revenge tragedy', 'c. 1613–1614', 'A widowed duchess secretly remarries, provoking her brothers’ obsession with rank, control, and revenge.'],
+  ['The Alchemist', 'Ben Jonson', 'Satirical comedy', '1610', 'Con artists exploit greed and credulity while a London householder is away during plague time.'],
+  ['The Rover', 'Aphra Behn', 'Restoration comedy', '1677', 'English exiles pursue love and liberty amid carnival confusion in Naples.'],
+  ['Oroonoko', 'Aphra Behn', 'Novella / anti-slavery fiction', '1688', 'An African prince is enslaved in Suriname, exposing colonial violence and European hypocrisy.'],
+  ['The Pilgrim’s Progress', 'John Bunyan', 'Religious allegory', '1678', 'Christian leaves the City of Destruction for the Celestial City, meeting temptation, despair, and companionship.'],
+  ['The Blazing World', 'Margaret Cavendish', 'Utopian science fiction', '1666', 'A woman enters a fantastical world and becomes its empress in an early work of speculative fiction.'],
+  ['The Princess of Clèves', 'Madame de Lafayette', 'Psychological historical novel', '1678', 'At the French court, a young noblewoman wrestles with love, honour, and self-command.'],
+  ['Urania', 'Lady Mary Wroth', 'Romance', '1621', 'Interwoven tales of courtly love, politics, and women’s experience challenge the conventions of romance.'],
+  ['The Country Wife', 'William Wycherley', 'Restoration comedy', '1675', 'A notorious rake exploits social hypocrisy while marriages and reputations become objects of farce.'],
+  ['Tartuffe', 'Molière', 'Satirical comedy', '1664', 'A religious hypocrite manipulates a wealthy household, exposing gullibility and false piety.'],
+  ['The Misanthrope', 'Molière', 'Comedy of manners', '1666', 'An uncompromising critic of society struggles to live honestly in a world of flattery and performance.'],
+  ['Phèdre', 'Jean Racine', 'Tragedy', '1677', 'Forbidden desire, inherited curse, and accusation destroy a royal household in Racine’s reworking of Greek myth.'],
+  ['Andromaque', 'Jean Racine', 'Tragedy', '1667', 'After Troy’s fall, captive women and victorious rulers are trapped by love, duty, and revenge.'],
+  ['Maxims', 'François de La Rochefoucauld', 'Moral aphorisms', '1665', 'Sharp aphorisms probe vanity, self-interest, friendship, and the motives hidden beneath virtue.'],
+  ['Pensées', 'Blaise Pascal', 'Philosophy / theology', '1670', 'Fragments on reason, faith, diversion, human misery, and the wager for belief.'],
+  ['Leviathan', 'Thomas Hobbes', 'Political philosophy', '1651', 'A theory of social contract argues that peace requires a powerful common authority.'],
+  ['Two Treatises of Government', 'John Locke', 'Political philosophy', '1689', 'Locke argues for natural rights, consent of the governed, and limits on political power.'],
+  ['Discourse on the Method', 'René Descartes', 'Philosophy', '1637', 'Descartes sets out a method of doubt and reasoning in search of secure knowledge.'],
+  ['Ethics', 'Baruch Spinoza', 'Philosophy', '1677', 'A geometric argument connects God, nature, emotion, freedom, and human flourishing.'],
+  ['Micrographia', 'Robert Hooke', 'Scientific observation', '1665', 'Detailed engravings from microscopes make a hidden natural world vividly visible.'],
+  ['Philosophiæ Naturalis Principia Mathematica', 'Isaac Newton', 'Physics / mathematics', '1687', 'Newton sets out laws of motion and universal gravitation that transformed classical science.'],
+  ['The Anatomy of Melancholy', 'Robert Burton', 'Prose / medicine / philosophy', '1621', 'An encyclopedic study of sadness ranges across medicine, literature, love, religion, and humour.'],
+  ['Religio Medici', 'Thomas Browne', 'Prose / religion', '1643', 'A physician reflects on faith, doubt, learning, and the relation between religion and nature.'],
+  ['Hudibras', 'Samuel Butler', 'Satirical poem', '1663–1678', 'A mock-heroic poem satirises Puritan zeal, political conflict, and literary pretension.'],
+  ['The Man in the Moone', 'Francis Godwin', 'Proto-science fiction', '1638', 'A traveller reaches the Moon using birds in an early imaginative voyage beyond Earth.'],
+  ['The Sceptical Chymist', 'Robert Boyle', 'Science / philosophy', '1661', 'Boyle challenges inherited ideas about matter and helps define a more experimental chemistry.'],
+
+  ['A Tale of a Tub', 'Jonathan Swift', 'Satire', '1704', 'A wild allegory mocks religious dispute, intellectual fashions, and the pretensions of commentators.'],
+  ['Moll Flanders', 'Daniel Defoe', 'Picaresque novel', '1722', 'A resourceful woman narrates crime, poverty, marriage, transportation, and survival in eighteenth-century England.'],
+  ['Pamela', 'Samuel Richardson', 'Epistolary novel', '1740', 'A young servant resists her employer’s sexual coercion and records her struggle in letters.'],
+  ['Clarissa', 'Samuel Richardson', 'Epistolary novel', '1748', 'A young woman’s conflict with family and a predatory suitor becomes a vast study of consent and power.'],
+  ['Joseph Andrews', 'Henry Fielding', 'Comic novel', '1742', 'A virtuous footman travels through a comic England that satirises class and hypocrisy.'],
+  ['Tom Jones', 'Henry Fielding', 'Comic novel', '1749', 'A foundling’s adventurous progress tests desire, generosity, social rank, and moral judgment.'],
+  ['Tristram Shandy', 'Laurence Sterne', 'Experimental comic novel', '1759–1767', 'A narrator repeatedly fails to tell his own life story, turning digression into the book’s subject.'],
+  ['The Vicar of Wakefield', 'Oliver Goldsmith', 'Comic novel', '1766', 'A clergyman’s family endures misfortune and humiliation while holding onto affection and moral resilience.'],
+  ['The Female Quixote', 'Charlotte Lennox', 'Satirical novel', '1752', 'A young woman mistakes romance conventions for real life, exposing the power of reading and gender expectations.'],
+  ['Evelina', 'Frances Burney', 'Epistolary novel', '1778', 'A sheltered young woman enters London society and learns to navigate class, courtship, and ridicule.'],
+  ['The Mysteries of Udolpho', 'Ann Radcliffe', 'Gothic novel', '1794', 'A young woman faces imprisonment, secrets, and threatening landscapes in a defining Gothic romance.'],
+  ['The Castle of Otranto', 'Horace Walpole', 'Gothic novel', '1764', 'A tyrant’s family is overwhelmed by prophecy, supernatural events, and ancestral guilt.'],
+  ['The Monk', 'Matthew Lewis', 'Gothic horror', '1796', 'A revered monk falls into temptation, violence, and supernatural terror in a scandalous Gothic tale.'],
+  ['Rasselas', 'Samuel Johnson', 'Philosophical tale', '1759', 'A prince leaves a protected valley to search for a life that can truly satisfy human desire.'],
+  ['A Dictionary of the English Language', 'Samuel Johnson', 'Reference work / prose', '1755', 'A landmark English dictionary combines definitions with literary quotations and Johnson’s distinctive judgment.'],
+  ['The Wealth of Nations', 'Adam Smith', 'Economics / philosophy', '1776', 'Smith examines labour, markets, trade, and institutions in a foundational work of political economy.'],
+  ['The History of the Decline and Fall of the Roman Empire', 'Edward Gibbon', 'History', '1776–1789', 'Gibbon traces Rome’s transformation and fall in a work famed for scale, irony, and controversial argument.'],
+  ['Rights of Man', 'Thomas Paine', 'Political philosophy', '1791–1792', 'Paine defends popular sovereignty and revolution against hereditary privilege.'],
+  ['A Vindication of the Rights of Woman', 'Mary Wollstonecraft', 'Feminist philosophy', '1792', 'Wollstonecraft argues that women deserve serious education and equal moral citizenship.'],
+  ['The Social Contract', 'Jean-Jacques Rousseau', 'Political philosophy', '1762', 'Rousseau asks how political authority can be legitimate while preserving freedom.'],
+  ['Zadig', 'Voltaire', 'Philosophical tale', '1747', 'A thoughtful young man suffers reversals that satirise providence, power, and human judgment.'],
+  ['Émile, or On Education', 'Jean-Jacques Rousseau', 'Educational philosophy', '1762', 'A fictional pupil’s education becomes Rousseau’s argument for development guided by nature and experience.'],
+  ['Critique of Pure Reason', 'Immanuel Kant', 'Philosophy', '1781', 'Kant investigates what the mind can know and how experience is structured.'],
+  ['Songs of Innocence', 'William Blake', 'Poetry', '1789', 'Illuminated poems present childhood, joy, labour, religion, and social injustice in deceptively simple voices.'],
+  ['Lyrical Ballads', 'William Wordsworth and Samuel Taylor Coleridge', 'Poetry', '1798', 'A collaborative collection helps launch English Romanticism by valuing ordinary life and imaginative perception.'],
+  ['The Marriage of Heaven and Hell', 'William Blake', 'Illuminated poetry / prophecy', 'c. 1790', 'Blake’s visionary satire overturns conventional ideas about good, evil, energy, and authority.'],
+
+  ['Sense and Sensibility', 'Jane Austen', 'Comedy of manners', '1811', 'Two sisters face love, money, disappointment, and the tension between feeling and prudent judgment.'],
+  ['The Red and the Black', 'Stendhal', 'Psychological social novel', '1830', 'An ambitious young man tries to rise through church and society in Restoration France.'],
+  ['Dead Souls', 'Nikolai Gogol', 'Satirical novel', '1842', 'A con man travels through provincial Russia buying the legal identities of dead serfs.'],
+  ['The Three Musketeers', 'Alexandre Dumas', 'Historical adventure', '1844', 'A young Gascon joins three royal musketeers amid court intrigue, duels, and political conspiracy.'],
+  ['Les Misérables', 'Victor Hugo', 'Historical social novel', '1862', 'Former convict Jean Valjean seeks redemption amid poverty, law, revolution, and moral duty.'],
+  ['The Brothers Karamazov', 'Fyodor Dostoevsky', 'Philosophical family novel', '1880', 'Three brothers confront faith, freedom, patricide, and moral responsibility.'],
+  ['Tess of the d’Urbervilles', 'Thomas Hardy', 'Tragic social novel', '1891', 'A young rural woman is harmed by class prejudice, sexual double standards, and fate.'],
+  ['The Importance of Being Earnest', 'Oscar Wilde', 'Comedy of manners', '1895', 'Double identities and invented obligations fuel a sharp comedy about class, romance, and sincerity.'],
+
+  ['The Sun Also Rises', 'Ernest Hemingway', 'Modernist novel', '1926', 'American and British expatriates travel from Paris to Spain, carrying disillusionment after World War I.'],
+  ['The Sound and the Fury', 'William Faulkner', 'Modernist family novel', '1929', 'Fragmented voices reveal the decline of a once-prominent Mississippi family.'],
+  ['The Grapes of Wrath', 'John Steinbeck', 'Social realist novel', '1939', 'An Oklahoma family migrates to California during the Dust Bowl and encounters exploitation and solidarity.'],
+  ['Native Son', 'Richard Wright', 'Social realist novel', '1940', 'A young Black man in Chicago is driven into catastrophe by racism, poverty, and fear.'],
+  ['The Heart Is a Lonely Hunter', 'Carson McCullers', 'Southern Gothic novel', '1940', 'Lonely people in a mill town seek understanding from a deaf-mute man and from one another.'],
+  ['Invisible Man', 'Ralph Ellison', 'Modernist social novel', '1952', 'An unnamed Black narrator recounts a search for identity in a society determined not to see him.'],
+  ['Lolita', 'Vladimir Nabokov', 'Psychological literary novel', '1955', 'An unreliable narrator’s ornate voice exposes obsession, manipulation, and self-deception.'],
+  ['Catch-22', 'Joseph Heller', 'Satirical war novel', '1961', 'Airmen confront a military bureaucracy whose circular logic makes escape from danger impossible.'],
+  ['A Clockwork Orange', 'Anthony Burgess', 'Dystopian novel', '1962', 'A violent teenage narrator faces state attempts to remove his capacity for moral choice.'],
+  ['The Bell Jar', 'Sylvia Plath', 'Semi-autobiographical novel', '1963', 'A talented young woman’s breakdown reveals pressures surrounding gender, ambition, and mental health.'],
+  ['The Left Hand of Darkness', 'Ursula K. Le Guin', 'Science fiction', '1969', 'An envoy on a world without fixed sex confronts loyalty, exile, and the limits of his assumptions.'],
+  ['Kindred', 'Octavia E. Butler', 'Speculative historical fiction', '1979', 'A Black woman from 1970s California is repeatedly pulled back to an antebellum Maryland plantation.'],
+  ['The Name of the Rose', 'Umberto Eco', 'Historical mystery', '1980', 'A medieval monastery’s deaths draw a friar into a labyrinth of books, doctrine, and power.'],
+  ['Midnight’s Children', 'Salman Rushdie', 'Magical realism', '1981', 'Children born at India’s independence are linked to one another and to the nation’s turbulent history.'],
+  ['The House of the Spirits', 'Isabel Allende', 'Magical realism / family saga', '1982', 'A family’s private dramas unfold alongside class conflict and political violence in an unnamed Latin American country.'],
+  ['The Color Purple', 'Alice Walker', 'Epistolary literary fiction', '1982', 'Letters trace a Black woman’s survival, friendships, faith, and self-possession in the American South.'],
+  ['The Remains of the Day', 'Kazuo Ishiguro', 'Historical literary fiction', '1989', 'An English butler reflects on service, dignity, and missed emotional life during a road trip.'],
+  ['The Dispossessed', 'Ursula K. Le Guin', 'Science fiction / political novel', '1974', 'A physicist travels between contrasting worlds, testing ideas about freedom, property, and solidarity.']
+].map(([name, author, genre, date, blurb]) => ({ name, author, genre, date, blurb, era: literatureEraFromDate(date), coverId: classicLiteratureCoverIds[name] || null, classicLiterature: true, cardKicker: 'Identify this book', deckName: 'Classic Literature' }))));
 
 // Approximate values for the listed portions, curated from generic food-composition
 // records. Brand, recipe, and cooking method can materially change the result.
