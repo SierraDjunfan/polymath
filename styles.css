@@ -346,7 +346,8 @@ h1, h2 {
 .border-answer-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 7px 10px 7px 12px; border: 1px solid var(--accent); border-radius: 999px; background: #1e342d; color: var(--text); font-weight: 700; }
 .border-answer-chip button { width: 1.7rem; height: 1.7rem; padding: 0; border: 1px solid var(--accent); border-radius: 50%; background: transparent; color: var(--accent); cursor: pointer; font: inherit; font-weight: 700; }
 .border-answer-chip button:hover { background: var(--accent); color: var(--accent-text); }
-.border-input-card > .primary-button { width: min(100%, 260px); }
+.border-input-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.border-input-actions .primary-button, .border-input-actions .secondary-button { width: min(100%, 260px); }
 .border-input-feedback { margin-top: 20px; padding: 16px; border: 2px solid var(--accent); border-radius: 8px; background: #102b24; color: var(--text); line-height: 1.5; }
 .border-input-feedback strong { color: var(--accent); }
 .border-input-feedback p { margin: 8px 0 0; }

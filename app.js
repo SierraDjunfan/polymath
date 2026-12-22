@@ -57,6 +57,9 @@ let primeMinisterPromptMode = 'name-first';
 let bodyPartPromptMode = 'part-first';
 let usStatePromptMode = 'state-first';
 let countryBordersPromptMode = 'country-first';
+let activeCultureDeck = 'quotes';
+let selectedQuoteEras = new Set();
+let selectedLiteratureEras = new Set();
 let countryBordersPronunciationEnabled = true;
 let countryPronunciationEnabled = true;
 let capitalPronunciationEnabled = true;
@@ -247,7 +250,7 @@ async function loadVisualArtDeck() {
   return visualArtDeckPromise;
 }
 
-const famousQuotesDeck = [
+const famousQuoteEntries = [
   ['The unexamined life is not worth living.', 'The unexamined _____ is not worth living.', 'Socrates', 'Reported in Platos Apology, during Socrates defence at his trial in Athens.'],
   ['Veni, vidi, vici.', 'Veni, vidi, _____.', 'Julius Caesar', 'Latin for “I came, I saw, I conquered”; Caesar used it after a swift victory in 47 BCE.'],
   ['To be, or not to be: that is the question.', 'To be, or not to be: that is the _____.', 'William Shakespeare', 'Hamlets famous soliloquy considers existence, suffering, and death.'],
@@ -265,7 +268,7 @@ const famousQuotesDeck = [
   ['Power concedes nothing without a demand.', 'Power concedes nothing without a _____.', 'Frederick Douglass', 'From Douglasss 1857 speech on the necessity of sustained struggle for reform.'],
   ['The only thing we have to fear is fear itself.', 'The only thing we have to fear is fear _____.', 'Franklin D. Roosevelt', 'From FDRs first inaugural address in 1933, during the Great Depression.'],
   ['The journey of a thousand miles begins with one step.', 'The journey of a thousand miles begins with one _____.', 'Laozi', 'A line from the Tao Te Ching, traditionally attributed to Laozi.'],
-  ['In the middle of difficulty lies opportunity.', 'In the middle of difficulty lies _____.', 'Albert Einstein', 'A widely circulated aphorism expressing the idea that hardship can create possibility.'],
+  ['In the middle of difficulty lies opportunity.', 'In the middle of difficulty lies _____.', 'Often attributed to Albert Einstein', 'A widely circulated aphorism; a reliable primary source for this exact wording has not been established.'],
   ['Not all those who wander are lost.', 'Not all those who wander are _____.', 'J. R. R. Tolkien', 'From Tolkiens poem “All that is gold does not glitter” in The Fellowship of the Ring.'],
   ['The truth is rarely pure and never simple.', 'The truth is rarely pure and never _____.', 'Oscar Wilde', 'From The Importance of Being Earnest, a comedy satirising Victorian social conventions.']
   ,['Et tu, Brute?', 'Et tu, _____?', 'William Shakespeare', 'From Julius Caesar, spoken by Caesar when he sees Brutus among his attackers.'],
@@ -298,7 +301,53 @@ const famousQuotesDeck = [
   ['Big Brother is watching you.', 'Big Brother is watching _____.', 'George Orwell', 'From Nineteen Eighty-Four, where the phrase represents pervasive state surveillance.'],
   ['War is peace. Freedom is slavery. Ignorance is strength.', 'War is peace. Freedom is slavery. Ignorance is _____.', 'George Orwell', 'From Nineteen Eighty-Four; the Partys slogans illustrate totalitarian doublethink.'],
   ['The secret of getting ahead is getting started.', 'The secret of getting ahead is getting _____.', 'Often attributed to Mark Twain', 'A widely circulated saying often attributed to Twain, though its original source is uncertain.']
-].map(([quote, prompt, speaker, context]) => ({ name: prompt, quote, speaker, context, famousQuote: true, cardKicker: 'Complete the quote', deckName: 'Famous Quotes' }));
+];
+
+const quoteEraBySpeaker = {
+  'Socrates': 'pre-1600s', 'Julius Caesar': 'pre-1600s', 'William Shakespeare': 'pre-1600s', 'Laozi': 'pre-1600s', 'Often attributed to Aristotle': 'pre-1600s',
+  'René Descartes': '1600s', 'Francis Bacon': '1600s', 'Isaac Newton': '1600s', 'John Milton': '1600s',
+  'Patrick Henry': '1700s', 'Thomas Paine': '1700s', 'Thomas Jefferson': '1700s', 'Jean-Jacques Rousseau': '1700s', 'Immanuel Kant': '1700s',
+  'Abraham Lincoln': '1800s', 'Frederick Douglass': '1800s', 'Oscar Wilde': '1800s', 'Ralph Waldo Emerson': '1800s', 'Henry David Thoreau': '1800s', 'Walt Whitman': '1800s', 'Emily Dickinson': '1800s', 'Charles Dickens': '1800s', 'Friedrich Nietzsche': '1800s', 'Often attributed to Mark Twain': '1800s',
+  'Franklin D. Roosevelt': '1900s', 'Albert Einstein': '1900s', 'J. R. R. Tolkien': '1900s', 'William Faulkner': '1900s', 'George Orwell': '1900s'
+};
+
+const contemporaryQuoteEntries = [
+  ['2000s', 'Stay hungry. Stay foolish.', 'Steve Jobs', 'Closing advice from Jobs’s 2005 Stanford commencement address.'],
+  ['2000s', 'The single story creates stereotypes.', 'Chimamanda Ngozi Adichie', 'From Adichie’s 2009 TED Talk about the danger of reducing people and places to one narrative.'],
+  ['2000s', 'It is impossible to live without failing at something.', 'J. K. Rowling', 'From Rowling’s 2008 Harvard commencement address about failure and imagination.'],
+  ['2000s', 'One child, one teacher, one book, one pen can change the world.', 'Malala Yousafzai', 'From Yousafzai’s 2013 address to the United Nations on education.'],
+  ['2000s', 'Our house is on fire.', 'Greta Thunberg', 'Thunberg’s 2019 warning at the World Economic Forum about the climate crisis.'],
+  ['2000s', 'There is always light, if only we are brave enough to see it.', 'Amanda Gorman', 'From Gorman’s 2021 inaugural poem, The Hill We Climb.'],
+  ['2000s', 'Another world is not only possible, she is on her way.', 'Arundhati Roy', 'From Roy’s 2003 World Social Forum address about political possibility.'],
+  ['2000s', 'The most obvious, important realities are often the ones that are hardest to see and talk about.', 'David Foster Wallace', 'From Wallace’s 2005 Kenyon College commencement address.'],
+  ['2000s', 'When they go low, we go high.', 'Michelle Obama', 'From Obama’s 2016 Democratic National Convention speech.'],
+  ['2000s', 'Each of us is more than the worst thing we have ever done.', 'Bryan Stevenson', 'A central idea in Stevenson’s 2014 memoir and advocacy for humane justice.'],
+  ['2000s', 'Women belong in all places where decisions are being made.', 'Ruth Bader Ginsburg', 'A statement Ginsburg made in 2009 about women’s participation in public decision-making.'],
+  ['2000s', 'We live in capitalism. Its power seems inescapable. So did the divine right of kings.', 'Ursula K. Le Guin', 'From Le Guin’s 2014 National Book Awards speech.'],
+  ['2000s', 'The moment we choose to love we begin to move against domination.', 'bell hooks', 'From hooks’s 2000 book All About Love.'],
+  ['2000s', 'If there is a book that you want to read, but it has not been written yet, then you must write it.', 'Toni Morrison', 'A 2004 statement about reading, writing, and making the work one needs.'],
+  ['2000s', 'A word after a word after a word is power.', 'Margaret Atwood', 'From Atwood’s 2018 poem Spelling.'],
+  ['2000s', 'What you do makes a difference, and you have to decide what kind of difference you want to make.', 'Jane Goodall', 'From Goodall’s early-2000s environmental advocacy.'],
+  ['2000s', 'Climate change is the defining issue of our time.', 'António Guterres', 'From Guterres’s 2018 climate-address language at the United Nations.'],
+  ['2000s', 'No one is saved alone.', 'Pope Francis', 'From Pope Francis’s 2020 Urbi et Orbi address during the COVID-19 pandemic.'],
+  ['2000s', 'They are us.', 'Jacinda Ardern', 'Ardern’s 2019 response to the Christchurch mosque attacks, stressing solidarity with Muslim communities.'],
+  ['2000s', 'I need ammunition, not a ride.', 'Volodymyr Zelenskyy', 'A widely reported 2022 response attributed to Ukraine’s president after Russia’s full-scale invasion.']
+];
+
+function capCardsPerSpeaker(cards, maximum = 2) {
+  const counts = new Map();
+  return cards.filter(card => {
+    const count = counts.get(card.speaker) || 0;
+    if (count >= maximum) return false;
+    counts.set(card.speaker, count + 1);
+    return true;
+  });
+}
+
+const famousQuotesDeck = capCardsPerSpeaker([
+  ...famousQuoteEntries.map(([quote, prompt, speaker, context]) => ({ name: prompt, quote, speaker, context, era: quoteEraBySpeaker[speaker] || '1900s', famousQuote: true, cardKicker: 'Complete the quote', deckName: 'Famous Quotes' })),
+  ...contemporaryQuoteEntries.map(([era, quote, speaker, context]) => ({ name: quote.replace(/\b([A-Za-z][A-Za-z’'-]{3,})\b(?=[^A-Za-z’'-]*$)/, '_____'), quote, speaker, context, era, famousQuote: true, cardKicker: 'Complete the quote', deckName: 'Famous Quotes' }))
+]);
 
 const classicLiteratureCoverIds = {
   'Epic of Gilgamesh': 107543,
@@ -353,7 +402,30 @@ const classicLiteratureCoverIds = {
   'The Handmaid’s Tale': 8231851
 };
 
-const classicLiteratureDeck = [
+function literatureEraFromDate(date) {
+  const text = String(date || '');
+  if (/BCE|BC/i.test(text)) return 'pre-1600s';
+  const match = text.match(/\b(1[0-9]{3}|20[0-9]{2})\b/);
+  const year = match ? Number(match[1]) : 0;
+  if (year >= 2000) return '2000s';
+  if (year >= 1900) return '1900s';
+  if (year >= 1800) return '1800s';
+  if (year >= 1700) return '1700s';
+  if (year >= 1600) return '1600s';
+  return 'pre-1600s';
+}
+
+function capCardsPerAuthor(cards, maximum = 3) {
+  const counts = new Map();
+  return cards.filter(card => {
+    const count = counts.get(card.author) || 0;
+    if (count >= maximum) return false;
+    counts.set(card.author, count + 1);
+    return true;
+  });
+}
+
+const classicLiteratureDeck = capCardsPerAuthor([
   ['Epic of Gilgamesh', 'Anonymous; compiled from ancient Mesopotamian traditions', 'Epic poetry', 'c. 2100–1200 BCE', 'A powerful king is shaken by the death of his closest friend and sets out to seek an answer to mortality.'],
   ['The Odyssey', 'Homer', 'Epic poetry / adventure', 'c. 8th century BCE', 'After the Trojan War, a resourceful hero faces monsters, gods, and temptations on a long journey home to his family.'],
   ['The Iliad', 'Homer', 'Epic poetry / war', 'c. 8th century BCE', 'In the final year of the Trojan War, a warrior’s wounded pride unleashes grief, vengeance, and disaster among the Greeks.'],
@@ -403,8 +475,38 @@ const classicLiteratureDeck = [
   ['Things Fall Apart', 'Chinua Achebe', 'Historical / postcolonial novel', '1958', 'A respected Igbo man struggles as British colonialism and Christian missions transform his community.'],
   ['One Hundred Years of Solitude', 'Gabriel García Márquez', 'Magical realism', '1967', 'Generations of one family live through love, war, invention, and repetition in the imagined town of Macondo.'],
   ['Beloved', 'Toni Morrison', 'Historical / literary fiction', '1987', 'After escaping slavery, a mother is forced to confront memory, grief, and a past that refuses to stay buried.'],
-  ['The Handmaid’s Tale', 'Margaret Atwood', 'Dystopian fiction', '1985', 'In a theocratic future state, a woman tells of life under a regime that controls reproduction, identity, and speech.']
-].map(([name, author, genre, date, blurb]) => ({ name, author, genre, date, blurb, coverId: classicLiteratureCoverIds[name] || null, classicLiterature: true, cardKicker: 'Identify this book', deckName: 'Classic Literature' }));
+  ['The Handmaid’s Tale', 'Margaret Atwood', 'Dystopian fiction', '1985', 'In a theocratic future state, a woman tells of life under a regime that controls reproduction, identity, and speech.'],
+  ['The Blind Assassin', 'Margaret Atwood', 'Literary historical fiction', '2000', 'A woman looks back on family secrets, a troubled sister, and a nested science-fiction romance.'],
+  ['Austerlitz', 'W. G. Sebald', 'Historical literary fiction', '2001', 'A man gradually reconstructs his childhood after learning he arrived in Britain on a Kindertransport.'],
+  ['The Corrections', 'Jonathan Franzen', 'Literary family novel', '2001', 'An aging Midwestern couple and their adult children collide over family duty, ambition, and change.'],
+  ['Kafka on the Shore', 'Haruki Murakami', 'Magical realism', '2002', 'A teenage runaway and an older man with an unusual gift follow parallel, dreamlike journeys in Japan.'],
+  ['The Kite Runner', 'Khaled Hosseini', 'Historical coming-of-age fiction', '2003', 'A man returns to Afghanistan to confront childhood betrayal and seek redemption.'],
+  ['2666', 'Roberto Bolaño', 'Postmodern literary fiction', '2004', 'Several interwoven stories converge on a Mexican border city haunted by violence and unsolved murders.'],
+  ['The Line of Beauty', 'Alan Hollinghurst', 'Literary social novel', '2004', 'A young gay man enters a wealthy Conservative household in 1980s Britain.'],
+  ['Never Let Me Go', 'Kazuo Ishiguro', 'Dystopian literary fiction', '2005', 'Former boarding-school students slowly understand the purpose for which they were raised.'],
+  ['The Road', 'Cormac McCarthy', 'Post-apocalyptic fiction', '2006', 'A father and son travel through a devastated landscape while trying to preserve care and moral purpose.'],
+  ['The Brief Wondrous Life of Oscar Wao', 'Junot Díaz', 'Diasporic family saga', '2007', 'A Dominican American family’s history links dictatorship, migration, romance, and a young man’s dreams.'],
+  ['The White Tiger', 'Aravind Adiga', 'Social satire', '2008', 'An Indian driver tells how he escaped poverty and servitude in a sharply unequal economy.'],
+  ['Wolf Hall', 'Hilary Mantel', 'Historical fiction', '2009', 'Thomas Cromwell rises through Tudor politics as Henry VIII seeks to end his first marriage.'],
+  ['A Visit from the Goon Squad', 'Jennifer Egan', 'Experimental literary fiction', '2010', 'Linked stories follow musicians, friends, and family as time reshapes ambition and identity.'],
+  ['The Sense of an Ending', 'Julian Barnes', 'Psychological literary fiction', '2011', 'A retired man receives a legacy that forces him to question his memory of youth and responsibility.'],
+  ['Bring Up the Bodies', 'Hilary Mantel', 'Historical fiction', '2012', 'Cromwell manages the political destruction of Anne Boleyn as the Tudor court shifts again.'],
+  ['Americanah', 'Chimamanda Ngozi Adichie', 'Contemporary literary fiction', '2013', 'A Nigerian woman’s life between Nigeria and the United States explores love, race, migration, and belonging.'],
+  ['The Goldfinch', 'Donna Tartt', 'Coming-of-age literary fiction', '2013', 'A boy survives a museum bombing and becomes bound to a stolen painting and its consequences.'],
+  ['Station Eleven', 'Emily St. John Mandel', 'Post-apocalyptic fiction', '2014', 'After a pandemic, an itinerant theatre troupe keeps art alive among scattered survivors.'],
+  ['A Little Life', 'Hanya Yanagihara', 'Literary friendship novel', '2015', 'Four friends in New York navigate ambition, loyalty, trauma, and the limits of care.'],
+  ['The Sympathizer', 'Viet Thanh Nguyen', 'Political historical fiction', '2015', 'A divided Vietnamese narrator recounts exile, espionage, war, and competing loyalties.'],
+  ['Homegoing', 'Yaa Gyasi', 'Historical family saga', '2016', 'Two half-sisters in eighteenth-century Ghana begin family lines shaped by slavery and its aftermath.'],
+  ['Pachinko', 'Min Jin Lee', 'Historical family saga', '2017', 'A Korean family’s generations in Japan confront migration, prejudice, work, and resilience.'],
+  ['The Overstory', 'Richard Powers', 'Environmental literary fiction', '2018', 'Lives connected to trees lead a disparate group toward ecological awareness and activism.'],
+  ['The Testaments', 'Margaret Atwood', 'Dystopian fiction', '2019', 'Three women’s testimonies reveal cracks inside the regime of Gilead.'],
+  ['Shuggie Bain', 'Douglas Stuart', 'Coming-of-age literary fiction', '2020', 'A boy in 1980s Glasgow tries to care for his mother as addiction and poverty strain the family.'],
+  ['Klara and the Sun', 'Kazuo Ishiguro', 'Speculative literary fiction', '2021', 'An artificial friend observes human love, illness, status, and the cost of hope.'],
+  ['The Seven Moons of Maali Almeida', 'Shehan Karunatilaka', 'Political fantasy', '2022', 'A dead war photographer has seven moons to solve his murder amid Sri Lanka’s civil conflict.'],
+  ['Demon Copperhead', 'Barbara Kingsolver', 'Social realist coming-of-age fiction', '2022', 'A boy grows up in Appalachia amid poverty, foster care, and the opioid crisis.'],
+  ['Prophet Song', 'Paul Lynch', 'Dystopian political fiction', '2023', 'A mother tries to protect her family as Ireland descends into authoritarian rule.'],
+  ['James', 'Percival Everett', 'Historical reimagining', '2024', 'Mark Twain’s enslaved character Jim becomes the narrator of a new account of escape and survival.']
+].map(([name, author, genre, date, blurb]) => ({ name, author, genre, date, blurb, era: literatureEraFromDate(date), coverId: classicLiteratureCoverIds[name] || null, classicLiterature: true, cardKicker: 'Identify this book', deckName: 'Classic Literature' })));
 
 // Approximate values for the listed portions, curated from generic food-composition
 // records. Brand, recipe, and cooking method can materially change the result.
@@ -2143,7 +2245,8 @@ const capitalDetails = {
 };
 
 const $ = id => document.getElementById(id);
-const screens = ['library', 'country-selection', 'capitals-selection', 'flags-selection', 'setup', 'flags-setup', 'country-borders-mode', 'country-borders-setup', 'country-borders-input', 'symbology-setup', 'world-geography-features-setup', 'islands-setup', 'elements-setup', 'dinosaurs-setup', 'body-parts-setup', 'vocabulary-setup', 'us-presidents-setup', 'australian-prime-ministers-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'study', 'results'];
+const screens = ['library', 'country-selection', 'capitals-selection', 'flags-selection', 'setup', 'flags-setup', 'country-borders-mode', 'country-borders-setup', 'country-borders-input', 'symbology-setup', 'world-geography-features-setup', 'islands-setup', 'elements-setup', 'dinosaurs-setup', 'body-parts-setup', 'vocabulary-setup', 'us-presidents-setup', 'australian-prime-ministers-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'culture-era-selection', 'study', 'results'];
+const cultureEraOrder = ['2000s', '1900s', '1800s', '1700s', '1600s', 'pre-1600s'];
 // Fisher-Yates shuffles every card position. A random sort comparator is biased
 // and can leave noticeable runs of the source order intact.
 function shuffle(items) {
@@ -3481,6 +3584,58 @@ function organiseDeckLibrary() {
   library.dataset.organised = 'true';
 }
 
+function cultureDeckForType(type = activeCultureDeck) {
+  return type === 'literature' ? classicLiteratureDeck : famousQuotesDeck;
+}
+
+function selectedCultureErasForType(type = activeCultureDeck) {
+  return type === 'literature' ? selectedLiteratureEras : selectedQuoteEras;
+}
+
+function setSelectedCultureEras(type, eras) {
+  if (type === 'literature') selectedLiteratureEras = new Set(eras);
+  else selectedQuoteEras = new Set(eras);
+}
+
+function cultureDeckLabel(type = activeCultureDeck) {
+  return type === 'literature' ? 'Classic Literature' : 'Famous Quotes';
+}
+
+function renderCultureEraSelection() {
+  const cards = cultureDeckForType();
+  const selectedEras = selectedCultureErasForType();
+  const selectedCardCount = cards.filter(card => selectedEras.has(card.era)).length;
+  const allSelected = selectedEras.size === cultureEraOrder.length;
+
+  $('culture-era-selection-deck-name').textContent = `${cultureDeckLabel()} deck`;
+  $('culture-era-selection-title').textContent = `Choose ${activeCultureDeck === 'literature' ? 'publication' : 'attribution'} periods`;
+  $('culture-era-selection-intro').textContent = 'Select one or more periods to build your study set.';
+  $('culture-era-count-all').textContent = `(${cards.length})`;
+  cultureEraOrder.forEach(era => {
+    const count = cards.filter(card => card.era === era).length;
+    $(`culture-era-count-${era}`).textContent = `${count} ${activeCultureDeck === 'literature' ? 'books' : 'quotes'}`;
+  });
+  document.querySelectorAll('[data-culture-era]').forEach(button => {
+    button.setAttribute('aria-pressed', String(selectedEras.has(button.dataset.cultureEra)));
+  });
+  $('continue-culture-era-selection').disabled = selectedCardCount === 0;
+  $('culture-era-selection-summary').textContent = selectedCardCount
+    ? (allSelected ? `All ${cards.length} ${activeCultureDeck === 'literature' ? 'books' : 'quotes'} selected.` : `${selectedCardCount} ${activeCultureDeck === 'literature' ? 'books' : 'quotes'} selected across ${selectedEras.size} period${selectedEras.size === 1 ? '' : 's'}.`)
+    : 'Select one or more time periods.';
+}
+
+function showCultureEraSelection(type) {
+  activeCultureDeck = type;
+  if (!selectedCultureErasForType(type).size) setSelectedCultureEras(type, cultureEraOrder);
+  renderCultureEraSelection();
+  show('culture-era-selection');
+}
+
+function updateCultureDeckLabels() {
+  $('famous-quotes-count').textContent = `${famousQuotesDeck.length} quotations · 6 periods`;
+  $('classic-literature-count').textContent = `${classicLiteratureDeck.length} books · 6 periods`;
+}
+
 function updateDeckSearch() {
   const input = $('deck-search-input');
   if (!input) return;
@@ -4170,6 +4325,7 @@ function drawBorderInputQuestion() {
   setBorderInputSearchValue('');
   setBorderInputSearchDisabled(false);
   $('border-input-add').disabled = false;
+  $('border-input-skip').disabled = false;
   $('border-input-message').textContent = '';
   $('border-input-feedback').innerHTML = '';
   $('border-input-feedback').classList.add('hidden');
@@ -4242,6 +4398,7 @@ function checkBorderInputAnswers() {
   borderInputLocked = true;
   setBorderInputSearchDisabled(true);
   $('border-input-add').disabled = true;
+  $('border-input-skip').disabled = true;
   $('border-input-message').textContent = '';
   renderBorderInputAnswers();
   updateBorderInputScore();
@@ -4255,6 +4412,11 @@ function checkBorderInputAnswers() {
   $('border-input-next').textContent = borderInputRemaining.length ? 'NEXT COUNTRY' : 'FINISH SESSION';
   $('border-input-next').classList.remove('hidden');
   $('border-input-next').focus();
+}
+
+function skipBorderInputQuestion() {
+  if (!borderInputCurrentCard || borderInputLocked) return;
+  drawBorderInputQuestion();
 }
 
 async function loadFlagDetails() {
@@ -5279,8 +5441,31 @@ $('governments-deck').addEventListener('click', () => {
   selectedFacts = [];
   startSession(governmentDeck);
 });
-$('famous-quotes-deck').addEventListener('click', () => { selectedFacts = []; startSession(famousQuotesDeck); });
-$('classic-literature-deck').addEventListener('click', () => { selectedFacts = []; startSession(classicLiteratureDeck); });
+$('famous-quotes-deck').addEventListener('click', () => showCultureEraSelection('quotes'));
+$('classic-literature-deck').addEventListener('click', () => showCultureEraSelection('literature'));
+$('select-all-culture-eras').addEventListener('click', () => {
+  setSelectedCultureEras(activeCultureDeck, cultureEraOrder);
+  renderCultureEraSelection();
+});
+$('select-none-culture-eras').addEventListener('click', () => {
+  setSelectedCultureEras(activeCultureDeck, []);
+  renderCultureEraSelection();
+});
+document.querySelectorAll('[data-culture-era]').forEach(button => button.addEventListener('click', () => {
+  const eras = new Set(selectedCultureErasForType());
+  const era = button.dataset.cultureEra;
+  if (eras.has(era)) eras.delete(era);
+  else eras.add(era);
+  setSelectedCultureEras(activeCultureDeck, eras);
+  renderCultureEraSelection();
+}));
+$('continue-culture-era-selection').addEventListener('click', () => {
+  const selectedEras = selectedCultureErasForType();
+  const selectedDeck = cultureDeckForType().filter(card => selectedEras.has(card.era));
+  if (!selectedDeck.length) return;
+  selectedFacts = [];
+  startSession(selectedDeck);
+});
 $('visual-art-deck').addEventListener('click', async () => { selectedFacts = []; const cards = await loadVisualArtDeck(); startSession(cards); });
 $('us-presidents-deck').addEventListener('click', () => show('us-presidents-setup'));
 $('australian-prime-ministers-deck').addEventListener('click', () => show('australian-prime-ministers-setup'));
@@ -5495,6 +5680,7 @@ $('border-input-answer-list').addEventListener('click', event => {
   if (button) removeBorderInputAnswer(button.dataset.borderAnswerKey);
 });
 $('border-input-submit').addEventListener('click', checkBorderInputAnswers);
+$('border-input-skip').addEventListener('click', skipBorderInputQuestion);
 $('border-input-next').addEventListener('click', drawBorderInputQuestion);
 $('restart-border-input').addEventListener('click', startBorderInputSession);
 $('restart-border-input-results').addEventListener('click', startBorderInputSession);
@@ -5627,6 +5813,7 @@ buildCountryBordersDeck();
 rebuildPoliticalDecks();
 updatePoliticalDeckLabels();
 updateCountryScopeCounts();
+updateCultureDeckLabels();
 organiseDeckLibrary();
 updateDeckSearch();
 const deckLoaded = loadDeck();
