@@ -2536,6 +2536,122 @@ const intermediateArithmeticDeck = [
   ...arithmeticPercentPairs.map(([percent, amount]) => ({ name: `${percent}% of ${amount.toLocaleString()}`, answer: (percent * amount / 100).toLocaleString(), category: 'Percentages' }))
 ].map(card => ({ ...card, arithmetic: true, cardKicker: card.category, deckName: 'Intermediate Arithmetic' }));
 
+function mentalArithmeticNumber(value) {
+  return Number(value).toLocaleString('en-US');
+}
+
+function mentalArithmeticPractice(values, equation, answer) {
+  return values.map(value => ({ question: equation(value), answer: mentalArithmeticNumber(answer(value)) }));
+}
+
+const mentalArithmeticTricksDeck = [
+  {
+    name: 'Subtract from 100 with complements',
+    trick: 'Split the number into tens and ones. Subtract the tens from 100, then subtract the ones.',
+    why: 'You are taking away parts of 100 in place-value order, which is the same subtraction but easier to hold in your head.',
+    worked: '100 − 47: 100 − 40 = 60, then 60 − 7 = 53.',
+    practice: mentalArithmeticPractice([18, 27, 36, 44, 52, 59, 63, 68, 71, 74, 78, 81, 83, 86, 89, 91, 93, 94, 96, 98], value => `100 − ${value}`, value => 100 - value)
+  },
+  {
+    name: 'Subtract from 1,000 with complements',
+    trick: 'For a three-digit number, subtract the first two digits from 9 and the last digit from 10.',
+    why: 'Borrowing from 1,000 turns its digits into 9, 9, and 10 for this mental shortcut.',
+    worked: '1,000 − 368: 9 − 3 = 6, 9 − 6 = 3, and 10 − 8 = 2, so the answer is 632.',
+    practice: mentalArithmeticPractice([127, 184, 236, 279, 318, 347, 426, 458, 509, 563, 618, 674, 725, 781, 836, 864, 907, 938, 965, 987], value => `1,000 − ${value}`, value => 1000 - value)
+  },
+  {
+    name: 'Multiply by 5',
+    trick: 'Halve the other number, then multiply by 10.',
+    why: 'Five is half of 10, so n × 5 is the same as (n ÷ 2) × 10.',
+    worked: '68 × 5: half of 68 is 34; 34 × 10 = 340.',
+    practice: mentalArithmeticPractice([14, 18, 26, 32, 38, 44, 52, 58, 64, 72, 86, 94, 108, 126, 148, 164, 186, 224, 268, 346], value => `${value} × 5`, value => value * 5)
+  },
+  {
+    name: 'Multiply by 9',
+    trick: 'Multiply by 10, then subtract one copy of the original number.',
+    why: 'Nine is one less than 10, so n × 9 = n × 10 − n.',
+    worked: '47 × 9: 470 − 47 = 423.',
+    practice: mentalArithmeticPractice([13, 18, 24, 29, 36, 42, 58, 67, 74, 86, 95, 108, 126, 143, 167, 184, 215, 268, 347, 486], value => `${value} × 9`, value => value * 9)
+  },
+  {
+    name: 'Multiply a two-digit number by 11',
+    trick: 'For a two-digit number whose digits add to 9 or less, place the digit sum between the original digits.',
+    why: 'For 43 × 11, you are adding 43 × 10 and 43, which combines the two digits in the middle.',
+    worked: '43 × 11: 4 + 3 = 7, so write 4 | 7 | 3 = 473.',
+    practice: mentalArithmeticPractice([12, 14, 16, 21, 23, 24, 25, 32, 34, 35, 41, 42, 43, 45, 52, 53, 54, 61, 62, 63], value => `${value} × 11`, value => value * 11)
+  },
+  {
+    name: 'Multiply by 25',
+    trick: 'Divide the other number by 4, then multiply by 100.',
+    why: 'Twenty-five is one quarter of 100, so n × 25 = (n ÷ 4) × 100.',
+    worked: '36 × 25: 36 ÷ 4 = 9; 9 × 100 = 900.',
+    practice: mentalArithmeticPractice([12, 16, 24, 28, 32, 44, 48, 52, 64, 72, 76, 84, 96, 108, 124, 148, 164, 188, 216, 284], value => `${value} × 25`, value => value * 25)
+  },
+  {
+    name: 'Multiply by 50',
+    trick: 'Halve the other number, then multiply by 100.',
+    why: 'Fifty is half of 100, so n × 50 = (n ÷ 2) × 100.',
+    worked: '38 × 50: half of 38 is 19; 19 × 100 = 1,900.',
+    practice: mentalArithmeticPractice([14, 18, 26, 32, 44, 56, 62, 74, 86, 98, 114, 126, 148, 164, 186, 208, 246, 284, 368, 472], value => `${value} × 50`, value => value * 50)
+  },
+  {
+    name: 'Multiply by 15',
+    trick: 'Multiply by 10, then add half of that result.',
+    why: 'Fifteen is 10 + 5, and multiplying by 5 is the same as halving then multiplying by 10.',
+    worked: '48 × 15: 48 × 10 = 480 and 48 × 5 = 240; 480 + 240 = 720.',
+    practice: mentalArithmeticPractice([12, 18, 24, 32, 36, 44, 52, 58, 64, 72, 86, 94, 108, 126, 148, 164, 186, 212, 248, 326], value => `${value} × 15`, value => value * 15)
+  },
+  {
+    name: 'Square a number ending in 5',
+    trick: 'Multiply the digits before the final 5 by the next whole number, then attach 25.',
+    why: '(10n + 5)² = 100n(n + 1) + 25, so the first part is n × (n + 1), followed by 25.',
+    worked: '35²: 3 × 4 = 12; attach 25 to get 1,225.',
+    practice: mentalArithmeticPractice([15, 25, 45, 55, 65, 75, 85, 95, 105, 115, 125, 135, 145, 155, 165, 175, 185, 195, 205, 215], value => `${value}²`, value => value * value)
+  },
+  {
+    name: 'Multiply numbers close to 100',
+    trick: 'Note how far each number is below 100. Subtract one shortfall from the other number, then multiply the shortfalls for the final two digits; use a leading zero if needed.',
+    why: '(100 − a)(100 − b) = 100(100 − a − b) + ab.',
+    worked: '96 × 97: the shortfalls are 4 and 3; 96 − 3 = 93 and 4 × 3 = 12, giving 9,312.',
+    practice: [[91, 92], [91, 94], [92, 96], [93, 95], [93, 98], [94, 97], [94, 99], [95, 96], [95, 98], [95, 99], [96, 97], [96, 98], [96, 99], [97, 98], [97, 99], [98, 98], [98, 99], [99, 99], [89, 96], [88, 97]].map(([left, right]) => ({ question: `${left} × ${right}`, answer: mentalArithmeticNumber(left * right) }))
+  },
+  {
+    name: 'Multiply by doubling and halving',
+    trick: 'Double one factor while halving the other; repeat until the multiplication is friendlier.',
+    why: 'Doubling one factor and halving the other keeps the total product unchanged.',
+    worked: '16 × 35: 8 × 70 = 4 × 140 = 560.',
+    practice: [[16, 35], [18, 25], [24, 35], [28, 25], [32, 45], [36, 25], [48, 15], [52, 25], [56, 35], [64, 25], [72, 15], [84, 25], [96, 35], [108, 25], [112, 45], [128, 35], [144, 25], [156, 25], [168, 15], [192, 35]].map(([left, right]) => ({ question: `${left} × ${right}`, answer: mentalArithmeticNumber(left * right) }))
+  },
+  {
+    name: 'Build percentages from 10%, 5%, and 1%',
+    trick: 'Find 10% by moving the decimal one place left. Halve that for 5%, or combine pieces such as 10% + 5% for 15%.',
+    why: 'Percent means “per hundred”, so 10% is one tenth, 5% is half of one tenth, and 1% is one hundredth.',
+    worked: '15% of 240: 10% is 24 and 5% is 12; 24 + 12 = 36.',
+    practice: [[1, 460], [5, 380], [10, 670], [15, 240], [20, 425], [25, 360], [1, 725], [5, 960], [10, 1_240], [15, 520], [20, 685], [25, 840], [1, 1_350], [5, 1_480], [10, 2_350], [15, 760], [20, 1_125], [25, 1_640], [5, 2_250], [15, 1_280]].map(([percent, amount]) => ({ question: `${percent}% of ${mentalArithmeticNumber(amount)}`, answer: mentalArithmeticNumber(percent * amount / 100) }))
+  },
+  {
+    name: 'Divide by 5',
+    trick: 'Multiply the number by 2, then divide by 10.',
+    why: 'Dividing by 5 is the same as multiplying by 2 and dividing by 10, because 2 ÷ 10 = 1 ÷ 5.',
+    worked: '340 ÷ 5: 340 × 2 = 680; 680 ÷ 10 = 68.',
+    practice: mentalArithmeticPractice([35, 55, 85, 115, 145, 175, 205, 235, 265, 295, 340, 385, 425, 465, 515, 575, 635, 725, 845, 965], value => `${value} ÷ 5`, value => value / 5)
+  },
+  {
+    name: 'Add by rounding and correcting',
+    trick: 'Round one number to a nearby ten or hundred, add, then correct the small amount you changed.',
+    why: 'Adding a small amount and then subtracting it again leaves the total unchanged, but makes the main addition easier.',
+    worked: '398 + 276: use 400 + 276 = 676, then subtract the extra 2 to get 674.',
+    practice: [[198, 347], [297, 458], [398, 276], [499, 368], [598, 427], [697, 286], [798, 154], [899, 236], [1_198, 475], [1_497, 628], [1_998, 346], [2_399, 785], [2_698, 457], [3_497, 684], [3_998, 526], [4_798, 315], [5_997, 428], [6_498, 756], [7_997, 845], [8_998, 638]].map(([left, right]) => ({ question: `${mentalArithmeticNumber(left)} + ${mentalArithmeticNumber(right)}`, answer: mentalArithmeticNumber(left + right) }))
+  }
+].map(card => ({ ...card, mentalArithmetic: true, cardKicker: 'Mental arithmetic trick', deckName: 'Mental Arithmetic Tricks' }));
+
+function mentalArithmeticSessionDeck() {
+  return mentalArithmeticTricksDeck.map(card => {
+    const [practice] = shuffle(card.practice);
+    return { ...card, practiceQuestion: practice.question, practiceAnswer: practice.answer };
+  });
+}
+
 const fallbackReferenceFacts = {
   'Australia': { currency: 'Australian dollar', government: 'Federal parliamentary constitutional monarchy' },
   'Brazil': { currency: 'Brazilian real', government: 'Federal presidential republic' },
@@ -3940,7 +4056,7 @@ function organiseDeckLibrary() {
     { id: 'language', title: 'Language and Communication', decks: ['linguistics-deck', 'ology-deck', 'vocabulary-deck'] },
     { id: 'science', title: 'Science and Nature', decks: ['elements-deck', 'basic-physics-deck', 'intermediate-physics-deck', 'climate-deck', 'nutrition-deck', 'human-body-deck', 'dinosaurs-deck', 'dinosaur-terminology-deck'] },
     { id: 'ideas-society', title: 'Ideas and Society', decks: ['governments-deck', 'logic-deck', 'isms-deck', 'philosophy-deck', 'economics-deck', 'organisations-deck', 'statistics-deck'] },
-    { id: 'technology-maths', title: 'Technology and Mathematics', decks: ['networking-deck', 'technology-deck', 'industry-deck', 'maths-concepts-deck', 'arithmetic-deck'] }
+    { id: 'technology-maths', title: 'Technology and Mathematics', decks: ['networking-deck', 'technology-deck', 'industry-deck', 'maths-concepts-deck', 'arithmetic-deck', 'mental-arithmetic-deck'] }
   ];
   const cards = new Map([...library.querySelectorAll('.deck-card')].map(card => [card.id, card]));
   const fragment = document.createDocumentFragment();
@@ -4446,7 +4562,7 @@ function renderElementPeriodSelection() {
 }
 
 function isCountryCard(card) {
-  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.usState && !card.usPresident && !card.australianPrimeMinister && !card.ism && !card.knowledgeDeck && !card.advancement && !card.dinosaur && !card.dinosaurTerm && !card.worldCapital && !card.flag && !card.vocabulary && !card.famousQuote && !card.visualArt && !card.classicLiterature && !card.nutrition && !card.bodyPart && !card.countryBorders && !card.symbology;
+  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.mentalArithmetic && !card.usState && !card.usPresident && !card.australianPrimeMinister && !card.ism && !card.knowledgeDeck && !card.advancement && !card.dinosaur && !card.dinosaurTerm && !card.worldCapital && !card.flag && !card.vocabulary && !card.famousQuote && !card.visualArt && !card.classicLiterature && !card.nutrition && !card.bodyPart && !card.countryBorders && !card.symbology;
 }
 
 function wikipediaArticleUrl(title) {
@@ -4479,7 +4595,7 @@ function topicNameForReference(card) {
 }
 
 function sourceReferenceForCard(card) {
-  if (!card || card.arithmetic || card.visualArt || card.classicLiterature || card.nutrition) return null;
+  if (!card || card.arithmetic || card.mentalArithmetic || card.visualArt || card.classicLiterature || card.nutrition) return null;
 
   if (card.vocabulary) {
     return { label: 'Look it up on Wiktionary', url: wiktionaryEntryUrl(card.word || card.name) };
@@ -5241,10 +5357,18 @@ function renderFront(card) {
   const countryCapitalFirst = isCountryCard(card) && countryPromptMode === 'capital-first';
   const worldCapitalCountryFirst = card.worldCapital && capitalPromptMode === 'country-first';
   const countryBordersFirst = card.countryBorders && countryBordersPromptMode === 'borders-first';
+  const mentalArithmeticQuestion = card.mentalArithmetic;
   const symbologyQuestion = card.symbology;
   const visualArtQuestion = card.visualArt;
   const classicLiteratureQuestion = card.classicLiterature;
-  if (symbologyQuestion) {
+  if (mentalArithmeticQuestion) {
+    $('card-kicker').textContent = 'Mental arithmetic trick';
+    $('country-name').classList.add('hidden');
+    $('country-pronunciation').classList.add('hidden');
+    frontFlagContent.innerHTML = `<div class="front-mental-arithmetic"><div><span>Trick</span><strong>${escapeHtml(card.name)}</strong></div><div><span>How to use it</span><strong>${escapeHtml(card.trick)}</strong></div><div><span>Why it works</span><strong>${escapeHtml(card.why)}</strong></div><div><span>Worked example</span><strong>${escapeHtml(card.worked)}</strong></div><div class="mental-practice"><span>Now you try</span><strong>${escapeHtml(card.practiceQuestion)}</strong></div></div>`;
+    frontFlagContent.classList.remove('hidden');
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
+  } else if (symbologyQuestion) {
     $('card-kicker').textContent = 'Interpret this symbol';
     $('country-name').classList.add('hidden');
     $('country-pronunciation').classList.add('hidden');
@@ -5355,6 +5479,12 @@ function renderFront(card) {
 }
 
 function renderBack(card) {
+  if (card.mentalArithmetic) {
+    $('flashcard').classList.add('fact-heavy');
+    $('fact-list').innerHTML = `<div class="fact-mental-arithmetic"><span>Now you try</span><strong>${escapeHtml(card.practiceQuestion)} = ${escapeHtml(card.practiceAnswer)}</strong></div>`;
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
+    return;
+  }
   if (card.symbology) {
     $('flashcard').classList.add('fact-heavy');
     $('fact-list').innerHTML = `<div class="fact-symbol-visual">${symbolVisualMarkup(card, 'symbol-visual symbol-answer-visual')}</div><div class="fact-symbol-name"><span>Symbol</span><strong>${escapeHtml(card.name)}</strong></div><div class="fact-symbol-meaning"><span>Meaning and context</span><strong>${escapeHtml(card.meaning)}</strong></div>`;
@@ -6209,6 +6339,10 @@ $('maths-concepts-deck').addEventListener('click', () => {
 $('arithmetic-deck').addEventListener('click', () => {
   selectedFacts = [];
   startSession(intermediateArithmeticDeck);
+});
+$('mental-arithmetic-deck').addEventListener('click', () => {
+  selectedFacts = [];
+  startSession(mentalArithmeticSessionDeck());
 });
 $('us-states-deck').addEventListener('click', () => show('us-states-setup'));
 $('isms-deck').addEventListener('click', () => {

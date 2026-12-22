@@ -195,6 +195,13 @@ h1, h2 {
 .front-body-part-fact span, .front-body-part-fact strong { display: block; }
 .front-body-part-fact span { color: var(--accent); font-size: .8rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
 .front-body-part-fact strong { margin-top: .25rem; font-size: 1rem; line-height: 1.35; }
+.front-mental-arithmetic { width: min(480px, 100%); display: grid; gap: 10px; text-align: left; }
+.front-mental-arithmetic > div { padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.front-mental-arithmetic span, .front-mental-arithmetic strong { display: block; }
+.front-mental-arithmetic span { color: var(--accent); font-size: .78rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.front-mental-arithmetic strong { margin-top: .25rem; font-size: .98rem; line-height: 1.35; }
+.front-mental-arithmetic .mental-practice { padding: 12px; border: 2px solid var(--accent); border-radius: 6px; background: var(--panel-hover); }
+.front-mental-arithmetic .mental-practice strong { font-size: 1.35rem; }
 .front-border-clues { width: min(430px, 100%); max-height: 245px; overflow-y: auto; text-align: left; }
 .front-border-clues span { display: block; color: var(--accent); font-size: .875rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
 .front-border-clues strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.45; }
@@ -288,6 +295,8 @@ h1, h2 {
 .fact-list .fact-country-government strong { text-transform: capitalize; }
 .fact-list .fact-linguistic { display: block; text-align: center; }
 .fact-list .fact-linguistic strong { display: block; margin-top: .75rem; font-size: 1.45rem; text-align: center; }
+.fact-list .fact-mental-arithmetic { display: block; text-align: center; }
+.fact-list .fact-mental-arithmetic strong { display: block; margin-top: .75rem; font-size: 1.55rem; text-align: center; }
 .population-band-xs { background: #c8b8ff; }
 .population-band-s { background: #70e4cc; }
 .population-band-m { background: #ffd166; }
