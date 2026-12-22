@@ -161,12 +161,10 @@ h1, h2 {
 .study-heading .eyebrow { margin-bottom: 8px; }
 .revision-badge { padding: 5px 9px; border: 1px solid var(--accent); border-radius: 5px; color: var(--accent); font-size: .8rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
 
-.card-stage { min-height: 350px; margin-bottom: 28px; perspective: 1100px; }
-.card-stage:has(.flashcard.fact-heavy) { min-height: 460px; }
-.flashcard { width: 100%; height: 350px; position: relative; padding: 0; border: 0; background: transparent; cursor: pointer; outline-offset: 6px; transform-style: preserve-3d; transition: transform .45s ease; }
-.flashcard.fact-heavy { height: 460px; }
+.card-stage { --flashcard-height: 350px; height: var(--flashcard-height); min-height: var(--flashcard-height); position: relative; z-index: 0; margin-bottom: 28px; perspective: 1100px; }
+.flashcard { display: block; width: 100%; height: 100%; min-height: 100%; position: relative; padding: 0; border: 0; background: transparent; cursor: pointer; outline-offset: 6px; transform-style: preserve-3d; transition: transform .45s ease; }
 .flashcard.flipped { transform: rotateY(180deg); }
-.card-face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px; border-radius: var(--radius); backface-visibility: hidden; }
+.card-face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; padding: 32px; border-radius: var(--radius); backface-visibility: hidden; }
 .card-front { background: var(--panel); border: 2px solid var(--text); color: var(--text); }
 .card-back { background: #102b24; border: 2px solid var(--accent); color: var(--text); transform: rotateY(180deg); }
 .card-kicker { position: absolute; top: 26px; color: var(--muted); font-size: .875rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
@@ -178,7 +176,7 @@ h1, h2 {
 #country-name.country-border-question { width: min(560px, 100%); font-size: clamp(1.55rem, 4.5vw, 2.65rem); line-height: 1.25; }
 .country-pronunciation { margin-top: .7rem; color: var(--accent); font-size: 1.05rem; font-weight: 700; letter-spacing: .04em; }
 .inline-country-pronunciation { display: block; margin-top: .35rem; color: var(--accent); font-size: .78em; font-weight: 700; letter-spacing: .04em; }
-.front-flag-content { width: min(430px, 100%); text-align: left; }
+.front-flag-content { width: min(430px, 100%); flex-shrink: 0; text-align: left; }
 .front-flag-content img { display: block; width: min(250px, 100%); max-height: 150px; margin: 0 auto 1rem; border: 1px solid var(--muted); object-fit: contain; }
 .front-flag-content span { display: block; color: var(--accent); font-size: .875rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
 .front-flag-content strong { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.45; }
@@ -219,7 +217,7 @@ h1, h2 {
 .front-dinosaur-image a, .fact-dinosaur-image a { color: var(--accent); font-size: .82rem; font-weight: 700; }
 .dinosaur-image-status strong { display: block; margin-top: .4rem; font-size: .95rem; line-height: 1.35; text-align: left; }
 .flip-hint { position: absolute; bottom: 24px; color: var(--muted); font-size: .95rem; }
-.fact-list { width: min(430px, 100%); display: grid; gap: 16px; }
+.fact-list { width: min(430px, 100%); display: grid; flex-shrink: 0; gap: 16px; }
 .fact-list div { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding-bottom: 12px; border-bottom: 1px solid #b5c3cf; }
 .fact-list span { color: var(--accent); font-size: .875rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
 .fact-list strong { font-size: 1.35rem; text-align: right; }
@@ -304,7 +302,7 @@ h1, h2 {
 .population-band-xl { background: #ff9fbb; }
 .population-band-xxl { background: #ff718f; }
 
-.answer-controls { position: relative; z-index: 5; margin-top: 0; text-align: center; }
+.answer-controls { position: relative; z-index: 1; clear: both; margin-top: 0; text-align: center; }
 .answer-controls:not(.hidden) { position: sticky; bottom: 12px; padding: 12px 0; background: linear-gradient(to bottom, transparent, var(--page) 28%, var(--page)); }
 .answer-controls > div { display: flex; justify-content: center; gap: 12px; }
 .session-piles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 34px; }
@@ -394,8 +392,7 @@ h1, h2 {
   .study-screen { padding-top: 36px; }
   .border-input-screen { padding-top: 36px; }
   .border-input-entry { grid-template-columns: 1fr; }
-  .card-stage, .flashcard { height: 320px; min-height: 320px; }
-  .card-stage:has(.fact-heavy), .flashcard.fact-heavy { height: 440px; min-height: 440px; }
+  .card-stage { --flashcard-height: 320px; }
   .card-face { padding: 24px; }
   .fact-list strong { font-size: 1.18rem; }
   .answer-controls > div { display: grid; grid-template-columns: 1fr 1fr; }

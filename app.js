@@ -5856,17 +5856,35 @@ function renderBack(card) {
 function sizeFlashcardToAnswer() {
   const flashcard = $('flashcard');
   const stage = document.querySelector('.card-stage');
+  const countryName = $('country-name');
+  const countryPronunciation = $('country-pronunciation');
   const facts = $('fact-list');
   const frontFlagContent = $('front-flag-content');
+  if (!flashcard || !stage || !countryName || !countryPronunciation || !facts || !frontFlagContent) return;
+
   const compact = window.matchMedia('(max-width: 700px)').matches;
   const minimumHeight = compact ? 320 : 350;
-  const verticalSpace = compact ? 112 : 136;
-  const contentHeight = Math.max(facts.scrollHeight, frontFlagContent.classList.contains('hidden') ? 0 : frontFlagContent.scrollHeight);
-  const requiredHeight = Math.max(minimumHeight, contentHeight + verticalSpace);
+  const fixedFaceSpace = compact ? 128 : 144;
+  const contentHeight = element => {
+    if (element.classList.contains('hidden')) return 0;
+    return Math.ceil(Math.max(element.scrollHeight, element.getBoundingClientRect().height));
+  };
+  const questionHeight = [countryName, countryPronunciation, frontFlagContent]
+    .reduce((height, element) => height + contentHeight(element), 0);
+  const answerHeight = contentHeight(facts);
+  const requiredHeight = Math.max(minimumHeight, Math.max(questionHeight, answerHeight) + fixedFaceSpace);
 
-  flashcard.style.height = `${requiredHeight}px`;
-  stage.style.height = `${requiredHeight}px`;
-  stage.style.minHeight = `${requiredHeight}px`;
+  stage.style.setProperty('--flashcard-height', `${requiredHeight}px`);
+}
+
+let flashcardResizeFrame = null;
+
+function queueFlashcardResize() {
+  if (flashcardResizeFrame !== null) return;
+  flashcardResizeFrame = window.requestAnimationFrame(() => {
+    flashcardResizeFrame = null;
+    sizeFlashcardToAnswer();
+  });
 }
 
 function renderCard() {
@@ -6606,6 +6624,14 @@ $('flashcard').addEventListener('click', () => {
   $('flashcard').classList.toggle('flipped', isFlipped);
   $('answer-controls').classList.toggle('hidden', !isFlipped);
 });
+
+if ('ResizeObserver' in window) {
+  const flashcardContentObserver = new ResizeObserver(queueFlashcardResize);
+  ['country-name', 'country-pronunciation', 'front-flag-content', 'fact-list'].forEach(id => flashcardContentObserver.observe($(id)));
+}
+window.addEventListener('resize', queueFlashcardResize, { passive: true });
+window.addEventListener('load', queueFlashcardResize, { once: true });
+
 function previewFlagFromEvent(event) {
   const image = event.target.closest('.flag-image, .artwork-image, .book-cover');
   if (!image) return false;
