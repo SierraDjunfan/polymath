@@ -76,10 +76,9 @@ h1, h2 {
 .deck-search-empty { width: min(100%, 560px); margin: 24px 0 0; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); color: var(--text); }
 #deck-grid { display: grid; grid-template-columns: minmax(0, 840px); gap: 48px; margin-top: 24px; }
 .deck-folder { display: grid; gap: 16px; }
-.deck-folder h2 { margin: 0; color: var(--text); font-size: 1.35rem; line-height: 1.2; }
 .deck-folder-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 400px)); gap: 20px; }
 
-.deck-card {
+.deck-card, .deck-folder-card {
   min-height: 230px;
   padding: 24px;
   display: flex;
@@ -93,7 +92,9 @@ h1, h2 {
   text-align: left;
 }
 
-.deck-card:hover { background: var(--panel-hover); }
+.deck-folder-card { width: 100%; color: var(--text); font: inherit; }
+.deck-folder.folder-open .deck-folder-card { border-color: var(--accent); }
+.deck-card:hover, .deck-folder-card:hover { background: var(--panel-hover); }
 .deck-globe { display: none; }
 .deck-content { position: relative; display: flex; flex-direction: column; }
 .deck-label { color: var(--accent); font-size: .875rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }

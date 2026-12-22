@@ -3532,6 +3532,50 @@ function normaliseDeckSearch(value) {
     .trim();
 }
 
+function setDeckFolderExpanded(folder, expanded) {
+  const trigger = folder.querySelector('.deck-folder-card');
+  const grid = folder.querySelector('.deck-folder-grid');
+  if (!trigger || !grid) return;
+  folder.classList.toggle('folder-open', expanded);
+  trigger.setAttribute('aria-expanded', String(expanded));
+  trigger.querySelector('.deck-action').textContent = expanded ? 'Close folder' : 'Open folder';
+  grid.classList.toggle('hidden', !expanded);
+}
+
+function createDeckFolder(id, title, folderCards) {
+  const section = document.createElement('section');
+  section.className = 'deck-folder';
+  section.dataset.folder = id;
+  section.setAttribute('aria-label', title);
+
+  const trigger = document.createElement('button');
+  trigger.type = 'button';
+  trigger.className = 'deck-folder-card';
+  trigger.setAttribute('aria-expanded', 'false');
+  const content = document.createElement('span');
+  content.className = 'deck-content';
+  const label = document.createElement('span');
+  label.className = 'deck-label';
+  label.textContent = 'Subject folder';
+  const name = document.createElement('strong');
+  name.textContent = title;
+  const detail = document.createElement('span');
+  detail.className = 'deck-detail';
+  detail.textContent = `${folderCards.length} deck${folderCards.length === 1 ? '' : 's'}`;
+  const action = document.createElement('span');
+  action.className = 'deck-action';
+  action.textContent = 'Open folder';
+  content.append(label, name, detail);
+  trigger.append(content, action);
+
+  const grid = document.createElement('div');
+  grid.className = 'deck-folder-grid hidden';
+  folderCards.forEach(card => grid.append(card));
+  trigger.addEventListener('click', () => setDeckFolderExpanded(section, !section.classList.contains('folder-open')));
+  section.append(trigger, grid);
+  return section;
+}
+
 function organiseDeckLibrary() {
   const library = $('deck-grid');
   if (!library || library.dataset.organised === 'true') return;
@@ -3550,34 +3594,14 @@ function organiseDeckLibrary() {
   folders.forEach(({ id, title, decks }) => {
     const folderCards = decks.map(deckId => cards.get(deckId)).filter(Boolean);
     if (!folderCards.length) return;
-    const section = document.createElement('section');
-    section.className = 'deck-folder';
-    section.setAttribute('aria-labelledby', `deck-folder-${id}`);
-    const heading = document.createElement('h2');
-    heading.id = `deck-folder-${id}`;
-    heading.textContent = title;
-    const grid = document.createElement('div');
-    grid.className = 'deck-folder-grid';
     folderCards.forEach(card => {
       cards.delete(card.id);
-      grid.append(card);
     });
-    section.append(heading, grid);
-    fragment.append(section);
+    fragment.append(createDeckFolder(id, title, folderCards));
   });
 
   if (cards.size) {
-    const section = document.createElement('section');
-    section.className = 'deck-folder';
-    section.setAttribute('aria-labelledby', 'deck-folder-other');
-    const heading = document.createElement('h2');
-    heading.id = 'deck-folder-other';
-    heading.textContent = 'More to Explore';
-    const grid = document.createElement('div');
-    grid.className = 'deck-folder-grid';
-    cards.forEach(card => grid.append(card));
-    section.append(heading, grid);
-    fragment.append(section);
+    fragment.append(createDeckFolder('other', 'More to Explore', [...cards.values()]));
   }
 
   library.replaceChildren(fragment);
@@ -3647,6 +3671,7 @@ function updateDeckSearch() {
   document.querySelectorAll('#deck-grid .deck-folder').forEach(folder => {
     const hasVisibleDeck = [...folder.querySelectorAll('.deck-card')].some(card => !card.classList.contains('hidden'));
     folder.classList.toggle('hidden', query !== '' && !hasVisibleDeck);
+    setDeckFolderExpanded(folder, query !== '' && hasVisibleDeck);
   });
   $('clear-deck-search').classList.toggle('hidden', query === '');
   $('deck-search-empty').classList.toggle('hidden', query === '' || matches.length > 0);
