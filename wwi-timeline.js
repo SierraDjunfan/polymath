@@ -56,12 +56,9 @@ const wwiTimelineEvents = [
       }
       const content = document.createElement('div');
       content.className = 'wwi-timeline-card-content';
-      const position = document.createElement('span');
-      position.className = 'wwi-timeline-position';
-      position.textContent = `Position ${index + 1}`;
       const title = document.createElement('strong');
       title.textContent = event.title;
-      content.append(position, title);
+      content.append(title);
       card.append(content);
       if (submitted) {
         const correctIndex = sorted.findIndex(item => item.id === event.id);
@@ -116,7 +113,7 @@ const wwiTimelineEvents = [
     draggedId = card.dataset.id;
     event.dataTransfer.effectAllowed = 'move';
     event.dataTransfer.setData('text/plain', draggedId);
-    beginDropPreview(card);
+    beginDropPreview(card, true);
   });
   list.addEventListener('dragover', event => {
     if (submitted || !draggedId || !dropPreview) return;
@@ -134,7 +131,7 @@ const wwiTimelineEvents = [
   });
   list.addEventListener('dragend', () => { clearDropPreview(); draggedId = null; });
 
-  function beginDropPreview(card) {
+  function beginDropPreview(card, deferHiding = false) {
     clearDropPreview();
     const placeholder = document.createElement('li');
     placeholder.className = 'wwi-timeline-placeholder';
@@ -145,9 +142,15 @@ const wwiTimelineEvents = [
     const title = document.createElement('strong');
     title.textContent = events.find(item => item.id === card.dataset.id)?.title || '';
     placeholder.append(label, title);
-    card.classList.add('wwi-timeline-drag-source');
     list.insertBefore(placeholder, card);
     dropPreview = { id: card.dataset.id, card, placeholder };
+    // Let the browser capture its native drag image before removing the source
+    // from the layout. Touch dragging uses its own floating copy instead.
+    if (deferHiding) {
+      window.requestAnimationFrame(() => {
+        if (dropPreview?.card === card) card.classList.add('wwi-timeline-drag-source');
+      });
+    } else card.classList.add('wwi-timeline-drag-source');
   }
 
   function updateDropPreview(target, y) {
