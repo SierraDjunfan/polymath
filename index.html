@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261225-world-war-one" />
+    <link rel="stylesheet" href="styles.css?v=20261225-wwi-timeline" />
   </head>
   <body>
     <main class="app-shell">
@@ -63,7 +63,7 @@
           <button id="dinosaurs-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">D</span><span class="deck-content"><span class="deck-label">Palaeontology</span><strong>Dinosaurs</strong><span class="deck-detail">50 dinosaurs</span></span><span class="deck-action">Study deck</span></button>
           <button id="dinosaur-terminology-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">T</span><span class="deck-content"><span class="deck-label">Palaeontology</span><strong>Dinosaur Terminology</strong><span class="deck-detail">33 essential terms</span></span><span class="deck-action">Study deck</span></button>
           <button id="time-periods-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">&amp;</span><span class="deck-content"><span class="deck-label">History</span><strong>Time Periods</strong><span class="deck-detail">20 key periods</span></span><span class="deck-action">Study deck</span></button>
-          <button id="wwi-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">WWI</span><span class="deck-content"><span class="deck-label">History</span><strong>World War I</strong><span class="deck-detail">Fill in the blanks · 18 statements</span></span><span class="deck-action">Play game</span></button>
+          <button id="wwi-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">WWI</span><span class="deck-content"><span class="deck-label">History</span><strong>World War I</strong><span class="deck-detail">Fill in the blanks · Timeline</span></span><span class="deck-action">Play game</span></button>
           <button id="logic-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">?</span><span class="deck-content"><span class="deck-label">Thinking</span><strong>Logic and Critical Thinking</strong><span class="deck-detail">52 core concepts</span></span><span class="deck-action">Study deck</span></button>
           <button id="symbology-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">☯</span><span class="deck-content"><span class="deck-label">Culture &amp; communication</span><strong>Symbology</strong><span class="deck-detail">44 important symbols</span></span><span class="deck-action">Study deck</span></button>
           <button id="religions-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">+</span><span class="deck-content"><span class="deck-label">Religion</span><strong>Religions</strong><span class="deck-detail">12 traditions</span></span><span class="deck-action">Study deck</span></button>
@@ -639,8 +639,35 @@
         </div>
       </section>
 
+      <section id="wwi-mode-screen" class="screen wwi-screen hidden" aria-labelledby="wwi-mode-title">
+        <button class="back-link" data-go="folder" type="button">Back to History and Culture</button>
+        <div class="eyebrow">World War I</div>
+        <h1 id="wwi-mode-title">Choose a game</h1>
+        <div class="border-mode-grid wwi-mode-grid">
+          <button id="wwi-fill-mode" class="border-mode-choice" type="button"><strong>Fill in the blanks</strong><span>Complete important statements using the missing terms.</span></button>
+          <button id="wwi-timeline-mode" class="border-mode-choice" type="button"><strong>Timeline</strong><span>Put key events in chronological order and explore their context.</span></button>
+        </div>
+      </section>
+
+      <section id="wwi-timeline-screen" class="screen wwi-screen hidden" aria-labelledby="wwi-timeline-title">
+        <div class="study-topbar"><button class="exit-button" data-go="wwi-mode" type="button">Exit game</button><button id="wwi-timeline-restart" class="text-button" type="button">New round</button></div>
+        <div class="eyebrow wwi-timeline-eyebrow">World War I</div>
+        <h1 id="wwi-timeline-title" tabindex="-1">Timeline</h1>
+        <p class="intro">Put the eight events in order from earliest at the top to latest at the bottom. Drag a card, or use its Move earlier and Move later buttons.</p>
+        <p id="wwi-timeline-status" class="wwi-status" role="status" aria-live="polite"></p>
+        <ol id="wwi-timeline-list" class="wwi-timeline-list" aria-label="Events in your chosen order"></ol>
+        <button id="wwi-timeline-check" class="primary-button wwi-timeline-check" type="button">CHECK ORDER</button>
+        <section id="wwi-timeline-feedback" class="wwi-feedback hidden" tabindex="-1" aria-labelledby="wwi-timeline-feedback-title">
+          <h2 id="wwi-timeline-feedback-title">Your result</h2>
+          <p id="wwi-timeline-score"></p>
+          <p>Each card above shows its date and whether it was in the exact correct position. The correct order and more context are below.</p>
+          <ol id="wwi-timeline-solution" class="wwi-timeline-solution"></ol>
+          <button id="wwi-timeline-again" class="primary-button" type="button">PLAY ANOTHER ROUND</button>
+        </section>
+      </section>
+
       <section id="wwi-game-screen" class="screen wwi-screen hidden" aria-labelledby="wwi-title">
-        <div class="study-topbar"><button class="exit-button" data-go="folder" type="button">Exit game</button><span id="wwi-progress"></span><button id="wwi-restart" class="text-button" type="button">Restart</button></div>
+        <div class="study-topbar"><button class="exit-button" data-go="wwi-mode" type="button">Exit game</button><span id="wwi-progress"></span><button id="wwi-restart" class="text-button" type="button">Restart</button></div>
         <div class="progress-track"><div id="wwi-progress-bar" class="progress-bar"></div></div>
         <div class="eyebrow">World War I</div>
         <h1 id="wwi-title" tabindex="-1">Fill in the blanks</h1>
@@ -657,7 +684,7 @@
         <div id="wwi-complete" class="wwi-question hidden" aria-live="polite">
           <h2>Round complete</h2><p id="wwi-result"></p>
           <button id="wwi-play-again" class="primary-button" type="button">PLAY AGAIN</button>
-          <button class="secondary-button" data-go="folder" type="button">BACK TO HISTORY</button>
+          <button class="secondary-button" data-go="wwi-mode" type="button">CHOOSE A GAME</button>
         </div>
       </section>
 
@@ -731,7 +758,8 @@
       <div id="symbol-preview-glyph" class="symbol-preview-glyph" aria-hidden="true"></div>
       <p id="symbol-preview-description" class="symbol-preview-description"></p>
     </dialog>
-    <script src="wwi-game.js?v=20261225-world-war-one" defer></script>
-    <script src="app.js?v=20261225-world-war-one"></script>
+    <script src="wwi-game.js?v=20261225-wwi-timeline" defer></script>
+    <script src="wwi-timeline.js?v=20261225-wwi-timeline" defer></script>
+    <script src="app.js?v=20261225-wwi-timeline"></script>
   </body>
 </html>

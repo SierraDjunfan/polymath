@@ -171,7 +171,8 @@ const wwiQuestions = [
     draw();
     if (index < questions.length) el('wwi-title').focus();
   });
-  el('wwi-deck').addEventListener('click', start);
+  el('wwi-deck').addEventListener('click', () => show('wwi-mode'));
+  el('wwi-fill-mode').addEventListener('click', start);
   el('wwi-restart').addEventListener('click', start);
   el('wwi-play-again').addEventListener('click', start);
 })();

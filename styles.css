@@ -386,6 +386,22 @@ h1, h2 {
 .wwi-feedback strong { color: var(--accent); }
 .wwi-feedback a { color: var(--accent); font-weight: 700; text-decoration: underline; }
 .wwi-question > button { margin: 6px 8px 0 0; }
+.wwi-mode-grid { margin-top: 28px; }
+.wwi-timeline-eyebrow { margin-top: 32px; }
+.wwi-timeline-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.wwi-timeline-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-width: 0; padding: 16px; border: 2px solid var(--text); border-radius: var(--radius); background: var(--panel); }
+.wwi-timeline-card[draggable="true"] { cursor: grab; }
+.wwi-timeline-card-content { min-width: 0; }
+.wwi-timeline-card-content > strong { display: block; line-height: 1.4; }
+.wwi-timeline-position { display: block; margin-bottom: 4px; color: var(--accent); font-weight: 700; }
+.wwi-timeline-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.wwi-timeline-controls button { white-space: nowrap; }
+.wwi-timeline-controls button:disabled { opacity: .5; cursor: default; }
+.wwi-timeline-card-result { margin: 8px 0 0; color: var(--accent); font-weight: 700; }
+.wwi-timeline-check { margin-top: 20px; }
+.wwi-timeline-solution { display: grid; gap: 20px; padding-left: 1.6em; }
+.wwi-timeline-solution p { margin: 6px 0; }
+.wwi-timeline-solution a { display: inline-block; padding: 6px 0; }
 
 .flag-study-direction { display: grid; gap: 12px; width: fit-content; margin: 0 0 20px; padding: 16px; border: 1px solid var(--border); border-radius: 8px; }
 .flag-study-direction legend { padding: 0 6px; color: var(--accent); font-size: .875rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
@@ -415,6 +431,8 @@ h1, h2 {
   .study-screen { padding-top: 36px; }
   .border-input-screen { padding-top: 36px; }
   .border-input-entry { grid-template-columns: 1fr; }
+  .wwi-timeline-card { align-items: stretch; flex-direction: column; }
+  .wwi-timeline-controls button { flex: 1 1 140px; }
   .card-stage { --flashcard-height: 320px; }
   .card-face { padding: 24px; }
   .fact-list strong { font-size: 1.18rem; }
