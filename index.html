@@ -649,11 +649,26 @@
         </div>
       </section>
 
+      <section id="wwi-timeline-setup-screen" class="screen wwi-screen hidden" aria-labelledby="wwi-timeline-setup-title">
+        <button class="back-link" data-go="wwi-mode" type="button">Back to games</button>
+        <div class="eyebrow">World War I · Timeline</div>
+        <h1 id="wwi-timeline-setup-title">Customise</h1>
+        <form id="wwi-timeline-setup-form" class="setup-form wwi-mode-grid">
+          <fieldset class="flag-study-direction">
+            <legend>Number of events</legend>
+            <label><input type="radio" name="eventCount" value="3" /><strong>3 events</strong></label>
+            <label><input type="radio" name="eventCount" value="8" checked /><strong>8 events</strong></label>
+            <label><input type="radio" name="eventCount" value="all" /><strong>All events <span id="wwi-timeline-total"></span></strong></label>
+          </fieldset>
+          <button class="primary-button" type="submit">BEGIN GAME</button>
+        </form>
+      </section>
+
       <section id="wwi-timeline-screen" class="screen wwi-screen hidden" aria-labelledby="wwi-timeline-title">
-        <div class="study-topbar"><button class="exit-button" data-go="wwi-mode" type="button">Exit game</button><button id="wwi-timeline-restart" class="text-button" type="button">New round</button></div>
+        <div class="study-topbar"><button class="exit-button" data-go="wwi-timeline-setup" type="button">Back to settings</button><button id="wwi-timeline-restart" class="text-button" type="button">New round</button></div>
         <div class="eyebrow wwi-timeline-eyebrow">World War I</div>
         <h1 id="wwi-timeline-title" tabindex="-1">Timeline</h1>
-        <p class="intro">Put the eight events in order from earliest at the top to latest at the bottom. Drag a card, or use its Move earlier and Move later buttons.</p>
+        <p class="intro">Put the events in order from earliest at the top to latest at the bottom. Drag a card, or use its Move earlier and Move later buttons.</p>
         <p id="wwi-timeline-status" class="wwi-status" role="status" aria-live="polite"></p>
         <ol id="wwi-timeline-list" class="wwi-timeline-list" aria-label="Events in your chosen order"></ol>
         <button id="wwi-timeline-check" class="primary-button wwi-timeline-check" type="button">CHECK ORDER</button>
@@ -759,7 +774,7 @@
       <p id="symbol-preview-description" class="symbol-preview-description"></p>
     </dialog>
     <script src="wwi-game.js?v=20261225-wwi-timeline" defer></script>
-    <script src="wwi-timeline.js?v=20261225-wwi-timeline" defer></script>
-    <script src="app.js?v=20261225-wwi-timeline"></script>
+    <script src="wwi-timeline.js?v=20261225-timeline-size" defer></script>
+    <script src="app.js?v=20261225-timeline-size"></script>
   </body>
 </html>

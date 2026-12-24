@@ -2922,7 +2922,7 @@ const capitalDetails = {
 };
 
 const $ = id => document.getElementById(id);
-const screens = ['library', 'folder', 'wwi-mode', 'wwi-game', 'wwi-timeline', 'country-prompt-selection', 'country-group-selection', 'country-selection', 'capitals-prompt-selection', 'capitals-group-selection', 'capitals-selection', 'capitals-setup', 'flags-selection', 'setup', 'flags-setup', 'country-borders-mode', 'country-borders-setup', 'country-borders-input', 'symbology-setup', 'world-geography-features-setup', 'islands-setup', 'elements-setup', 'dinosaurs-setup', 'body-parts-setup', 'vocabulary-setup', 'us-presidents-setup', 'australian-prime-ministers-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'culture-era-selection', 'study', 'results'];
+const screens = ['library', 'folder', 'wwi-mode', 'wwi-game', 'wwi-timeline-setup', 'wwi-timeline', 'country-prompt-selection', 'country-group-selection', 'country-selection', 'capitals-prompt-selection', 'capitals-group-selection', 'capitals-selection', 'capitals-setup', 'flags-selection', 'setup', 'flags-setup', 'country-borders-mode', 'country-borders-setup', 'country-borders-input', 'symbology-setup', 'world-geography-features-setup', 'islands-setup', 'elements-setup', 'dinosaurs-setup', 'body-parts-setup', 'vocabulary-setup', 'us-presidents-setup', 'australian-prime-ministers-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'culture-era-selection', 'study', 'results'];
 const cultureEraOrder = ['2000s', '1900s', '1800s', '1700s', '1600s', 'pre-1600s'];
 // Fisher-Yates shuffles every card position. A random sort comparator is biased
 // and can leave noticeable runs of the source order intact.

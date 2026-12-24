@@ -29,6 +29,7 @@ const wwiTimelineEvents = [
   const list = el('wwi-timeline-list');
   const status = el('wwi-timeline-status');
   let events = [];
+  let eventCount = 8;
   let submitted = false;
   let draggedId = null;
 
@@ -96,7 +97,7 @@ const wwiTimelineEvents = [
   }
 
   function start() {
-    events = shuffle(wwiTimelineEvents).slice(0, 8);
+    events = shuffle(wwiTimelineEvents).slice(0, eventCount);
     events = shuffle(events);
     submitted = false;
     draggedId = null;
@@ -162,7 +163,15 @@ const wwiTimelineEvents = [
     el('wwi-timeline-feedback').classList.remove('hidden');
     el('wwi-timeline-feedback').focus();
   });
-  el('wwi-timeline-mode').addEventListener('click', start);
+  el('wwi-timeline-total').textContent = `(${wwiTimelineEvents.length})`;
+  el('wwi-timeline-mode').addEventListener('click', () => show('wwi-timeline-setup'));
+  el('wwi-timeline-setup-form').addEventListener('submit', event => {
+    event.preventDefault();
+    const value = new FormData(event.currentTarget).get('eventCount');
+    eventCount = value === 'all' ? wwiTimelineEvents.length : Number(value);
+    if (![3, 8, wwiTimelineEvents.length].includes(eventCount)) return;
+    start();
+  });
   el('wwi-timeline-restart').addEventListener('click', start);
   el('wwi-timeline-again').addEventListener('click', start);
 })();
