@@ -370,6 +370,23 @@ h1, h2 {
 .border-input-card #border-input-next { display: block; width: min(100%, 260px); margin-top: 16px; }
 .border-input-complete { max-width: 560px; margin: 0 auto; text-align: center; }
 
+.wwi-screen { max-width: 760px; margin: 0 auto; padding-top: 48px; }
+.wwi-screen .intro { margin-bottom: 24px; }
+.wwi-question { padding: clamp(20px, 4vw, 32px); border: 2px solid var(--text); border-radius: var(--radius); background: var(--panel); }
+.wwi-question h2 { font-size: 1.2rem; line-height: 1.3; }
+.wwi-statement { margin: 0 0 24px; font-size: clamp(1.1rem, 2.5vw, 1.35rem); line-height: 2.6; }
+.wwi-slot, .wwi-choice { min-height: 48px; padding: 8px 12px; border: 2px solid var(--text); border-radius: 6px; background: var(--page); color: var(--text); cursor: pointer; font: inherit; font-weight: 700; line-height: 1.3; }
+.wwi-slot { display: inline-block; min-width: 100px; margin: 4px 2px; border-style: dashed; color: var(--accent); }
+.wwi-slot:disabled { opacity: 1; cursor: default; }
+.wwi-choice[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-text); }
+.wwi-choice:disabled { opacity: .5; cursor: default; }
+.wwi-choices { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.wwi-status { min-height: 1.5em; color: var(--accent); font-weight: 700; }
+.wwi-feedback { margin: 20px 0; padding: 16px; border: 2px solid var(--accent); border-radius: 8px; background: #102b24; line-height: 1.5; }
+.wwi-feedback strong { color: var(--accent); }
+.wwi-feedback a { color: var(--accent); font-weight: 700; text-decoration: underline; }
+.wwi-question > button { margin: 6px 8px 0 0; }
+
 .flag-study-direction { display: grid; gap: 12px; width: fit-content; margin: 0 0 20px; padding: 16px; border: 1px solid var(--border); border-radius: 8px; }
 .flag-study-direction legend { padding: 0 6px; color: var(--accent); font-size: .875rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
 .flag-study-direction label { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: start; cursor: pointer; }

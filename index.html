@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261223-density-icons-and-controls" />
+    <link rel="stylesheet" href="styles.css?v=20261225-world-war-one" />
   </head>
   <body>
     <main class="app-shell">
@@ -63,6 +63,7 @@
           <button id="dinosaurs-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">D</span><span class="deck-content"><span class="deck-label">Palaeontology</span><strong>Dinosaurs</strong><span class="deck-detail">50 dinosaurs</span></span><span class="deck-action">Study deck</span></button>
           <button id="dinosaur-terminology-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">T</span><span class="deck-content"><span class="deck-label">Palaeontology</span><strong>Dinosaur Terminology</strong><span class="deck-detail">33 essential terms</span></span><span class="deck-action">Study deck</span></button>
           <button id="time-periods-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">&amp;</span><span class="deck-content"><span class="deck-label">History</span><strong>Time Periods</strong><span class="deck-detail">20 key periods</span></span><span class="deck-action">Study deck</span></button>
+          <button id="wwi-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">WWI</span><span class="deck-content"><span class="deck-label">History</span><strong>World War I</strong><span class="deck-detail">Fill in the blanks · 18 statements</span></span><span class="deck-action">Play game</span></button>
           <button id="logic-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">?</span><span class="deck-content"><span class="deck-label">Thinking</span><strong>Logic and Critical Thinking</strong><span class="deck-detail">52 core concepts</span></span><span class="deck-action">Study deck</span></button>
           <button id="symbology-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">☯</span><span class="deck-content"><span class="deck-label">Culture &amp; communication</span><strong>Symbology</strong><span class="deck-detail">44 important symbols</span></span><span class="deck-action">Study deck</span></button>
           <button id="religions-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">+</span><span class="deck-content"><span class="deck-label">Religion</span><strong>Religions</strong><span class="deck-detail">12 traditions</span></span><span class="deck-action">Study deck</span></button>
@@ -638,6 +639,28 @@
         </div>
       </section>
 
+      <section id="wwi-game-screen" class="screen wwi-screen hidden" aria-labelledby="wwi-title">
+        <div class="study-topbar"><button class="exit-button" data-go="folder" type="button">Exit game</button><span id="wwi-progress"></span><button id="wwi-restart" class="text-button" type="button">Restart</button></div>
+        <div class="progress-track"><div id="wwi-progress-bar" class="progress-bar"></div></div>
+        <div class="eyebrow">World War I</div>
+        <h1 id="wwi-title" tabindex="-1">Fill in the blanks</h1>
+        <p class="intro">Drag a choice into each blank, or select a choice and then a blank. Select a filled blank to remove its word.</p>
+        <div id="wwi-question" class="wwi-question">
+          <p id="wwi-statement" class="wwi-statement"></p>
+          <h2 class="wwi-choices-heading">Choices</h2>
+          <div id="wwi-choices" class="wwi-choices" aria-label="Word choices"></div>
+          <p id="wwi-status" class="wwi-status" role="status" aria-live="polite"></p>
+          <button id="wwi-check" class="primary-button" type="button" disabled>CHECK ANSWERS</button>
+          <div id="wwi-feedback" class="wwi-feedback hidden" tabindex="-1"></div>
+          <button id="wwi-next" class="primary-button hidden" type="button">NEXT STATEMENT</button>
+        </div>
+        <div id="wwi-complete" class="wwi-question hidden" aria-live="polite">
+          <h2>Round complete</h2><p id="wwi-result"></p>
+          <button id="wwi-play-again" class="primary-button" type="button">PLAY AGAIN</button>
+          <button class="secondary-button" data-go="folder" type="button">BACK TO HISTORY</button>
+        </div>
+      </section>
+
       <section id="study-screen" class="screen study-screen hidden" aria-live="polite">
         <div class="study-topbar"><button class="exit-button" data-go="setup" type="button">Exit session</button><span id="progress-label">1 / 1</span><button id="restart-button" class="text-button" type="button">Restart</button></div>
         <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
@@ -708,6 +731,7 @@
       <div id="symbol-preview-glyph" class="symbol-preview-glyph" aria-hidden="true"></div>
       <p id="symbol-preview-description" class="symbol-preview-description"></p>
     </dialog>
-    <script src="app.js?v=20261223-curated-capital-facts"></script>
+    <script src="wwi-game.js?v=20261225-world-war-one" defer></script>
+    <script src="app.js?v=20261225-world-war-one"></script>
   </body>
 </html>
