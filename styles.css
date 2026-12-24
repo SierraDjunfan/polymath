@@ -390,13 +390,13 @@ h1, h2 {
 .wwi-timeline-eyebrow { margin-top: 32px; }
 .wwi-timeline-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .wwi-timeline-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-width: 0; padding: 16px; border: 2px solid var(--text); border-radius: var(--radius); background: var(--panel); }
-.wwi-timeline-card[draggable="true"] { cursor: grab; }
+.wwi-timeline-card[draggable="true"] { cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.wwi-timeline-card[draggable="true"]:active { cursor: grabbing; }
+.wwi-timeline-card.wwi-timeline-drop-target { border-color: var(--accent); background: var(--panel-hover); }
+.wwi-timeline-card.wwi-timeline-drag-ghost { position: fixed; z-index: 1000; pointer-events: none; transform: translate(-50%, -50%); border-color: var(--accent); box-shadow: 0 6px 20px #000; }
 .wwi-timeline-card-content { min-width: 0; }
 .wwi-timeline-card-content > strong { display: block; line-height: 1.4; }
 .wwi-timeline-position { display: block; margin-bottom: 4px; color: var(--accent); font-weight: 700; }
-.wwi-timeline-controls { display: flex; flex-wrap: wrap; gap: 8px; }
-.wwi-timeline-controls button { white-space: nowrap; }
-.wwi-timeline-controls button:disabled { opacity: .5; cursor: default; }
 .wwi-timeline-card-result { margin: 8px 0 0; color: var(--accent); font-weight: 700; }
 .wwi-timeline-check { margin-top: 20px; }
 .wwi-timeline-solution { display: grid; gap: 20px; padding-left: 1.6em; }
@@ -432,7 +432,6 @@ h1, h2 {
   .border-input-screen { padding-top: 36px; }
   .border-input-entry { grid-template-columns: 1fr; }
   .wwi-timeline-card { align-items: stretch; flex-direction: column; }
-  .wwi-timeline-controls button { flex: 1 1 140px; }
   .card-stage { --flashcard-height: 320px; }
   .card-face { padding: 24px; }
   .fact-list strong { font-size: 1.18rem; }
