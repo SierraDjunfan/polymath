@@ -392,7 +392,10 @@ h1, h2 {
 .wwi-timeline-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-width: 0; padding: 16px; border: 2px solid var(--text); border-radius: var(--radius); background: var(--panel); }
 .wwi-timeline-card[draggable="true"] { cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .wwi-timeline-card[draggable="true"]:active { cursor: grabbing; }
-.wwi-timeline-card.wwi-timeline-drop-target { border-color: var(--accent); background: var(--panel-hover); }
+.wwi-timeline-card.wwi-timeline-drag-source { opacity: .5; }
+.wwi-timeline-placeholder { display: grid; align-content: center; gap: 4px; min-width: 0; padding: 16px; border: 3px dashed var(--accent); border-radius: var(--radius); background: #233329; color: var(--text); }
+.wwi-timeline-placeholder > span { color: var(--accent); font-size: .95rem; font-weight: 700; }
+.wwi-timeline-placeholder > strong { line-height: 1.4; }
 .wwi-timeline-card.wwi-timeline-drag-ghost { position: fixed; z-index: 1000; pointer-events: none; transform: translate(-50%, -50%); border-color: var(--accent); box-shadow: 0 6px 20px #000; }
 .wwi-timeline-card-content { min-width: 0; }
 .wwi-timeline-card-content > strong { display: block; line-height: 1.4; }

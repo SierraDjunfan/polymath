@@ -35,6 +35,7 @@ const wwiTimelineEvents = [
   let touchDrag = null;
   let touchTimer = null;
   let scrollFrame = null;
+  let dropPreview = null;
 
   function dateText(date) {
     const [year, month, day] = date.split('-').map(Number);
@@ -89,6 +90,7 @@ const wwiTimelineEvents = [
 
   function start() {
     clearTouchDrag();
+    clearDropPreview();
     events = shuffle(wwiTimelineEvents).slice(0, eventCount);
     events = shuffle(events);
     submitted = false;
@@ -114,19 +116,68 @@ const wwiTimelineEvents = [
     draggedId = card.dataset.id;
     event.dataTransfer.effectAllowed = 'move';
     event.dataTransfer.setData('text/plain', draggedId);
+    beginDropPreview(card);
   });
   list.addEventListener('dragover', event => {
-    if (!submitted && draggedId && event.target.closest('.wwi-timeline-card')) event.preventDefault();
+    if (submitted || !draggedId || !dropPreview) return;
+    event.preventDefault();
+    updateDropPreview(event.target, event.clientY);
   });
   list.addEventListener('drop', event => {
-    const target = event.target.closest('.wwi-timeline-card');
-    if (!target || submitted || !draggedId) return;
+    if (submitted || !draggedId || !dropPreview) return;
     event.preventDefault();
-    const destination = events.findIndex(item => item.id === target.dataset.id);
-    move(draggedId, destination);
+    const destination = previewDestination();
+    const id = draggedId;
+    clearDropPreview();
+    move(id, destination);
     draggedId = null;
   });
-  list.addEventListener('dragend', () => { draggedId = null; });
+  list.addEventListener('dragend', () => { clearDropPreview(); draggedId = null; });
+
+  function beginDropPreview(card) {
+    clearDropPreview();
+    const placeholder = document.createElement('li');
+    placeholder.className = 'wwi-timeline-placeholder';
+    placeholder.setAttribute('aria-hidden', 'true');
+    placeholder.style.minHeight = `${card.getBoundingClientRect().height}px`;
+    const label = document.createElement('span');
+    label.textContent = 'Drop here';
+    const title = document.createElement('strong');
+    title.textContent = events.find(item => item.id === card.dataset.id)?.title || '';
+    placeholder.append(label, title);
+    card.classList.add('wwi-timeline-drag-source');
+    list.insertBefore(placeholder, card);
+    dropPreview = { id: card.dataset.id, card, placeholder };
+  }
+
+  function updateDropPreview(target, y) {
+    if (!dropPreview || !target || !list.contains(target)) return;
+    if (target.closest('.wwi-timeline-placeholder')) return;
+    const card = target.closest('.wwi-timeline-card');
+    if (card && card !== dropPreview.card && list.contains(card)) {
+      const bounds = card.getBoundingClientRect();
+      list.insertBefore(dropPreview.placeholder, y < bounds.top + bounds.height / 2 ? card : card.nextSibling);
+    } else if (!card) {
+      const cards = [...list.querySelectorAll('.wwi-timeline-card')].filter(item => item !== dropPreview.card);
+      const next = cards.find(item => y < item.getBoundingClientRect().top + item.getBoundingClientRect().height / 2);
+      list.insertBefore(dropPreview.placeholder, next || null);
+    }
+  }
+
+  function previewDestination() {
+    if (!dropPreview) return -1;
+    const items = [...list.children];
+    const index = items.indexOf(dropPreview.placeholder);
+    if (index < 0) return -1;
+    return items.slice(0, index).filter(item => item !== dropPreview.card && item.classList.contains('wwi-timeline-card')).length;
+  }
+
+  function clearDropPreview() {
+    if (!dropPreview) return;
+    dropPreview.card.classList.remove('wwi-timeline-drag-source');
+    dropPreview.placeholder.remove();
+    dropPreview = null;
+  }
 
   function clearTouchDrag() {
     window.clearTimeout(touchTimer);
@@ -134,16 +185,15 @@ const wwiTimelineEvents = [
     if (scrollFrame !== null) window.cancelAnimationFrame(scrollFrame);
     scrollFrame = null;
     touchDrag?.ghost?.remove();
-    list.querySelector('.wwi-timeline-drop-target')?.classList.remove('wwi-timeline-drop-target');
+    clearDropPreview();
     touchDrag = null;
   }
 
   function updateTouchTarget() {
     if (!touchDrag?.active) return;
-    const target = document.elementFromPoint(touchDrag.x, touchDrag.y)?.closest('.wwi-timeline-card');
-    list.querySelector('.wwi-timeline-drop-target')?.classList.remove('wwi-timeline-drop-target');
-    touchDrag.targetId = target && list.contains(target) ? target.dataset.id : null;
-    if (touchDrag.targetId) target.classList.add('wwi-timeline-drop-target');
+    const target = document.elementFromPoint(touchDrag.x, touchDrag.y);
+    touchDrag.overList = Boolean(target && list.contains(target));
+    if (touchDrag.overList) updateDropPreview(target, touchDrag.y);
   }
 
   function scrollDuringTouchDrag() {
@@ -173,7 +223,8 @@ const wwiTimelineEvents = [
       touchDrag.ghost.style.left = `${touchDrag.x}px`;
       touchDrag.ghost.style.top = `${touchDrag.y}px`;
       document.body.append(touchDrag.ghost);
-      status.textContent = 'Card picked up. Drag it over another card and release to move it.';
+      beginDropPreview(card);
+      status.textContent = 'Card picked up. Drag to the outlined position and release to move it.';
       updateTouchTarget();
       scrollFrame = window.requestAnimationFrame(scrollDuringTouchDrag);
     }, 300);
@@ -196,11 +247,11 @@ const wwiTimelineEvents = [
 
   list.addEventListener('touchend', event => {
     if (!touchDrag) return;
-    const { active, id, targetId } = touchDrag;
+    const { active, id, overList } = touchDrag;
+    const destination = active && overList ? previewDestination() : -1;
     if (active) event.preventDefault();
     clearTouchDrag();
     if (!active) return;
-    const destination = events.findIndex(item => item.id === targetId);
     if (destination < 0 || events[destination].id === id) status.textContent = 'Card returned to its original position.';
     else move(id, destination);
   }, { passive: false });
@@ -208,6 +259,7 @@ const wwiTimelineEvents = [
   el('wwi-timeline-check').addEventListener('click', () => {
     if (submitted) return;
     clearTouchDrag();
+    clearDropPreview();
     submitted = true;
     const sorted = [...events].sort((a, b) => a.date.localeCompare(b.date));
     const count = events.filter((event, index) => event.id === sorted[index].id).length;
