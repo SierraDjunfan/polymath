@@ -65,6 +65,8 @@
           <button id="time-periods-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">&amp;</span><span class="deck-content"><span class="deck-label">History</span><strong>Time Periods</strong><span class="deck-detail">20 key periods</span></span><span class="deck-action">Study deck</span></button>
           <button id="wwi-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">WWI</span><span class="deck-content"><span class="deck-label">History</span><strong>World War I</strong><span class="deck-detail">Flashcards · Fill in the blanks · Timeline</span></span><span class="deck-action">Explore</span></button>
           <button id="wwii-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">WWII</span><span class="deck-content"><span class="deck-label">History</span><strong>World War II</strong><span class="deck-detail">Flashcards · Fill in the blanks · Timeline</span></span><span class="deck-action">Explore</span></button>
+          <button id="women-stem-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">STEM</span><span class="deck-content"><span class="deck-label">History &amp; science</span><strong>Women in STEM</strong><span id="women-stem-count" class="deck-detail">Scientists and innovators</span></span><span class="deck-action">Study deck</span></button>
+          <button id="female-leaders-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">Lead</span><span class="deck-content"><span class="deck-label">History</span><strong>Female Leaders</strong><span id="female-leaders-count" class="deck-detail">Leaders across history</span></span><span class="deck-action">Study deck</span></button>
           <button id="logic-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">?</span><span class="deck-content"><span class="deck-label">Thinking</span><strong>Logic and Critical Thinking</strong><span class="deck-detail">52 core concepts</span></span><span class="deck-action">Study deck</span></button>
           <button id="symbology-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">☯</span><span class="deck-content"><span class="deck-label">Culture &amp; communication</span><strong>Symbology</strong><span class="deck-detail">44 important symbols</span></span><span class="deck-action">Study deck</span></button>
           <button id="religions-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">+</span><span class="deck-content"><span class="deck-label">Religion</span><strong>Religions</strong><span class="deck-detail">12 traditions</span></span><span class="deck-action">Study deck</span></button>
@@ -467,6 +469,30 @@
         </div>
       </section>
 
+      <section id="women-stem-setup-screen" class="screen setup-screen hidden" aria-labelledby="women-stem-setup-title">
+        <button class="back-link" data-go="folder" type="button">Back to History and Culture</button>
+        <div class="setup-layout"><div><div class="eyebrow">Women in STEM</div><h1 id="women-stem-setup-title">Customise</h1></div>
+          <form id="women-stem-setup-form" class="setup-form">
+            <fieldset class="flag-study-direction"><legend>Study direction</legend>
+              <label><input type="radio" name="direction" value="name-first" checked /><strong>Name first</strong><span>See the person, then reveal her achievements and context.</span></label>
+              <label><input type="radio" name="direction" value="facts-first" /><strong>Achievements first</strong><span>Use the achievements and context to identify the person.</span></label>
+            </fieldset><button class="primary-button" type="submit">BEGIN STUDYING</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="female-leaders-setup-screen" class="screen setup-screen hidden" aria-labelledby="female-leaders-setup-title">
+        <button class="back-link" data-go="folder" type="button">Back to History and Culture</button>
+        <div class="setup-layout"><div><div class="eyebrow">Female Leaders</div><h1 id="female-leaders-setup-title">Customise</h1></div>
+          <form id="female-leaders-setup-form" class="setup-form">
+            <fieldset class="flag-study-direction"><legend>Study direction</legend>
+              <label><input type="radio" name="direction" value="name-first" checked /><strong>Name first</strong><span>See the leader, then reveal her role and historical context.</span></label>
+              <label><input type="radio" name="direction" value="facts-first" /><strong>Facts first</strong><span>Use the clues to identify the leader.</span></label>
+            </fieldset><button class="primary-button" type="submit">BEGIN STUDYING</button>
+          </form>
+        </div>
+      </section>
+
       <section id="us-presidents-setup-screen" class="screen setup-screen hidden" aria-labelledby="us-presidents-setup-title">
         <button class="back-link" data-go="library" type="button">Back to decks</button>
         <div class="setup-layout">
@@ -778,6 +804,7 @@
     <script src="world-war-ii-data.js?v=20261225-world-wars" defer></script>
     <script src="wwi-game.js?v=20261225-world-wars" defer></script>
     <script src="wwi-timeline.js?v=20261225-world-wars" defer></script>
-    <script src="app.js?v=20261225-world-wars"></script>
+    <script src="women-history-data.js?v=20261225-women-history"></script>
+    <script src="app.js?v=20261225-women-history"></script>
   </body>
 </html>
