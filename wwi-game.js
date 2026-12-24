@@ -96,7 +96,7 @@ const wwiQuestions = [
   }
 
   function start() {
-    questions = shuffle(wwiQuestions);
+    questions = shuffle(activeWorldWar === 'wwii' ? wwiiQuestions : wwiQuestions);
     index = 0;
     correctSlots = 0;
     el('wwi-question').classList.remove('hidden');
@@ -171,7 +171,32 @@ const wwiQuestions = [
     draw();
     if (index < questions.length) el('wwi-title').focus();
   });
-  el('wwi-deck').addEventListener('click', () => show('wwi-mode'));
+  function openWorldWar(war) {
+    activeWorldWar = war;
+    const name = war === 'wwii' ? 'World War II' : 'World War I';
+    el('wwi-mode-war').textContent = name;
+    el('wwi-fill-war').textContent = name;
+    el('wwi-timeline-war').textContent = name;
+    el('wwi-timeline-setup-war').textContent = `${name} · Timeline`;
+    show('wwi-mode');
+  }
+  el('wwi-deck').addEventListener('click', () => openWorldWar('wwi'));
+  el('wwii-deck').addEventListener('click', () => openWorldWar('wwii'));
+  el('wwi-flash-mode').addEventListener('click', () => {
+    const title = activeWorldWar === 'wwii' ? 'World War II' : 'World War I';
+    const timeline = activeWorldWar === 'wwii' ? wwiiTimelineEvents : wwiTimelineEvents;
+    const cards = timeline.map(event => ({
+      name: event.title,
+      traits: [new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${event.date}T00:00:00Z`)), event.detail],
+      sourceUrl: event.source,
+      worldWarFlashcard: true,
+      knowledgeDeck: true,
+      cardKicker: title,
+      deckName: `${title} Flashcards`
+    }));
+    selectedFacts = [];
+    startSession(cards);
+  });
   el('wwi-fill-mode').addEventListener('click', start);
   el('wwi-restart').addEventListener('click', start);
   el('wwi-play-again').addEventListener('click', start);

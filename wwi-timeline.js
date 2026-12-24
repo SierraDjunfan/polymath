@@ -37,6 +37,10 @@ const wwiTimelineEvents = [
   let scrollFrame = null;
   let dropPreview = null;
 
+  function timelineForWar() {
+    return activeWorldWar === 'wwii' ? wwiiTimelineEvents : wwiTimelineEvents;
+  }
+
   function dateText(date) {
     const [year, month, day] = date.split('-').map(Number);
     return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(year, month - 1, day)));
@@ -88,7 +92,7 @@ const wwiTimelineEvents = [
   function start() {
     clearTouchDrag();
     clearDropPreview();
-    events = shuffle(wwiTimelineEvents).slice(0, eventCount);
+    events = shuffle(timelineForWar()).slice(0, eventCount);
     events = shuffle(events);
     submitted = false;
     draggedId = null;
@@ -289,13 +293,15 @@ const wwiTimelineEvents = [
     el('wwi-timeline-feedback').classList.remove('hidden');
     el('wwi-timeline-feedback').focus();
   });
-  el('wwi-timeline-total').textContent = `(${wwiTimelineEvents.length})`;
-  el('wwi-timeline-mode').addEventListener('click', () => show('wwi-timeline-setup'));
+  el('wwi-timeline-mode').addEventListener('click', () => {
+    el('wwi-timeline-total').textContent = `(${timelineForWar().length})`;
+    show('wwi-timeline-setup');
+  });
   el('wwi-timeline-setup-form').addEventListener('submit', event => {
     event.preventDefault();
     const value = new FormData(event.currentTarget).get('eventCount');
-    eventCount = value === 'all' ? wwiTimelineEvents.length : Number(value);
-    if (![3, 8, wwiTimelineEvents.length].includes(eventCount)) return;
+    eventCount = value === 'all' ? timelineForWar().length : Number(value);
+    if (![3, 8, timelineForWar().length].includes(eventCount)) return;
     start();
   });
   el('wwi-timeline-restart').addEventListener('click', start);

@@ -63,7 +63,8 @@
           <button id="dinosaurs-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">D</span><span class="deck-content"><span class="deck-label">Palaeontology</span><strong>Dinosaurs</strong><span class="deck-detail">50 dinosaurs</span></span><span class="deck-action">Study deck</span></button>
           <button id="dinosaur-terminology-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">T</span><span class="deck-content"><span class="deck-label">Palaeontology</span><strong>Dinosaur Terminology</strong><span class="deck-detail">33 essential terms</span></span><span class="deck-action">Study deck</span></button>
           <button id="time-periods-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">&amp;</span><span class="deck-content"><span class="deck-label">History</span><strong>Time Periods</strong><span class="deck-detail">20 key periods</span></span><span class="deck-action">Study deck</span></button>
-          <button id="wwi-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">WWI</span><span class="deck-content"><span class="deck-label">History</span><strong>World War I</strong><span class="deck-detail">Fill in the blanks · Timeline</span></span><span class="deck-action">Play game</span></button>
+          <button id="wwi-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">WWI</span><span class="deck-content"><span class="deck-label">History</span><strong>World War I</strong><span class="deck-detail">Flashcards · Fill in the blanks · Timeline</span></span><span class="deck-action">Explore</span></button>
+          <button id="wwii-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">WWII</span><span class="deck-content"><span class="deck-label">History</span><strong>World War II</strong><span class="deck-detail">Flashcards · Fill in the blanks · Timeline</span></span><span class="deck-action">Explore</span></button>
           <button id="logic-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">?</span><span class="deck-content"><span class="deck-label">Thinking</span><strong>Logic and Critical Thinking</strong><span class="deck-detail">52 core concepts</span></span><span class="deck-action">Study deck</span></button>
           <button id="symbology-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">☯</span><span class="deck-content"><span class="deck-label">Culture &amp; communication</span><strong>Symbology</strong><span class="deck-detail">44 important symbols</span></span><span class="deck-action">Study deck</span></button>
           <button id="religions-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">+</span><span class="deck-content"><span class="deck-label">Religion</span><strong>Religions</strong><span class="deck-detail">12 traditions</span></span><span class="deck-action">Study deck</span></button>
@@ -641,9 +642,10 @@
 
       <section id="wwi-mode-screen" class="screen wwi-screen hidden" aria-labelledby="wwi-mode-title">
         <button class="back-link" data-go="folder" type="button">Back to History and Culture</button>
-        <div class="eyebrow">World War I</div>
-        <h1 id="wwi-mode-title">Choose a game</h1>
+        <div id="wwi-mode-war" class="eyebrow">World War I</div>
+        <h1 id="wwi-mode-title">Choose a study mode</h1>
         <div class="border-mode-grid wwi-mode-grid">
+          <button id="wwi-flash-mode" class="border-mode-choice" type="button"><strong>Flashcards</strong><span>Learn important events and their historical context.</span></button>
           <button id="wwi-fill-mode" class="border-mode-choice" type="button"><strong>Fill in the blanks</strong><span>Complete important statements using the missing terms.</span></button>
           <button id="wwi-timeline-mode" class="border-mode-choice" type="button"><strong>Timeline</strong><span>Put key events in chronological order and explore their context.</span></button>
         </div>
@@ -651,7 +653,7 @@
 
       <section id="wwi-timeline-setup-screen" class="screen wwi-screen hidden" aria-labelledby="wwi-timeline-setup-title">
         <button class="back-link" data-go="wwi-mode" type="button">Back to games</button>
-        <div class="eyebrow">World War I · Timeline</div>
+        <div id="wwi-timeline-setup-war" class="eyebrow">World War I · Timeline</div>
         <h1 id="wwi-timeline-setup-title">Customise</h1>
         <form id="wwi-timeline-setup-form" class="setup-form wwi-mode-grid">
           <fieldset class="flag-study-direction">
@@ -666,7 +668,7 @@
 
       <section id="wwi-timeline-screen" class="screen wwi-screen hidden" aria-labelledby="wwi-timeline-title">
         <div class="study-topbar"><button class="exit-button" data-go="wwi-timeline-setup" type="button">Back to settings</button><button id="wwi-timeline-restart" class="text-button" type="button">New round</button></div>
-        <div class="eyebrow wwi-timeline-eyebrow">World War I</div>
+        <div id="wwi-timeline-war" class="eyebrow wwi-timeline-eyebrow">World War I</div>
         <h1 id="wwi-timeline-title" tabindex="-1">Timeline</h1>
         <p class="intro">Put the events in order from earliest at the top to latest at the bottom. Drag a card and release it at the outlined position. On touchscreens, press and hold before dragging. With a keyboard, focus a card and use the up and down arrow keys.</p>
         <p id="wwi-timeline-status" class="wwi-status" role="status" aria-live="polite"></p>
@@ -684,7 +686,7 @@
       <section id="wwi-game-screen" class="screen wwi-screen hidden" aria-labelledby="wwi-title">
         <div class="study-topbar"><button class="exit-button" data-go="wwi-mode" type="button">Exit game</button><span id="wwi-progress"></span><button id="wwi-restart" class="text-button" type="button">Restart</button></div>
         <div class="progress-track"><div id="wwi-progress-bar" class="progress-bar"></div></div>
-        <div class="eyebrow">World War I</div>
+        <div id="wwi-fill-war" class="eyebrow">World War I</div>
         <h1 id="wwi-title" tabindex="-1">Fill in the blanks</h1>
         <p class="intro">Drag a choice into each blank, or select a choice and then a blank. Select a filled blank to remove its word.</p>
         <div id="wwi-question" class="wwi-question">
@@ -773,8 +775,9 @@
       <div id="symbol-preview-glyph" class="symbol-preview-glyph" aria-hidden="true"></div>
       <p id="symbol-preview-description" class="symbol-preview-description"></p>
     </dialog>
-    <script src="wwi-game.js?v=20261225-wwi-timeline" defer></script>
-    <script src="wwi-timeline.js?v=20261225-timeline-pickup" defer></script>
-    <script src="app.js?v=20261225-timeline-size"></script>
+    <script src="world-war-ii-data.js?v=20261225-world-wars" defer></script>
+    <script src="wwi-game.js?v=20261225-world-wars" defer></script>
+    <script src="wwi-timeline.js?v=20261225-world-wars" defer></script>
+    <script src="app.js?v=20261225-world-wars"></script>
   </body>
 </html>

@@ -276,6 +276,7 @@ const capitalFactsByCountry = Object.freeze({
 let countryBordersDeck = [];
 let visualArtDeck = [];
 let visualArtDeckPromise = null;
+let activeWorldWar = 'wwi';
 let flagDetailsByName = {};
 let flagDetailsPromise = null;
 let dinosaurImagesByName = {};
@@ -4296,7 +4297,7 @@ function organiseDeckLibrary() {
 
   const folders = [
     { id: 'geography', title: 'Geography and Places', decks: ['world-deck', 'world-capitals-deck', 'political-terms-deck', 'country-borders-deck', 'world-geography-features-deck', 'largest-islands-deck', 'flags-deck', 'us-states-deck'] },
-    { id: 'history-culture', title: 'History and Culture', decks: ['time-periods-deck', 'battles-wars-deck', 'wwi-deck', 'us-presidents-deck', 'australian-prime-ministers-deck', 'famous-quotes-deck', 'classic-literature-deck', 'visual-art-deck', 'movements-deck', 'religions-deck', 'symbology-deck'] },
+    { id: 'history-culture', title: 'History and Culture', decks: ['time-periods-deck', 'battles-wars-deck', 'wwi-deck', 'wwii-deck', 'us-presidents-deck', 'australian-prime-ministers-deck', 'famous-quotes-deck', 'classic-literature-deck', 'visual-art-deck', 'movements-deck', 'religions-deck', 'symbology-deck'] },
     { id: 'language', title: 'Language and Communication', decks: ['linguistics-deck', 'ology-deck', 'vocabulary-deck'] },
     { id: 'science', title: 'Science and Nature', decks: ['elements-deck', 'basic-physics-deck', 'intermediate-physics-deck', 'climate-deck', 'nutrition-deck', 'human-body-deck', 'dinosaurs-deck', 'dinosaur-terminology-deck'] },
     { id: 'ideas-society', title: 'Ideas and Society', decks: ['governments-deck', 'logic-deck', 'isms-deck', 'philosophy-deck', 'economics-deck', 'organisations-deck', 'statistics-deck'] },
@@ -4840,6 +4841,8 @@ function topicNameForReference(card) {
 
 function sourceReferenceForCard(card) {
   if (!card || card.arithmetic || card.mentalArithmetic || card.visualArt || card.classicLiterature || card.nutrition) return null;
+
+  if (card.worldWarFlashcard) return { label: 'Read the historical source', url: card.sourceUrl };
 
   if (card.vocabulary) {
     return { label: 'Look it up on Wiktionary', url: wiktionaryEntryUrl(card.word || card.name) };
@@ -5593,7 +5596,7 @@ function leaderTermAnswerMarkup(card, label, factsMarkup) {
 function renderFront(card) {
   $('card-kicker').textContent = card.cardKicker || (card.characteristics ? 'Government system' : 'Country');
   $('country-name').textContent = card.vocabulary ? (card.question || card.name) : (card.logic ? `${titleCase(card.conceptType)} - ${card.name}` : (card.element || card.characteristics || card.meaning || card.usPresident || card.australianPrimeMinister || card.famousQuote || card.visualArt || card.classicLiterature || card.nutrition || card.bodyPart ? card.name : displayCountryName(card.name)));
-  $('country-name').classList.toggle('vocabulary-question', Boolean(card.vocabulary && card.promptType === 'usage'));
+  $('country-name').classList.toggle('vocabulary-question', Boolean((card.vocabulary && card.promptType === 'usage') || card.worldWarFlashcard));
   $('country-name').classList.toggle('nutrition-question', Boolean(card.nutrition));
   $('country-name').classList.toggle('country-border-question', Boolean(card.countryBorders && countryBordersPromptMode === 'country-first'));
   $('country-name').classList.toggle('leader-term-question', Boolean((card.usPresident && presidentPromptMode === 'term-first') || (card.australianPrimeMinister && primeMinisterPromptMode === 'term-first')));
@@ -6176,7 +6179,8 @@ function startSession(cards = deck, revision = false, keepPiles = false) {
   $('study-mode').textContent = revision ? 'Revision round' : (cards[0]?.deckName || 'Countries');
   const firstCard = cards[0];
   let exitScreen = 'library';
-  if (firstCard?.symbology) exitScreen = 'symbology-setup';
+  if (firstCard?.worldWarFlashcard) exitScreen = 'wwi-mode';
+  else if (firstCard?.symbology) exitScreen = 'symbology-setup';
   else if (firstCard?.worldGeographyFeature) exitScreen = 'world-geography-features-setup';
   else if (firstCard?.island) exitScreen = 'islands-setup';
   else if (firstCard?.countryBorders) exitScreen = 'country-borders-setup';
@@ -6189,7 +6193,7 @@ function startSession(cards = deck, revision = false, keepPiles = false) {
   else if (firstCard?.worldCapital) exitScreen = 'capitals-selection';
   else if (firstCard?.flag) exitScreen = 'flags-selection';
   else if (isCountryCard(firstCard)) exitScreen = 'setup';
-  document.querySelector('.exit-button').dataset.go = exitScreen;
+  document.querySelector('#study-screen .exit-button').dataset.go = exitScreen;
   renderPiles();
   show('study');
   drawNextCard();
