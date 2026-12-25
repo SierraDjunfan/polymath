@@ -2,7 +2,7 @@
 // come from the app-wide registry so the same place keeps one pronunciation.
 const worldWarTerms = [
   'Franz Ferdinand', 'Gavrilo Princip', 'Brest-Litovsk', 'El Alamein', 'Babyn Yar',
-  'Sarajevo', 'Gallipoli', 'Dardanelles', 'Constantinople', 'Munich', 'Tsingtao', 'Verdun', 'Somme',
+  'Sarajevo', 'Gallipoli', 'Dardanelles', 'Constantinople', 'Munich', 'Tsingtao', 'Qingdao', 'Compiègne', 'Verdun', 'Somme',
   'Amiens', 'Marne', 'Versailles', 'Lusitania', 'Jutland', 'Petrograd', 'Mecca',
   'Buna', 'Gona', 'Guadalcanal', 'Kokoda', 'Auschwitz', 'Hiroshima',
   'Nagasaki', 'Nuremberg', 'Stalingrad', 'Dunkirk', 'Normandy', 'Wannsee',

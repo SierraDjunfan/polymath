@@ -2924,7 +2924,7 @@ const capitalDetails = {
 };
 
 const $ = id => document.getElementById(id);
-const screens = ['library', 'folder', 'wwi-mode', 'wwi-game', 'wwi-timeline-setup', 'wwi-timeline', 'women-stem-setup', 'female-leaders-setup', 'country-prompt-selection', 'country-group-selection', 'country-selection', 'capitals-prompt-selection', 'capitals-group-selection', 'capitals-selection', 'capitals-setup', 'flags-selection', 'setup', 'flags-setup', 'country-borders-mode', 'country-borders-setup', 'country-borders-input', 'symbology-setup', 'world-geography-features-setup', 'islands-setup', 'elements-setup', 'dinosaurs-setup', 'body-parts-setup', 'vocabulary-setup', 'us-presidents-setup', 'australian-prime-ministers-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'culture-era-selection', 'study', 'results'];
+const screens = ['library', 'folder', 'wwi-mode', 'wwi-flash-selection', 'wwi-events-order', 'wwi-game', 'wwi-timeline-setup', 'wwi-timeline', 'women-stem-setup', 'female-leaders-setup', 'country-prompt-selection', 'country-group-selection', 'country-selection', 'capitals-prompt-selection', 'capitals-group-selection', 'capitals-selection', 'capitals-setup', 'flags-selection', 'setup', 'flags-setup', 'country-borders-mode', 'country-borders-setup', 'country-borders-input', 'symbology-setup', 'world-geography-features-setup', 'islands-setup', 'elements-setup', 'dinosaurs-setup', 'body-parts-setup', 'vocabulary-setup', 'us-presidents-setup', 'australian-prime-ministers-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'culture-era-selection', 'study', 'results'];
 const cultureEraOrder = ['2000s', '1900s', '1800s', '1700s', '1600s', 'pre-1600s'];
 // Fisher-Yates shuffles every card position. A random sort comparator is biased
 // and can leave noticeable runs of the source order intact.
@@ -3517,7 +3517,9 @@ const majorHistoricalEmpires = {
 const placePronunciations = {
   // Historical places used in the World War collections.
   'Gallipoli': 'guh-LIP-uh-lee',
-  'Tsingtao': 'TSING-TOW',
+  'Tsingtao': 'CHING-DOW',
+  'Qingdao': 'CHING-DOW',
+  'Compiègne': 'kom-PYEN',
   'Verdun': 'vur-DUN',
   'Somme': 'SOM',
   'Amiens': 'AM-ee-enz',
@@ -6213,12 +6215,12 @@ function renderWwiStudyCard(card) {
   const front = $('wwi-study-front');
   const back = $('wwi-study-back');
   const questions = shuffle([...content.questions]).slice(0, 3);
-  const guide = worldWarPronunciationText([card.name, content.overview, ...content.points, content.bigPicture].join(' '));
+  const guide = worldWarPronunciationText([card.name, content.overview, content.context, ...content.points, content.bigPicture].join(' '));
   const source = sourceReferenceForCard(card);
   front.innerHTML = `<p class="wwi-study-kicker">World War I · Study</p>
     <h2 tabindex="-1">${escapeHtml(card.name)}</h2>
     ${guide ? `<p class="world-war-pronunciation">Pronunciation: ${escapeHtml(guide)}</p>` : ''}
-    <section><h3>Overview</h3><p>${escapeHtml(content.overview)}</p></section>
+    <section><h3>Overview</h3><p>${escapeHtml(content.overview)}</p>${content.context ? `<p>${escapeHtml(content.context)}</p>` : ''}</section>
     <section><h3>Key points</h3><ul>${content.points.map(point => `<li>${escapeHtml(point)}</li>`).join('')}</ul></section>
     <section><h3>Big picture</h3><p>${escapeHtml(content.bigPicture)}</p></section>
     <div class="wwi-study-resources">${source ? `<a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">Read the historical source</a>` : ''}</div>
@@ -6284,7 +6286,9 @@ function drawNextCard() {
 
 function startSession(cards = deck, revision = false, keepPiles = false) {
   sessionDeck = cards;
-  remaining = shuffle(cards);
+  remaining = cards[0]?.wwiOrder === 'chronological'
+    ? [...cards].sort((a, b) => a.wwiDate.localeCompare(b.wwiDate))
+    : shuffle(cards);
   sessionTotal = remaining.length;
   revisionMode = revision;
   reviewingPile = false;
@@ -6299,6 +6303,7 @@ function startSession(cards = deck, revision = false, keepPiles = false) {
   const firstCard = cards[0];
   let exitScreen = 'library';
   if (firstCard?.womenHistory) exitScreen = firstCard.womenHistory === 'stem' ? 'women-stem-setup' : 'female-leaders-setup';
+  else if (firstCard?.wwiStudy) exitScreen = firstCard.wwiDate ? 'wwi-events-order' : 'wwi-flash-selection';
   else if (firstCard?.worldWarFlashcard) exitScreen = 'wwi-mode';
   else if (firstCard?.symbology) exitScreen = 'symbology-setup';
   else if (firstCard?.worldGeographyFeature) exitScreen = 'world-geography-features-setup';

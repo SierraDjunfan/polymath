@@ -197,19 +197,41 @@ const wwiQuestions = [
   }
   el('wwi-deck').addEventListener('click', () => openWorldWar('wwi'));
   el('wwii-deck').addEventListener('click', () => openWorldWar('wwii'));
-  el('wwi-flash-mode').addEventListener('click', () => {
-    const title = activeWorldWar === 'wwii' ? 'World War II' : 'World War I';
-    const timeline = activeWorldWar === 'wwii' ? wwiiTimelineEvents : wwiTimelineEvents;
+  function startWarFlashcards(war, order = 'random') {
+    const title = war === 'wwii' ? 'World War II' : 'World War I';
+    const timeline = war === 'wwii' ? wwiiTimelineEvents : wwiTimelineEvents;
     const cards = timeline.map(event => ({
       name: event.title,
       traits: [new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${event.date}T00:00:00Z`)), event.detail],
       sourceUrl: event.source,
-      worldWarLocations: worldWarEventLocations[activeWorldWar]?.[event.id] || [],
+      worldWarLocations: worldWarEventLocations[war]?.[event.id] || [],
       worldWarFlashcard: true,
-      wwiStudy: activeWorldWar === 'wwi' ? wwiStudyContent[event.id] : null,
+      wwiStudy: war === 'wwi' ? { ...wwiStudyContent[event.id], context: wwiEventContext[event.id] } : null,
+      wwiDate: war === 'wwi' ? event.date : null,
+      wwiOrder: war === 'wwi' ? order : null,
       knowledgeDeck: true,
       cardKicker: title,
-      deckName: `${title} Flashcards`
+      deckName: war === 'wwi' ? `${title} · Events` : `${title} Flashcards`
+    }));
+    selectedFacts = [];
+    startSession(cards);
+  }
+  el('wwi-flash-mode').addEventListener('click', () => {
+    if (activeWorldWar === 'wwi') show('wwi-flash-selection');
+    else startWarFlashcards('wwii');
+  });
+  el('wwi-events-choice').addEventListener('click', () => show('wwi-events-order'));
+  el('wwi-events-chronological').addEventListener('click', () => startWarFlashcards('wwi', 'chronological'));
+  el('wwi-events-random').addEventListener('click', () => startWarFlashcards('wwi', 'random'));
+  el('wwi-terms-choice').addEventListener('click', () => {
+    const cards = wwiConcepts.map(concept => ({
+      name: concept.name,
+      wwiStudy: concept,
+      sourceUrl: concept.source,
+      worldWarLocations: [],
+      worldWarFlashcard: true,
+      knowledgeDeck: true,
+      deckName: 'World War I · Terms or concepts'
     }));
     selectedFacts = [];
     startSession(cards);

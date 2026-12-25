@@ -677,6 +677,26 @@
         </div>
       </section>
 
+      <section id="wwi-flash-selection-screen" class="screen wwi-screen hidden" aria-labelledby="wwi-flash-selection-title">
+        <button class="back-link" data-go="wwi-mode" type="button">Back to study modes</button>
+        <div class="eyebrow">World War I · Flashcards</div>
+        <h1 id="wwi-flash-selection-title">Choose a collection</h1>
+        <div class="border-mode-grid wwi-mode-grid">
+          <button id="wwi-events-choice" class="border-mode-choice" type="button"><strong>Events</strong><span>Explore key events and their historical context.</span></button>
+          <button id="wwi-terms-choice" class="border-mode-choice" type="button"><strong>Terms or concepts</strong><span>Understand the ideas, groups and conditions behind the war.</span></button>
+        </div>
+      </section>
+
+      <section id="wwi-events-order-screen" class="screen wwi-screen hidden" aria-labelledby="wwi-events-order-title">
+        <button class="back-link" data-go="wwi-flash-selection" type="button">Back to collections</button>
+        <div class="eyebrow">World War I · Events</div>
+        <h1 id="wwi-events-order-title">Choose an order</h1>
+        <div class="border-mode-grid wwi-mode-grid">
+          <button id="wwi-events-chronological" class="border-mode-choice" type="button"><strong>Chronological</strong><span>Follow events from earliest to latest.</span></button>
+          <button id="wwi-events-random" class="border-mode-choice" type="button"><strong>Random</strong><span>Study events in a shuffled order.</span></button>
+        </div>
+      </section>
+
       <section id="wwi-timeline-setup-screen" class="screen wwi-screen hidden" aria-labelledby="wwi-timeline-setup-title">
         <button class="back-link" data-go="wwi-mode" type="button">Back to games</button>
         <div id="wwi-timeline-setup-war" class="eyebrow">World War I · Timeline</div>
@@ -807,11 +827,12 @@
       <p id="symbol-preview-description" class="symbol-preview-description"></p>
     </dialog>
     <script src="world-war-ii-data.js?v=20261225-world-wars" defer></script>
-    <script src="world-war-support.js?v=20261226-wwi-study" defer></script>
-    <script src="wwi-study-data.js?v=20261226-wwi-study" defer></script>
-    <script src="wwi-game.js?v=20261226-wwi-study" defer></script>
+    <script src="world-war-support.js?v=20261227-wwi-collections" defer></script>
+    <script src="wwi-study-data.js?v=20261227-wwi-collections" defer></script>
+    <script src="wwi-concepts-data.js?v=20261227-wwi-collections" defer></script>
+    <script src="wwi-game.js?v=20261227-wwi-collections" defer></script>
     <script src="wwi-timeline.js?v=20261225-war-pronunciation-maps" defer></script>
     <script src="women-history-data.js?v=20261225-women-history"></script>
-    <script src="app.js?v=20261226-wwi-study"></script>
+    <script src="app.js?v=20261227-wwi-collections"></script>
   </body>
 </html>
