@@ -168,6 +168,17 @@ h1, h2 {
 .wwi-study-card p, .wwi-study-card li { font-size: 1.05rem; line-height: 1.55; }
 .wwi-study-card ul { padding-left: 1.5rem; }
 .wwi-study-card li + li { margin-top: .5rem; }
+.person-portrait { margin: 1rem 0 1.5rem; }
+.person-portrait-button { display: block; max-width: min(100%, 310px); padding: 0; border: 2px solid var(--text); border-radius: 6px; background: var(--page); cursor: zoom-in; }
+.person-portrait-button img { display: block; width: 100%; max-height: 360px; object-fit: contain; }
+.person-portrait figcaption { margin-top: .55rem; color: var(--text); font-size: .9rem; line-height: 1.5; overflow-wrap: anywhere; }
+.person-portrait figcaption a { color: var(--accent); text-decoration: underline; text-underline-offset: .15em; }
+.who-clues { display: grid; gap: .65rem; padding-left: 2.25rem; }
+.wwi-study-card .who-clues li { margin: 0; padding-left: .25rem; }
+.who-clue { width: 100%; min-height: 48px; padding: .65rem .8rem; border: 2px solid var(--text); border-radius: 6px; background: #000; color: #fff; font: inherit; font-weight: 700; line-height: 1.45; text-align: left; cursor: pointer; }
+.who-clue:disabled { opacity: 1; background: #000; color: #fff; cursor: not-allowed; }
+.who-clue.revealed:disabled { border-color: var(--border); background: transparent; color: var(--text); font-weight: 400; cursor: default; }
+.person-sr-status { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .wwi-study-kicker { margin: 0 0 .75rem; color: var(--accent); font-weight: 700; }
 .wwi-study-resources { margin: 1.25rem 0; }
 .wwi-study-resources a { color: var(--accent); text-decoration: underline; }

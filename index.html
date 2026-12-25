@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261230-war-places" />
+    <link rel="stylesheet" href="styles.css?v=20261231-women-study" />
   </head>
   <body>
     <main class="app-shell">
@@ -66,6 +66,7 @@
           <button id="wwi-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">WWI</span><span class="deck-content"><span class="deck-label">History</span><strong>World War I</strong><span class="deck-detail">Flashcards · Fill in the blanks · Timeline</span></span><span class="deck-action">Explore</span></button>
           <button id="wwii-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">WWII</span><span class="deck-content"><span class="deck-label">History</span><strong>World War II</strong><span class="deck-detail">Flashcards · Fill in the blanks · Timeline</span></span><span class="deck-action">Explore</span></button>
           <button id="women-stem-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">STEM</span><span class="deck-content"><span class="deck-label">History &amp; science</span><strong>Women in STEM</strong><span id="women-stem-count" class="deck-detail">Scientists and innovators</span></span><span class="deck-action">Study deck</span></button>
+          <button id="who-am-i-stem-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">?</span><span class="deck-content"><span class="deck-label">History &amp; science</span><strong>Who am I?</strong><span id="who-am-i-stem-count" class="deck-detail">Women in STEM · 10 clues each</span></span><span class="deck-action">Study deck</span></button>
           <button id="female-leaders-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">Lead</span><span class="deck-content"><span class="deck-label">History</span><strong>Female Leaders</strong><span id="female-leaders-count" class="deck-detail">Leaders across history</span></span><span class="deck-action">Study deck</span></button>
           <button id="logic-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">?</span><span class="deck-content"><span class="deck-label">Thinking</span><strong>Logic and Critical Thinking</strong><span class="deck-detail">52 core concepts</span></span><span class="deck-action">Study deck</span></button>
           <button id="symbology-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">☯</span><span class="deck-content"><span class="deck-label">Culture &amp; communication</span><strong>Symbology</strong><span class="deck-detail">44 important symbols</span></span><span class="deck-action">Study deck</span></button>
@@ -473,10 +474,12 @@
         <button class="back-link" data-go="folder" type="button">Back to History and Culture</button>
         <div class="setup-layout"><div><div class="eyebrow">Women in STEM</div><h1 id="women-stem-setup-title">Customise</h1></div>
           <form id="women-stem-setup-form" class="setup-form">
+            <p>Read about each person, then practise with questions and hints.</p>
             <fieldset class="flag-study-direction"><legend>Study direction</legend>
-              <label><input type="radio" name="direction" value="name-first" checked /><strong>Name first</strong><span>See the person, then reveal her achievements and context.</span></label>
-              <label><input type="radio" name="direction" value="facts-first" /><strong>Achievements first</strong><span>Use the achievements and context to identify the person.</span></label>
-            </fieldset><button class="primary-button" type="submit">BEGIN STUDYING</button>
+              <label><input type="radio" name="direction" value="name-first" checked /><strong>Name first</strong><span>See her name, portrait and story before the questions.</span></label>
+              <label><input type="radio" name="direction" value="facts-first" /><strong>Achievements first</strong><span>Read the story first; see her name and portrait with the questions.</span></label>
+            </fieldset>
+            <button class="primary-button" type="submit">BEGIN STUDYING</button>
           </form>
         </div>
       </section>
@@ -832,7 +835,9 @@
     <script src="wwii-study-content.js?v=20261228-wwii-study" defer></script>
     <script src="wwi-game.js?v=20261230-war-places" defer></script>
     <script src="wwi-timeline.js?v=20261230-war-places" defer></script>
-    <script src="women-history-data.js?v=20261225-women-history"></script>
-    <script src="app.js?v=20261229-inline-pronunciation"></script>
+    <script src="women-history-data.js?v=20261231-women-study"></script>
+    <script src="women-stem-learning.js?v=20261231-women-study"></script>
+    <script src="women-stem-portraits.js?v=20261231-women-study"></script>
+    <script src="app.js?v=20261231-women-study"></script>
   </body>
 </html>

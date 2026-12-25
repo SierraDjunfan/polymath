@@ -4331,7 +4331,7 @@ function organiseDeckLibrary() {
 
   const folders = [
     { id: 'geography', title: 'Geography and Places', decks: ['world-deck', 'world-capitals-deck', 'political-terms-deck', 'country-borders-deck', 'world-geography-features-deck', 'largest-islands-deck', 'flags-deck', 'us-states-deck'] },
-    { id: 'history-culture', title: 'History and Culture', decks: ['time-periods-deck', 'battles-wars-deck', 'wwi-deck', 'wwii-deck', 'women-stem-deck', 'female-leaders-deck', 'us-presidents-deck', 'australian-prime-ministers-deck', 'famous-quotes-deck', 'classic-literature-deck', 'visual-art-deck', 'movements-deck', 'religions-deck', 'symbology-deck'] },
+    { id: 'history-culture', title: 'History and Culture', decks: ['time-periods-deck', 'battles-wars-deck', 'wwi-deck', 'wwii-deck', 'women-stem-deck', 'who-am-i-stem-deck', 'female-leaders-deck', 'us-presidents-deck', 'australian-prime-ministers-deck', 'famous-quotes-deck', 'classic-literature-deck', 'visual-art-deck', 'movements-deck', 'religions-deck', 'symbology-deck'] },
     { id: 'language', title: 'Language and Communication', decks: ['linguistics-deck', 'ology-deck', 'vocabulary-deck'] },
     { id: 'science', title: 'Science and Nature', decks: ['elements-deck', 'basic-physics-deck', 'intermediate-physics-deck', 'climate-deck', 'nutrition-deck', 'human-body-deck', 'dinosaurs-deck', 'dinosaur-terminology-deck'] },
     { id: 'ideas-society', title: 'Ideas and Society', decks: ['governments-deck', 'logic-deck', 'isms-deck', 'philosophy-deck', 'economics-deck', 'organisations-deck', 'statistics-deck'] },
@@ -4445,7 +4445,7 @@ function clearDeckSearch() {
 
 function openFlagPreview(image) {
   const dialog = $('flag-preview');
-  const label = image.alt.replace(/\. Select to enlarge\.$/, '') || 'Flag preview';
+  const label = image.dataset.previewLabel || image.alt.replace(/\. Select to enlarge\.$/, '') || 'Flag preview';
   $('flag-preview-title').textContent = label;
   $('flag-preview-image').src = image.dataset.largeUrl || image.src;
   $('flag-preview-image').alt = label === 'Flag preview' ? '' : label;
@@ -6257,6 +6257,73 @@ function renderWwiStudyCard(card) {
   back.classList.add('hidden');
 }
 
+function womenStemPortraitMarkup(card) {
+  const portrait = womenStemPortraits[card.name];
+  if (!portrait) return '<p>No verified portrait is available in this deck.</p>';
+  const label = `Portrait of ${card.name}`;
+  const license = portrait.licenseUrl
+    ? `<a href="${escapeHtml(portrait.licenseUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(portrait.license)}</a>`
+    : escapeHtml(portrait.license);
+  return `<figure class="person-portrait">
+    <button type="button" class="person-portrait-button" aria-label="Open a larger portrait of ${escapeHtml(card.name)}">
+      <img src="${escapeHtml(portrait.src)}" data-preview-label="${escapeHtml(label)}" alt="" loading="lazy" />
+    </button>
+    <figcaption><a href="${escapeHtml(portrait.source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a> · ${escapeHtml(portrait.creator)} · ${license}${portrait.modification ? ` · ${escapeHtml(portrait.modification)}` : ''}${portrait.resized ? ' · Wikimedia thumbnail (resized)' : ''}</figcaption>
+  </figure>`;
+}
+
+function renderWomenStemCard(card) {
+  const info = womenStemLearning[card.name];
+  const front = $('wwi-study-front');
+  const back = $('wwi-study-back');
+  const source = `<a href="${escapeHtml(card.sourceUrl)}" target="_blank" rel="noopener noreferrer">Read more about ${escapeHtml(card.name)}</a>`;
+  if (card.whoAmI) {
+    $('wwi-study-card').setAttribute('aria-label', 'Who am I? Women in STEM');
+    front.innerHTML = `<p class="wwi-study-kicker">Women in STEM · Who am I?</p>
+      <h2 tabindex="-1">Who am I?</h2>
+      <p>Reveal the clues in order, and see if you can identify the person. You can reveal the answer whenever you are ready.</p>
+      <p id="who-clue-status" class="person-sr-status" role="status" aria-live="polite"></p>
+      <ol class="who-clues">${info.clues.map((_, index) => `<li><button type="button" class="who-clue" data-who-clue="${index}" aria-label="${index ? `Clue ${index + 1} locked; reveal the previous clue first` : 'Reveal clue 1'}"${index ? ' disabled' : ''}>${index ? 'Locked' : 'Reveal clue'}</button></li>`).join('')}</ol>
+      <button type="button" class="primary-button" data-wwi-study-side="questions">SHOW ANSWER</button>`;
+    back.innerHTML = `<p class="wwi-study-kicker">Women in STEM · Answer</p>
+      <h2 tabindex="-1">${escapeHtml(card.name)}</h2>
+      ${womenStemPortraitMarkup(card)}
+      <p>${source}</p>
+      <button type="button" class="secondary-button" data-wwi-study-side="overview">BACK TO CLUES</button>`;
+  } else {
+    $('wwi-study-card').setAttribute('aria-label', 'Women in STEM study card');
+    const factsFirst = card.stemDirection === 'facts-first';
+    const [era, field = 'science', location = ''] = card.context.split(' · ');
+    const questions = shuffle([
+      ['What was her main contribution?', `Think about her work in ${field}.`, card.achievement],
+      ['What field did she work in?', `Her work is associated with ${location || era}.`, field],
+      ['What context is important to understanding her story?', 'Consider the evidence, opportunities or recognition described on the card.', card.perspective],
+      ['Why does her work matter?', 'Think about what her work helped others understand or do.', info.impact]
+    ]).slice(0, 3);
+    front.innerHTML = `<p class="wwi-study-kicker">Women in STEM · Study</p>
+      <h2 tabindex="-1">${factsFirst ? 'Whose work is this?' : escapeHtml(card.name)}</h2>
+      ${factsFirst ? '' : womenStemPortraitMarkup(card)}
+      <section><h3>Overview</h3><p>${escapeHtml(card.context)}</p></section>
+      <section><h3>Key points</h3><ul><li>${escapeHtml(card.achievement)}</li><li>${escapeHtml(card.perspective)}</li></ul></section>
+      <section><h3>Big picture</h3><p>${escapeHtml(info.impact)}</p></section>
+      ${factsFirst ? '' : `<div class="wwi-study-resources">${source}</div>`}
+      <button type="button" class="primary-button" data-wwi-study-side="questions">SHOW QUESTIONS</button>`;
+    back.innerHTML = `<p class="wwi-study-kicker">Women in STEM · Recall</p>
+      <h2 tabindex="-1">Questions: ${escapeHtml(card.name)}</h2>
+      ${factsFirst ? `${womenStemPortraitMarkup(card)}<div class="wwi-study-resources">${source}</div>` : ''}
+      <p>Try to answer each question, then reveal the answer. Use a hint if you need one.</p>
+      <ol class="wwi-study-questions">${questions.map(([question, hint, answer]) => `<li>
+        <p class="wwi-study-question">${escapeHtml(question)}</p>
+        <div class="wwi-study-reveals">
+          <details class="wwi-study-answer"><summary>Reveal answer</summary><p>${escapeHtml(answer)}</p></details>
+          <details class="wwi-study-hint"><summary>Hint</summary><p>${escapeHtml(hint)}</p></details>
+        </div></li>`).join('')}</ol>
+      <button type="button" class="secondary-button" data-wwi-study-side="overview">BACK TO OVERVIEW</button>`;
+  }
+  front.classList.remove('hidden');
+  back.classList.add('hidden');
+}
+
 $('wwi-study-card').addEventListener('click', event => {
   const button = event.target.closest('[data-wwi-study-side]');
   if (!button) return;
@@ -6267,18 +6334,50 @@ $('wwi-study-card').addEventListener('click', event => {
   (isFlipped ? $('wwi-study-back') : $('wwi-study-front')).querySelector('h2')?.focus();
 });
 
+$('wwi-study-card').addEventListener('click', event => {
+  const portrait = event.target.closest('.person-portrait-button');
+  if (portrait) {
+    openFlagPreview(portrait.querySelector('img'));
+    return;
+  }
+  const clue = event.target.closest('[data-who-clue]');
+  if (!clue || !currentCard?.whoAmI || clue.disabled) return;
+  const index = Number(clue.dataset.whoClue);
+  const text = womenStemLearning[currentCard.name].clues[index];
+  if (!text) return;
+  clue.textContent = text;
+  clue.setAttribute('aria-label', `Clue ${index + 1}: ${text}`);
+  clue.classList.add('revealed');
+  clue.disabled = true;
+  $('who-clue-status').textContent = `Clue ${index + 1}: ${text}`;
+  const next = $('wwi-study-front').querySelector(`[data-who-clue="${index + 1}"]`);
+  if (next) {
+    next.disabled = false;
+    next.textContent = 'Reveal clue';
+    next.setAttribute('aria-label', `Reveal clue ${index + 2}`);
+    next.focus();
+  } else $('wwi-study-front').querySelector('[data-wwi-study-side="questions"]')?.focus();
+});
+
+$('wwi-study-card').addEventListener('error', event => {
+  if (!event.target.closest('.person-portrait-button')) return;
+  const figure = event.target.closest('.person-portrait');
+  if (figure) figure.textContent = 'Portrait could not be loaded.';
+}, true);
+
 function renderCard() {
   if (!currentCard) {
     renderResults();
     return;
   }
   isFlipped = false;
-  const isWwiStudy = Boolean(currentCard.wwiStudy);
-  document.querySelector('.card-stage').classList.toggle('hidden', isWwiStudy);
-  $('wwi-study-card').classList.toggle('hidden', !isWwiStudy);
-  if (isWwiStudy) {
+  const isRichStudy = Boolean(currentCard.wwiStudy || currentCard.stemStudy || currentCard.whoAmI);
+  document.querySelector('.card-stage').classList.toggle('hidden', isRichStudy);
+  $('wwi-study-card').classList.toggle('hidden', !isRichStudy);
+  if (isRichStudy) {
     $('answer-controls').classList.add('hidden');
-    renderWwiStudyCard(currentCard);
+    if (currentCard.stemStudy || currentCard.whoAmI) renderWomenStemCard(currentCard);
+    else renderWwiStudyCard(currentCard);
     updateStudyStatus();
     return;
   }
@@ -6317,7 +6416,8 @@ function startSession(cards = deck, revision = false, keepPiles = false) {
   $('study-mode').textContent = revision ? 'Revision round' : (cards[0]?.deckName || 'Countries');
   const firstCard = cards[0];
   let exitScreen = 'library';
-  if (firstCard?.womenHistory) exitScreen = firstCard.womenHistory === 'stem' ? 'women-stem-setup' : 'female-leaders-setup';
+  if (firstCard?.whoAmI) exitScreen = 'folder';
+  else if (firstCard?.womenHistory) exitScreen = firstCard.womenHistory === 'stem' ? 'women-stem-setup' : 'female-leaders-setup';
   else if (firstCard?.wwiStudy) exitScreen = firstCard.wwiDate ? 'wwi-events-order' : 'wwi-flash-selection';
   else if (firstCard?.worldWarFlashcard) exitScreen = 'wwi-mode';
   else if (firstCard?.symbology) exitScreen = 'symbology-setup';
@@ -6341,7 +6441,7 @@ function startSession(cards = deck, revision = false, keepPiles = false) {
 
 function finishCurrentCard(outcome) {
   if (!isFlipped || isAnimating) return;
-  if (currentCard.wwiStudy) {
+  if (currentCard.wwiStudy || currentCard.stemStudy || currentCard.whoAmI) {
     moveToPile(currentCard, outcome === 'needs' ? needsWork : knownCards);
     renderPiles();
     const nextCard = reviewingPile ? heldDeckCard : remaining.shift() || null;
@@ -6711,8 +6811,13 @@ $('continue-culture-era-selection').addEventListener('click', () => {
 $('visual-art-deck').addEventListener('click', async () => { selectedFacts = []; const cards = await loadVisualArtDeck(); startSession(cards); });
 $('us-presidents-deck').addEventListener('click', () => show('us-presidents-setup'));
 $('women-stem-count').textContent = `${womenStemDeck.length} scientists and innovators`;
+$('who-am-i-stem-count').textContent = `Women in STEM · ${womenStemDeck.length} people · 10 clues each`;
 $('female-leaders-count').textContent = `${femaleLeadersDeck.length} leaders`;
 $('women-stem-deck').addEventListener('click', () => show('women-stem-setup'));
+$('who-am-i-stem-deck').addEventListener('click', () => {
+  selectedFacts = [];
+  startSession(womenStemDeck.map(card => ({ ...card, whoAmI: true, deckName: 'Who am I? · Women in STEM' })));
+});
 $('female-leaders-deck').addEventListener('click', () => show('female-leaders-setup'));
 $('australian-prime-ministers-deck').addEventListener('click', () => show('australian-prime-ministers-setup'));
 $('linguistics-deck').addEventListener('click', () => {
@@ -7001,7 +7106,14 @@ $('us-presidents-setup-form').addEventListener('submit', event => {
   $('us-presidents-selection-warning').classList.toggle('hidden', selectedFacts.length > 0);
   if (selectedFacts.length) startSession(usPresidentsDeck);
 });
-[['women-stem-setup-form', womenStemDeck], ['female-leaders-setup-form', femaleLeadersDeck]].forEach(([id, cards]) => {
+$('women-stem-setup-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const direction = new FormData(event.currentTarget).get('direction');
+  if (!['name-first', 'facts-first'].includes(direction)) return;
+  selectedFacts = [];
+  startSession(womenStemDeck.map(card => ({ ...card, stemStudy: true, stemDirection: direction })));
+});
+[['female-leaders-setup-form', femaleLeadersDeck]].forEach(([id, cards]) => {
   $(id).addEventListener('submit', event => {
     event.preventDefault();
     const direction = new FormData(event.currentTarget).get('direction');
