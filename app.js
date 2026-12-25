@@ -2924,7 +2924,7 @@ const capitalDetails = {
 };
 
 const $ = id => document.getElementById(id);
-const screens = ['library', 'folder', 'wwi-mode', 'wwi-flash-selection', 'wwi-events-order', 'wwi-game', 'wwi-timeline-setup', 'wwi-timeline', 'women-stem-setup', 'female-leaders-setup', 'country-prompt-selection', 'country-group-selection', 'country-selection', 'capitals-prompt-selection', 'capitals-group-selection', 'capitals-selection', 'capitals-setup', 'flags-selection', 'setup', 'flags-setup', 'country-borders-mode', 'country-borders-setup', 'country-borders-input', 'symbology-setup', 'world-geography-features-setup', 'islands-setup', 'elements-setup', 'dinosaurs-setup', 'body-parts-setup', 'vocabulary-setup', 'us-presidents-setup', 'australian-prime-ministers-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'culture-era-selection', 'study', 'results'];
+const screens = ['library', 'folder', 'wwi-mode', 'wwi-flash-selection', 'wwi-events-order', 'wwi-game', 'wwi-timeline-setup', 'wwi-timeline', 'women-stem-mode', 'women-stem-setup', 'female-leaders-setup', 'country-prompt-selection', 'country-group-selection', 'country-selection', 'capitals-prompt-selection', 'capitals-group-selection', 'capitals-selection', 'capitals-setup', 'flags-selection', 'setup', 'flags-setup', 'country-borders-mode', 'country-borders-setup', 'country-borders-input', 'symbology-setup', 'world-geography-features-setup', 'islands-setup', 'elements-setup', 'dinosaurs-setup', 'body-parts-setup', 'vocabulary-setup', 'us-presidents-setup', 'australian-prime-ministers-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'culture-era-selection', 'study', 'results'];
 const cultureEraOrder = ['2000s', '1900s', '1800s', '1700s', '1600s', 'pre-1600s'];
 // Fisher-Yates shuffles every card position. A random sort comparator is biased
 // and can leave noticeable runs of the source order intact.
@@ -4331,7 +4331,7 @@ function organiseDeckLibrary() {
 
   const folders = [
     { id: 'geography', title: 'Geography and Places', decks: ['world-deck', 'world-capitals-deck', 'political-terms-deck', 'country-borders-deck', 'world-geography-features-deck', 'largest-islands-deck', 'flags-deck', 'us-states-deck'] },
-    { id: 'history-culture', title: 'History and Culture', decks: ['time-periods-deck', 'battles-wars-deck', 'wwi-deck', 'wwii-deck', 'women-stem-deck', 'who-am-i-stem-deck', 'female-leaders-deck', 'us-presidents-deck', 'australian-prime-ministers-deck', 'famous-quotes-deck', 'classic-literature-deck', 'visual-art-deck', 'movements-deck', 'religions-deck', 'symbology-deck'] },
+    { id: 'history-culture', title: 'History and Culture', decks: ['time-periods-deck', 'battles-wars-deck', 'wwi-deck', 'wwii-deck', 'women-stem-deck', 'female-leaders-deck', 'us-presidents-deck', 'australian-prime-ministers-deck', 'famous-quotes-deck', 'classic-literature-deck', 'visual-art-deck', 'movements-deck', 'religions-deck', 'symbology-deck'] },
     { id: 'language', title: 'Language and Communication', decks: ['linguistics-deck', 'ology-deck', 'vocabulary-deck'] },
     { id: 'science', title: 'Science and Nature', decks: ['elements-deck', 'basic-physics-deck', 'intermediate-physics-deck', 'climate-deck', 'nutrition-deck', 'human-body-deck', 'dinosaurs-deck', 'dinosaur-terminology-deck'] },
     { id: 'ideas-society', title: 'Ideas and Society', decks: ['governments-deck', 'logic-deck', 'isms-deck', 'philosophy-deck', 'economics-deck', 'organisations-deck', 'statistics-deck'] },
@@ -6416,7 +6416,7 @@ function startSession(cards = deck, revision = false, keepPiles = false) {
   $('study-mode').textContent = revision ? 'Revision round' : (cards[0]?.deckName || 'Countries');
   const firstCard = cards[0];
   let exitScreen = 'library';
-  if (firstCard?.whoAmI) exitScreen = 'folder';
+  if (firstCard?.whoAmI) exitScreen = 'women-stem-mode';
   else if (firstCard?.womenHistory) exitScreen = firstCard.womenHistory === 'stem' ? 'women-stem-setup' : 'female-leaders-setup';
   else if (firstCard?.wwiStudy) exitScreen = firstCard.wwiDate ? 'wwi-events-order' : 'wwi-flash-selection';
   else if (firstCard?.worldWarFlashcard) exitScreen = 'wwi-mode';
@@ -6811,9 +6811,9 @@ $('continue-culture-era-selection').addEventListener('click', () => {
 $('visual-art-deck').addEventListener('click', async () => { selectedFacts = []; const cards = await loadVisualArtDeck(); startSession(cards); });
 $('us-presidents-deck').addEventListener('click', () => show('us-presidents-setup'));
 $('women-stem-count').textContent = `${womenStemDeck.length} scientists and innovators`;
-$('who-am-i-stem-count').textContent = `Women in STEM · ${womenStemDeck.length} people · 10 clues each`;
 $('female-leaders-count').textContent = `${femaleLeadersDeck.length} leaders`;
-$('women-stem-deck').addEventListener('click', () => show('women-stem-setup'));
+$('women-stem-deck').addEventListener('click', () => show('women-stem-mode'));
+$('women-stem-flash-mode').addEventListener('click', () => show('women-stem-setup'));
 $('who-am-i-stem-deck').addEventListener('click', () => {
   selectedFacts = [];
   startSession(womenStemDeck.map(card => ({ ...card, whoAmI: true, deckName: 'Who am I? · Women in STEM' })));

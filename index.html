@@ -66,7 +66,6 @@
           <button id="wwi-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">WWI</span><span class="deck-content"><span class="deck-label">History</span><strong>World War I</strong><span class="deck-detail">Flashcards · Fill in the blanks · Timeline</span></span><span class="deck-action">Explore</span></button>
           <button id="wwii-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">WWII</span><span class="deck-content"><span class="deck-label">History</span><strong>World War II</strong><span class="deck-detail">Flashcards · Fill in the blanks · Timeline</span></span><span class="deck-action">Explore</span></button>
           <button id="women-stem-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">STEM</span><span class="deck-content"><span class="deck-label">History &amp; science</span><strong>Women in STEM</strong><span id="women-stem-count" class="deck-detail">Scientists and innovators</span></span><span class="deck-action">Study deck</span></button>
-          <button id="who-am-i-stem-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">?</span><span class="deck-content"><span class="deck-label">History &amp; science</span><strong>Who am I?</strong><span id="who-am-i-stem-count" class="deck-detail">Women in STEM · 10 clues each</span></span><span class="deck-action">Study deck</span></button>
           <button id="female-leaders-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">Lead</span><span class="deck-content"><span class="deck-label">History</span><strong>Female Leaders</strong><span id="female-leaders-count" class="deck-detail">Leaders across history</span></span><span class="deck-action">Study deck</span></button>
           <button id="logic-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">?</span><span class="deck-content"><span class="deck-label">Thinking</span><strong>Logic and Critical Thinking</strong><span class="deck-detail">52 core concepts</span></span><span class="deck-action">Study deck</span></button>
           <button id="symbology-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">☯</span><span class="deck-content"><span class="deck-label">Culture &amp; communication</span><strong>Symbology</strong><span class="deck-detail">44 important symbols</span></span><span class="deck-action">Study deck</span></button>
@@ -470,8 +469,18 @@
         </div>
       </section>
 
-      <section id="women-stem-setup-screen" class="screen setup-screen hidden" aria-labelledby="women-stem-setup-title">
+      <section id="women-stem-mode-screen" class="screen wwi-screen hidden" aria-labelledby="women-stem-mode-title">
         <button class="back-link" data-go="folder" type="button">Back to History and Culture</button>
+        <div class="eyebrow">Women in STEM</div>
+        <h1 id="women-stem-mode-title">Choose a study mode</h1>
+        <div class="border-mode-grid wwi-mode-grid">
+          <button id="women-stem-flash-mode" class="border-mode-choice" type="button"><strong>Flash Cards</strong><span>Read each woman's story, then practise with questions and hints.</span></button>
+          <button id="who-am-i-stem-deck" class="border-mode-choice" type="button"><strong>Who am I?</strong><span>Reveal ten clues one at a time, then discover her identity.</span></button>
+        </div>
+      </section>
+
+      <section id="women-stem-setup-screen" class="screen setup-screen hidden" aria-labelledby="women-stem-setup-title">
+        <button class="back-link" data-go="women-stem-mode" type="button">Back to study modes</button>
         <div class="setup-layout"><div><div class="eyebrow">Women in STEM</div><h1 id="women-stem-setup-title">Customise</h1></div>
           <form id="women-stem-setup-form" class="setup-form">
             <p>Read about each person, then practise with questions and hints.</p>
@@ -838,6 +847,6 @@
     <script src="women-history-data.js?v=20261231-women-study"></script>
     <script src="women-stem-learning.js?v=20261231-women-study"></script>
     <script src="women-stem-portraits.js?v=20261231-women-study"></script>
-    <script src="app.js?v=20261231-women-study"></script>
+    <script src="app.js?v=20270101-women-modes"></script>
   </body>
 </html>
