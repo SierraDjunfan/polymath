@@ -3520,6 +3520,10 @@ const placePronunciations = {
   'Tsingtao': 'CHING-DOW',
   'Qingdao': 'CHING-DOW',
   'Compiègne': 'kom-PYEN',
+  'Sudetenland': 'soo-DAY-tuhn-land',
+  'Treblinka': 'treh-BLINK-uh',
+  'Manchuria': 'man-CHOOR-ee-uh',
+  'Volgograd': 'VOL-guh-grad',
   'Verdun': 'vur-DUN',
   'Somme': 'SOM',
   'Amiens': 'AM-ee-enz',
@@ -6217,7 +6221,9 @@ function renderWwiStudyCard(card) {
   const questions = shuffle([...content.questions]).slice(0, 3);
   const guide = worldWarPronunciationText([card.name, content.overview, content.context, ...content.points, content.bigPicture].join(' '));
   const source = sourceReferenceForCard(card);
-  front.innerHTML = `<p class="wwi-study-kicker">World War I · Study</p>
+  const warTitle = card.warTitle || 'World War I';
+  $('wwi-study-card').setAttribute('aria-label', `${warTitle} study card`);
+  front.innerHTML = `<p class="wwi-study-kicker">${escapeHtml(warTitle)} · Study</p>
     <h2 tabindex="-1">${escapeHtml(card.name)}</h2>
     ${guide ? `<p class="world-war-pronunciation">Pronunciation: ${escapeHtml(guide)}</p>` : ''}
     <section><h3>Overview</h3><p>${escapeHtml(content.overview)}</p>${content.context ? `<p>${escapeHtml(content.context)}</p>` : ''}</section>
@@ -6227,7 +6233,7 @@ function renderWwiStudyCard(card) {
     <button type="button" class="primary-button" data-wwi-study-side="questions">SHOW QUESTIONS</button>`;
   const maps = createWorldWarMapLinks(card.worldWarLocations);
   if (maps) front.querySelector('.wwi-study-resources').append(maps);
-  back.innerHTML = `<p class="wwi-study-kicker">World War I · Recall</p>
+  back.innerHTML = `<p class="wwi-study-kicker">${escapeHtml(warTitle)} · Recall</p>
     <h2 tabindex="-1">Questions: ${escapeHtml(card.name)}</h2>
     <p>Try to answer each question, then reveal the answer. Use a hint if you need one.</p>
     <ol class="wwi-study-questions">${questions.map(([question, hint, answer]) => `<li>

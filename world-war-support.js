@@ -6,7 +6,7 @@ const worldWarTerms = [
   'Amiens', 'Marne', 'Versailles', 'Lusitania', 'Jutland', 'Petrograd', 'Mecca',
   'Buna', 'Gona', 'Guadalcanal', 'Kokoda', 'Auschwitz', 'Hiroshima',
   'Nagasaki', 'Nuremberg', 'Stalingrad', 'Dunkirk', 'Normandy', 'Wannsee',
-  'Kyiv', 'Zimmermann', 'Balfour', 'Luftwaffe', 'Einsatzgruppen', 'Barbarossa',
+  'Kyiv', 'Sudetenland', 'Treblinka', 'Manchuria', 'Volgograd', 'Zimmermann', 'Balfour', 'Luftwaffe', 'Einsatzgruppen', 'Barbarossa',
   'Bolshevik', 'Bolsheviks', 'Cordiale', 'Entente', 'Czechoslovakia'
 ];
 

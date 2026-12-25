@@ -193,6 +193,8 @@ const wwiQuestions = [
     el('wwi-fill-war').textContent = name;
     el('wwi-timeline-war').textContent = name;
     el('wwi-timeline-setup-war').textContent = `${name} · Timeline`;
+    el('world-war-flash-selection-label').textContent = `${name} · Flashcards`;
+    el('world-war-events-order-label').textContent = `${name} · Events`;
     show('wwi-mode');
   }
   el('wwi-deck').addEventListener('click', () => openWorldWar('wwi'));
@@ -206,32 +208,34 @@ const wwiQuestions = [
       sourceUrl: event.source,
       worldWarLocations: worldWarEventLocations[war]?.[event.id] || [],
       worldWarFlashcard: true,
-      wwiStudy: war === 'wwi' ? { ...wwiStudyContent[event.id], context: wwiEventContext[event.id] } : null,
-      wwiDate: war === 'wwi' ? event.date : null,
-      wwiOrder: war === 'wwi' ? order : null,
+      wwiStudy: war === 'wwi' ? { ...wwiStudyContent[event.id], context: wwiEventContext[event.id] } : wwiiStudyContent[event.id],
+      wwiDate: event.date,
+      wwiOrder: order,
+      warTitle: title,
       knowledgeDeck: true,
       cardKicker: title,
-      deckName: war === 'wwi' ? `${title} · Events` : `${title} Flashcards`
+      deckName: `${title} · Events`
     }));
     selectedFacts = [];
     startSession(cards);
   }
   el('wwi-flash-mode').addEventListener('click', () => {
-    if (activeWorldWar === 'wwi') show('wwi-flash-selection');
-    else startWarFlashcards('wwii');
+    show('wwi-flash-selection');
   });
   el('wwi-events-choice').addEventListener('click', () => show('wwi-events-order'));
-  el('wwi-events-chronological').addEventListener('click', () => startWarFlashcards('wwi', 'chronological'));
-  el('wwi-events-random').addEventListener('click', () => startWarFlashcards('wwi', 'random'));
+  el('wwi-events-chronological').addEventListener('click', () => startWarFlashcards(activeWorldWar, 'chronological'));
+  el('wwi-events-random').addEventListener('click', () => startWarFlashcards(activeWorldWar, 'random'));
   el('wwi-terms-choice').addEventListener('click', () => {
-    const cards = wwiConcepts.map(concept => ({
+    const title = activeWorldWar === 'wwii' ? 'World War II' : 'World War I';
+    const cards = (activeWorldWar === 'wwii' ? wwiiConcepts : wwiConcepts).map(concept => ({
       name: concept.name,
       wwiStudy: concept,
       sourceUrl: concept.source,
       worldWarLocations: [],
       worldWarFlashcard: true,
       knowledgeDeck: true,
-      deckName: 'World War I · Terms or concepts'
+      warTitle: title,
+      deckName: `${title} · Terms or concepts`
     }));
     selectedFacts = [];
     startSession(cards);
