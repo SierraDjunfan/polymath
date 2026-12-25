@@ -206,6 +206,7 @@ const wwiQuestions = [
       sourceUrl: event.source,
       worldWarLocations: worldWarEventLocations[activeWorldWar]?.[event.id] || [],
       worldWarFlashcard: true,
+      wwiStudy: activeWorldWar === 'wwi' ? wwiStudyContent[event.id] : null,
       knowledgeDeck: true,
       cardKicker: title,
       deckName: `${title} Flashcards`

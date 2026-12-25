@@ -1,9 +1,9 @@
 // Terms are matched against text actually shown to the learner. Place guides
 // come from the app-wide registry so the same place keeps one pronunciation.
 const worldWarTerms = [
-  'Franz Ferdinand', 'Brest-Litovsk', 'El Alamein', 'Babyn Yar',
+  'Franz Ferdinand', 'Gavrilo Princip', 'Brest-Litovsk', 'El Alamein', 'Babyn Yar',
   'Sarajevo', 'Gallipoli', 'Dardanelles', 'Constantinople', 'Munich', 'Tsingtao', 'Verdun', 'Somme',
-  'Amiens', 'Versailles', 'Lusitania', 'Jutland', 'Petrograd', 'Mecca',
+  'Amiens', 'Marne', 'Versailles', 'Lusitania', 'Jutland', 'Petrograd', 'Mecca',
   'Buna', 'Gona', 'Guadalcanal', 'Kokoda', 'Auschwitz', 'Hiroshima',
   'Nagasaki', 'Nuremberg', 'Stalingrad', 'Dunkirk', 'Normandy', 'Wannsee',
   'Kyiv', 'Zimmermann', 'Balfour', 'Luftwaffe', 'Einsatzgruppen', 'Barbarossa',
@@ -12,6 +12,8 @@ const worldWarTerms = [
 
 const worldWarOtherPronunciations = {
   'Franz Ferdinand': 'FRAHNTS FUR-di-nand',
+  'Gavrilo Princip': 'GAV-rih-lo PRIN-tsip',
+  'Marne': 'MAHRN',
   'Lusitania': 'loo-sih-TAY-nee-uh',
   'Zimmermann': 'TSIM-er-mahn',
   'Balfour': 'BAL-fur',

@@ -6208,12 +6208,63 @@ function queueFlashcardResize() {
   });
 }
 
+function renderWwiStudyCard(card) {
+  const content = card.wwiStudy;
+  const front = $('wwi-study-front');
+  const back = $('wwi-study-back');
+  const questions = shuffle([...content.questions]).slice(0, 3);
+  const guide = worldWarPronunciationText([card.name, content.overview, ...content.points, content.bigPicture].join(' '));
+  const source = sourceReferenceForCard(card);
+  front.innerHTML = `<p class="wwi-study-kicker">World War I · Study</p>
+    <h2 tabindex="-1">${escapeHtml(card.name)}</h2>
+    ${guide ? `<p class="world-war-pronunciation">Pronunciation: ${escapeHtml(guide)}</p>` : ''}
+    <section><h3>Overview</h3><p>${escapeHtml(content.overview)}</p></section>
+    <section><h3>Key points</h3><ul>${content.points.map(point => `<li>${escapeHtml(point)}</li>`).join('')}</ul></section>
+    <section><h3>Big picture</h3><p>${escapeHtml(content.bigPicture)}</p></section>
+    <div class="wwi-study-resources">${source ? `<a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">Read the historical source</a>` : ''}</div>
+    <button type="button" class="primary-button" data-wwi-study-side="questions">SHOW QUESTIONS</button>`;
+  const maps = createWorldWarMapLinks(card.worldWarLocations);
+  if (maps) front.querySelector('.wwi-study-resources').append(maps);
+  back.innerHTML = `<p class="wwi-study-kicker">World War I · Recall</p>
+    <h2 tabindex="-1">Questions: ${escapeHtml(card.name)}</h2>
+    <p>Try to answer each question, then reveal the answer. Use a hint if you need one.</p>
+    <ol class="wwi-study-questions">${questions.map(([question, hint, answer]) => `<li>
+      <p class="wwi-study-question">${escapeHtml(question)}</p>
+      <div class="wwi-study-reveals">
+        <details class="wwi-study-answer"><summary>Reveal answer</summary><p>${escapeHtml(answer)}</p></details>
+        <details class="wwi-study-hint"><summary>Hint</summary><p>${escapeHtml(hint)}</p></details>
+      </div>
+    </li>`).join('')}</ol>
+    <button type="button" class="secondary-button" data-wwi-study-side="overview">BACK TO OVERVIEW</button>`;
+  front.classList.remove('hidden');
+  back.classList.add('hidden');
+}
+
+$('wwi-study-card').addEventListener('click', event => {
+  const button = event.target.closest('[data-wwi-study-side]');
+  if (!button) return;
+  isFlipped = button.dataset.wwiStudySide === 'questions';
+  $('wwi-study-front').classList.toggle('hidden', isFlipped);
+  $('wwi-study-back').classList.toggle('hidden', !isFlipped);
+  $('answer-controls').classList.toggle('hidden', !isFlipped);
+  (isFlipped ? $('wwi-study-back') : $('wwi-study-front')).querySelector('h2')?.focus();
+});
+
 function renderCard() {
   if (!currentCard) {
     renderResults();
     return;
   }
   isFlipped = false;
+  const isWwiStudy = Boolean(currentCard.wwiStudy);
+  document.querySelector('.card-stage').classList.toggle('hidden', isWwiStudy);
+  $('wwi-study-card').classList.toggle('hidden', !isWwiStudy);
+  if (isWwiStudy) {
+    $('answer-controls').classList.add('hidden');
+    renderWwiStudyCard(currentCard);
+    updateStudyStatus();
+    return;
+  }
   const flashcard = $('flashcard');
   flashcard.classList.remove('flipped');
   // Ensure the browser commits the front face before a first user-triggered flip.
@@ -6270,6 +6321,19 @@ function startSession(cards = deck, revision = false, keepPiles = false) {
 
 function finishCurrentCard(outcome) {
   if (!isFlipped || isAnimating) return;
+  if (currentCard.wwiStudy) {
+    moveToPile(currentCard, outcome === 'needs' ? needsWork : knownCards);
+    renderPiles();
+    const nextCard = reviewingPile ? heldDeckCard : remaining.shift() || null;
+    reviewingPile = false;
+    heldDeckCard = null;
+    currentCard = nextCard;
+    if (currentCard) {
+      renderCard();
+      $('wwi-study-front').querySelector('h2')?.focus();
+    } else renderResults();
+    return;
+  }
   isAnimating = true;
   $('answer-controls').classList.add('hidden');
   const nextCard = reviewingPile ? heldDeckCard : remaining.shift() || null;

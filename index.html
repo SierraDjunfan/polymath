@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261225-war-pronunciation-maps" />
+    <link rel="stylesheet" href="styles.css?v=20261226-wwi-study" />
   </head>
   <body>
     <main class="app-shell">
@@ -742,6 +742,10 @@
             <span class="card-face card-back"><span class="card-kicker">Answer</span><span id="fact-list" class="fact-list"></span><span class="flip-hint">Tap to see question</span></span>
           </button>
         </div>
+        <article id="wwi-study-card" class="wwi-study-card hidden" aria-label="World War I study card">
+          <div id="wwi-study-front"></div>
+          <div id="wwi-study-back" class="hidden"></div>
+        </article>
         <div id="answer-controls" class="answer-controls hidden"><div><button id="needs-work" class="secondary-button" type="button">Needs work</button><button id="correct" class="correct-button" type="button">✓ I knew it</button></div></div>
         <section class="session-piles" aria-label="Study piles">
           <div class="study-pile">
@@ -803,10 +807,11 @@
       <p id="symbol-preview-description" class="symbol-preview-description"></p>
     </dialog>
     <script src="world-war-ii-data.js?v=20261225-world-wars" defer></script>
-    <script src="world-war-support.js?v=20261225-war-pronunciation-maps" defer></script>
-    <script src="wwi-game.js?v=20261225-war-pronunciation-maps" defer></script>
+    <script src="world-war-support.js?v=20261226-wwi-study" defer></script>
+    <script src="wwi-study-data.js?v=20261226-wwi-study" defer></script>
+    <script src="wwi-game.js?v=20261226-wwi-study" defer></script>
     <script src="wwi-timeline.js?v=20261225-war-pronunciation-maps" defer></script>
     <script src="women-history-data.js?v=20261225-women-history"></script>
-    <script src="app.js?v=20261225-war-pronunciation-maps"></script>
+    <script src="app.js?v=20261226-wwi-study"></script>
   </body>
 </html>
