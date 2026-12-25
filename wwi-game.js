@@ -29,35 +29,27 @@ const wwiQuestions = [
 
   function render(focusTarget) {
     const question = questions[index];
+    const visibleTerms = new Set();
     statement.replaceChildren();
     question.parts.forEach((part, i) => {
-      statement.append(document.createTextNode(part));
+      statement.append(document.createTextNode(worldWarWithPronunciations(part, visibleTerms)));
       if (i === 3) return;
       const slot = document.createElement('button');
       slot.type = 'button';
       slot.className = 'wwi-slot';
       slot.dataset.slot = i;
-      slot.textContent = answers[i] || `Blank ${i + 1}`;
-      slot.setAttribute('aria-label', `Blank ${i + 1}: ${answers[i] || 'empty'}. ${checked ? '' : 'Select to place or remove a choice.'}`);
+      const visibleAnswer = answers[i] ? worldWarWithPronunciations(answers[i], visibleTerms) : '';
+      slot.textContent = visibleAnswer || `Blank ${i + 1}`;
+      slot.setAttribute('aria-label', `Blank ${i + 1}: ${visibleAnswer || 'empty'}. ${checked ? '' : 'Select to place or remove a choice.'}`);
       slot.disabled = checked;
       statement.append(slot);
     });
-    const visibleGuide = worldWarPronunciationText(`${question.parts.join(' ')} ${answers.filter(Boolean).join(' ')}`);
-    el('wwi-pronunciation').textContent = visibleGuide ? `Pronunciation: ${visibleGuide}` : '';
-    el('wwi-pronunciation').classList.toggle('hidden', !visibleGuide);
     choiceBox.replaceChildren();
     choices.forEach(word => {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'wwi-choice';
-      button.textContent = word;
-      const pronunciation = worldWarPronunciationText(word);
-      if (pronunciation) {
-        const guide = document.createElement('span');
-        guide.className = 'world-war-choice-pronunciation';
-        guide.textContent = pronunciation;
-        button.append(guide);
-      }
+      button.textContent = worldWarWithPronunciations(word);
       button.dataset.word = word;
       button.draggable = !checked && !answers.includes(word);
       button.disabled = checked || answers.includes(word);
@@ -161,17 +153,16 @@ const wwiQuestions = [
     const score = document.createElement('strong');
     score.textContent = `${count} of 3 correct`;
     const solution = document.createElement('p');
-    solution.textContent = question.parts.map((part, i) => part + (question.answers[i] || '')).join('');
+    const feedbackTerms = new Set();
+    solution.textContent = worldWarWithPronunciations(question.parts.map((part, i) => part + (question.answers[i] || '')).join(''), feedbackTerms);
     const explanation = document.createElement('p');
-    explanation.textContent = question.explanation;
+    explanation.textContent = worldWarWithPronunciations(question.explanation, feedbackTerms);
     const source = document.createElement('a');
     source.href = `https://en.wikipedia.org/wiki/${question.topic}`;
     source.target = '_blank';
     source.rel = 'noopener noreferrer';
     source.textContent = 'Read more on Wikipedia';
     feedback.append(score, solution, explanation);
-    const pronunciation = createWorldWarPronunciation(`${solution.textContent} ${question.explanation}`);
-    if (pronunciation) feedback.append(pronunciation);
     feedback.append(source);
     const maps = createWorldWarMapLinks(worldWarQuestionLocations[activeWorldWar]?.[question.topic]);
     if (maps) feedback.append(maps);

@@ -56,16 +56,13 @@ const wwiTimelineEvents = [
       card.draggable = !submitted;
       if (!submitted) {
         card.tabIndex = 0;
-        const pronunciation = worldWarPronunciationText(event.title);
-        card.setAttribute('aria-label', `${event.title}. ${pronunciation ? `Pronunciation: ${pronunciation}. ` : ''}Position ${index + 1} of ${events.length}. Use the up and down arrow keys to move this card.`);
+        card.setAttribute('aria-label', `${worldWarWithPronunciations(event.title)}. Position ${index + 1} of ${events.length}. Use the up and down arrow keys to move this card.`);
       }
       const content = document.createElement('div');
       content.className = 'wwi-timeline-card-content';
       const title = document.createElement('strong');
-      title.textContent = event.title;
+      title.textContent = worldWarWithPronunciations(event.title);
       content.append(title);
-      const pronunciation = createWorldWarPronunciation(event.title);
-      if (pronunciation) content.append(pronunciation);
       card.append(content);
       if (submitted) {
         const correctIndex = sorted.findIndex(item => item.id === event.id);
@@ -280,9 +277,10 @@ const wwiTimelineEvents = [
     sorted.forEach(event => {
       const item = document.createElement('li');
       const heading = document.createElement('strong');
-      heading.textContent = `${dateText(event.date)}: ${event.title}`;
+      const visibleTerms = new Set();
+      heading.textContent = `${dateText(event.date)}: ${worldWarWithPronunciations(event.title, visibleTerms)}`;
       const detail = document.createElement('p');
-      detail.textContent = event.detail;
+      detail.textContent = worldWarWithPronunciations(event.detail, visibleTerms);
       const source = document.createElement('a');
       source.href = event.source;
       source.target = '_blank';
@@ -290,8 +288,6 @@ const wwiTimelineEvents = [
       source.textContent = 'Read more';
       source.setAttribute('aria-label', `Read more about ${event.title} (opens in a new tab)`);
       item.append(heading, detail);
-      const pronunciation = createWorldWarPronunciation(`${event.title} ${event.detail}`);
-      if (pronunciation) item.append(pronunciation);
       item.append(source);
       const maps = createWorldWarMapLinks(worldWarEventLocations[activeWorldWar]?.[event.id]);
       if (maps) item.append(maps);

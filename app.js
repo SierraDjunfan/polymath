@@ -5645,13 +5645,14 @@ function womenHistoryFactsMarkup(card, className) {
 function renderFront(card) {
   $('card-kicker').textContent = card.cardKicker || (card.characteristics ? 'Government system' : 'Country');
   $('country-name').textContent = card.vocabulary ? (card.question || card.name) : (card.logic ? `${titleCase(card.conceptType)} - ${card.name}` : (card.element || card.characteristics || card.meaning || card.usPresident || card.australianPrimeMinister || card.famousQuote || card.visualArt || card.classicLiterature || card.nutrition || card.bodyPart ? card.name : displayCountryName(card.name)));
+  if (card.worldWarFlashcard) $('country-name').textContent = worldWarWithPronunciations(card.name);
   $('country-name').classList.toggle('vocabulary-question', Boolean((card.vocabulary && card.promptType === 'usage') || card.worldWarFlashcard));
   $('country-name').classList.toggle('nutrition-question', Boolean(card.nutrition));
   $('country-name').classList.toggle('country-border-question', Boolean(card.countryBorders && countryBordersPromptMode === 'country-first'));
   $('country-name').classList.toggle('leader-term-question', Boolean((card.usPresident && presidentPromptMode === 'term-first') || (card.australianPrimeMinister && primeMinisterPromptMode === 'term-first')));
   $('country-name').classList.remove('hidden');
   const pronunciation = card.worldWarFlashcard
-    ? worldWarPronunciationText(card.name)
+    ? ''
     : card.worldGeographyFeature
     ? (worldGeographyFeaturePronunciationEnabled ? card.pronunciation : '')
     : card.island
@@ -5806,8 +5807,9 @@ function renderFront(card) {
 function renderBack(card) {
   if (card.worldWarFlashcard) {
     $('flashcard').classList.add('fact-heavy');
-    const guide = worldWarPronunciationText(`${card.name} ${card.traits.join(' ')}`);
-    $('fact-list').innerHTML = `<div class="fact-knowledge"><span>Key facts</span><strong>${card.traits.map(escapeHtml).join('<br>')}</strong></div>${guide ? `<div class="fact-president"><span>Pronunciation</span><strong>${escapeHtml(guide)}</strong></div>` : ''}`;
+    const seen = new Set();
+    worldWarWithPronunciations(card.name, seen);
+    $('fact-list').innerHTML = `<div class="fact-knowledge"><span>Key facts</span><strong>${card.traits.map(trait => escapeHtml(worldWarWithPronunciations(trait, seen))).join('<br>')}</strong></div>`;
     window.requestAnimationFrame(sizeFlashcardToAnswer);
     return;
   }
@@ -6219,28 +6221,35 @@ function renderWwiStudyCard(card) {
   const front = $('wwi-study-front');
   const back = $('wwi-study-back');
   const questions = shuffle([...content.questions]).slice(0, 3);
-  const guide = worldWarPronunciationText([card.name, content.overview, content.context, ...content.points, content.bigPicture].join(' '));
+  const frontTerms = new Set();
+  const frontText = text => escapeHtml(worldWarWithPronunciations(text, frontTerms));
+  const backTerms = new Set();
+  const backHeading = escapeHtml(worldWarWithPronunciations(card.name, backTerms));
+  // Hints and answers start closed. They must not consume guides for visible questions.
+  const visibleQuestions = questions.map(([question, hint, answer]) => ({
+    question: escapeHtml(worldWarWithPronunciations(question, backTerms)), hint, answer
+  }));
+  const concealedText = text => escapeHtml(worldWarWithPronunciations(text, new Set(backTerms)));
   const source = sourceReferenceForCard(card);
   const warTitle = card.warTitle || 'World War I';
   $('wwi-study-card').setAttribute('aria-label', `${warTitle} study card`);
   front.innerHTML = `<p class="wwi-study-kicker">${escapeHtml(warTitle)} · Study</p>
-    <h2 tabindex="-1">${escapeHtml(card.name)}</h2>
-    ${guide ? `<p class="world-war-pronunciation">Pronunciation: ${escapeHtml(guide)}</p>` : ''}
-    <section><h3>Overview</h3><p>${escapeHtml(content.overview)}</p>${content.context ? `<p>${escapeHtml(content.context)}</p>` : ''}</section>
-    <section><h3>Key points</h3><ul>${content.points.map(point => `<li>${escapeHtml(point)}</li>`).join('')}</ul></section>
-    <section><h3>Big picture</h3><p>${escapeHtml(content.bigPicture)}</p></section>
+    <h2 tabindex="-1">${frontText(card.name)}</h2>
+    <section><h3>Overview</h3><p>${frontText(content.overview)}</p>${content.context ? `<p>${frontText(content.context)}</p>` : ''}</section>
+    <section><h3>Key points</h3><ul>${content.points.map(point => `<li>${frontText(point)}</li>`).join('')}</ul></section>
+    <section><h3>Big picture</h3><p>${frontText(content.bigPicture)}</p></section>
     <div class="wwi-study-resources">${source ? `<a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">Read the historical source</a>` : ''}</div>
     <button type="button" class="primary-button" data-wwi-study-side="questions">SHOW QUESTIONS</button>`;
   const maps = createWorldWarMapLinks(card.worldWarLocations);
   if (maps) front.querySelector('.wwi-study-resources').append(maps);
   back.innerHTML = `<p class="wwi-study-kicker">${escapeHtml(warTitle)} · Recall</p>
-    <h2 tabindex="-1">Questions: ${escapeHtml(card.name)}</h2>
+    <h2 tabindex="-1">Questions: ${backHeading}</h2>
     <p>Try to answer each question, then reveal the answer. Use a hint if you need one.</p>
-    <ol class="wwi-study-questions">${questions.map(([question, hint, answer]) => `<li>
-      <p class="wwi-study-question">${escapeHtml(question)}</p>
+    <ol class="wwi-study-questions">${visibleQuestions.map(({question, hint, answer}) => `<li>
+      <p class="wwi-study-question">${question}</p>
       <div class="wwi-study-reveals">
-        <details class="wwi-study-answer"><summary>Reveal answer</summary><p>${escapeHtml(answer)}</p></details>
-        <details class="wwi-study-hint"><summary>Hint</summary><p>${escapeHtml(hint)}</p></details>
+        <details class="wwi-study-answer"><summary>Reveal answer</summary><p>${concealedText(answer)}</p></details>
+        <details class="wwi-study-hint"><summary>Hint</summary><p>${concealedText(hint)}</p></details>
       </div>
     </li>`).join('')}</ol>
     <button type="button" class="secondary-button" data-wwi-study-side="overview">BACK TO OVERVIEW</button>`;

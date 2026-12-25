@@ -27,23 +27,20 @@ const worldWarOtherPronunciations = {
   'Czechoslovakia': 'chek-oh-sloh-VAK-ee-uh'
 };
 
-function worldWarPronunciationText(text) {
-  const source = String(text || '');
-  return worldWarTerms.map(term => {
-    const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const match = new RegExp(`\\b${escaped}\\b`, 'i').exec(source);
-    const guide = pronunciationForPlace(term) || worldGeographyFeaturePronunciations[term] || worldWarOtherPronunciations[term];
-    return match && guide ? { index: match.index, text: `${term}: ${guide}` } : null;
-  }).filter(Boolean).sort((a, b) => a.index - b.index).map(entry => entry.text).join(' · ');
-}
+const worldWarTermByLowercase = new Map(worldWarTerms.map(term => [term.toLowerCase(), term]));
+const worldWarTermPattern = new RegExp(`\\b(?:${[...worldWarTerms]
+  .sort((a, b) => b.length - a.length)
+  .map(term => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\b`, 'gi');
 
-function createWorldWarPronunciation(text) {
-  const guide = worldWarPronunciationText(text);
-  if (!guide) return null;
-  const element = document.createElement('p');
-  element.className = 'world-war-pronunciation';
-  element.textContent = `Pronunciation: ${guide}`;
-  return element;
+// Pass one set across a visible passage so each guide appears at its first mention.
+function worldWarWithPronunciations(text, seen = new Set()) {
+  return String(text || '').replace(worldWarTermPattern, match => {
+    const term = worldWarTermByLowercase.get(match.toLowerCase());
+    const guide = pronunciationForPlace(term) || worldGeographyFeaturePronunciations[term] || worldWarOtherPronunciations[term];
+    if (!guide || seen.has(term)) return match;
+    seen.add(term);
+    return `${match} (${guide})`;
+  });
 }
 
 // Locations are explicit, rather than inferred from arbitrary text: many war
