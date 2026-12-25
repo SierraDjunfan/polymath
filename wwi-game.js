@@ -154,7 +154,8 @@ const wwiQuestions = [
     score.textContent = `${count} of 3 correct`;
     const solution = document.createElement('p');
     const feedbackTerms = new Set();
-    solution.textContent = worldWarWithPronunciations(question.parts.map((part, i) => part + (question.answers[i] || '')).join(''), feedbackTerms);
+    const solutionText = question.parts.map((part, i) => part + (question.answers[i] || '')).join('');
+    solution.textContent = worldWarWithPronunciations(solutionText, feedbackTerms);
     const explanation = document.createElement('p');
     explanation.textContent = worldWarWithPronunciations(question.explanation, feedbackTerms);
     const source = document.createElement('a');
@@ -164,7 +165,8 @@ const wwiQuestions = [
     source.textContent = 'Read more on Wikipedia';
     feedback.append(score, solution, explanation);
     feedback.append(source);
-    const maps = createWorldWarMapLinks(worldWarQuestionLocations[activeWorldWar]?.[question.topic]);
+    const locations = worldWarLocationsForText(`${solutionText} ${question.explanation}`, worldWarQuestionLocations[activeWorldWar]?.[question.topic] || []);
+    const maps = createWorldWarMapLinks(locations);
     if (maps) feedback.append(maps);
     feedback.classList.remove('hidden');
     el('wwi-check').classList.add('hidden');
@@ -193,20 +195,24 @@ const wwiQuestions = [
   function startWarFlashcards(war, order = 'random') {
     const title = war === 'wwii' ? 'World War II' : 'World War I';
     const timeline = war === 'wwii' ? wwiiTimelineEvents : wwiTimelineEvents;
-    const cards = timeline.map(event => ({
-      name: event.title,
-      traits: [new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${event.date}T00:00:00Z`)), event.detail],
-      sourceUrl: event.source,
-      worldWarLocations: worldWarEventLocations[war]?.[event.id] || [],
-      worldWarFlashcard: true,
-      wwiStudy: war === 'wwi' ? { ...wwiStudyContent[event.id], context: wwiEventContext[event.id] } : wwiiStudyContent[event.id],
-      wwiDate: event.date,
-      wwiOrder: order,
-      warTitle: title,
-      knowledgeDeck: true,
-      cardKicker: title,
-      deckName: `${title} · Events`
-    }));
+    const cards = timeline.map(event => {
+      const study = war === 'wwi' ? { ...wwiStudyContent[event.id], context: wwiEventContext[event.id] } : wwiiStudyContent[event.id];
+      const passage = [event.title, study.overview, study.context, ...study.points, study.bigPicture].join(' ');
+      return {
+        name: event.title,
+        traits: [new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${event.date}T00:00:00Z`)), event.detail],
+        sourceUrl: event.source,
+        worldWarLocations: worldWarLocationsForText(passage, worldWarEventLocations[war]?.[event.id] || []),
+        worldWarFlashcard: true,
+        wwiStudy: study,
+        wwiDate: event.date,
+        wwiOrder: order,
+        warTitle: title,
+        knowledgeDeck: true,
+        cardKicker: title,
+        deckName: `${title} · Events`
+      };
+    });
     selectedFacts = [];
     startSession(cards);
   }
@@ -222,7 +228,7 @@ const wwiQuestions = [
       name: concept.name,
       wwiStudy: concept,
       sourceUrl: concept.source,
-      worldWarLocations: [],
+      worldWarLocations: worldWarLocationsForText([concept.name, concept.overview, concept.context, ...concept.points, concept.bigPicture].join(' ')),
       worldWarFlashcard: true,
       knowledgeDeck: true,
       warTitle: title,

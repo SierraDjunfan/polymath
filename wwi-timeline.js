@@ -289,7 +289,8 @@ const wwiTimelineEvents = [
       source.setAttribute('aria-label', `Read more about ${event.title} (opens in a new tab)`);
       item.append(heading, detail);
       item.append(source);
-      const maps = createWorldWarMapLinks(worldWarEventLocations[activeWorldWar]?.[event.id]);
+      const locations = worldWarLocationsForText(`${event.title} ${event.detail}`, worldWarEventLocations[activeWorldWar]?.[event.id] || []);
+      const maps = createWorldWarMapLinks(locations);
       if (maps) item.append(maps);
       solution.append(item);
     });

@@ -400,8 +400,11 @@ h1, h2 {
 .wwi-slot:disabled { opacity: 1; cursor: default; }
 .wwi-choice[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-text); }
 .wwi-choice:disabled { opacity: .5; cursor: default; }
-.world-war-map-links { display: grid; gap: 8px; margin-top: 12px; }
-.world-war-map-links a { display: block; width: fit-content; color: var(--accent); font-weight: 700; line-height: 1.4; text-decoration: underline; text-underline-offset: .18em; }
+.world-war-map-links { display: block; margin-top: 12px; }
+.wwi-study-card .world-war-places-heading, .world-war-map-links .world-war-places-heading { margin: 0 0 .35rem; color: var(--accent); font-size: 1rem; line-height: 1.4; text-align: left; text-transform: uppercase; }
+.world-war-map-links .world-war-places-list { margin: 0; line-height: 1.8; }
+.world-war-map-links a { display: inline; width: auto; margin: 0; color: var(--accent); font-size: 1rem; font-weight: 700; line-height: 1.8; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
+.world-war-map-links .world-war-places-note { margin: .4rem 0 0; color: var(--text); font-size: .95rem; line-height: 1.4; }
 .wwi-choices { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .wwi-status { min-height: 1.5em; color: var(--accent); font-weight: 700; }
 .wwi-feedback { margin: 20px 0; padding: 16px; border: 2px solid var(--accent); border-radius: 8px; background: #102b24; line-height: 1.5; }
