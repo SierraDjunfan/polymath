@@ -3515,6 +3515,33 @@ const majorHistoricalEmpires = {
 // app. Keep one entry per place here; every deck resolves its guide from this
 // registry. Use an empty string to deliberately hide a guide.
 const placePronunciations = {
+  // Historical places used in the World War collections.
+  'Gallipoli': 'guh-LIP-uh-lee',
+  'Tsingtao': 'TSING-TOW',
+  'Verdun': 'vur-DUN',
+  'Somme': 'SOM',
+  'Amiens': 'AM-ee-enz',
+  'Versailles': 'vair-SY',
+  'Brest-Litovsk': 'brest lih-TOFSK',
+  'Constantinople': 'kon-stan-tih-NOH-pul',
+  'Munich': 'MYOO-nik',
+  'Guadalcanal': 'gwah-dul-kuh-NAL',
+  'Kokoda': 'koh-KOH-duh',
+  'Auschwitz': 'OWSH-vits',
+  'Hiroshima': 'hir-oh-SHEE-muh',
+  'Nagasaki': 'nah-guh-SAH-kee',
+  'Nuremberg': 'NYOOR-um-burg',
+  'Stalingrad': 'STAH-lin-grad',
+  'Dunkirk': 'dun-KURK',
+  'Normandy': 'NOR-mun-dee',
+  'Babyn Yar': 'BAH-bin YAR',
+  'Wannsee': 'VAHN-zay',
+  'El Alamein': 'el al-uh-MAYN',
+  'Petrograd': 'PET-roh-grad',
+  'Jutland': 'JUT-lund',
+  'Mecca': 'MEK-uh',
+  'Gona': 'GOH-nuh',
+  'Buna': 'BOO-nah',
   "Aruba": 'a-ROO-buh',
   "Afghanistan": 'aff-GAN-niss-starn',
   "Angola": 'an-GOAL-luh',
@@ -4888,6 +4915,10 @@ function appendReferenceLink(card) {
   link.rel = 'noopener noreferrer';
   link.textContent = reference.label;
   factList.append(link);
+  if (card.worldWarFlashcard) {
+    const maps = createWorldWarMapLinks(card.worldWarLocations);
+    if (maps) factList.append(maps);
+  }
   window.requestAnimationFrame(sizeFlashcardToAnswer);
 }
 
@@ -5613,7 +5644,9 @@ function renderFront(card) {
   $('country-name').classList.toggle('country-border-question', Boolean(card.countryBorders && countryBordersPromptMode === 'country-first'));
   $('country-name').classList.toggle('leader-term-question', Boolean((card.usPresident && presidentPromptMode === 'term-first') || (card.australianPrimeMinister && primeMinisterPromptMode === 'term-first')));
   $('country-name').classList.remove('hidden');
-  const pronunciation = card.worldGeographyFeature
+  const pronunciation = card.worldWarFlashcard
+    ? worldWarPronunciationText(card.name)
+    : card.worldGeographyFeature
     ? (worldGeographyFeaturePronunciationEnabled ? card.pronunciation : '')
     : card.island
     ? (islandsPronunciationEnabled ? card.pronunciation : '')
@@ -5765,6 +5798,13 @@ function renderFront(card) {
 }
 
 function renderBack(card) {
+  if (card.worldWarFlashcard) {
+    $('flashcard').classList.add('fact-heavy');
+    const guide = worldWarPronunciationText(`${card.name} ${card.traits.join(' ')}`);
+    $('fact-list').innerHTML = `<div class="fact-knowledge"><span>Key facts</span><strong>${card.traits.map(escapeHtml).join('<br>')}</strong></div>${guide ? `<div class="fact-president"><span>Pronunciation</span><strong>${escapeHtml(guide)}</strong></div>` : ''}`;
+    window.requestAnimationFrame(sizeFlashcardToAnswer);
+    return;
+  }
   if (card.womenHistory) {
     $('flashcard').classList.add('fact-heavy');
     const name = womenHistoryPromptMode === 'facts-first'
@@ -6915,7 +6955,8 @@ $('us-states-setup-form').addEventListener('submit', event => {
   $('us-states-selection-warning').classList.toggle('hidden', selectedFacts.length > 0);
   if (selectedFacts.length) startSession(usStatesDeck);
 });
-$('flashcard').addEventListener('click', () => {
+$('flashcard').addEventListener('click', event => {
+  if (event.target.closest('.world-war-map-links a')) return;
   if (isAnimating) return;
   isFlipped = !isFlipped;
   $('flashcard').classList.toggle('flipped', isFlipped);

@@ -42,12 +42,22 @@ const wwiQuestions = [
       slot.disabled = checked;
       statement.append(slot);
     });
+    const visibleGuide = worldWarPronunciationText(`${question.parts.join(' ')} ${answers.filter(Boolean).join(' ')}`);
+    el('wwi-pronunciation').textContent = visibleGuide ? `Pronunciation: ${visibleGuide}` : '';
+    el('wwi-pronunciation').classList.toggle('hidden', !visibleGuide);
     choiceBox.replaceChildren();
     choices.forEach(word => {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'wwi-choice';
       button.textContent = word;
+      const pronunciation = worldWarPronunciationText(word);
+      if (pronunciation) {
+        const guide = document.createElement('span');
+        guide.className = 'world-war-choice-pronunciation';
+        guide.textContent = pronunciation;
+        button.append(guide);
+      }
       button.dataset.word = word;
       button.draggable = !checked && !answers.includes(word);
       button.disabled = checked || answers.includes(word);
@@ -159,7 +169,12 @@ const wwiQuestions = [
     source.target = '_blank';
     source.rel = 'noopener noreferrer';
     source.textContent = 'Read more on Wikipedia';
-    feedback.append(score, solution, explanation, source);
+    feedback.append(score, solution, explanation);
+    const pronunciation = createWorldWarPronunciation(`${solution.textContent} ${question.explanation}`);
+    if (pronunciation) feedback.append(pronunciation);
+    feedback.append(source);
+    const maps = createWorldWarMapLinks(worldWarQuestionLocations[activeWorldWar]?.[question.topic]);
+    if (maps) feedback.append(maps);
     feedback.classList.remove('hidden');
     el('wwi-check').classList.add('hidden');
     el('wwi-next').textContent = index === questions.length - 1 ? 'FINISH ROUND' : 'NEXT STATEMENT';
@@ -189,6 +204,7 @@ const wwiQuestions = [
       name: event.title,
       traits: [new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${event.date}T00:00:00Z`)), event.detail],
       sourceUrl: event.source,
+      worldWarLocations: worldWarEventLocations[activeWorldWar]?.[event.id] || [],
       worldWarFlashcard: true,
       knowledgeDeck: true,
       cardKicker: title,

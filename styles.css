@@ -380,6 +380,11 @@ h1, h2 {
 .wwi-slot:disabled { opacity: 1; cursor: default; }
 .wwi-choice[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-text); }
 .wwi-choice:disabled { opacity: .5; cursor: default; }
+.world-war-pronunciation { margin: 8px 0; color: var(--accent); font-size: .95rem; font-weight: 700; line-height: 1.45; }
+.world-war-choice-pronunciation { display: block; margin-top: 4px; color: var(--accent); font-size: .875rem; font-weight: 700; line-height: 1.3; }
+.wwi-choice[aria-pressed="true"] .world-war-choice-pronunciation { color: var(--accent-text); }
+.world-war-map-links { display: grid; gap: 8px; margin-top: 12px; }
+.world-war-map-links a { display: block; width: fit-content; color: var(--accent); font-weight: 700; line-height: 1.4; text-decoration: underline; text-underline-offset: .18em; }
 .wwi-choices { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .wwi-status { min-height: 1.5em; color: var(--accent); font-weight: 700; }
 .wwi-feedback { margin: 20px 0; padding: 16px; border: 2px solid var(--accent); border-radius: 8px; background: #102b24; line-height: 1.5; }
