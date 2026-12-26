@@ -168,6 +168,10 @@ h1, h2 {
 .wwi-study-card p, .wwi-study-card li { font-size: 1.05rem; line-height: 1.55; }
 .wwi-study-card ul { padding-left: 1.5rem; }
 .wwi-study-card li + li { margin-top: .5rem; }
+.wwi-study-card .communication-sentences { margin: 1.5rem 0; }
+.wwi-study-card .communication-sentences p, .wwi-study-card .communication-prompt { font-size: clamp(1.2rem, 3vw, 1.45rem); line-height: 1.55; font-weight: 700; }
+.wwi-study-card .communication-pronunciations { margin: 1.5rem 0; }
+.communication-pronunciations a { display: inline-block; margin-left: .35rem; color: var(--accent); text-decoration: underline; }
 .person-portrait { margin: 1rem 0 1.5rem; }
 .person-portrait-button { display: block; max-width: min(100%, 310px); padding: 0; border: 2px solid var(--text); border-radius: 6px; background: var(--page); cursor: zoom-in; }
 .person-portrait-button img { display: block; width: 100%; max-height: 360px; object-fit: contain; }

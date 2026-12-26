@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261231-women-study" />
+    <link rel="stylesheet" href="styles.css?v=20270102-communication" />
   </head>
   <body>
     <main class="app-shell">
@@ -55,6 +55,7 @@
           <button id="us-presidents-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">US</span><span class="deck-content"><span class="deck-label">History</span><strong>U.S. Presidents</strong><span class="deck-detail">45 presidents · 47 presidencies</span></span><span class="deck-action">Study deck</span></button>
           <button id="australian-prime-ministers-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">AU</span><span class="deck-content"><span class="deck-label">History</span><strong>Australian Prime Ministers</strong><span class="deck-detail">31 prime ministers</span></span><span class="deck-action">Study deck</span></button>
           <button id="linguistics-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">Aa</span><span class="deck-content"><span class="deck-label">Linguistics</span><strong>Prefixes and Suffixes</strong><span class="deck-detail">100 affixes</span></span><span class="deck-action">Study deck</span></button>
+          <button id="communication-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">Say</span><span class="deck-content"><span class="deck-label">Speaking practice</span><strong>Enunciation and Communication</strong><span id="communication-count" class="deck-detail">Speaking exercises</span></span><span class="deck-action">Study deck</span></button>
           <button id="ology-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">-logy</span><span class="deck-content"><span class="deck-label">Language &amp; science</span><strong>The -ology Words</strong><span class="deck-detail">270 fields of study</span></span><span class="deck-action">Study deck</span></button>
           <button id="vocabulary-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">Word</span><span class="deck-content"><span class="deck-label">Language</span><strong>Vocabulary</strong><span class="deck-detail">162 words · 348 prompts</span></span><span class="deck-action">Study deck</span></button>
           <button id="elements-deck" class="deck-card" type="button"><span class="deck-globe" aria-hidden="true">H</span><span class="deck-content"><span class="deck-label">Science</span><strong>Elements</strong><span class="deck-detail">118 elements</span></span><span class="deck-action">Study deck</span></button>
@@ -469,6 +470,24 @@
         </div>
       </section>
 
+      <section id="communication-setup-screen" class="screen setup-screen hidden" aria-labelledby="communication-setup-title">
+        <button class="back-link" data-go="folder" type="button">Back to Language and Communication</button>
+        <div class="setup-layout">
+          <div><div class="eyebrow">Enunciation and Communication</div><h1 id="communication-setup-title">Customise</h1></div>
+          <form id="communication-setup-form" class="setup-form">
+            <p>Choose the speaking exercises you would like to practise.</p>
+            <div class="scope-actions"><button id="communication-select-all" class="secondary-button" type="button">Select all</button><button id="communication-select-none" class="secondary-button" type="button">Select none</button></div>
+            <div class="fact-picker">
+              <label class="fact-option"><input type="checkbox" name="enunciation" checked /><span class="checkbox"></span><span><strong>Read aloud</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="concept" checked /><span class="checkbox"></span><span><strong>Explain a concept</strong></span></label>
+              <label class="fact-option"><input type="checkbox" name="conversation" checked /><span class="checkbox"></span><span><strong>Everyday questions</strong></span></label>
+            </div>
+            <p id="communication-selection-warning" class="warning hidden" role="alert">Choose at least one exercise type to begin.</p>
+            <button class="primary-button" type="submit">BEGIN STUDYING</button>
+          </form>
+        </div>
+      </section>
+
       <section id="women-stem-mode-screen" class="screen wwi-screen hidden" aria-labelledby="women-stem-mode-title">
         <button class="back-link" data-go="folder" type="button">Back to History and Culture</button>
         <div class="eyebrow">Women in STEM</div>
@@ -780,11 +799,11 @@
         <div id="answer-controls" class="answer-controls hidden"><div><button id="needs-work" class="secondary-button" type="button">Needs work</button><button id="correct" class="correct-button" type="button">✓ I knew it</button></div></div>
         <section class="session-piles" aria-label="Study piles">
           <div class="study-pile">
-            <div class="pile-heading"><span>Needs work</span><strong id="needs-work-count">0</strong></div>
+            <div class="pile-heading"><span id="needs-work-label">Needs work</span><strong id="needs-work-count">0</strong></div>
             <ul id="needs-work-list" class="pile-list"><li>Cards you mark for review appear here.</li></ul>
           </div>
           <div class="study-pile">
-            <div class="pile-heading"><span>I knew it</span><strong id="known-count-live">0</strong></div>
+            <div class="pile-heading"><span id="known-label">I knew it</span><strong id="known-count-live">0</strong></div>
             <ul id="known-list" class="pile-list"><li>Cards you know appear here.</li></ul>
           </div>
         </section>
@@ -824,7 +843,7 @@
         <div class="eyebrow">Session complete</div>
         <h1>Nice work.</h1>
         <p id="result-summary" class="intro"></p>
-        <div class="result-stats"><div><strong id="known-count">0</strong><span>Knew it</span></div><div><strong id="review-count">0</strong><span>Needs work</span></div></div>
+        <div class="result-stats"><div><strong id="known-count">0</strong><span id="known-result-label">Knew it</span></div><div><strong id="review-count">0</strong><span id="review-result-label">Needs work</span></div></div>
         <div class="result-actions"><button id="revise-button" class="primary-button" type="button">Revise needs-work cards</button><button id="new-session-button" class="secondary-button" type="button">Start a new session</button><button class="text-button" data-go="library" type="button">Return to decks</button></div>
       </section>
     </main>
@@ -847,6 +866,7 @@
     <script src="women-history-data.js?v=20261231-women-study"></script>
     <script src="women-stem-learning.js?v=20261231-women-study"></script>
     <script src="women-stem-portraits.js?v=20261231-women-study"></script>
-    <script src="app.js?v=20270101-women-modes"></script>
+    <script src="communication-data.js?v=20270102-communication"></script>
+    <script src="app.js?v=20270102-communication"></script>
   </body>
 </html>

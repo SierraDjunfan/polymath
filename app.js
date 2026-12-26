@@ -2924,7 +2924,7 @@ const capitalDetails = {
 };
 
 const $ = id => document.getElementById(id);
-const screens = ['library', 'folder', 'wwi-mode', 'wwi-flash-selection', 'wwi-events-order', 'wwi-game', 'wwi-timeline-setup', 'wwi-timeline', 'women-stem-mode', 'women-stem-setup', 'female-leaders-setup', 'country-prompt-selection', 'country-group-selection', 'country-selection', 'capitals-prompt-selection', 'capitals-group-selection', 'capitals-selection', 'capitals-setup', 'flags-selection', 'setup', 'flags-setup', 'country-borders-mode', 'country-borders-setup', 'country-borders-input', 'symbology-setup', 'world-geography-features-setup', 'islands-setup', 'elements-setup', 'dinosaurs-setup', 'body-parts-setup', 'vocabulary-setup', 'us-presidents-setup', 'australian-prime-ministers-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'culture-era-selection', 'study', 'results'];
+const screens = ['library', 'folder', 'wwi-mode', 'wwi-flash-selection', 'wwi-events-order', 'wwi-game', 'wwi-timeline-setup', 'wwi-timeline', 'women-stem-mode', 'women-stem-setup', 'communication-setup', 'female-leaders-setup', 'country-prompt-selection', 'country-group-selection', 'country-selection', 'capitals-prompt-selection', 'capitals-group-selection', 'capitals-selection', 'capitals-setup', 'flags-selection', 'setup', 'flags-setup', 'country-borders-mode', 'country-borders-setup', 'country-borders-input', 'symbology-setup', 'world-geography-features-setup', 'islands-setup', 'elements-setup', 'dinosaurs-setup', 'body-parts-setup', 'vocabulary-setup', 'us-presidents-setup', 'australian-prime-ministers-setup', 'logic-setup', 'religions-setup', 'us-states-setup', 'culture-era-selection', 'study', 'results'];
 const cultureEraOrder = ['2000s', '1900s', '1800s', '1700s', '1600s', 'pre-1600s'];
 // Fisher-Yates shuffles every card position. A random sort comparator is biased
 // and can leave noticeable runs of the source order intact.
@@ -4332,7 +4332,7 @@ function organiseDeckLibrary() {
   const folders = [
     { id: 'geography', title: 'Geography and Places', decks: ['world-deck', 'world-capitals-deck', 'political-terms-deck', 'country-borders-deck', 'world-geography-features-deck', 'largest-islands-deck', 'flags-deck', 'us-states-deck'] },
     { id: 'history-culture', title: 'History and Culture', decks: ['time-periods-deck', 'battles-wars-deck', 'wwi-deck', 'wwii-deck', 'women-stem-deck', 'female-leaders-deck', 'us-presidents-deck', 'australian-prime-ministers-deck', 'famous-quotes-deck', 'classic-literature-deck', 'visual-art-deck', 'movements-deck', 'religions-deck', 'symbology-deck'] },
-    { id: 'language', title: 'Language and Communication', decks: ['linguistics-deck', 'ology-deck', 'vocabulary-deck'] },
+    { id: 'language', title: 'Language and Communication', decks: ['linguistics-deck', 'ology-deck', 'vocabulary-deck', 'communication-deck'] },
     { id: 'science', title: 'Science and Nature', decks: ['elements-deck', 'basic-physics-deck', 'intermediate-physics-deck', 'climate-deck', 'nutrition-deck', 'human-body-deck', 'dinosaurs-deck', 'dinosaur-terminology-deck'] },
     { id: 'ideas-society', title: 'Ideas and Society', decks: ['governments-deck', 'logic-deck', 'isms-deck', 'philosophy-deck', 'economics-deck', 'organisations-deck', 'statistics-deck'] },
     { id: 'technology-maths', title: 'Technology and Mathematics', decks: ['networking-deck', 'technology-deck', 'industry-deck', 'maths-concepts-deck', 'arithmetic-deck', 'mental-arithmetic-deck'] }
@@ -4841,7 +4841,7 @@ function renderElementPeriodSelection() {
 }
 
 function isCountryCard(card) {
-  return Boolean(card) && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.mentalArithmetic && !card.usState && !card.usPresident && !card.australianPrimeMinister && !card.ism && !card.knowledgeDeck && !card.advancement && !card.dinosaur && !card.dinosaurTerm && !card.worldCapital && !card.flag && !card.vocabulary && !card.famousQuote && !card.visualArt && !card.classicLiterature && !card.nutrition && !card.bodyPart && !card.countryBorders && !card.symbology;
+  return Boolean(card) && !card.communication && !card.element && !card.characteristics && !card.meaning && !card.timePeriod && !card.logic && !card.religion && !card.networking && !card.mentalArithmetic && !card.usState && !card.usPresident && !card.australianPrimeMinister && !card.ism && !card.knowledgeDeck && !card.advancement && !card.dinosaur && !card.dinosaurTerm && !card.worldCapital && !card.flag && !card.vocabulary && !card.famousQuote && !card.visualArt && !card.classicLiterature && !card.nutrition && !card.bodyPart && !card.countryBorders && !card.symbology;
 }
 
 function wikipediaArticleUrl(title) {
@@ -5517,7 +5517,7 @@ function renderPile(kind) {
   const cards = isNeeds ? needsWork : knownCards;
   const list = $(`${isNeeds ? 'needs-work' : 'known'}-list`);
   const count = $(`${isNeeds ? 'needs-work-count' : 'known-count-live'}`);
-  const emptyMessage = isNeeds ? 'Cards you mark for review appear here.' : 'Cards you know appear here.';
+  const emptyMessage = sessionDeck[0]?.communication ? (isNeeds ? 'Exercises you want to practise again appear here.' : 'Exercises you have finished appear here.') : (isNeeds ? 'Cards you mark for review appear here.' : 'Cards you know appear here.');
   count.textContent = cards.length;
   list.innerHTML = cards.length
     ? cards.map(card => `<li><button type="button" class="pile-card" data-pile="${kind}" data-card="${card.name}">${isCountryCard(card) || card.flag || card.countryBorders ? countryNameWithPronunciation(card, card.countryBorders ? countryBordersPronunciationEnabled : true) : escapeHtml(card.name)}</button></li>`).join('')
@@ -6272,6 +6272,26 @@ function womenStemPortraitMarkup(card) {
   </figure>`;
 }
 
+function renderCommunicationCard(card) {
+  const front = $('wwi-study-front');
+  const back = $('wwi-study-back');
+  const kicker = `<p class="wwi-study-kicker">Enunciation and Communication · ${escapeHtml(card.cardKicker)}</p>`;
+  const flip = (label, side) => `<button type="button" class="${side === 'questions' ? 'primary-button' : 'secondary-button'}" data-wwi-study-side="${side}">${label}</button>`;
+  $('wwi-study-card').setAttribute('aria-label', `${card.cardKicker} speaking exercise`);
+  if (card.communication === 'enunciation') {
+    front.innerHTML = `${kicker}<h2 tabindex="-1">Read each sentence aloud</h2><p>Take your time and give each word a clear sound.</p><div class="communication-sentences">${card.sentences.map(sentence => `<p>${escapeHtml(sentence)}</p>`).join('')}</div>${flip('SHOW PRONUNCIATION GUIDE', 'questions')}`;
+    back.innerHTML = `${kicker}<h2 tabindex="-1">Pronunciation guide</h2><p>These are approximate UK-style guides. CAPITAL letters show the stressed syllable; pronunciations can vary by accent. Follow a word link to hear it in the dictionary.</p><ul class="communication-pronunciations">${card.words.map(([word, guide]) => `<li><strong>${escapeHtml(word)}</strong>: ${escapeHtml(guide)} <a href="https://dictionary.cambridge.org/pronunciation/english/${encodeURIComponent(word.toLowerCase())}" target="_blank" rel="noopener noreferrer" aria-label="Hear ${escapeHtml(word)} in Cambridge Dictionary">Listen to ${escapeHtml(word)}</a></li>`).join('')}</ul>${flip('BACK TO SENTENCES', 'overview')}`;
+  } else if (card.communication === 'concept') {
+    front.innerHTML = `${kicker}<h2 tabindex="-1">${escapeHtml(card.name)}</h2><p>${escapeHtml(card.explanation)}</p><p>Think about the idea, then reveal a question to answer aloud.</p>${flip('SHOW QUESTION', 'questions')}`;
+    back.innerHTML = `${kicker}<h2 tabindex="-1">Speak your answer</h2><p class="communication-prompt">${escapeHtml(card.question)}</p><p>Explain your thinking in your own words. A short pause can help you organise your next thought.</p>${flip('BACK TO CONCEPT', 'overview')}`;
+  } else {
+    front.innerHTML = `${kicker}<h2 tabindex="-1">Answer aloud</h2><p class="communication-prompt">${escapeHtml(card.question)}</p><p>Try to make your point clearly and give a reason or example.</p>${flip('REFLECT ON YOUR ANSWER', 'questions')}`;
+    back.innerHTML = `${kicker}<h2 tabindex="-1">Reflect on your answer</h2><p>Was your main point easy to follow? Did your reason or example support it? If you want, try again with a pause where you might otherwise use a filler word.</p><p>There is no single correct answer.</p>${flip('BACK TO QUESTION', 'overview')}`;
+  }
+  front.classList.remove('hidden');
+  back.classList.add('hidden');
+}
+
 function renderWomenStemCard(card) {
   const info = womenStemLearning[card.name];
   const front = $('wwi-study-front');
@@ -6371,12 +6391,13 @@ function renderCard() {
     return;
   }
   isFlipped = false;
-  const isRichStudy = Boolean(currentCard.wwiStudy || currentCard.stemStudy || currentCard.whoAmI);
+  const isRichStudy = Boolean(currentCard.wwiStudy || currentCard.stemStudy || currentCard.whoAmI || currentCard.communication);
   document.querySelector('.card-stage').classList.toggle('hidden', isRichStudy);
   $('wwi-study-card').classList.toggle('hidden', !isRichStudy);
   if (isRichStudy) {
     $('answer-controls').classList.add('hidden');
-    if (currentCard.stemStudy || currentCard.whoAmI) renderWomenStemCard(currentCard);
+    if (currentCard.communication) renderCommunicationCard(currentCard);
+    else if (currentCard.stemStudy || currentCard.whoAmI) renderWomenStemCard(currentCard);
     else renderWwiStudyCard(currentCard);
     updateStudyStatus();
     return;
@@ -6415,8 +6436,17 @@ function startSession(cards = deck, revision = false, keepPiles = false) {
   $('revision-badge').classList.toggle('hidden', !revision);
   $('study-mode').textContent = revision ? 'Revision round' : (cards[0]?.deckName || 'Countries');
   const firstCard = cards[0];
+  const isSpeakingPractice = Boolean(firstCard?.communication);
+  $('needs-work').textContent = isSpeakingPractice ? 'Practise again' : 'Needs work';
+  $('correct').textContent = isSpeakingPractice ? 'Done' : '✓ I knew it';
+  $('needs-work-label').textContent = isSpeakingPractice ? 'Practise again' : 'Needs work';
+  $('known-label').textContent = isSpeakingPractice ? 'Done' : 'I knew it';
+  $('known-result-label').textContent = isSpeakingPractice ? 'Done' : 'Knew it';
+  $('review-result-label').textContent = isSpeakingPractice ? 'Practise again' : 'Needs work';
+  $('revise-button').textContent = isSpeakingPractice ? 'Practise again' : 'Revise needs-work cards';
   let exitScreen = 'library';
-  if (firstCard?.whoAmI) exitScreen = 'women-stem-mode';
+  if (firstCard?.communication) exitScreen = 'communication-setup';
+  else if (firstCard?.whoAmI) exitScreen = 'women-stem-mode';
   else if (firstCard?.womenHistory) exitScreen = firstCard.womenHistory === 'stem' ? 'women-stem-setup' : 'female-leaders-setup';
   else if (firstCard?.wwiStudy) exitScreen = firstCard.wwiDate ? 'wwi-events-order' : 'wwi-flash-selection';
   else if (firstCard?.worldWarFlashcard) exitScreen = 'wwi-mode';
@@ -6441,7 +6471,7 @@ function startSession(cards = deck, revision = false, keepPiles = false) {
 
 function finishCurrentCard(outcome) {
   if (!isFlipped || isAnimating) return;
-  if (currentCard.wwiStudy || currentCard.stemStudy || currentCard.whoAmI) {
+  if (currentCard.wwiStudy || currentCard.stemStudy || currentCard.whoAmI || currentCard.communication) {
     moveToPile(currentCard, outcome === 'needs' ? needsWork : knownCards);
     renderPiles();
     const nextCard = reviewingPile ? heldDeckCard : remaining.shift() || null;
@@ -6505,7 +6535,7 @@ function renderResults() {
   $('review-count').textContent = needsWork.length;
   $('result-summary').textContent = needsWork.length
     ? `You have ${needsWork.length} card${needsWork.length === 1 ? '' : 's'} ready for another review round.`
-    : 'Every card in this round is in your known pile.';
+    : (sessionDeck[0]?.communication ? 'You have finished this round of speaking practice.' : 'Every card in this round is in your known pile.');
   $('revise-button').disabled = !needsWork.length;
   show('results');
 }
@@ -6824,6 +6854,12 @@ $('linguistics-deck').addEventListener('click', () => {
   selectedFacts = [];
   startSession(linguisticsDeck);
 });
+$('communication-count').textContent = `${communicationDeck.length} speaking exercises`;
+$('communication-deck').addEventListener('click', () => show('communication-setup'));
+['all', 'none'].forEach(choice => $('communication-select-' + choice).addEventListener('click', () => {
+  document.querySelectorAll('#communication-setup-form input[type="checkbox"]').forEach(input => { input.checked = choice === 'all'; });
+  $('communication-selection-warning').classList.add('hidden');
+}));
 $('nutrition-deck').addEventListener('click', () => {
   selectedFacts = [];
   startSession(nutritionDeck);
@@ -7097,6 +7133,14 @@ $('vocabulary-setup-form').addEventListener('submit', event => {
     selectedFacts = [];
     startSession(vocabularyDeckForPrompts(promptTypes));
   }
+});
+$('communication-setup-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const types = [...new FormData(event.currentTarget).keys()];
+  $('communication-selection-warning').classList.toggle('hidden', types.length > 0);
+  if (!types.length) return;
+  selectedFacts = [];
+  startSession(communicationDeck.filter(card => types.includes(card.communication)));
 });
 $('us-presidents-setup-form').addEventListener('submit', event => {
   event.preventDefault();
